@@ -1,0 +1,48 @@
+[project]
+name = "sandtocity"
+version = "0.1.0"
+description = "Satellite pipeline: how Dubai grew from sand to city, 1985–2026"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0",
+  "rasterio>=1.4",
+  "rio-cogeo>=5.4",
+  "pystac-client>=0.8",
+  "odc-stac>=0.4",
+  "planetary-computer>=1.0",
+  "dask>=2024.8",
+  "lightgbm>=4.5",
+  "scikit-learn>=1.5",
+  "pillow>=11.0",
+  "requests>=2.32",
+  "python-dotenv>=1.0",
+]
+
+[project.scripts]
+sandtocity = "sandtocity.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sandtocity"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "E501"]  # assert is fine; line length is the formatter's job
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

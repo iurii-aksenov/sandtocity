@@ -1,0 +1,175 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "marina_palm",
+        "title": "Dubai Marina + Palm Jumeirah"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.1,
+              25.05
+            ],
+            [
+              55.17,
+              25.05
+            ],
+            [
+              55.17,
+              25.14
+            ],
+            [
+              55.1,
+              25.14
+            ],
+            [
+              55.1,
+              25.05
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "dubai_south",
+        "title": "Dubai South"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.08,
+              24.83
+            ],
+            [
+              55.25,
+              24.83
+            ],
+            [
+              55.25,
+              24.97
+            ],
+            [
+              55.08,
+              24.97
+            ],
+            [
+              55.08,
+              24.83
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "dubai_hills",
+        "title": "Dubai Hills"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.22,
+              25.08
+            ],
+            [
+              55.27,
+              25.08
+            ],
+            [
+              55.27,
+              25.13
+            ],
+            [
+              55.22,
+              25.13
+            ],
+            [
+              55.22,
+              25.08
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "palm_jebel_ali",
+        "title": "Palm Jebel Ali"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              54.96,
+              24.96
+            ],
+            [
+              55.05,
+              24.96
+            ],
+            [
+              55.05,
+              25.03
+            ],
+            [
+              54.96,
+              25.03
+            ],
+            [
+              54.96,
+              24.96
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "downtown",
+        "title": "Downtown Dubai"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.26,
+              25.18
+            ],
+            [
+              55.3,
+              25.18
+            ],
+            [
+              55.3,
+              25.21
+            ],
+            [
+              55.26,
+              25.21
+            ],
+            [
+              55.26,
+              25.18
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

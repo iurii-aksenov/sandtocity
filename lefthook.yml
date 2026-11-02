@@ -1,0 +1,22 @@
+# Git hooks, installed automatically by `pnpm install` (root "prepare" script).
+# gitleaks must be installed on your machine:  brew install gitleaks
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: |
+        command -v gitleaks >/dev/null || { echo "✖ gitleaks not installed: brew install gitleaks"; exit 1; }
+        gitleaks git --staged --redact --no-banner -v
+    large-files:
+      run: scripts/check-large-files.sh {staged_files}
+    python:
+      glob: "pipeline/**/*.py"
+      run: cd pipeline && uv run ruff check . && uv run ruff format --check .
+    web:
+      glob: "apps/web/**/*.{ts,tsx,js,mjs}"
+      run: pnpm --filter web lint
+
+pre-push:
+  commands:
+    secrets-history:
+      run: gitleaks git --redact --no-banner

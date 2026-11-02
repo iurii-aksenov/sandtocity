@@ -1,0 +1,200 @@
+"""Seasonal / annual composites → COG files under data/<area>/."""
+
+from __future__ import annotations
+
+import logging
+from collections import Counter, defaultdict
+from datetime import date, datetime
+from pathlib import Path
+
+import numpy as np
+
+from . import rasterops as ro
+from . import sources as src
+from .config import Area, Settings, season_range
+from .io import write_cog
+
+log = logging.getLogger(__name__)
+
+S2_BANDS = ["blue", "green", "red", "nir", "swir16", "swir22"]
+LANDSAT_OUT_BANDS = [*ro.LANDSAT_BANDS, "lwir_k"]
+S1_BANDS = ["vv_db", "vh_db"]
+
+
+def _item_day(item) -> date:
+    return (
+        item.datetime.date()
+        if item.datetime
+        else datetime.fromisoformat(item.properties["start_datetime"].replace("Z", "+00:00")).date()
+    )
+
+
+# ── Sentinel-2 ────────────────────────────────────────────────────────────────
+
+
+def s2_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) -> Path:
+    backend = settings.backend
+    if backend == "cdse":
+        src.configure_cdse(settings)
+    else:
+        src.configure_public()
+    catalog = backend
+    items = src.search(
+        catalog, src.S2_COLLECTION[backend], area, season_range(year), max_cloud=max_cloud
+    )
+    if not items:
+        raise SystemExit(f"S2 {year}: no scenes found for {area.name} on backend {backend}")
+    log.info("S2 %s %s: %d scenes (%s)", area.name, year, len(items), backend)
+
+    assets = src.S2_ASSETS[backend]
+    gbox = src.geobox_for(area, 10)
+    ds = src.load(
+        items,
+        [assets[b] for b in [*S2_BANDS, "scl"]],
+        gbox,
+        resampling={"*": "bilinear", assets["scl"]: "nearest"},
+    )
+    # processing baseline per solar day (needed for the +1000 offset on non-harmonised backends)
+    pb_by_day: dict[date, float] = {}
+    for it in items:
+        pb = it.properties.get("s2:processing_baseline")
+        if pb is not None:
+            pb_by_day[_item_day(it)] = float(pb)
+
+    scl = ds[assets["scl"]].values  # (t, y, x)
+    clear = ro.s2_clear_mask(scl)
+    out = []
+    for b in S2_BANDS:
+        dn = ds[assets[b]].values
+        refl = np.empty(dn.shape, dtype="float32")
+        for t, ts in enumerate(ds.time.values):
+            day = ts.astype("datetime64[D]").item()
+            refl[t] = ro.s2_to_reflectance(dn[t], pb_by_day.get(day), src.S2_HARMONISED[backend])
+        out.append(ro.masked_median(refl, clear, min_obs=2))
+    comp = np.stack(out)
+    frac = ro.valid_fraction(comp[2])
+    path = settings.out(area.name, "s2", f"s2_{year}.tif")
+    write_cog(
+        path, comp, src.grid_of(gbox), S2_BANDS,
+        tags={"sensor": "sentinel-2", "season": season_range(year), "backend": backend,
+              "scenes": len(items), "valid_fraction": round(frac, 4), "resolution_m": 10},
+    )  # fmt: skip
+    log.info("→ %s (valid %.0f%%)", path, frac * 100)
+    return path
+
+
+# ── Landsat (TM / ETM+ / OLI), harmonised to OLI ─────────────────────────────
+
+SLC_OFF = date(2003, 5, 31)
+
+
+def select_landsat(items: list, min_good: int = 3) -> list:
+    """Prefer Landsat 5/8/9. Use SLC-off Landsat 7 only when there are too few other scenes."""
+    good = [
+        it
+        for it in items
+        if it.properties.get("platform") != "landsat-7" or _item_day(it) < SLC_OFF
+    ]
+    return good if len(good) >= min_good else items
+
+
+def landsat_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) -> Path:
+    src.configure_public()
+    items = src.search(
+        "planetary", src.LANDSAT_L2, area, season_range(year), max_cloud=max_cloud,
+        query={"platform": {"in": ["landsat-5", "landsat-7", "landsat-8", "landsat-9"]},
+               "landsat:collection_category": {"in": ["T1"]}},
+    )  # fmt: skip
+    if not items:
+        raise SystemExit(f"Landsat {year}: no scenes found for {area.name}")
+    items = select_landsat(items)
+    platforms = Counter(it.properties.get("platform") for it in items)
+    log.info("Landsat %s %s: %d scenes %s", area.name, year, len(items), dict(platforms))
+
+    gbox = src.geobox_for(area, 30)
+    by_platform: dict[str, list] = defaultdict(list)
+    for it in items:
+        by_platform[it.properties["platform"]].append(it)
+
+    stacks: dict[str, list[np.ndarray]] = {b: [] for b in LANDSAT_OUT_BANDS}
+    clears: list[np.ndarray] = []
+    for platform, its in by_platform.items():
+        thermal = "lwir11" if platform in ("landsat-8", "landsat-9") else "lwir"
+        ds = src.load(its, [*ro.LANDSAT_BANDS, thermal, "qa_pixel"], gbox)
+        clear = ro.landsat_clear_mask(ds["qa_pixel"].values)
+        clears.append(clear)
+        for b in ro.LANDSAT_BANDS:
+            refl = ro.landsat_sr(ds[b].values)
+            stacks[b].append(ro.harmonise_to_oli(b, refl, platform))
+        stacks["lwir_k"].append(ro.landsat_st_kelvin(ds[thermal].values))
+
+    clear_all = np.concatenate(clears)
+    comp = np.stack(
+        [
+            ro.masked_median(np.concatenate(stacks[b]), clear_all, min_obs=1)
+            for b in LANDSAT_OUT_BANDS
+        ]
+    )
+    frac = ro.valid_fraction(comp[2])
+    path = settings.out(area.name, "landsat", f"landsat_{year}.tif")
+    write_cog(
+        path, comp, src.grid_of(gbox), list(LANDSAT_OUT_BANDS),
+        tags={"sensor": "landsat", "platforms": dict(platforms), "season": season_range(year),
+              "scenes": len(items), "valid_fraction": round(frac, 4), "resolution_m": 30},
+    )  # fmt: skip
+    log.info("→ %s (valid %.0f%%)", path, frac * 100)
+    return path
+
+
+# ── Sentinel-1 RTC, calendar-year median in dB ───────────────────────────────
+
+
+def s1_year(area: Area, year: int, settings: Settings) -> Path:
+    src.configure_public()
+    items = src.search("planetary", src.S1_RTC, area, f"{year}-01-01/{year}-12-31")
+    if not items:
+        raise SystemExit(f"S1 {year}: no scenes for {area.name} (Sentinel-1 starts Oct 2014)")
+    log.info("S1 %s %s: %d scenes", area.name, year, len(items))
+    gbox = src.geobox_for(area, 10)
+    ds = src.load(items, ["vv", "vh"], gbox, resampling="bilinear")
+    comp = []
+    for b in ("vv", "vh"):
+        lin = ds[b].values.astype("float32")
+        clear = np.isfinite(lin) & (lin > 0)
+        comp.append(ro.to_db(ro.masked_median(lin, clear, min_obs=3)))
+    comp = np.stack(comp)
+    path = settings.out(area.name, "s1", f"s1_{year}.tif")
+    write_cog(
+        path, comp, src.grid_of(gbox), S1_BANDS,
+        tags={"sensor": "sentinel-1-rtc", "year": year, "scenes": len(items), "resolution_m": 10},
+    )  # fmt: skip
+    log.info("→ %s", path)
+    return path
+
+
+# ── Landsat MSS (1972–1984), intro frames only ───────────────────────────────
+
+
+def mss_season(area: Area, year: int, settings: Settings, max_cloud: float = 30) -> Path:
+    """Level-1 MSS digital numbers (no surface reflectance exists). Display only."""
+    src.configure_public()
+    # On Planetary Computer, landsat-c2-l1 holds only MSS (Landsat 1–5).
+    items = src.search("planetary", src.LANDSAT_L1, area, season_range(year), max_cloud=max_cloud)
+    if not items:
+        raise SystemExit(f"MSS {year}: no scenes for {area.name}")
+    gbox = src.geobox_for(area, 60)
+    ds = src.load(items, ["green", "red", "nir08", "qa_pixel"], gbox)
+    clear = ro.landsat_clear_mask(ds["qa_pixel"].values)
+    comp = np.stack(
+        [ro.masked_median(ds[b].values.astype("float32"), clear & (ds[b].values > 0)) for b in
+         ("green", "red", "nir08")]
+    )  # fmt: skip
+    path = settings.out(area.name, "mss", f"mss_{year}.tif")
+    write_cog(
+        path,
+        comp,
+        src.grid_of(gbox),
+        ["green", "red", "nir08"],
+        tags={"sensor": "landsat-mss", "season": season_range(year), "resolution_m": 60},
+    )
+    return path
