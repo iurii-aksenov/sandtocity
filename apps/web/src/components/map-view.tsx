@@ -6,6 +6,15 @@ import { Protocol } from "pmtiles";
 import { BASEMAP_STYLE, DUBAI_BOUNDS, DUBAI_CENTER, TILES_URL } from "@/lib/site";
 
 let protocolAdded = false;
+let workerUrlSet = false;
+
+/** Turbopack/Next rewrite import.meta.url, so MapLibre can't find its sibling worker. */
+function ensureMapLibreWorker() {
+  if (workerUrlSet) return;
+  // Served from apps/web/public/maplibre (same-origin; self-contained in maplibre-gl ≥6.16).
+  maplibregl.setWorkerUrl(`/maplibre/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
+  workerUrlSet = true;
+}
 
 type Props = {
   year: number;
@@ -27,6 +36,7 @@ export default function MapView({ year, onPick }: Props) {
 
   useEffect(() => {
     if (!container.current) return;
+    ensureMapLibreWorker();
     if (!protocolAdded) {
       maplibregl.addProtocol("pmtiles", new Protocol().tile);
       protocolAdded = true;
@@ -47,6 +57,8 @@ export default function MapView({ year, onPick }: Props) {
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     m.on("click", (e) => onPickRef.current?.(e.lngLat));
     map.current = m;
+    // MapLibre flips the container to position:relative; resize after layout.
+    requestAnimationFrame(() => m.resize());
     return () => {
       m.remove();
       map.current = null;
@@ -72,5 +84,10 @@ export default function MapView({ year, onPick }: Props) {
     else m.once("load", apply);
   }, [year]);
 
-  return <div ref={container} className="absolute inset-0" aria-label="Map of Dubai" />;
+  // Outer shell keeps absolute fill; inner gets maplibregl-map (position:relative).
+  return (
+    <div className="absolute inset-0" aria-label="Map of Dubai">
+      <div ref={container} className="h-full w-full" />
+    </div>
+  );
 }
