@@ -4,6 +4,9 @@
 
 - [Dubai Marina + Palm Jumeirah](../coverage-marina_palm.md)
 - [Dubai South](../coverage-dubai_south.md)
+- [Downtown Dubai](../coverage-downtown.md)
+- [Dubai Hills](../coverage-dubai_hills.md)
+- [Palm Jebel Ali](../coverage-palm_jebel_ali.md)
 
 Перевод шапки: *Зимние сезоны (ноябрь–март). Ячейка = всего снимков / снимков с облачностью < 20 %. У Landsat 7 после мая 2003 полосы SLC-off.*
 
