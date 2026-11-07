@@ -1,0 +1,146 @@
+# sandtocity — документация на русском
+
+> Это **рабочий перевод для разбора проекта**. Оригиналы на английском остаются главными (проект будет публичным на английском/арабском). Если оригинал поменялся, этот перевод может отставать.
+
+**Как Дубай вырос из песка в город, вид из космоса, 1985–2026.**
+Открытая карта со шкалой времени: вводишь адрес, двигаешь ползунок и видишь, в каком году появился твой район.
+
+Всё построено на бесплатных открытых данных: Landsat (NASA/USGS) для 1985–2015 и Copernicus Sentinel-2/-1 с 2016 года.
+
+> Статус: **неделя 1, проверка сигнала.** Может ли модель надёжно отличить новые здания от пустынного песка? Итоги — в [week1-results.md](week1-results.md).
+
+## Оглавление
+
+| Документ | О чём | Оригинал |
+|---|---|---|
+| [architecture.md](architecture.md) | **Схемы**: общая архитектура, поток данных, модули, CI, веб, хронология спутников | — (новый) |
+| [how-it-works.md](how-it-works.md) | Как работает конвейер: композиты → признаки → модель → год застройки → тайлы | [../how-it-works.md](../how-it-works.md) |
+| [data-sources.md](data-sources.md) | Источники данных, лицензии, подводные камни | [../data-sources.md](../data-sources.md) |
+| [labels.md](labels.md) | Ручная разметка точек в QGIS | [../../labels/README.md](../../labels/README.md) |
+| [security.md](security.md) | Секреты и что делать при утечке | [../../SECURITY.md](../../SECURITY.md) |
+| [week1-results.md](week1-results.md) | Итоги недели 1 и решение go / no-go | [../week1-results.md](../week1-results.md) |
+| [coverage.md](coverage.md) | Как читать таблицы покрытия снимками | [../coverage-marina_palm.md](../coverage-marina_palm.md) |
+| [glossary.md](glossary.md) | Словарь терминов (ДЗЗ, ML, веб) | — (новый) |
+
+## Структура репозитория
+
+| Папка | Что внутри |
+|---|---|
+| `pipeline/` | Python: композиты, классификатор застройки, карта года застройки, GIF. Запускается на ноутбуке. |
+| `apps/web/` | Next.js 16 + MapLibre + PMTiles, деплой в Cloudflare Workers (через OpenNext). |
+| `areas/` | GeoJSON тестовых районов (и граница эмирата после `make areas`). |
+| `labels/` | Размеченные вручную точки для обучения ([как размечать](labels.md)). |
+| `docs/` | Как это работает, источники данных, таблицы покрытия, итоги по неделям. |
+| `data/` | Все растры. **В git не попадают**, пересобираются через `make`. |
+
+```mermaid
+flowchart LR
+  subgraph repo["Репозиторий sandtocity"]
+    P["pipeline/<br/>Python, make"]
+    W["apps/web/<br/>Next.js + MapLibre"]
+    A["areas/<br/>GeoJSON районов"]
+    L["labels/<br/>ручные точки"]
+    D["data/<br/>растры (git-ignored)"]
+    DOC["docs/"]
+  end
+  A --> P
+  L --> P
+  P --> D
+  P -->|отчёты coverage| DOC
+  D -.->|неделя 3: PMTiles в R2| W
+```
+
+## Секреты: прочитать первым делом
+
+Конвейеру по умолчанию **ключи не нужны вообще**: все источники данных анонимные. Необязательные ключи (Copernicus Data Space, Cloudflare R2) хранятся только в `.env`-файлах на вашей машине, которые git игнорирует. Хук pre-commit и CI запускают [gitleaks](https://github.com/gitleaks/gitleaks). Правила и порядок действий при утечке — в [security.md](security.md).
+
+## Установка (macOS)
+
+```bash
+brew install uv pnpm gitleaks
+```
+
+```bash
+git clone git@github.com:iurii-aksenov/sandtocity.git && cd sandtocity
+```
+
+```bash
+pnpm install
+```
+
+`pnpm install` ставит веб-зависимости и git-хуки (lefthook).
+
+```bash
+cd pipeline && uv sync
+```
+
+`uv sync` ставит Python-зависимости (rasterio, odc-stac, lightgbm и т. д.).
+
+## Конвейер
+
+Все команды запускаются из `pipeline/`. `AREA` — один из районов: `marina_palm` (по умолчанию), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`.
+
+```bash
+make help
+```
+
+```bash
+make coverage AREA=marina_palm
+```
+
+```bash
+make all AREA=marina_palm
+```
+
+`make coverage` считает снимки по сезонам и сенсорам и пишет `docs/coverage-<area>.md`. `make all` делает все шаги из таблицы ниже подряд.
+
+| Шаг | Что делает | Результат (`data/<area>/…`) |
+|---|---|---|
+| `make areas` | прямоугольники тестовых районов + граница эмирата (OSM) | `areas/*.geojson` |
+| `make coverage` | число снимков 1973–2026 по сенсорам; отвечает на вопрос «есть ли S2 L2A за 2016?» | `docs/coverage-<area>.md` |
+| `make landsat` | зимние композиты Landsat 5/7/8/9, облака замаскированы, приведены к OLI | `landsat/landsat_<year>.tif` |
+| `make s2` | зимние композиты Sentinel-2 L2A, маска облаков по SCL | `s2/s2_<year>.tif` |
+| `make s1` | годовые медианы Sentinel-1 RTC, VV/VH (дБ) | `s1/s1_<year>.tif` |
+| `make mss` | вступительные кадры 1970-х с Landsat MSS (60 м) | `mss/mss_<year>.tif` |
+| `make reference` | эталоны: ESA WorldCover 2021 + DLR WSF Evolution (1985–2015) | `reference/*.tif` |
+| `make train` | LightGBM на Landsat, метрики на пространственном отложенном наборе, превью | `pred/landsat_<year>_{prob.tif,preview.png}`, `report_landsat.json` |
+| `make train-s2` | LightGBM на Sentinel-2 + Sentinel-1 | `pred/s2_*`, `report_s2.json` |
+| `make built-year` | первый год, с которого пиксель остаётся застроенным ≥2 эпохи; сравнение с WSF | `pred/built_year_landsat.{tif,png}`, `report_built_year.json` |
+| `make gif` | таймлапс всех композитов, на каждом кадре год и сенсор | `timelapse_<first>_<last>.gif` |
+| `make test` | юнит-тесты и синтетический сквозной тест, без сети | |
+
+Сезон `Y` — это **1 ноября (Y-1) – 31 марта Y**: самые ясные и наименее пыльные месяцы.
+
+**Go / no-go** после недели 1: `report_*.json → test.sand_fp`, доля пикселей голого песка, ошибочно названных «застроенными», должна быть **< 5 %**, а превью для Marina/Palm и Dubai South должны выглядеть правильно на глаз.
+
+## Веб
+
+```bash
+pnpm dev
+```
+
+Откроется на http://localhost:3000.
+
+```bash
+pnpm --filter web preview
+```
+
+Запускает сборку под Cloudflare Workers локально.
+
+```bash
+pnpm wrangler login && pnpm --filter web deploy
+```
+
+Деплой; в первый раз откроется браузер для входа.
+
+Переменные `NEXT_PUBLIC_*` попадают в браузерный бандл: туда кладём только публичное (URL тайлов, URL сайта). См. `apps/web/.env.example`.
+
+## Данные и атрибуция
+
+Содержит изменённые данные Copernicus Sentinel 2015–2026. Снимки Landsat предоставлены NASA / Геологической службой США. Эталонные слои: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Границы © участники OpenStreetMap (ODbL). Подробности — в [data-sources.md](data-sources.md).
+
+Проект не связан ни с какими государственными органами.
+
+## Лицензия
+
+MIT © Iurii Aksenov
