@@ -1,6 +1,6 @@
 # Архитектура в схемах
 
-Новый документ, в английских оригиналах его нет. Схемы составлены по коду репозитория на 8 ноября 2026 (один коммит `1b48103` + незакоммиченные правки).
+Новый документ, в английских оригиналах его нет. Схемы составлены по коду репозитория на 8 ноября 2026 (ветка `docs/ru-translation`).
 
 ## 1. Общая картина
 
@@ -54,7 +54,8 @@ flowchart TB
   by["make built-year<br/>built_year_landsat.tif"]
   gif["make gif<br/>timelapse.gif"]
 
-  areas --> cov & ls & s2 & s1 & ref & mss
+  cfg[/"config.py: AREAS<br/>bbox районов"/]
+  cfg --> areas & cov & ls & s2 & s1 & ref & mss
   ls --> tr
   ref --> tr & tr2
   lbl --> tr & tr2
@@ -64,6 +65,8 @@ flowchart TB
   ref --> by
   ls & s2 & mss --> gif
 ```
+
+Границы районов шаги берут из `config.AREAS`, а не из `areas/*.geojson`: `make areas` только записывает их в GeoJSON (для QGIS и сайта) и скачивает границу эмирата. В `make gif` на год с несколькими сенсорами берётся самый резкий: MSS → Landsat → Sentinel-2. Если для какого-то года нет S1, `train-s2` выбрасывает радарные признаки во всех годах, чтобы набор признаков совпадал.
 
 Годы по умолчанию (`pipeline/Makefile`): `LANDSAT_YEARS=1990,2000,2005,2010,2015,2025`, `S2_YEARS=2017,2021,2025`, `MSS_YEARS=1975,1980`. Переопределяются: `make landsat LANDSAT_YEARS=2004,2006`.
 

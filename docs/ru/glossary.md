@@ -29,7 +29,7 @@
 | NDVI | (NIR − Red) / (NIR + Red) | растительность |
 | NDBI | (SWIR − NIR) / (SWIR + NIR) | застройку |
 | MNDWI | (Green − SWIR) / (Green + SWIR) | воду |
-| Bare-soil index | комбинация SWIR, Red, NIR, Blue | голую почву и песок |
+| BSI (bare-soil index) | ((SWIR + Red) − (NIR + Blue)) / ((SWIR + Red) + (NIR + Blue)) | голую почву и песок |
 
 ## Эталоны
 

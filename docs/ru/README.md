@@ -22,6 +22,8 @@
 | [coverage.md](coverage.md) | Как читать таблицы покрытия снимками | [../coverage-marina_palm.md](../coverage-marina_palm.md) |
 | [glossary.md](glossary.md) | Словарь терминов (ДЗЗ, ML, веб) | — (новый) |
 
+**Не переведено намеренно:** `apps/web/README.md` и `pipeline/README.md` (одна строка со ссылкой на корневой README), `apps/web/AGENTS.md` (служебный блок, его заново создаёт `next dev`), `LICENSE` (юридический текст MIT действует только в оригинале), сами таблицы `docs/coverage-*.md` (машинный вывод, формат объяснён в [coverage.md](coverage.md)).
+
 ## Структура репозитория
 
 | Папка | Что внутри |
@@ -75,6 +77,26 @@ cd pipeline && uv sync
 ```
 
 `uv sync` ставит Python-зависимости (rasterio, odc-stac, lightgbm и т. д.).
+
+## Переменные окружения
+
+Перевод комментариев из `.env.example`. Копии с реальными значениями (`pipeline/.env`, `apps/web/.env.local`) git игнорирует.
+
+**`pipeline/.env`** — для конвейера по умолчанию ничего не обязательно.
+
+| Переменная | Смысл |
+|---|---|
+| `SANDTOCITY_BACKEND` | откуда брать Sentinel-2: `earthsearch` (по умолчанию, без ключа), `planetary` (без ключа), `cdse` (нужны ключи) |
+| `SANDTOCITY_DATA_DIR` | куда писать растры; по умолчанию `<repo>/data` |
+| `CDSE_S3_ACCESS_KEY`, `CDSE_S3_SECRET_KEY` | необязательные S3-ключи Copernicus Data Space |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | позже (неделя 3+): загрузка тайлов в Cloudflare R2; токен только на запись и только на один бакет |
+
+**`apps/web/.env.local`** — ВСЁ с префиксом `NEXT_PUBLIC_` уходит в каждый браузер, секреты туда не класть.
+
+| Переменная | Смысл |
+|---|---|
+| `NEXT_PUBLIC_TILES_URL` | публичный адрес бакета с PMTiles (R2 или свой домен), неделя 3+ |
+| `NEXT_PUBLIC_SITE_URL` | канонический адрес сайта для OG-картинок и ссылок; по умолчанию `https://sandtocity.com` |
 
 ## Конвейер
 

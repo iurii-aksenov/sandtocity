@@ -29,6 +29,7 @@ gantt
   axisFormat %Y
   section Landsat
   MSS (60 м)              :1972, 2013
+  Landsat 4 TM (30 м)     :1982, 1993
   Landsat 5 TM (30 м)     :1984, 2011
   Landsat 7 ETM+          :1999, 2003
   Landsat 7 SLC-off (полосы) :crit, 2003, 2024
