@@ -28,21 +28,66 @@ class Area:
     note: str = ""
 
 
-# Small test areas for week 1. Chosen so that each epoch has a known story:
-#   marina_palm  – Palm Jumeirah (reclaimed 2001–2006) + Dubai Marina (2000s): Landsat era
-#   dubai_south  – Al Maktoum airport / Expo 2020 area: 2010s–2020s, sand vs concrete test
-#   dubai_hills  – greenfield development 2014–2022: Sentinel-2 era
-#   palm_jebel_ali – reclaimed 2002–2008, dormant, works restarted 2023: water→land class
-#   downtown     – Burj Khalifa / Downtown, built 2004–2010
+# Story tiles (small, laptop-friendly) + emirate-scale mosaic targets.
+# Emirate / UAE boxes: do NOT `make all` blindly (UAE 10 m = tiled PMTiles).
 AREAS: dict[str, Area] = {
     a.name: a
     for a in [
-        Area("marina_palm", "Dubai Marina + Palm Jumeirah", (55.10, 25.05, 55.17, 25.14)),
+        # --- Dubai story tiles ---
+        # Palm Jumeirah OSM extent is 55.108–55.163, 25.097–25.142. The old north
+        # edge sat on the crescent and cut the crown.
+        Area("marina_palm", "Dubai Marina + Palm Jumeirah", (55.09, 25.045, 55.18, 25.155)),
         Area("dubai_south", "Dubai South", (55.08, 24.83, 55.25, 24.97)),
-        Area("dubai_hills", "Dubai Hills", (55.22, 25.08, 55.27, 25.13)),
-        Area("palm_jebel_ali", "Palm Jebel Ali", (54.96, 24.96, 55.05, 25.03)),
+        # Suburb runs east to about 55.288; 55.27 cut the villas off.
+        Area("dubai_hills", "Dubai Hills", (55.22, 25.07, 55.30, 25.13)),
+        # The old north edge ran through the crescent.
+        Area("palm_jebel_ali", "Palm Jebel Ali", (54.95, 24.955, 55.05, 25.05)),
         Area("downtown", "Downtown Dubai", (55.26, 25.18, 55.30, 25.21)),
+        # --- Other emirates (story tiles, not whole-emirate boxes) ---
+        Area("abu_dhabi_corniche", "Abu Dhabi Corniche", (54.32, 24.45, 54.42, 24.52)),
+        # Khalid Lagoon reaches south to about 25.325; 25.33 clipped it.
+        Area("sharjah_creek", "Sharjah Creek", (55.355, 25.315, 55.42, 25.38)),
+        Area("ajman_corniche", "Ajman Corniche", (55.42, 25.39, 55.48, 25.43)),
+        # The peninsula tips sat on the frame edges.
+        Area("uaq_creek", "Umm Al Quwain Creek", (55.525, 25.53, 55.62, 25.62)),
+        Area("rak_old_town", "Ras Al Khaimah Old Town", (55.93, 25.77, 55.98, 25.82)),
+        # The port basins run north to about 25.21; 25.16 stopped at the city.
+        Area("fujairah_port", "Fujairah Port", (56.32, 25.10, 56.39, 25.22)),
+        # --- Emirate-scale (mosaic targets) ---
+        Area(
+            "dubai",
+            "Dubai emirate",
+            (54.89, 24.85, 55.58, 25.36),
+            note="approx mainland + Palm; prefer areas/dubai_emirate.geojson for exact clip",
+        ),
+        Area("abu_dhabi", "Abu Dhabi emirate", (51.55, 22.65, 54.75, 24.90), note="large; tile"),
+        Area("sharjah", "Sharjah", (55.35, 25.20, 55.75, 25.45)),
+        Area("ajman", "Ajman", (55.40, 25.35, 55.55, 25.45)),
+        Area("umm_al_quwain", "Umm Al Quwain", (55.50, 25.45, 55.75, 25.65)),
+        Area("ras_al_khaimah", "Ras Al Khaimah", (55.75, 25.55, 56.15, 26.10)),
+        Area("fujairah", "Fujairah", (56.20, 25.05, 56.40, 25.70)),
+        Area(
+            "uae",
+            "United Arab Emirates",
+            (51.50, 22.60, 56.45, 26.15),
+            note="country mosaic only via tiled PMTiles pipeline",
+        ),
     ]
+}
+
+# Maps story tile → emirate id used by the web IA.
+AREA_EMIRATE: dict[str, str] = {
+    "marina_palm": "dubai",
+    "dubai_south": "dubai",
+    "dubai_hills": "dubai",
+    "palm_jebel_ali": "dubai",
+    "downtown": "dubai",
+    "abu_dhabi_corniche": "abu_dhabi",
+    "sharjah_creek": "sharjah",
+    "ajman_corniche": "ajman",
+    "uaq_creek": "umm_al_quwain",
+    "rak_old_town": "ras_al_khaimah",
+    "fujairah_port": "fujairah",
 }
 
 

@@ -23,10 +23,34 @@ def test_season_spans_new_year():
     assert season_range(1990) == "1989-11-01/1990-03-31"
 
 
-def test_areas_are_in_dubai():
+DUBAI_STORY = {"marina_palm", "dubai_south", "dubai_hills", "palm_jebel_ali", "downtown"}
+UAE_STORY = {
+    "abu_dhabi_corniche",
+    "sharjah_creek",
+    "ajman_corniche",
+    "uaq_creek",
+    "rak_old_town",
+    "fujairah_port",
+}
+
+
+def test_dubai_story_tiles_are_in_dubai():
+    for name in DUBAI_STORY:
+        x0, y0, x1, y1 = AREAS[name].bbox
+        assert 54.8 < x0 < x1 < 55.7 and 24.6 < y0 < y1 < 25.4, name
+
+
+def test_uae_story_tiles_span_emirates():
+    for name in UAE_STORY:
+        assert name in AREAS
+        x0, y0, x1, y1 = AREAS[name].bbox
+        assert x1 - x0 < 0.15 and y1 - y0 < 0.12, name  # stay laptop-sized
+
+
+def test_all_areas_inside_uae_bbox():
     for a in AREAS.values():
         x0, y0, x1, y1 = a.bbox
-        assert 54.8 < x0 < x1 < 55.7 and 24.6 < y0 < y1 < 25.4, a.name
+        assert 51.4 < x0 < x1 < 56.6 and 22.5 < y0 < y1 < 26.3, a.name
 
 
 def test_write_cog_roundtrip(tmp_path):

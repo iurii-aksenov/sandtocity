@@ -32,6 +32,29 @@ def _item_day(item) -> date:
 # ── Sentinel-2 ────────────────────────────────────────────────────────────────
 
 
+def _search_with_fallback(catalog, collection, area, year, max_cloud, query=None, min_scenes=3):
+    """Winter first. If that window is thin, use the whole calendar year.
+
+    Dubai is often clear outside winter, and a summer scene is still the place.
+    """
+    winter = season_range(year)
+    items = src.search(catalog, collection, area, winter, max_cloud=max_cloud, query=query)
+    window = winter
+    if len(items) < min_scenes:
+        full = f"{year}-01-01/{year}-12-31"
+        wider = src.search(catalog, collection, area, full, max_cloud=max_cloud, query=query)
+        if len(wider) > len(items):
+            log.info(
+                "%s %s: winter has %d scenes, using the full year (%d)",
+                area.name,
+                year,
+                len(items),
+                len(wider),
+            )
+            items, window = wider, full
+    return items, window
+
+
 def s2_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) -> Path:
     backend = settings.backend
     if backend == "cdse":
@@ -39,12 +62,12 @@ def s2_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) 
     else:
         src.configure_public()
     catalog = backend
-    items = src.search(
-        catalog, src.S2_COLLECTION[backend], area, season_range(year), max_cloud=max_cloud
+    items, window = _search_with_fallback(
+        catalog, src.S2_COLLECTION[backend], area, year, max_cloud
     )
     if not items:
         raise SystemExit(f"S2 {year}: no scenes found for {area.name} on backend {backend}")
-    log.info("S2 %s %s: %d scenes (%s)", area.name, year, len(items), backend)
+    log.info("S2 %s %s: %d scenes (%s, %s)", area.name, year, len(items), backend, window)
 
     assets = src.S2_ASSETS[backend]
     gbox = src.geobox_for(area, 10)
@@ -76,7 +99,7 @@ def s2_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) 
     path = settings.out(area.name, "s2", f"s2_{year}.tif")
     write_cog(
         path, comp, src.grid_of(gbox), S2_BANDS,
-        tags={"sensor": "sentinel-2", "season": season_range(year), "backend": backend,
+        tags={"sensor": "sentinel-2", "season": window, "backend": backend,
               "scenes": len(items), "valid_fraction": round(frac, 4), "resolution_m": 10},
     )  # fmt: skip
     log.info("→ %s (valid %.0f%%)", path, frac * 100)
@@ -100,11 +123,13 @@ def select_landsat(items: list, min_good: int = 3) -> list:
 
 def landsat_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) -> Path:
     src.configure_public()
-    items = src.search(
-        "planetary", src.LANDSAT_L2, area, season_range(year), max_cloud=max_cloud,
-        query={"platform": {"in": ["landsat-5", "landsat-7", "landsat-8", "landsat-9"]},
-               "landsat:collection_category": {"in": ["T1"]}},
-    )  # fmt: skip
+    ls_query = {
+        "platform": {"in": ["landsat-5", "landsat-7", "landsat-8", "landsat-9"]},
+        "landsat:collection_category": {"in": ["T1"]},
+    }
+    items, window = _search_with_fallback(
+        "planetary", src.LANDSAT_L2, area, year, max_cloud, query=ls_query
+    )
     if not items:
         raise SystemExit(f"Landsat {year}: no scenes found for {area.name}")
     items = select_landsat(items)
@@ -139,7 +164,7 @@ def landsat_season(area: Area, year: int, settings: Settings, max_cloud: float =
     path = settings.out(area.name, "landsat", f"landsat_{year}.tif")
     write_cog(
         path, comp, src.grid_of(gbox), list(LANDSAT_OUT_BANDS),
-        tags={"sensor": "landsat", "platforms": dict(platforms), "season": season_range(year),
+        tags={"sensor": "landsat", "platforms": dict(platforms), "season": window,
               "scenes": len(items), "valid_fraction": round(frac, 4), "resolution_m": 30},
     )  # fmt: skip
     log.info("→ %s (valid %.0f%%)", path, frac * 100)
@@ -179,7 +204,9 @@ def mss_season(area: Area, year: int, settings: Settings, max_cloud: float = 30)
     """Level-1 MSS digital numbers (no surface reflectance exists). Display only."""
     src.configure_public()
     # On Planetary Computer, landsat-c2-l1 holds only MSS (Landsat 1–5).
-    items = src.search("planetary", src.LANDSAT_L1, area, season_range(year), max_cloud=max_cloud)
+    items, window = _search_with_fallback(
+        "planetary", src.LANDSAT_L1, area, year, max_cloud, min_scenes=1
+    )
     if not items:
         raise SystemExit(f"MSS {year}: no scenes for {area.name}")
     gbox = src.geobox_for(area, 60)
@@ -195,6 +222,6 @@ def mss_season(area: Area, year: int, settings: Settings, max_cloud: float = 30)
         comp,
         src.grid_of(gbox),
         ["green", "red", "nir08"],
-        tags={"sensor": "landsat-mss", "season": season_range(year), "resolution_m": 60},
+        tags={"sensor": "landsat-mss", "season": window, "resolution_m": 60},
     )
     return path

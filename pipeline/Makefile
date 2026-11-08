@@ -3,11 +3,11 @@
 AREA ?= marina_palm
 RUN  := uv run sandtocity
 
-LANDSAT_YEARS ?= 1990,2000,2005,2010,2015,2025
-S2_YEARS      ?= 2017,2021,2025
+LANDSAT_YEARS ?= 1990,2000,2005,2010,2015,2026
+S2_YEARS      ?= 2017,2021,2026
 MSS_YEARS     ?= 1975,1980
 
-.PHONY: help all areas coverage landsat s2 s1 mss reference train train-s2 built-year gif test lint
+.PHONY: help all areas coverage landsat s2 s1 mss reference train train-s2 built-year gif web-samples test lint
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-12s %s\n", $$1, $$2}'
@@ -46,6 +46,9 @@ built-year: ## built-year map from the Landsat series
 
 gif: ## timelapse GIF of all composites
 	$(RUN) gif --area $(AREA)
+
+web-samples: ## RGB frames + GIFs → apps/web/public/samples (for before/after UI)
+	uv run python scripts/export_web_samples.py
 
 test: ## unit + synthetic end-to-end tests (no network)
 	uv run pytest -q
