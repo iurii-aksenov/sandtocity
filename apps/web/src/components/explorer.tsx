@@ -37,7 +37,9 @@ function subscribeNothing() {
   return () => {};
 }
 
-const NARROW = "(max-width: 359px)";
+// Narrow window (small phone, resizable scene on a foldable) or a phone in landscape,
+// where the panel is a single row: the year pickers drop the resolution.
+const NARROW = "(max-width: 359px), (max-height: 520px)";
 
 function subscribeNarrow(onChange: () => void) {
   const query = window.matchMedia(NARROW);
@@ -340,7 +342,6 @@ export default function Explorer() {
     mode !== "photos" && area ? { href: area.gif, filename: `${area.id}-timelapse.gif`, label: t.downloadGif } : null;
 
   const unit = locale === "ar" ? "م" : locale === "ru" ? "м" : "m";
-  // Below 360 px (narrow window on a foldable, small phones) the pickers show the year only.
   const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
   const span = frames.length ? `${frames[0].year}–${frames.at(-1)!.year}` : "";
   const subtitle =
