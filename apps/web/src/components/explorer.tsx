@@ -37,6 +37,14 @@ function subscribeNothing() {
   return () => {};
 }
 
+const NARROW = "(max-width: 359px)";
+
+function subscribeNarrow(onChange: () => void) {
+  const query = window.matchMedia(NARROW);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 function yearsForArea(id: string, shared: ShareParams | null) {
   let current;
   try {
@@ -81,7 +89,7 @@ function YearSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full cursor-pointer appearance-none truncate rounded-full border border-white/12 bg-white/[0.06] py-2 ps-7 pe-8 text-base font-medium sm:text-sm tabular-nums outline-none transition hover:bg-white/10 focus-visible:border-white/40 ${text}`}
+        className={`w-full cursor-pointer appearance-none truncate rounded-full border border-white/12 bg-white/[0.06] py-2 ps-7 pe-8 max-[359px]:ps-6 max-[359px]:pe-6 text-base font-medium sm:text-sm tabular-nums outline-none transition hover:bg-white/10 focus-visible:border-white/40 ${text}`}
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -89,7 +97,7 @@ function YearSelect({
           </option>
         ))}
       </select>
-      <ChevronIcon size={14} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-white/50" />
+      <ChevronIcon size={14} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-white/50 max-[359px]:end-2" />
     </label>
   );
 }
@@ -133,6 +141,7 @@ export default function Explorer() {
   const isClient = useSyncExternalStore(subscribeNothing, () => true, () => false);
   const initialSearch = useSyncExternalStore(subscribeNothing, () => window.location.search, () => "");
   const [booted, setBooted] = useState(false);
+  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
 
   const mapFocus = useMemo(() => {
     if (photoFilter === "all") return { center: [54.5, 24.4] as [number, number], zoom: 7.2 };
@@ -331,6 +340,8 @@ export default function Explorer() {
     mode !== "photos" && area ? { href: area.gif, filename: `${area.id}-timelapse.gif`, label: t.downloadGif } : null;
 
   const unit = locale === "ar" ? "م" : locale === "ru" ? "м" : "m";
+  // Below 360 px (narrow window on a foldable, small phones) the pickers show the year only.
+  const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
   const span = frames.length ? `${frames[0].year}–${frames.at(-1)!.year}` : "";
   const subtitle =
     mode === "photos"
@@ -410,7 +421,7 @@ export default function Explorer() {
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
           <Link href="/" className="min-w-0 flex-1 md:flex-none" aria-label={SITE.name}>
-            <p className="font-display text-2xl leading-none tracking-tight text-sand sm:text-[1.75rem]">{SITE.name}</p>
+            <p className="font-display truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
             <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
           </Link>
           <div className="hidden min-w-0 flex-1 md:block md:max-w-sm lg:max-w-md">
@@ -527,21 +538,21 @@ export default function Explorer() {
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white hover:bg-white/15 sm:py-1.5"
             >
               <ShareIcon size={14} />
-              {t.share}
+              <span className="max-[359px]:sr-only">{t.share}</span>
             </button>
           </div>
 
           {mode === "swipe" && area && beforeFrame && (
-            <div dir="ltr" className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 short:mt-0 short:min-w-0 short:flex-1">
+            <div dir="ltr" className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[359px]:grid-cols-2 short:mt-0 short:min-w-0 short:flex-1">
               <YearSelect
                 dir={dirFor(locale)}
                 label={t.leftSide}
                 tone="sand"
                 value={String(beforeFrame.year)}
-                options={frames.map((f) => ({ value: String(f.year), label: `${f.year} · ${f.metres} ${unit}` }))}
+                options={frames.map((f) => ({ value: String(f.year), label: yearLabel(f) }))}
                 onChange={(v) => setBefore(Number(v))}
               />
-              <span className="text-xs text-white/35" aria-hidden>
+              <span className="text-xs text-white/35 max-[359px]:hidden" aria-hidden>
                 ⇆
               </span>
               <YearSelect
@@ -550,11 +561,11 @@ export default function Explorer() {
                 tone="gulf"
                 value={sharpNow || !afterFrame ? "now" : String(afterFrame.year)}
                 options={[
-                  { value: "now", label: t.nowOption },
+                  { value: "now", label: narrow ? t.now : t.nowOption },
                   ...frames
                     .slice()
                     .reverse()
-                    .map((f) => ({ value: String(f.year), label: `${f.year} · ${f.metres} ${unit}` })),
+                    .map((f) => ({ value: String(f.year), label: yearLabel(f) })),
                 ]}
                 onChange={(v) => {
                   if (v === "now") setSharpNow(true);
