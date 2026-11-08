@@ -15,12 +15,14 @@
 |---|---|---|
 | [architecture.md](architecture.md) | **Схемы**: общая архитектура, поток данных, модули, CI, веб, хронология спутников | — (новый) |
 | [how-it-works.md](how-it-works.md) | Как работает конвейер: композиты → признаки → модель → год застройки → тайлы | [../how-it-works.md](../how-it-works.md) |
-| [data-sources.md](data-sources.md) | Источники данных, лицензии, подводные камни | [../data-sources.md](../data-sources.md) |
+| [data-sources.md](data-sources.md) | Источники, что уже скачано, что показывается вживую, какие ключи ещё брать | [../data-sources.md](../data-sources.md) |
 | [labels.md](labels.md) | Ручная разметка точек в QGIS | [../../labels/README.md](../../labels/README.md) |
 | [security.md](security.md) | Секреты и что делать при утечке | [../../SECURITY.md](../../SECURITY.md) |
 | [week1-results.md](week1-results.md) | Итоги недели 1 и решение go / no-go | [../week1-results.md](../week1-results.md) |
 | [coverage.md](coverage.md) | Как читать таблицы покрытия снимками | [../coverage-marina_palm.md](../coverage-marina_palm.md) |
 | [glossary.md](glossary.md) | Словарь терминов (ДЗЗ, ML, веб) | — (новый) |
+| [deploy.md](deploy.md) | Как опубликовать сайт на Cloudflare | [../deploy.md](../deploy.md) |
+| [TODO.md](TODO.md) | Что осталось сделать и какие ключи для этого нужны | [../TODO.md](../TODO.md) |
 
 **Не переведено намеренно:** `apps/web/README.md` и `pipeline/README.md` (одна строка со ссылкой на корневой README), `apps/web/AGENTS.md` (служебный блок, его заново создаёт `next dev`), `LICENSE` (юридический текст MIT действует только в оригинале), сами таблицы `docs/coverage-*.md` (машинный вывод, формат объяснён в [coverage.md](coverage.md)).
 
@@ -150,16 +152,17 @@ pnpm --filter web preview
 Запускает сборку под Cloudflare Workers локально.
 
 ```bash
-pnpm wrangler login && pnpm --filter web deploy
+pnpm --filter web exec wrangler login
+pnpm --filter web deploy
 ```
 
-Деплой; в первый раз откроется браузер для входа.
+`wrangler login` один раз открывает браузер, токен остаётся вне репозитория. `deploy` публикует сайт на Cloudflare Workers. Шаги, домен и какие ключи для этого не нужны: [deploy.md](deploy.md). Открытые задачи: [TODO.md](TODO.md).
 
 Переменные `NEXT_PUBLIC_*` попадают в браузерный бандл: туда кладём только публичное (URL тайлов, URL сайта). См. `apps/web/.env.example`.
 
 ## Данные и атрибуция
 
-Содержит изменённые данные Copernicus Sentinel 2015–2026. Снимки Landsat предоставлены NASA / Геологической службой США. Эталонные слои: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Границы © участники OpenStreetMap (ODbL). Подробности — в [data-sources.md](data-sources.md).
+Содержит изменённые данные Copernicus Sentinel 2015–2026. Снимки Landsat предоставлены NASA / Геологической службой США. Живая картинка «Сейчас» — Esri World Imagery (в городах около 0,5 м, у нас на диске её нет). Эталонные слои: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Границы и поиск адреса © участники OpenStreetMap (ODbL). Что скачано, что показывается вживую и какие ключи ещё необязательны: [data-sources.md](data-sources.md).
 
 Проект не связан ни с какими государственными органами.
 

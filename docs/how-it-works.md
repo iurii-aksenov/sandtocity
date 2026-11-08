@@ -5,4 +5,6 @@
 3. **Labels.** WSF Evolution (built-up year 1985–2015) for Landsat years, ESA WorldCover 2021 for recent years, plus ~200 hand-labelled points that focus on hard cases (bright sand, construction sites, reclaimed land).
 4. **Model.** LightGBM, class-balanced. Evaluated on a spatial hold-out (whole 32×32-pixel blocks), with a dedicated metric `sand_fp`: the share of bare-land pixels predicted as built.
 5. **Built year.** Per pixel, the first epoch from which it stays built for ≥ 2 consecutive epochs (`rasterops.built_year`). Single-epoch flickers are ignored; a pixel built only in the latest epoch is "not confirmed yet".
-6. **Tiles (week 3).** Each frame → raster PMTiles (z8–14), built year → a separate PMTiles layer; hosted on Cloudflare R2, read directly by MapLibre in the browser, with no tile server.
+6. **Tiles (later).** Each frame → raster PMTiles (z8–14), built year → a separate PMTiles layer; hosted on Cloudflare R2, read directly by MapLibre in the browser, with no tile server.
+
+The live site does not wait for that mosaic. `make web-samples` writes JPEG winters and a GIF per story tile into `apps/web/public/samples`. The year on a frame is the winter that **ends** in that year (1 Nov–31 Mar), so **2026** is the latest complete winter. Archive pins are a separate manifest (`apps/web/public/archive`): Wikimedia photos, shot location and subject, open licences only. Only the JSON is in git; the JPEGs and GIFs stay on the laptop and in Google Drive (`scripts/media.sh`).

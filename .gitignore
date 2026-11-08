@@ -16,6 +16,8 @@ service-account*.json
 
 # ── Data: large, regenerable, lives on the laptop / in R2 ─────────────
 data/
+# Untouched photo originals (Commons, NASA). The site copies bytes into public/archive.
+originals/
 *.tif
 *.tiff
 *.vrt
@@ -26,6 +28,16 @@ data/
 !docs/media/*.gif
 *.npz
 *.lgb
+
+# ── Site media: on the laptop + Google Drive (scripts/media.sh), not in git ──
+# The JSON next to them stays tracked: the build imports catalog.json and manifest.json.
+apps/web/public/samples/**/*.jpg
+apps/web/public/samples/**/*.png
+apps/web/public/archive/*.jpg
+apps/web/public/archive/*.png
+apps/web/public/about/*.jpg
+# Pipeline run logs
+pipeline/*.log
 
 # ── Python ────────────────────────────────────────────────────────────
 .venv/

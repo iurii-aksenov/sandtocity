@@ -1,11 +1,11 @@
 # sandtocity
 
-**How Dubai grew from sand to city, seen from space, 1985–2026.**
-An open map with a timeline: type your address, drag the slider, see when your neighbourhood appeared.
+**How the UAE grew from sand to city, seen from space, 1985–2026.**
+Before/after, GIF timelapse and still photos from free Landsat (30 m) and Copernicus Sentinel-2 (10 m).
 
-Built entirely on free open data: Landsat (NASA/USGS) for 1985–2015, Copernicus Sentinel-2/-1 for 2016 onwards.
+Built entirely on free open data. Product target: **all seven emirates**, tiled — not one giant raster.
 
-> Status: **week 1, signal check.** Can we tell new buildings from desert sand reliably? Results go to [`docs/week1-results.md`](docs/week1-results.md).
+> Status: **week 1 done → NARROW.** Timelapse / then-now works; built-year clicks paused (`sand_fp` too high). Results: [`docs/week1-results.md`](docs/week1-results.md).
 
 | | |
 |---|---|
@@ -15,6 +15,7 @@ Built entirely on free open data: Landsat (NASA/USGS) for 1985–2015, Copernicu
 | `labels/` | Hand-labelled points for training ([how to label](labels/README.md)). |
 | `docs/` | How it works, data sources, coverage tables, weekly results. |
 | `data/` | All rasters. **Git-ignored**, regenerate with `make`. |
+| `scripts/media.sh` | Site media and rasters are not in git: `backup` / `restore` them to Google Drive. |
 
 ## Secrets: read first
 
@@ -40,7 +41,7 @@ cd pipeline && uv sync  # Python deps (rasterio, odc-stac, lightgbm, …)
 
 ## Pipeline
 
-All commands run from `pipeline/`. `AREA` is one of `marina_palm` (default), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`.
+All commands run from `pipeline/`. Story tiles (one place in every emirate): `marina_palm` (default), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. Emirate-scale ids (`dubai`, `abu_dhabi`, … `uae`) are mosaics — do not `make all AREA=uae` on a laptop.
 
 ```bash
 make help
@@ -76,7 +77,19 @@ Season `Y` means **1 Nov (Y-1) – 31 Mar Y**: the clearest, least dusty months.
 ## Web
 
 ```bash
-pnpm dev                 # http://localhost:3000
+scripts/media.sh restore          # fresh clone: frames, archive photos, originals, data from Google Drive
+```
+
+```bash
+cd pipeline && make web-samples   # or rebuild JPEG frames + GIFs → apps/web/public/samples
+```
+
+```bash
+scripts/media.sh backup           # after a rebuild: copy media back to Google Drive
+```
+
+```bash
+pnpm dev                 # http://localhost:3000 — Swipe · Animate · Photos
 ```
 
 ```bash
@@ -84,14 +97,19 @@ pnpm --filter web preview   # run the Cloudflare Workers build locally
 ```
 
 ```bash
-pnpm wrangler login && pnpm --filter web deploy   # deploy (first time: opens browser)
+pnpm --filter web exec wrangler login   # once; opens a browser, token stays outside the repo
+pnpm --filter web deploy                # publish to Cloudflare Workers
 ```
+
+Publish steps, the domain, and which keys are actually required: [docs/deploy.md](docs/deploy.md). Open work and the keys still worth getting: [docs/TODO.md](docs/TODO.md).
+
+UI languages: **English**, **Russian**, **Arabic** (RTL), switched in the corner and stored in a cookie. Modes (same split as Landsat Explorer / Wayback / Earth Timelapse): **Swipe** an old winter (left) against today or another winter (right), **Animate** every winter on a timeline drawn to scale, **Photos** — real pictures pinned across all seven emirates. Frames and the GIF download from the Share sheet. Frame year **Y** is the winter ending in March Y, so the newest full frame is **2026** (Nov 2025–Mar 2026). A whole-country mosaic is still a later PMTiles job; the live samples are one story tile per emirate.
 
 `NEXT_PUBLIC_*` variables end up in the browser bundle: only public values (tile URL, site URL) go there. See `apps/web/.env.example`.
 
 ## Data & attribution
 
-Contains modified Copernicus Sentinel data 2015–2026. Landsat imagery courtesy of NASA / U.S. Geological Survey. Reference layers: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Boundaries © OpenStreetMap contributors (ODbL). Details in [docs/data-sources.md](docs/data-sources.md).
+Contains modified Copernicus Sentinel data 2015–2026. Landsat imagery courtesy of NASA / U.S. Geological Survey. The live “Now” picture is Esri World Imagery (about 0.5 m in cities, not stored here). Reference layers: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Boundaries and address search © OpenStreetMap contributors (ODbL). What is downloaded, what stays live, and which keys are still optional: [docs/data-sources.md](docs/data-sources.md).
 
 Not affiliated with any government body.
 
