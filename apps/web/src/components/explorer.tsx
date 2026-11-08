@@ -81,7 +81,7 @@ function YearSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full cursor-pointer appearance-none truncate rounded-full border border-white/12 bg-white/[0.06] py-2 ps-7 pe-8 text-sm font-medium tabular-nums outline-none transition hover:bg-white/10 focus-visible:border-white/40 ${text}`}
+        className={`w-full cursor-pointer appearance-none truncate rounded-full border border-white/12 bg-white/[0.06] py-2 ps-7 pe-8 text-base font-medium sm:text-sm tabular-nums outline-none transition hover:bg-white/10 focus-visible:border-white/40 ${text}`}
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -340,7 +340,7 @@ export default function Explorer() {
         : t.uae;
 
   const chip = (active: boolean, tone: "sand" | "gulf") =>
-    `shrink-0 rounded-full border px-3 py-1.5 text-xs transition backdrop-blur-md ${
+    `shrink-0 rounded-full border px-3 py-2 text-xs transition backdrop-blur-md sm:py-1.5 ${
       active
         ? tone === "sand"
           ? "border-sand/80 bg-sand/20 text-sand"
@@ -407,11 +407,11 @@ export default function Explorer() {
         <PhotoCard photo={selectedPhoto} onClose={() => setPhotoId(null)} bottom={inset.bottom} />
       )}
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent px-3 pb-5 pt-3 sm:px-5 sm:pt-4">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
           <Link href="/" className="min-w-0 flex-1 md:flex-none" aria-label={SITE.name}>
             <p className="font-display text-2xl leading-none tracking-tight text-sand sm:text-[1.75rem]">{SITE.name}</p>
-            <p className="mt-1 truncate text-[11px] text-white/60 sm:text-xs">{subtitle}</p>
+            <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
           </Link>
           <div className="hidden min-w-0 flex-1 md:block md:max-w-sm lg:max-w-md">
             <PlaceSearch onPick={goToPlace} />
@@ -429,14 +429,14 @@ export default function Explorer() {
             onClick={() => setSearchOpen((v) => !v)}
             aria-label={t.searchOpen}
             aria-expanded={searchOpen}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md md:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md md:hidden"
           >
             {searchOpen ? <CloseIcon size={16} /> : <SearchIcon size={16} />}
           </button>
           <Link
             href="/how-it-works"
             aria-label={t.how}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md sm:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md sm:hidden"
           >
             <InfoIcon size={17} />
           </Link>
@@ -449,7 +449,7 @@ export default function Explorer() {
           </div>
         )}
 
-        <div className="pointer-events-auto mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] sm:mt-3 [&::-webkit-scrollbar]:hidden">
+        <div className="pointer-events-auto mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] short:mt-1.5 sm:mt-3 [&::-webkit-scrollbar]:hidden">
           {mode === "photos"
             ? [{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map(
                 (e) => (
@@ -499,9 +499,9 @@ export default function Explorer() {
         )}
       </header>
 
-      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-4">
-        <div className="pointer-events-auto mx-auto max-w-2xl rounded-[26px] border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-3">
-          <div className="flex items-center justify-between gap-2">
+      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
+        <div className="pointer-events-auto mx-auto max-w-2xl rounded-[26px] border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
+          <div className="flex items-center justify-between gap-2 short:order-first">
             <div role="tablist" aria-label="Mode" className="flex rounded-full bg-white/[0.07] p-0.5">
               {MODE_IDS.map((id) => (
                 <button
@@ -513,7 +513,7 @@ export default function Explorer() {
                     setMode(id);
                     setPlaying(id === "animate");
                   }}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition sm:px-4 ${
+                  className={`rounded-full px-3.5 py-2 text-xs font-medium transition sm:px-4 sm:py-1.5 ${
                     mode === id ? "bg-sand text-ink shadow" : "text-white/70 hover:text-white"
                   }`}
                 >
@@ -524,7 +524,7 @@ export default function Explorer() {
             <button
               type="button"
               onClick={openShare}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/15"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white hover:bg-white/15 sm:py-1.5"
             >
               <ShareIcon size={14} />
               {t.share}
@@ -532,7 +532,7 @@ export default function Explorer() {
           </div>
 
           {mode === "swipe" && area && beforeFrame && (
-            <div dir="ltr" className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div dir="ltr" className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 short:mt-0 short:min-w-0 short:flex-1">
               <YearSelect
                 dir={dirFor(locale)}
                 label={t.leftSide}
@@ -568,7 +568,7 @@ export default function Explorer() {
           )}
 
           {mode === "animate" && area && playFrame && (
-            <div dir="ltr" className="mt-2.5 flex items-center gap-3">
+            <div dir="ltr" className="mt-2.5 flex items-center gap-3 short:mt-0 short:min-w-0 short:flex-1">
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
@@ -598,7 +598,7 @@ export default function Explorer() {
           )}
 
           {mode === "photos" && (
-            <div className="mt-2.5">
+            <div className="mt-2.5 short:mt-0 short:min-w-0 short:flex-1">
               <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {archivePhotos.map((p) => (
                   <button
@@ -619,11 +619,11 @@ export default function Explorer() {
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-white/45">{t.dashed}</p>
+              <p className="mt-1.5 text-[11px] text-white/45 short:hidden">{t.dashed}</p>
             </div>
           )}
 
-          <p className="mt-2 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 sm:text-[10px]">
+          <p className="mt-2 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px]">
             {ATTRIBUTION}
             {mode === "photos" ? ` · ${t.photoCredit}` : ""}
             {showsEsri ? ` · ${SATELLITE_ATTRIBUTION}` : ""}

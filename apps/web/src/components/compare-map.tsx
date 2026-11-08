@@ -219,7 +219,9 @@ export default function CompareMap({
     const map = back.current;
     if (!map || !lookAt) return;
     holdView.current = true;
-    const go = () => map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 16.5, duration: 800 });
+    // Zoom 15: a 30 m winter pixel is still readable. The point sits above the handle,
+    // so the knob does not cover it.
+    const go = () => map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 });
     if (map.isStyleLoaded()) go();
     else map.once("load", go);
   }, [lookAt]);
@@ -255,16 +257,18 @@ export default function CompareMap({
   }, [afterSrc, sharpNow, bbox]);
 
   useEffect(() => {
-    const map = back.current;
-    if (!map || !pin) return;
-    const el = document.createElement("div");
-    el.className = "user-pin";
-    el.title = pin.label;
-    const marker = new maplibregl.Marker({ element: el, anchor: "center" })
-      .setLngLat([pin.lng, pin.lat])
-      .addTo(map);
+    if (!pin) return;
+    // One marker per map: the left map is clipped over the right one, so a single marker
+    // would vanish whenever the place is on the old-winter side.
+    const markers = [back.current, front.current].flatMap((map) => {
+      if (!map) return [];
+      const el = document.createElement("div");
+      el.className = "user-pin";
+      el.title = pin.label;
+      return [new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([pin.lng, pin.lat]).addTo(map)];
+    });
     return () => {
-      marker.remove();
+      for (const marker of markers) marker.remove();
     };
   }, [pin]);
 
@@ -276,7 +280,7 @@ export default function CompareMap({
   };
 
   return (
-    <div dir="ltr" className="absolute inset-0" aria-label={t.compare}>
+    <div dir="ltr" className="compare-map absolute inset-0" aria-label={t.compare}>
       <div className="absolute inset-0">
         <div ref={backRef} className="h-full w-full" />
       </div>

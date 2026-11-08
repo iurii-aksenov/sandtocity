@@ -22,8 +22,8 @@ export default function Image() {
           color: "white",
         }}
       >
-        <div style={{ fontSize: 34, opacity: 0.85 }}>1985 → 2026</div>
-        <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05 }}>How Dubai grew,</div>
+        <div style={{ fontSize: 34, opacity: 0.85 }}>1990 → 2026 · all 7 Emirates</div>
+        <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05 }}>How the UAE grew,</div>
         <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05 }}>seen from space</div>
         <div style={{ fontSize: 30, marginTop: 28, opacity: 0.85 }}>{SITE.domain}</div>
       </div>

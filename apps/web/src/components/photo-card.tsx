@@ -19,10 +19,10 @@ export default function PhotoCard({ photo, onClose, bottom }: Props) {
   const note = copy?.note ?? photo.note;
   return (
     <aside
-      className="pointer-events-auto absolute start-3 end-3 z-30 mx-auto max-h-[52dvh] max-w-md overflow-auto rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:start-6 sm:end-auto"
+      className="pointer-events-auto absolute start-3 end-3 z-30 mx-auto max-h-[42dvh] sm:max-h-[52dvh] max-w-md overflow-auto rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:start-6 sm:end-auto"
       style={{ bottom }}
     >
-      <div className="relative aspect-[16/10] bg-black">
+      <div className="relative aspect-[2/1] bg-black sm:aspect-[16/10]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photo.src} alt={title} className="h-full w-full object-cover" />
         <button

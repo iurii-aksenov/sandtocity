@@ -50,6 +50,8 @@ export const instant = false;
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Draw under the notch / home indicator; header and panel pad themselves with env(safe-area-inset-*).
+  viewportFit: "cover",
   themeColor: "#0b1215",
 };
 

@@ -88,9 +88,13 @@ export default function PlaceSearch({ onPick, autoFocus = false }: Props) {
           }}
           autoFocus={autoFocus}
           enterKeyHint="search"
+          type="search"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
           placeholder={t.searchPlaceholder}
           aria-label={t.searchPlaceholder}
-          className="min-w-0 flex-1 bg-transparent px-2 py-1 text-sm text-white outline-none placeholder:text-white/40"
+          className="min-w-0 flex-1 bg-transparent px-2 py-1 text-base text-white outline-none placeholder:text-white/40 sm:text-sm"
         />
         <button
           type="submit"

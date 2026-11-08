@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon, CloseIcon, CopyIcon, DownloadIcon, NETWORK_BG, NetworkGlyph, PinIcon, ShareIcon } from "./icons";
 import { useI18n } from "./language";
+import type { Locale } from "@/lib/locale";
 
 type FileLink = { href: string; filename: string; label: string };
 
@@ -60,6 +61,20 @@ async function fileFrom(link: FileLink): Promise<File | null> {
   }
 }
 
+/**
+ * Order = where people in this audience actually share links (see docs/stack.md):
+ * messengers first, because most link shares happen in private chats.
+ * UAE: WhatsApp is the default messenger; Instagram, Facebook, Snapchat, LinkedIn are
+ * the big feeds (DataReportal 2025). Arabic-speaking Gulf users lean on Snapchat and X.
+ * Russian speakers: Telegram and WhatsApp (Mediascope 2025), then VK.
+ * TikTok, iMessage, AirDrop have no web share link: the system share button covers them.
+ */
+const ORDER: Record<Locale, string[]> = {
+  en: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
+  ar: ["whatsapp", "snapchat", "x", "instagram", "facebook", "telegram", "linkedin", "email"],
+  ru: ["telegram", "whatsapp", "vk", "instagram", "facebook", "x", "linkedin", "email"],
+};
+
 export default function ShareSheet({
   open,
   onClose,
@@ -74,8 +89,11 @@ export default function ShareSheet({
   still,
   gif,
 }: Props) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [note, setNote] = useState<string | null>(null);
+  // Safari drops navigator.share if a fetch runs between the tap and the call,
+  // so the picture is fetched as soon as the sheet opens.
+  const [file, setFile] = useState<{ href: string; file: File } | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [notedOpen, setNotedOpen] = useState(open);
   if (notedOpen !== open) {
@@ -85,6 +103,17 @@ export default function ShareSheet({
   }
   const closeRef = useRef<HTMLButtonElement>(null);
   const canSystemShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+
+  useEffect(() => {
+    if (!open || !still || file?.href === still.href) return;
+    let cancelled = false;
+    void fileFrom(still).then((f) => {
+      if (!cancelled && f) setFile({ href: still.href, file: f });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, still, file?.href]);
 
   useEffect(() => {
     if (!open) return;
@@ -103,14 +132,17 @@ export default function ShareSheet({
   const encodedCaption = encodeURIComponent(caption);
   const encodedTitle = encodeURIComponent(title);
 
-  const networks: { id: string; label: string; href: string }[] = [
-    { id: "whatsapp", label: "WhatsApp", href: `https://wa.me/?text=${encodedCaption}` },
-    { id: "telegram", label: "Telegram", href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedBlurb}` },
-    { id: "x", label: "X", href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedBlurb}` },
-    { id: "facebook", label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}` },
-    { id: "linkedin", label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
-    { id: "email", label: t.shareEmail, href: `mailto:?subject=${encodedTitle}&body=${encodedCaption}` },
-  ];
+  const links: Record<string, { label: string; href: string }> = {
+    whatsapp: { label: "WhatsApp", href: `https://wa.me/?text=${encodedCaption}` },
+    telegram: { label: "Telegram", href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedBlurb}` },
+    x: { label: "X", href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedBlurb}` },
+    facebook: { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}` },
+    linkedin: { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
+    snapchat: { label: "Snapchat", href: `https://www.snapchat.com/scan?attachmentUrl=${encodedUrl}` },
+    vk: { label: locale === "ru" ? "ВКонтакте" : "VK", href: `https://vk.com/share.php?url=${encodedUrl}&title=${encodedTitle}` },
+    email: { label: t.shareEmail, href: `mailto:?subject=${encodedTitle}&body=${encodedCaption}` },
+  };
+  const readyFile = file && still && file.href === still.href ? file.file : null;
 
   const flash = (message: string) => {
     setNote(message);
@@ -124,16 +156,15 @@ export default function ShareSheet({
     }
   };
 
+  // Instagram has no link intent. On a phone: hand the picture to the share sheet
+  // (Instagram is in it). Elsewhere: copy the caption and say how to post it.
   const instagram = async () => {
-    if (still) {
-      const file = await fileFrom(still);
-      if (file && navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title, text: caption });
-          return;
-        } catch (error) {
-          if (error instanceof Error && error.name === "AbortError") return;
-        }
+    if (readyFile && navigator.canShare?.({ files: [readyFile] })) {
+      try {
+        await navigator.share({ files: [readyFile], text: caption });
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
       }
     }
     if (await copyText(caption)) flash(t.shareInstagramHint);
@@ -141,17 +172,22 @@ export default function ShareSheet({
 
   const systemShare = async () => {
     if (!navigator.share) return;
-    const file = still ? await fileFrom(still) : null;
     const data: ShareData = { title, text: blurb, url };
-    if (file && navigator.canShare?.({ files: [file] })) data.files = [file];
+    if (readyFile && navigator.canShare?.({ files: [readyFile], url })) data.files = [readyFile];
     try {
       await navigator.share(data);
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
+      // Some Android builds reject files + url together: retry with the link only.
+      try {
+        await navigator.share({ title, text: blurb, url });
+      } catch {
+        /* user closed it */
+      }
     }
   };
 
-  const tile = "flex flex-col items-center gap-1.5 text-[11px] text-white/75 hover:text-white";
+  const tile = "flex min-w-0 flex-col items-center gap-1.5 text-[11px] text-white/75 hover:text-white";
   const disc = "grid size-12 place-items-center rounded-full shadow-md transition group-hover:scale-105";
 
   return (
@@ -161,7 +197,7 @@ export default function ShareSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-title"
-        className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-auto rounded-t-[28px] border border-white/12 bg-[#101a1e] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-[28px] sm:p-5"
+        className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-auto overscroll-contain rounded-t-[28px] border border-white/12 bg-[#101a1e] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-[28px] sm:p-5"
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20 sm:hidden" aria-hidden />
         <div className="flex items-center justify-between gap-3">
@@ -195,6 +231,17 @@ export default function ShareSheet({
           </div>
         </div>
 
+        {canSystemShare && (
+          <button
+            type="button"
+            onClick={() => void systemShare()}
+            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-sand text-sm font-medium text-ink hover:brightness-105"
+          >
+            <ShareIcon size={17} />
+            {t.shareVia}
+          </button>
+        )}
+
         <div className="mt-3 flex items-center gap-2 rounded-full border border-white/12 bg-black/25 p-1 ps-4">
           <span className="min-w-0 flex-1 truncate font-mono text-xs text-white/70" dir="ltr">
             {url.replace(/^https?:\/\//, "")}
@@ -203,7 +250,7 @@ export default function ShareSheet({
             type="button"
             onClick={() => void copyLink()}
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition ${
-              copiedLink ? "bg-gulf text-ink" : "bg-sand text-ink hover:brightness-105"
+              copiedLink ? "bg-gulf text-ink" : canSystemShare ? "bg-white/12 text-white hover:bg-white/20" : "bg-sand text-ink hover:brightness-105"
             }`}
           >
             {copiedLink ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
@@ -211,38 +258,31 @@ export default function ShareSheet({
           </button>
         </div>
 
-        {canSystemShare && (
-          <button
-            type="button"
-            onClick={() => void systemShare()}
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-2.5 text-sm text-white hover:bg-white/10"
-          >
-            <ShareIcon size={16} />
-            {t.shareVia}
-          </button>
-        )}
 
-        <div className="mt-4 grid grid-cols-4 gap-y-3 sm:grid-cols-7">
-          {networks.map((network) => (
-            <a
-              key={network.id}
-              href={network.href}
-              target={network.id === "email" ? undefined : "_blank"}
-              rel="noopener noreferrer"
-              className={`group ${tile}`}
-            >
-              <span className={disc} style={{ background: NETWORK_BG[network.id] }}>
-                <NetworkGlyph id={network.id} />
-              </span>
-              {network.label}
-            </a>
-          ))}
-          <button type="button" onClick={() => void instagram()} className={`group ${tile}`}>
-            <span className={disc} style={{ background: NETWORK_BG.instagram }}>
-              <NetworkGlyph id="instagram" />
-            </span>
-            {t.shareInstagram}
-          </button>
+        <div className="mt-4 grid grid-cols-4 gap-y-3">
+          {ORDER[locale].map((id) =>
+            id === "instagram" ? (
+              <button key={id} type="button" onClick={() => void instagram()} className={`group ${tile}`}>
+                <span className={disc} style={{ background: NETWORK_BG.instagram }}>
+                  <NetworkGlyph id="instagram" />
+                </span>
+                {t.shareInstagram}
+              </button>
+            ) : (
+              <a
+                key={id}
+                href={links[id].href}
+                target={id === "email" ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                className={`group ${tile}`}
+              >
+                <span className={disc} style={{ background: NETWORK_BG[id] }}>
+                  <NetworkGlyph id={id} />
+                </span>
+                <span className="max-w-full truncate">{links[id].label}</span>
+              </a>
+            ),
+          )}
         </div>
 
         {(still || gif) && (
