@@ -66,13 +66,13 @@ async function fileFrom(link: FileLink): Promise<File | null> {
  * messengers first, because most link shares happen in private chats.
  * UAE: WhatsApp is the default messenger; Instagram, Facebook, Snapchat, LinkedIn are
  * the big feeds (DataReportal 2025). Arabic-speaking Gulf users lean on Snapchat and X.
- * Russian speakers: Telegram and WhatsApp (Mediascope 2025), then VK.
+ * RU is only a translation of the same UAE site, so it uses the EN order.
  * TikTok, iMessage, AirDrop have no web share link: the system share button covers them.
  */
 const ORDER: Record<Locale, string[]> = {
   en: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
   ar: ["whatsapp", "snapchat", "x", "instagram", "facebook", "telegram", "linkedin", "email"],
-  ru: ["telegram", "whatsapp", "vk", "instagram", "facebook", "x", "linkedin", "email"],
+  ru: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
 };
 
 export default function ShareSheet({
@@ -139,7 +139,6 @@ export default function ShareSheet({
     facebook: { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}` },
     linkedin: { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
     snapchat: { label: "Snapchat", href: `https://www.snapchat.com/scan?attachmentUrl=${encodedUrl}` },
-    vk: { label: locale === "ru" ? "ВКонтакте" : "VK", href: `https://vk.com/share.php?url=${encodedUrl}&title=${encodedTitle}` },
     email: { label: t.shareEmail, href: `mailto:?subject=${encodedTitle}&body=${encodedCaption}` },
   };
   const readyFile = file && still && file.href === still.href ? file.file : null;

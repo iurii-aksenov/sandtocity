@@ -111,7 +111,7 @@ scripts/media.sh status    # сравнить размеры
 |---|---|---|
 | EN (ОАЭ) | WhatsApp, Instagram, Facebook, Snapchat, LinkedIn, Telegram, X, почта | ОАЭ, январь 2025, охват рекламы: Facebook 9,7 млн, Instagram 7,6 млн, Snapchat 5,1 млн, X 3,0 млн ([DataReportal](https://datareportal.com/reports/digital-2025-united-arab-emirates)); WhatsApp — основной мессенджер страны |
 | AR | WhatsApp, Snapchat, X, Instagram, Facebook, Telegram, LinkedIn, почта | арабоязычная аудитория Залива сильнее остальных сидит в Snapchat и X |
-| RU | Telegram, WhatsApp, ВКонтакте, Instagram, Facebook, X, LinkedIn, почта | в России WhatsApp ~97 млн и Telegram ~91 млн в месяц, в 2026 Telegram вышел на первое место ([Газета.ru / Mediascope](https://www.gazeta.ru/tech/news/2025/09/22/26785136.shtml), [3DNews](https://3dnews.ru/1137826/telegram-oboshyol-whatsapp-i-stal-samim-populyarnim-messendgerom-v-rossii/print)) |
+| RU | как EN | русская версия — перевод того же сайта для ОАЭ, порядок тот же |
 
 TikTok самый большой в ОАЭ по охвату (11,3 млн), но, как iMessage и AirDrop, не принимает ссылку с веб-страницы. Их открывает кнопка **«Отправить через…»** — на телефоне она главная и отправляет кадр вместе со ссылкой. Instagram тоже получает картинку через это меню; на компьютере вместо этого копируется подпись.
 
