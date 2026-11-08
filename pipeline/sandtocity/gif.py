@@ -72,6 +72,19 @@ def _sharpen(im: Image.Image, metres: int) -> Image.Image:
     return im.filter(ImageFilter.UnsharpMask(radius=0.6, percent=40, threshold=3))
 
 
+def _stretch_group(frame: dict) -> str:
+    """Frames that share one colour stretch.
+
+    TM / ETM+ (Landsat 5 and 7, up to 2012) come out of Collection 2 surface reflectance
+    noticeably brighter than OLI (Landsat 8/9, 2013 on), even after harmonisation. One shared
+    stretch made 1990-2012 about 1.5x brighter than 2014+, a visible flash in the timelapse.
+    Each instrument family gets its own 2-98 % limits; years inside a family stay comparable.
+    """
+    if frame["sensor"] == "landsat":
+        return "landsat-oli" if frame["year"] >= 2013 else "landsat-tm"
+    return frame["sensor"]
+
+
 def render(
     frames: list[dict],
     width: int | None = 720,
@@ -87,7 +100,7 @@ def render(
         data, _, names, tags = read_raster(f["path"])
         rgb = np.stack([band(data, names, n) for n in f["rgb"]])
         loaded.append((f, rgb, tags))
-        limits.setdefault(f["sensor"], []).append(rgb.reshape(3, -1))
+        limits.setdefault(_stretch_group(f), []).append(rgb.reshape(3, -1))
     lims = {}
     for s, parts in limits.items():
         allpx = np.concatenate(parts, axis=1)
@@ -101,7 +114,7 @@ def render(
             flat = np.where(np.isfinite(rgb), rgb, np.nan).reshape(3, -1)
             lo, hi = np.nanpercentile(flat, 2, axis=1), np.nanpercentile(flat, 98, axis=1)
         else:
-            lo, hi = lims[f["sensor"]]
+            lo, hi = lims[_stretch_group(f)]
         valid = np.isfinite(rgb).all(axis=0) & (rgb > 0).all(axis=0)
         arr = ro.stretch_rgb(np.where(valid, rgb, np.nan), lo, hi, gamma=gamma)
         # The satellite swath is a diagonal. Black nodata reads as a torn photo.
