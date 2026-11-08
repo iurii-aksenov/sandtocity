@@ -68,7 +68,7 @@ The tiles open without a key, but that is not a licence. Esri staff say the serv
 
 ### When to move to R2
 
-Now: 240 files, 179 MB. Free Worker limits: 20,000 files, 25 MiB per file ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)). R2 free tier: 10 GB stored, 10 M reads/month, no egress fees ([R2 pricing](https://developers.cloudflare.com/r2/pricing)). Move: bucket `sandtocity-media`, domain `media.sandtocity.com`, upload with `rclone`, and a `NEXT_PUBLIC_MEDIA_URL` in the app instead of `/samples`.
+Now: 240 files, 179 MB. Free Worker limits: 20,000 files, 25 MiB per file ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)). R2 free tier: 10 GB stored, 10 M reads/month, no egress fees ([R2 pricing](https://developers.cloudflare.com/r2/pricing)). Move: bucket `sandtocity-media`, domain `media.sandtocity.ae`, upload with `rclone`, and a `NEXT_PUBLIC_MEDIA_URL` in the app instead of `/samples`.
 
 ## Mobile
 

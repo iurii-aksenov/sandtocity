@@ -33,19 +33,40 @@ pnpm --filter web deploy
 
 Проверка: сравнение открывается, справа живой спутник, слева зимний JPEG выбранного года, в режиме фото есть пины, адрес внутри ОАЭ переносит карту к точке.
 
-## sandtocity.com
+## sandtocity.ae
 
 1. Добавьте домен в тот же аккаунт Cloudflare (неймсерверы зоны должны быть неймсерверами Cloudflare).
-2. Workers → `sandtocity` → Settings → Domains & Routes → добавьте `sandtocity.com` (и `www`, если нужен).
+2. Workers → `sandtocity` → Settings → Domains & Routes → добавьте `sandtocity.ae` (и `www`, если нужен).
 3. Публичный адрес сайта, чтобы ссылки «поделиться» и OG-теги смотрели на него. В `apps/web/.env.local` (git его не видит) или в переменных сборки Worker:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://sandtocity.com
+NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 ```
 
 Это публичное значение, не секрет. `NEXT_PUBLIC_TILES_URL` оставьте пустым, пока нет мозаики PMTiles.
 
 После смены передеплойте: `pnpm --filter web deploy`.
+
+4. Закройте адрес `workers.dev`: добавьте `"workers_dev": false` в `apps/web/wrangler.jsonc` и передеплойте. Только после того, как сайт открывается по домену, иначе у сайта не останется адреса.
+
+## Защита от ботов и выжигания квот
+
+На тарифе **Workers Free** деньги не под угрозой: после 100 000 запросов в сутки сайт до полуночи UTC отвечает ошибкой 1027, счёт не приходит. Файлы из `public/` (кадры, GIF, фото) — статические ассеты, в лимит не входят. Если когда-нибудь перейдёте на Workers Paid, сначала включите уведомление о расходах в Billing.
+
+Уже в коде:
+
+- `/api/geocode` пропускает 20 запросов в минуту с одного IP (`ratelimits` → `GEOCODE_LIMITER` в `wrangler.jsonc`) и сутки хранит ответы в кеше Cloudflare: один и тот же адрес не уходит в Nominatim или Makani дважды. Кеш работает только на своём домене, не на `workers.dev`.
+- `preview_urls: false`: у версий нет публичных копий сайта.
+- `robots.txt` закрывает `/api/` для всех. Остальной сайт открыт поисковикам и ИИ-краулерам намеренно (GEO): цитаты в ответах ChatGPT, Claude, Perplexity и Google AI Overviews дают охват. Слушаются его только вежливые боты.
+
+В панели Cloudflare, когда `sandtocity.ae` подключён к аккаунту (бесплатный план):
+
+1. **Security → Bots**: включить **Bot Fight Mode**. **Block AI bots** не включать: он спрячет сайт из ответов ИИ, вопреки `robots.txt`.
+2. **Security → WAF → Rate limiting rules**: одно правило, путь начинается с `/api/`, 30 запросов за 10 секунд с IP → Block. Второй слой перед Worker'ом.
+3. **Scrape Shield → Hotlink Protection**: включить, чтобы чужие сайты не встраивали GIF напрямую.
+4. Во время атаки: **Overview → Under Attack Mode**, один переключатель, потом выключить.
+
+Аккаунты: двухфакторный вход (приложение или ключ, не SMS) в Cloudflare, GitHub и Google (на Drive лежит `originals/`). Токен для деплоя из CI: только **Edit Cloudflare Workers** на этот аккаунт, никогда Global API Key.
 
 ## Локальная проверка сборки Workers
 

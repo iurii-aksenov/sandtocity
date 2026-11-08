@@ -7,7 +7,7 @@
 Ничего из списка ниже не нужно, чтобы запустить `pnpm dev` или пересобрать зимние кадры.
 
 - [ ] **Аккаунт Cloudflare**, затем `pnpm --filter web exec wrangler login`. Без этого сайт не опубликовать. Токен в git не класть. Шаги: [deploy.md](deploy.md).
-- [ ] **Домен** `sandtocity.com` на том же аккаунте Cloudflare, затем `NEXT_PUBLIC_SITE_URL=https://sandtocity.com` и повторный деплой.
+- [ ] **Домен** `sandtocity.ae` на том же аккаунте Cloudflare, затем `NEXT_PUBLIC_SITE_URL=https://sandtocity.ae` и повторный деплой.
 - [ ] **S3-ключи Copernicus Data Space** (`CDSE_S3_ACCESS_KEY`, `CDSE_S3_SECRET_KEY` в `pipeline/.env`) только как запасной путь. Берутся на https://eodata-s3keysmanager.dataspace.copernicus.eu после аккаунта CDSE. Включаются через `SANDTOCITY_BACKEND=cdse`, если Earth Search и Planetary Computer оба недоступны. Кадры, которые уже на диске, скачаны без этого.
 - [ ] **Токен записи Cloudflare R2** (один бакет) только когда появится мозаика на всю страну. Сейчас сайт его не использует. Имена переменных уже есть в `pipeline/.env.example`.
 - [ ] **Ключ Flickr API** только если снова искать геопривязанные фото. Ключ не даёт права скачивать; у каждого файла всё равно нужна открытая лицензия. В код не подключён.

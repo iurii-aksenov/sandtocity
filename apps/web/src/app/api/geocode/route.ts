@@ -1,4 +1,6 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
+import { SITE } from "@/lib/site";
 import {
   isConfident,
   normalizeQuery,
@@ -11,6 +13,72 @@ import {
 } from "@/lib/address-search";
 
 let lastLookup = 0;
+
+/** Nominatim and Makani ask for a real contact in the User-Agent. */
+const USER_AGENT = `sandtocity/0.1 (https://${SITE.domain})`;
+
+/** Cloudflare Rate Limiting binding (`ratelimits` in wrangler.jsonc). */
+type Limiter = { limit(options: { key: string }): Promise<{ success: boolean }> };
+
+/** Upstream answers are kept a day at the Cloudflare edge: the same address always resolves the same way. */
+const CACHE_SECONDS = 86_400;
+
+/**
+ * Per-visitor limit, counted across all Worker isolates. The in-memory `lastLookup` below only
+ * throttles one isolate, so on its own it cannot stop a script from flooding Nominatim or Makani.
+ * Absent under `next dev`: no limit there.
+ */
+async function allowed(req: Request): Promise<boolean> {
+  const ip = req.headers.get("cf-connecting-ip");
+  if (!ip) return true;
+  let limiter: Limiter | undefined;
+  try {
+    limiter = (getCloudflareContext().env as { GEOCODE_LIMITER?: Limiter }).GEOCODE_LIMITER;
+  } catch {
+    return true;
+  }
+  if (!limiter) return true;
+  return (await limiter.limit({ key: ip })).success;
+}
+
+/** Cloudflare's edge cache (`caches.default`). Undefined under `next dev` and on workers.dev it stores nothing. */
+function edgeCache(): Cache | undefined {
+  return (globalThis as { caches?: { default?: Cache } }).caches?.default;
+}
+
+function cacheKey(kind: string, query: string, lang: Lang): Request {
+  const key = new URL(`https://geocode.cache/${kind}`);
+  key.searchParams.set("q", query.toLowerCase());
+  key.searchParams.set("lang", lang);
+  return new Request(key);
+}
+
+async function cached(key: Request): Promise<Response | undefined> {
+  try {
+    const hit = await edgeCache()?.match(key);
+    return hit ? new Response(hit.body, hit) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Answer and remember it. Only call with a real upstream answer, never after a failed fetch. */
+async function remember(key: Request, body: unknown): Promise<Response> {
+  const res = NextResponse.json(body);
+  try {
+    const copy = new Response(JSON.stringify(body), {
+      headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${CACHE_SECONDS}` },
+    });
+    await edgeCache()?.put(key, copy);
+  } catch {
+    // Caching is best effort.
+  }
+  return res;
+}
+
+function tooMany() {
+  return NextResponse.json({ results: [], confident: false }, { status: 429, headers: { "Retry-After": "60" } });
+}
 
 type Lang = "en" | "ru" | "ar";
 
@@ -25,7 +93,8 @@ function acceptLanguage(query: string, lang: Lang): string {
   return "en,ar";
 }
 
-async function nominatim(query: string, lang: Lang): Promise<NominatimPlace[]> {
+/** `null` when Nominatim failed, so the miss is not cached. */
+async function nominatim(query: string, lang: Lang): Promise<NominatimPlace[] | null> {
   const endpoint = new URL("https://nominatim.openstreetmap.org/search");
   endpoint.searchParams.set("format", "jsonv2");
   endpoint.searchParams.set("q", query);
@@ -35,12 +104,12 @@ async function nominatim(query: string, lang: Lang): Promise<NominatimPlace[]> {
   endpoint.searchParams.set("dedupe", "1");
   const res = await fetch(endpoint, {
     headers: {
-      "User-Agent": "sandtocity/0.1 (https://sandtocity.com)",
+      "User-Agent": USER_AGENT,
       "Accept-Language": acceptLanguage(query, lang),
     },
     cache: "no-store",
   });
-  if (!res.ok) return [];
+  if (!res.ok) return null;
   return (await res.json()) as NominatimPlace[];
 }
 
@@ -59,7 +128,7 @@ async function makani(digits: string, lang: Lang) {
     headers: {
       "Content-Type": "text/xml; charset=utf-8",
       SOAPAction: "http://tempuri.org/IMakaniPublic/GetMakaniDetails",
-      "User-Agent": "sandtocity/0.1 (https://sandtocity.com)",
+      "User-Agent": USER_AGENT,
     },
     body,
     cache: "no-store",
@@ -108,28 +177,42 @@ export async function GET(req: Request) {
 
   const code = parseMakani(raw);
   if (code) {
+    const key = cacheKey("makani", code, lang);
+    const hit = await cached(key);
+    if (hit) return hit;
+    if (!(await allowed(req))) return tooMany();
     try {
-      const hit = await makani(code, lang);
-      if (hit) return NextResponse.json({ results: [hit], confident: true });
+      const place = await makani(code, lang);
+      if (place) return remember(key, { results: [place], confident: true });
     } catch {
       // The public Makani service is optional. A miss falls through to the message below.
     }
     return NextResponse.json({ results: [], confident: false, reason: "makani" });
   }
 
+  const query = normalizeQuery(raw);
+  const key = cacheKey("nominatim", query, lang);
+  const hit = await cached(key);
+  if (hit) return hit;
+  if (!(await allowed(req))) return tooMany();
+
   const now = Date.now();
   if (now - lastLookup < 1000) return NextResponse.json({ results: [], confident: false }, { status: 429 });
   lastLookup = now;
 
-  const query = normalizeQuery(raw);
-  let places = rankPlaces(query, await nominatim(query, lang));
+  const first = await nominatim(query, lang);
+  let failed = first === null;
+  let places = rankPlaces(query, first ?? []);
   const broader = stripUnit(query);
   if (places.length === 0 && broader.length >= 2 && broader !== query) {
     await new Promise((resolve) => setTimeout(resolve, 1100));
     lastLookup = Date.now();
-    places = rankPlaces(broader, await nominatim(broader, lang));
+    const second = await nominatim(broader, lang);
+    failed ||= second === null;
+    places = rankPlaces(broader, second ?? []);
   }
 
   const results = places.slice(0, 6).map(({ lat, lng, label }) => ({ lat, lng, label }));
-  return NextResponse.json({ results, confident: isConfident(places.slice(0, 6)) });
+  const body = { results, confident: isConfident(places.slice(0, 6)) };
+  return failed && results.length === 0 ? NextResponse.json(body) : remember(key, body);
 }

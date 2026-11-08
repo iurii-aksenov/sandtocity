@@ -17,7 +17,7 @@ REPO_DIR = PIPELINE_DIR.parent
 # UTM zone 40N covers Dubai; all rasters are produced on this CRS.
 CRS = "EPSG:32640"
 
-DOMAIN = "sandtocity.com"  # watermark on GIFs / images
+DOMAIN = "sandtocity.ae"  # watermark on GIFs / images
 
 
 @dataclass(frozen=True)

@@ -3,8 +3,8 @@ export const SITE = {
   title: "Sand to City — all 7 Emirates from space",
   description:
     "Before/after and timelapse across the UAE. Free Landsat (30 m) and Sentinel-2 (10 m), plus real historical photos pinned to where they were shot.",
-  domain: "sandtocity.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sandtocity.com",
+  domain: "sandtocity.ae",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sandtocity.ae",
   repo: "https://github.com/iurii-aksenov/sandtocity",
 } as const;
 

@@ -99,7 +99,7 @@ cd pipeline && uv sync
 | Переменная | Смысл |
 |---|---|
 | `NEXT_PUBLIC_TILES_URL` | публичный адрес бакета с PMTiles (R2 или свой домен), неделя 3+ |
-| `NEXT_PUBLIC_SITE_URL` | канонический адрес сайта для OG-картинок и ссылок; по умолчанию `https://sandtocity.com` |
+| `NEXT_PUBLIC_SITE_URL` | канонический адрес сайта для OG-картинок и ссылок; по умолчанию `https://sandtocity.ae` |
 
 ## Конвейер
 

@@ -7,7 +7,7 @@ Checked against the repo on 8 Nov 2026. Data sources and licences: [data-sources
 Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 - [ ] **Cloudflare account**, then `pnpm --filter web exec wrangler login`. Required to publish. Token stays out of git. Steps: [deploy.md](deploy.md).
-- [ ] **Domain** `sandtocity.com` on that same Cloudflare account, then set `NEXT_PUBLIC_SITE_URL=https://sandtocity.com` and redeploy.
+- [ ] **Domain** `sandtocity.ae` on that same Cloudflare account, then set `NEXT_PUBLIC_SITE_URL=https://sandtocity.ae` and redeploy.
 - [ ] **Copernicus Data Space S3 keys** (`CDSE_S3_ACCESS_KEY`, `CDSE_S3_SECRET_KEY` in `pipeline/.env`) only as a fallback. Get them at https://eodata-s3keysmanager.dataspace.copernicus.eu after a CDSE account. Use with `SANDTOCITY_BACKEND=cdse` if Earth Search and Planetary Computer are both down. The frames already on disk did not need this.
 - [ ] **Cloudflare R2** write token (one bucket) only when the country mosaic is built. Not used by the current site. Variables are already named in `pipeline/.env.example`.
 - [ ] **Flickr API key** only if we go hunting for more geotagged photos. It does not grant a download right; each file still needs an open licence. Not wired.

@@ -84,7 +84,7 @@ scripts/media.sh status    # сравнить размеры
 
 ### Когда переходить на R2
 
-Сейчас 240 файлов и 179 МБ. Лимиты бесплатного Worker: 20 000 файлов, до 25 МиБ на файл ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)) — запас большой. R2 даёт бесплатно 10 ГБ хранения, 10 млн чтений в месяц и не берёт за трафик ([Cloudflare R2](https://developers.cloudflare.com/r2/pricing)). Переход: бакет `sandtocity-media`, домен `media.sandtocity.com`, загрузка `rclone` (уже стоит на ноутбуке), в приложении — переменная `NEXT_PUBLIC_MEDIA_URL` вместо `/samples`. После этого Drive остаётся копией только для `originals/` и `data/`.
+Сейчас 240 файлов и 179 МБ. Лимиты бесплатного Worker: 20 000 файлов, до 25 МиБ на файл ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)) — запас большой. R2 даёт бесплатно 10 ГБ хранения, 10 млн чтений в месяц и не берёт за трафик ([Cloudflare R2](https://developers.cloudflare.com/r2/pricing)). Переход: бакет `sandtocity-media`, домен `media.sandtocity.ae`, загрузка `rclone` (уже стоит на ноутбуке), в приложении — переменная `NEXT_PUBLIC_MEDIA_URL` вместо `/samples`. После этого Drive остаётся копией только для `originals/` и `data/`.
 
 ## Мобильные устройства
 

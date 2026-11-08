@@ -105,7 +105,7 @@ flowchart TB
 | `rasterops.py` | `s2_clear_mask`, `s2_to_reflectance` (сдвиг −1000), `built_year` |
 | `model.py` | `landsat_features`/`s2_features`, `block_split` 32×32, `train_model` (LightGBM), `metrics` с `sand_fp` |
 | `reference.py` | ESA WorldCover и DLR WSF Evolution, перепроецированные на сетку района |
-| `gif.py` | таймлапс с годом и сенсором на кадре, водяной знак `sandtocity.com` |
+| `gif.py` | таймлапс с годом и сенсором на кадре, водяной знак `sandtocity.ae` |
 
 ## 4. Тестовые районы
 
@@ -136,7 +136,7 @@ sequenceDiagram
   participant O as OpenFreeMap
   participant R as R2 (PMTiles)
 
-  U->>W: GET sandtocity.com
+  U->>W: GET sandtocity.ae
   W-->>B: HTML + JS (Next.js)
   B->>O: стиль и векторная подложка
   Note over B: MapView грузится только на клиенте (ssr: false)
