@@ -1,8 +1,8 @@
 export const SITE = {
   name: "sandtocity",
-  title: "Sand to City — how Dubai grew, seen from space",
+  title: "Sand to City — all 7 Emirates from space",
   description:
-    "Find your neighbourhood and watch it turn from desert into city, 1985–2026, on free Landsat and Copernicus Sentinel satellite data.",
+    "Before/after and timelapse across the UAE. Free Landsat (30 m) and Sentinel-2 (10 m), plus real historical photos pinned to where they were shot.",
   domain: "sandtocity.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sandtocity.com",
   repo: "https://github.com/iurii-aksenov/sandtocity",
@@ -11,7 +11,6 @@ export const SITE = {
 export const ATTRIBUTION =
   "Contains modified Copernicus Sentinel data 2015–2026 · Landsat imagery courtesy of NASA / USGS · © OpenStreetMap contributors";
 
-/** Timeline: yearly Landsat frames until 2015, then Sentinel-2. */
 export const FIRST_YEAR = 1985;
 export const LAST_YEAR = 2026;
 
@@ -19,8 +18,14 @@ export function sensorFor(year: number): { name: string; metres: number } {
   return year >= 2016 ? { name: "Sentinel-2", metres: 10 } : { name: "Landsat", metres: 30 };
 }
 
-/** Public tiles base URL; empty until week 3 (no tiles published yet). */
 export const TILES_URL = process.env.NEXT_PUBLIC_TILES_URL ?? "";
+
+/** Whole UAE framing (matches pipeline `uae` bbox). */
+export const UAE_CENTER: [number, number] = [54.5, 24.4];
+export const UAE_BOUNDS: [[number, number], [number, number]] = [
+  [51.5, 22.6],
+  [56.45, 26.15],
+];
 
 export const DUBAI_CENTER: [number, number] = [55.27, 25.15];
 export const DUBAI_BOUNDS: [[number, number], [number, number]] = [
@@ -28,5 +33,32 @@ export const DUBAI_BOUNDS: [[number, number], [number, number]] = [
   [55.65, 25.4],
 ];
 
-/** Keyless vector basemap. */
 export const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+
+/**
+ * Esri World Imagery, shown live (not copied onto our server).
+ * About 0.5 m in UAE cities. Winter frames stay Landsat 30 m / Sentinel-2 10 m.
+ * Attribution must stay visible: https://www.esri.com/en-us/legal/terms/data-attributions
+ */
+export const SATELLITE_TILES =
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+
+export const SATELLITE_ATTRIBUTION =
+  "Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community";
+
+export const SATELLITE_STYLE = {
+  version: 8,
+  sources: {
+    satellite: {
+      type: "raster",
+      tiles: [SATELLITE_TILES],
+      tileSize: 256,
+      attribution: SATELLITE_ATTRIBUTION,
+      maxzoom: 19,
+    },
+  },
+  layers: [{ id: "satellite", type: "raster" as const, source: "satellite" }],
+};
+
+/** Landsat Explorer / Wayback naming: swipe + animate + photo map. */
+export type ViewMode = "swipe" | "animate" | "photos";

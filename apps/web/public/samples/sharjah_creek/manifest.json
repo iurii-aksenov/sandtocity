@@ -1,0 +1,112 @@
+{
+  "id": "sharjah_creek",
+  "title": "Sharjah Creek",
+  "emirate": "sharjah",
+  "bbox": [
+    55.355,
+    25.315,
+    55.42,
+    25.38
+  ],
+  "frames": [
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/sharjah_creek/1990.jpg"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/sharjah_creek/1995.jpg"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/sharjah_creek/2000.jpg"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/sharjah_creek/2010.jpg"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/sharjah_creek/2015.jpg"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2016.jpg"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2017.jpg"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2018.jpg"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2019.jpg"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2020.jpg"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2021.jpg"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2022.jpg"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2023.jpg"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2024.jpg"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2025.jpg"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/sharjah_creek/2026.jpg"
+    }
+  ],
+  "gif": "/samples/sharjah_creek/timelapse_1990_2026.gif",
+  "defaultBefore": 1990,
+  "defaultAfter": 2026
+}

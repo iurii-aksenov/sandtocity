@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copied from node_modules by `pnpm sync-maplibre-worker`; minified vendor code.
+    "public/maplibre/**",
+    ".open-next/**",
   ]),
 ]);
 

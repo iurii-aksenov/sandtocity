@@ -1,0 +1,112 @@
+{
+  "id": "ajman_corniche",
+  "title": "Ajman Corniche",
+  "emirate": "ajman",
+  "bbox": [
+    55.42,
+    25.39,
+    55.48,
+    25.43
+  ],
+  "frames": [
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/ajman_corniche/1990.jpg"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/ajman_corniche/1995.jpg"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/ajman_corniche/2000.jpg"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/ajman_corniche/2010.jpg"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/ajman_corniche/2015.jpg"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2016.jpg"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2017.jpg"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2018.jpg"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2019.jpg"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2020.jpg"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2021.jpg"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2022.jpg"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2023.jpg"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2024.jpg"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2025.jpg"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/ajman_corniche/2026.jpg"
+    }
+  ],
+  "gif": "/samples/ajman_corniche/timelapse_1990_2026.gif",
+  "defaultBefore": 1990,
+  "defaultAfter": 2026
+}

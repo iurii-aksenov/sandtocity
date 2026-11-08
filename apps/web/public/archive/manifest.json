@@ -1,0 +1,673 @@
+{
+  "title": "UAE photo places",
+  "description": "Real photographs and one construction film across all seven Emirates, pinned to where they were taken.",
+  "photos": [
+    {
+      "id": "palm_iss_2005",
+      "year": 2005,
+      "kind": "orbital",
+      "title": "Palm Jumeirah under construction — from the ISS",
+      "note": "NASA ISS010-E-22273 (1 Apr 2005). Shot from orbit; pin marks what the photo shows, not the station.",
+      "shotFrom": {
+        "lat": 25.112,
+        "lng": 55.139,
+        "label": "Palm Jumeirah (scene centre)"
+      },
+      "subject": {
+        "lat": 25.112,
+        "lng": 55.139,
+        "label": "Palm Jumeirah"
+      },
+      "bearing": null,
+      "credit": "Commander Leroy Chiao",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Palm%20Island%20Resort.jpg",
+      "src": "/archive/palm_iss_2005.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "palm_aerial_2007a",
+      "year": 2007,
+      "kind": "aerial",
+      "title": "Palm Jumeirah from the air, May 2007",
+      "note": "Aerial by Imre Solt during construction.",
+      "shotFrom": {
+        "lat": 25.118,
+        "lng": 55.128,
+        "label": "Helicopter over Palm trunk"
+      },
+      "subject": {
+        "lat": 25.112,
+        "lng": 55.139,
+        "label": "Palm fronds"
+      },
+      "bearing": 90,
+      "credit": "Imre Solt",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Palm%20Jumeirah%20on%201%20May%202007%20Pict%203.jpg",
+      "src": "/archive/palm_aerial_2007a.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "palm_fronds_2007",
+      "year": 2007,
+      "kind": "aerial",
+      "title": "Palm fronds under construction, 2007",
+      "note": "Aerial by Imre Solt.",
+      "shotFrom": {
+        "lat": 25.12,
+        "lng": 55.135,
+        "label": "Helicopter over northern fronds"
+      },
+      "subject": {
+        "lat": 25.118,
+        "lng": 55.142,
+        "label": "Fronds"
+      },
+      "bearing": 120,
+      "credit": "Imre Solt",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Palm%20Jumeirah%20on%201%20May%202007%20Pict%201.jpg",
+      "src": "/archive/palm_fronds_2007.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "palm_tiara_2007",
+      "year": 2007,
+      "kind": "aerial",
+      "title": "Tiara Residence on the Palm trunk, Oct 2007",
+      "note": "Helicopter photo courtesy Nakheel flight; Imre Solt.",
+      "shotFrom": {
+        "lat": 25.11,
+        "lng": 55.138,
+        "label": "Helicopter near Palm trunk"
+      },
+      "subject": {
+        "lat": 25.108,
+        "lng": 55.14,
+        "label": "Tiara Residence site"
+      },
+      "bearing": 45,
+      "credit": "Imre Solt",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tiara%20Residence%20Under%20Construction%20on%2018%20October%202007.jpg",
+      "src": "/archive/palm_tiara_2007.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "marina_night_2018",
+      "year": 2018,
+      "kind": "ground",
+      "title": "Dubai Marina at night",
+      "note": "Ground-level night view of the finished marina skyline.",
+      "shotFrom": {
+        "lat": 25.0805,
+        "lng": 55.1402,
+        "label": "Dubai Marina waterfront"
+      },
+      "subject": {
+        "lat": 25.086,
+        "lng": 55.147,
+        "label": "Marina towers"
+      },
+      "bearing": 40,
+      "credit": "selmaperictuzla",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubai%20Marina%20at%20night.jpg",
+      "src": "/archive/marina_night_2018.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_1964",
+      "year": 1964,
+      "kind": "historical",
+      "title": "Dubai Creek, 1964",
+      "note": "Historic view of the Creek before the modern skyline. Location approximate.",
+      "shotFrom": {
+        "lat": 25.263,
+        "lng": 55.297,
+        "label": "Deira / Creek bank (approx.)"
+      },
+      "subject": {
+        "lat": 25.261,
+        "lng": 55.295,
+        "label": "Dubai Creek"
+      },
+      "bearing": 220,
+      "credit": "Noor Ali",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubai%20Creek%201964.jpg",
+      "src": "/archive/creek_1964.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "burj_2007",
+      "year": 2007,
+      "kind": "ground",
+      "title": "Burj Dubai under construction, Nov 2007",
+      "note": "Tower rising over Downtown before completion (2010).",
+      "shotFrom": {
+        "lat": 25.195,
+        "lng": 55.274,
+        "label": "Near Downtown site"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Burj Khalifa"
+      },
+      "bearing": 10,
+      "credit": "Imre Solt",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Burj%20Dubai%20Under%20Construction%20on%2013%20November%202007.jpg",
+      "src": "/archive/burj_2007.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "burj_2008",
+      "year": 2008,
+      "kind": "ground",
+      "title": "Burj Dubai under construction, Jan 2008",
+      "note": "Imre Solt construction series.",
+      "shotFrom": {
+        "lat": 25.1945,
+        "lng": 55.2735,
+        "label": "Downtown construction zone"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Burj Khalifa"
+      },
+      "bearing": 15,
+      "credit": "Imre Solt",
+      "license": "GFDL",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Burj%20Dubai%20Under%20Construction%20on%2029%20January%202008.jpg",
+      "src": "/archive/burj_2008.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "burj_2008b",
+      "year": 2008,
+      "kind": "ground",
+      "title": "Burj Dubai, 3 Nov 2008",
+      "note": "Later construction stage.",
+      "shotFrom": {
+        "lat": 25.1938,
+        "lng": 55.2728,
+        "label": "View toward Downtown"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Burj Khalifa"
+      },
+      "bearing": 20,
+      "credit": "Aheilner",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Burj%20dubai%203.11.08.jpg",
+      "src": "/archive/burj_2008b.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "burj_safa",
+      "year": 2014,
+      "kind": "ground",
+      "title": "Burj Khalifa from Safa Park",
+      "note": "Finished tower seen from the park to the southwest.",
+      "shotFrom": {
+        "lat": 25.1855,
+        "lng": 55.2485,
+        "label": "Safa Park"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Burj Khalifa"
+      },
+      "bearing": 55,
+      "credit": "Gfilip",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Burj%20Khalifa%20from%20Safa%20Park.jpg",
+      "src": "/archive/burj_safa.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "dwc_1",
+      "year": 2009,
+      "kind": "aerial",
+      "title": "Al Maktoum / Dubai World Central under construction",
+      "note": "Aerial of the new southern airport / Expo corridor.",
+      "shotFrom": {
+        "lat": 24.9,
+        "lng": 55.16,
+        "label": "Aircraft over Dubai South"
+      },
+      "subject": {
+        "lat": 24.896,
+        "lng": 55.161,
+        "label": "Al Maktoum Int. Airport"
+      },
+      "bearing": null,
+      "credit": "Imre Solt",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubai%20World%20Central%20Airport%201%20Imresolt.jpg",
+      "src": "/archive/dwc_1.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "dwc_2",
+      "year": 2009,
+      "kind": "aerial",
+      "title": "Dubai World Central airfield",
+      "note": "Imre Solt aerial.",
+      "shotFrom": {
+        "lat": 24.905,
+        "lng": 55.155,
+        "label": "Aircraft over Dubai South"
+      },
+      "subject": {
+        "lat": 24.896,
+        "lng": 55.161,
+        "label": "Al Maktoum Int. Airport"
+      },
+      "bearing": null,
+      "credit": "Imre Solt",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubai%20World%20Central%20Airport%202%20Imresolt.jpg",
+      "src": "/archive/dwc_2.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "abudhabi_corniche_2013",
+      "year": 2013,
+      "kind": "ground",
+      "emirate": "abu_dhabi",
+      "title": "Abu Dhabi Corniche",
+      "note": "Corniche waterfront, Abu Dhabi.",
+      "shotFrom": {
+        "lat": 24.476,
+        "lng": 54.351,
+        "label": "Corniche Road"
+      },
+      "subject": {
+        "lat": 24.482,
+        "lng": 54.355,
+        "label": "Abu Dhabi skyline"
+      },
+      "bearing": null,
+      "credit": "Johnaudie at en.wikipedia",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Abu%20Dhabi%20Corniche.jpg",
+      "src": "/archive/abudhabi_corniche_2013.jpg"
+    },
+    {
+      "id": "abudhabi_skyline",
+      "year": 2014,
+      "kind": "ground",
+      "emirate": "abu_dhabi",
+      "title": "Abu Dhabi skyline",
+      "note": "Modern Abu Dhabi skyline.",
+      "shotFrom": {
+        "lat": 24.466,
+        "lng": 54.366,
+        "label": "Abu Dhabi"
+      },
+      "subject": {
+        "lat": 24.47,
+        "lng": 54.37,
+        "label": "Downtown Abu Dhabi"
+      },
+      "bearing": null,
+      "credit": "Clint Ian Pinto",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Abu%20Dhabi%20Skyline%20UAE%20Flag.jpg",
+      "src": "/archive/abudhabi_skyline.jpg"
+    },
+    {
+      "id": "sheikh_zayed_mosque",
+      "year": 2015,
+      "kind": "ground",
+      "emirate": "abu_dhabi",
+      "title": "Sheikh Zayed Grand Mosque",
+      "note": "Landmark of Abu Dhabi.",
+      "shotFrom": {
+        "lat": 24.412,
+        "lng": 54.474,
+        "label": "Near the mosque"
+      },
+      "subject": {
+        "lat": 24.4125,
+        "lng": 54.4747,
+        "label": "Sheikh Zayed Grand Mosque"
+      },
+      "bearing": null,
+      "credit": "PotatoWitch",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sheikh%20Zayed%20Mosque%20Silhouette.jpg",
+      "src": "/archive/sheikh_zayed_mosque.jpg"
+    },
+    {
+      "id": "sharjah_creek",
+      "year": 2010,
+      "kind": "ground",
+      "emirate": "sharjah",
+      "title": "Sharjah Creek",
+      "note": "Sharjah waterfront.",
+      "shotFrom": {
+        "lat": 25.355,
+        "lng": 55.385,
+        "label": "Sharjah Creek"
+      },
+      "subject": {
+        "lat": 25.357,
+        "lng": 55.39,
+        "label": "Creek"
+      },
+      "bearing": null,
+      "credit": "BipinSankar at Malayalam Wikipedia",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:SHARJAH-CREEK-02.JPG",
+      "src": "/archive/sharjah_creek.jpg"
+    },
+    {
+      "id": "fujairah_fort",
+      "year": 2012,
+      "kind": "ground",
+      "emirate": "fujairah",
+      "title": "Fujairah Fort",
+      "note": "East-coast emirate landmark.",
+      "shotFrom": {
+        "lat": 25.135,
+        "lng": 56.342,
+        "label": "Fujairah Fort"
+      },
+      "subject": {
+        "lat": 25.1355,
+        "lng": 56.3425,
+        "label": "Fort"
+      },
+      "bearing": null,
+      "credit": "Mike Che",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Fujairah%20Fort%20Side%20View%2C%20Fujairah%2C%20UAE.jpg",
+      "src": "/archive/fujairah_fort.jpg"
+    },
+    {
+      "id": "uaq_fort",
+      "year": 2018,
+      "kind": "ground",
+      "emirate": "umm_al_quwain",
+      "title": "Umm Al Quwain Fort",
+      "note": "Fort in UAQ.",
+      "shotFrom": {
+        "lat": 25.565,
+        "lng": 55.555,
+        "label": "Near UAQ Fort"
+      },
+      "subject": {
+        "lat": 25.5655,
+        "lng": 55.5555,
+        "label": "UAQ Fort"
+      },
+      "bearing": null,
+      "credit": "Alexandermcnabb",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3AUmm_Al_Quwain_Fort_today.jpg",
+      "src": "/archive/uaq_fort.jpg"
+    },
+    {
+      "id": "rak_creek",
+      "year": 2011,
+      "kind": "ground",
+      "emirate": "ras_al_khaimah",
+      "title": "Ras Al Khaimah creek",
+      "note": "Northern emirate waterfront.",
+      "shotFrom": {
+        "lat": 25.789,
+        "lng": 55.943,
+        "label": "RAK creek"
+      },
+      "subject": {
+        "lat": 25.79,
+        "lng": 55.945,
+        "label": "Old town"
+      },
+      "bearing": null,
+      "credit": "Dpsobczyk at English Wikipedia",
+      "license": "CC BY 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARas_Al_Khaimah_Creek.JPG",
+      "src": "/archive/rak_creek.jpg"
+    },
+    {
+      "id": "ajman_city",
+      "year": 2010,
+      "kind": "ground",
+      "emirate": "ajman",
+      "title": "Ajman",
+      "note": "Ajman city.",
+      "shotFrom": {
+        "lat": 25.405,
+        "lng": 55.45,
+        "label": "Ajman"
+      },
+      "subject": {
+        "lat": 25.41,
+        "lng": 55.455,
+        "label": "Ajman"
+      },
+      "bearing": null,
+      "credit": "en:User:MMuzammils",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3AAjman_Nov._2010_-24.jpg",
+      "src": "/archive/ajman_city.jpg"
+    },
+    {
+      "id": "yas_island",
+      "year": 2018,
+      "kind": "aerial",
+      "emirate": "abu_dhabi",
+      "title": "Yas Island, Abu Dhabi",
+      "note": "Island development east of the city.",
+      "shotFrom": {
+        "lat": 24.49,
+        "lng": 54.6,
+        "label": "Over Yas"
+      },
+      "subject": {
+        "lat": 24.495,
+        "lng": 54.605,
+        "label": "Yas Island"
+      },
+      "bearing": null,
+      "credit": "Darbui",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3AYas_Island_View.jpg",
+      "src": "/archive/yas_island.jpg"
+    },
+    {
+      "id": "sharjah_souq",
+      "year": 2009,
+      "kind": "ground",
+      "emirate": "sharjah",
+      "title": "Sharjah Souq",
+      "note": "Central Sharjah.",
+      "shotFrom": {
+        "lat": 25.357,
+        "lng": 55.388,
+        "label": "Near Blue Souq"
+      },
+      "subject": {
+        "lat": 25.358,
+        "lng": 55.39,
+        "label": "Souq"
+      },
+      "bearing": null,
+      "credit": "krebsmaus07",
+      "license": "CC BY 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3AGold_Souq_Sharjah_%285768325149%29.jpg",
+      "src": "/archive/sharjah_souq.jpg"
+    },
+    {
+      "id": "fujairah_beach",
+      "year": 2013,
+      "kind": "ground",
+      "emirate": "fujairah",
+      "title": "Fujairah coast",
+      "note": "East coast of the UAE.",
+      "shotFrom": {
+        "lat": 25.128,
+        "lng": 56.35,
+        "label": "Fujairah coast"
+      },
+      "subject": {
+        "lat": 25.13,
+        "lng": 56.352,
+        "label": "Beach"
+      },
+      "bearing": null,
+      "credit": "Rizwan Ullah Wazir",
+      "license": "CC BY 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3AFujairah_UAE_Beach_-_panoramio.jpg",
+      "src": "/archive/fujairah_beach.jpg"
+    },
+    {
+      "id": "al_ain_oasis",
+      "year": 2024,
+      "kind": "ground",
+      "emirate": "abu_dhabi",
+      "title": "Al Ain Oasis",
+      "note": "Inland Abu Dhabi: date palms and aflaj, not the coast.",
+      "shotFrom": {
+        "lat": 24.216,
+        "lng": 55.771,
+        "label": "Al Ain Oasis"
+      },
+      "subject": {
+        "lat": 24.217,
+        "lng": 55.772,
+        "label": "Oasis groves"
+      },
+      "bearing": null,
+      "credit": "Radosław Botev",
+      "license": "CC BY 3.0 pl",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3AAl-Ain_Oasis_%285%29.jpg",
+      "src": "/archive/al_ain_oasis.jpg"
+    },
+    {
+      "id": "saadiyat_model",
+      "year": 2007,
+      "kind": "model",
+      "emirate": "abu_dhabi",
+      "title": "Saadiyat Island model",
+      "note": "Planning model of Saadiyat before the museums and housing were built. Not a field photo.",
+      "shotFrom": {
+        "lat": 24.54,
+        "lng": 54.42,
+        "label": "Saadiyat (planned site)"
+      },
+      "subject": {
+        "lat": 24.545,
+        "lng": 54.43,
+        "label": "Saadiyat Island"
+      },
+      "bearing": null,
+      "credit": "Imre Solt",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3ASaadiyat_Island_Model_Pict_1.jpg",
+      "src": "/archive/saadiyat_model.jpg"
+    },
+    {
+      "id": "louvre_ad",
+      "year": 2020,
+      "kind": "ground",
+      "emirate": "abu_dhabi",
+      "title": "Louvre Abu Dhabi",
+      "note": "Museum on Saadiyat Island.",
+      "shotFrom": {
+        "lat": 24.5336,
+        "lng": 54.398,
+        "label": "Near Louvre Abu Dhabi"
+      },
+      "subject": {
+        "lat": 24.5338,
+        "lng": 54.3982,
+        "label": "Louvre Abu Dhabi"
+      },
+      "bearing": null,
+      "credit": "Davide Mauro",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File%3ALouvre_Abu_Dhabi_01.jpg",
+      "src": "/archive/louvre_ad.jpg"
+    },
+    {
+      "id": "burj_evolution",
+      "year": 2009,
+      "kind": "video",
+      "emirate": "dubai",
+      "title": "Burj Dubai rising, 2004–2009",
+      "note": "Short construction film (Theora .ogv, CC BY-SA). Poster is a still; the clip itself stays on Wikimedia — browsers disagree on Ogg, and the file is 8 MB.",
+      "shotFrom": {
+        "lat": 25.194,
+        "lng": 55.273,
+        "label": "Downtown construction zone"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Burj Khalifa"
+      },
+      "bearing": 15,
+      "credit": "Pierre F.",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Burj_Dubai_Evolution.ogv",
+      "src": "/archive/burj_evolution.jpg"
+    },
+    {
+      "id": "dubai_night_2009",
+      "year": 2009,
+      "kind": "orbital",
+      "emirate": "dubai",
+      "title": "Dubai at night, from the ISS",
+      "note": "NASA ISS020-E-39932, 11 Sep 2009, about 02:00 local. Palm Jumeirah is already lit; the inland spiral is a camel racetrack. Public domain.",
+      "shotFrom": {
+        "lat": 25.1,
+        "lng": 55.1,
+        "label": "From the ISS, scene centre"
+      },
+      "subject": {
+        "lat": 25.112,
+        "lng": 55.139,
+        "label": "Palm Jumeirah"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 20",
+      "license": "Public domain",
+      "sourcePage": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS020&roll=E&frame=39932",
+      "src": "/archive/dubai_night_2009.jpg"
+    },
+    {
+      "id": "dubai_iss_2019",
+      "year": 2019,
+      "kind": "orbital",
+      "emirate": "dubai",
+      "title": "The World, Palm Jumeirah and Palm Jebel Ali",
+      "note": "NASA ISS059-E-078929, 29 May 2019. Three artificial coasts in one frame. Public domain.",
+      "shotFrom": {
+        "lat": 25.08,
+        "lng": 55.08,
+        "label": "From the ISS"
+      },
+      "subject": {
+        "lat": 25.112,
+        "lng": 55.139,
+        "label": "Palm Jumeirah"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 59",
+      "license": "Public domain",
+      "sourcePage": "https://www.nasa.gov/image-article/world-islands-palm-jumeirah-palm-jebel-ali-off-coast-of-dubai/",
+      "src": "/archive/dubai_iss_2019.jpg"
+    }
+  ]
+}
