@@ -1,4 +1,16 @@
 import type { Locale } from "./locale";
+import { SITE } from "./site";
+
+function ruPlural(n: number, one: string, few: string, many: string): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
+const ruWinters = (n: number) => `${n} ${ruPlural(n, "зима", "зимы", "зим")}`;
+const arWinters = (n: number) => (n === 1 ? "شتاء واحد" : n === 2 ? "شتاءان" : `${n} فصول شتاء`);
 
 export type Messages = {
   srTitle: string;
@@ -18,6 +30,7 @@ export type Messages = {
   openOriginal: string;
   how: string;
   about: string;
+  places: string;
   photoCredit: string;
   close: string;
   shotFrom: string;
@@ -89,6 +102,44 @@ export type Messages = {
     reuseBody: string;
     open: string;
   };
+  /** Titles, descriptions and alt text for search and link previews. */
+  seo: {
+    siteTitle: string;
+    siteDescription: string;
+    ogAlt: string;
+    aboutDescription: string;
+    howDescription: string;
+    /** FAQ questions for /how-it-works: sources, frame year, sharpness, coverage, reuse. */
+    faq: [string, string, string, string, string];
+    placeTitle: (name: string, first: number, last: number) => string;
+    placeDescription: (name: string, emirate: string, winters: number, first: number, last: number) => string;
+    placeImageAlt: (name: string, first: number, last: number) => string;
+    shareDescription: (name: string, emirate: string, before: number, last: number, first: number) => string;
+  };
+  placesPage: {
+    title: (places: number, first: number, last: number) => string;
+    description: string;
+    cardAlt: (name: string, emirate: string, year: number) => string;
+    h1: (name: string, first: number, last: number) => string;
+    lede: (winters: number, emirate: string) => string;
+    frameAlt: (name: string, emirate: string, year: number, label: string, metres: number) => string;
+    metres: (n: number) => string;
+    swipe: (before: number, after: number) => string;
+    play: string;
+    downloadGif: string;
+    everyWinter: string;
+    compareWith: (last: number) => string;
+    facts: string;
+    emirate: string;
+    centre: string;
+    years: string;
+    landsat: string;
+    sentinel: string;
+    frameYear: string;
+    frameYearBody: (last: number) => string;
+    more: string;
+    open: string;
+  };
   aboutPage: {
     title: string;
     lede: string;
@@ -124,6 +175,7 @@ const en: Messages = {
   openOriginal: "Open original",
   how: "How it works",
   about: "About",
+  places: "Places",
   photoCredit: "Photos © their authors",
   close: "Close",
   shotFrom: "Shot from",
@@ -199,6 +251,52 @@ const en: Messages = {
       "Download any frame or timelapse and post it. Keep the credit line with it: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. The “Now” picture belongs to Esri and its partners: link to it, do not copy it.",
     open: "Open the map",
   },
+  seo: {
+    siteTitle: SITE.title,
+    siteDescription: SITE.description,
+    ogAlt: "Dubai Marina and Palm Jumeirah from space, then and now side by side",
+    aboutDescription: "Yurii Aksenov and Arina Borovikova. Why Dubai became Sand to City.",
+    howDescription: "Coverage, resolution and what Sand to City can show across the UAE.",
+    faq: [
+      "Where do the satellite pictures come from?",
+      "What does a frame year mean?",
+      "Why do the old years look blurry?",
+      "Which places in the UAE does Sand to City cover?",
+      "Can I reuse the pictures?",
+    ],
+    placeTitle: (name, first, last) => `${name} from space, ${first} vs ${last}`,
+    placeDescription: (name, emirate, winters, first, last) =>
+      `Satellite before/after and timelapse of ${name}, ${emirate}: ${winters} winters from ${first} to ${last}. Landsat 30 m until 2015, Sentinel-2 10 m from 2016. Free to share.`,
+    placeImageAlt: (name, first, last) => `${name} from space, ${first} and ${last} side by side`,
+    shareDescription: (name, emirate, before, last, first) =>
+      `Drag the line to compare ${name}, ${emirate}, in ${before} and ${last}. Real satellite pictures of every winter since ${first}.`,
+  },
+  placesPage: {
+    title: (places, first, last) => `UAE from space: ${places} places, ${first} to ${last}`,
+    description:
+      "Satellite before/after and timelapse of Dubai Marina, Palm Jumeirah, Downtown Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Every winter since 1990.",
+    cardAlt: (name, emirate, year) => `${name}, ${emirate}, from space in ${year}`,
+    h1: (name, first, last) => `${name} from space, ${first} to ${last}`,
+    lede: (winters, emirate) => `${winters} cloud-free winters of real satellite pictures, ${emirate}, United Arab Emirates.`,
+    frameAlt: (name, emirate, year, label, metres) =>
+      `${name}, ${emirate}, satellite picture of winter ${year} (${label}, ${metres} m per pixel)`,
+    metres: (n) => `${n} m`,
+    swipe: (before, after) => `Swipe ${before} ↔ ${after}`,
+    play: "Play the timelapse",
+    downloadGif: "Download GIF",
+    everyWinter: "Every winter on the map",
+    compareWith: (last) => `Compare any year with ${last}.`,
+    facts: "Facts",
+    emirate: "Emirate",
+    centre: "Centre",
+    years: "Years",
+    landsat: "Landsat (30 m)",
+    sentinel: "Sentinel-2 (10 m)",
+    frameYear: "Frame year",
+    frameYearBody: (last) => `Median of clear pictures from 1 November to 31 March; ${last} means Nov ${last - 1} – Mar ${last}.`,
+    more: "More places in the UAE",
+    open: "Open the map",
+  },
   aboutPage: {
     title: "About",
     lede: "Sand to City is a personal project by Yurii Aksenov, made with Arina Borovikova in Dubai.",
@@ -237,6 +335,7 @@ const ru: Messages = {
   openOriginal: "Оригинал",
   how: "Как это устроено",
   about: "О проекте",
+  places: "Места",
   photoCredit: "Фото © авторов",
   close: "Закрыть",
   shotFrom: "Откуда",
@@ -249,13 +348,7 @@ const ru: Messages = {
   notAffiliated: "Не связано ни с одним государственным органом.",
   code: "Исходный код",
   photosCount: (n) => `${n} фото`,
-  winters: (n) => {
-    const m10 = n % 10;
-    const m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return `${n} зима`;
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} зимы`;
-    return `${n} зим`;
-  },
+  winters: ruWinters,
   searchPlaceholder: "Башня, район, Makani или координаты",
   searchButton: "Найти",
   searching: "Ищем…",
@@ -318,6 +411,53 @@ const ru: Messages = {
       "Любой кадр и ролик можно скачать и выложить. Оставьте рядом подпись: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. Снимок «Сейчас» принадлежит Esri и партнёрам: на него можно дать ссылку, копировать нельзя.",
     open: "Открыть карту",
   },
+  seo: {
+    siteTitle: "Sand to City — все 7 эмиратов из космоса",
+    siteDescription:
+      "«До и после» и таймлапс по всем ОАЭ. Бесплатные снимки Landsat (30 м) и Sentinel-2 (10 м) и настоящие исторические фото на месте съёмки.",
+    ogAlt: "Дубай Марина и Палм-Джумейра из космоса: тогда и сейчас рядом",
+    aboutDescription: "Юрий Аксёнов и Арина Боровикова. Почему Дубай стал Sand to City.",
+    howDescription: "Покрытие, разрешение и что Sand to City может показать по всем ОАЭ.",
+    faq: [
+      "Откуда берутся спутниковые снимки?",
+      "Что значит год кадра?",
+      "Почему старые годы выглядят размыто?",
+      "Какие места в ОАЭ есть на Sand to City?",
+      "Можно ли использовать снимки?",
+    ],
+    placeTitle: (name, first, last) => `${name} из космоса, ${first} и ${last}`,
+    placeDescription: (name, emirate, winters, first, last) =>
+      `Спутниковые снимки «до и после» и таймлапс: ${name}, ${emirate}. ${ruWinters(winters)} с ${first} по ${last}. Landsat 30 м до 2015, Sentinel-2 10 м с 2016. Можно свободно делиться.`,
+    placeImageAlt: (name, first, last) => `${name} из космоса: ${first} и ${last} рядом`,
+    shareDescription: (name, emirate, before, last, first) =>
+      `${name}, ${emirate}: тяните линию, чтобы сравнить ${before} и ${last} год. Настоящие спутниковые снимки каждой зимы с ${first} года.`,
+  },
+  placesPage: {
+    title: (places, first, last) => `ОАЭ из космоса: ${places} ${ruPlural(places, "место", "места", "мест")}, ${first}–${last}`,
+    description:
+      "Спутниковые снимки «до и после» и таймлапсы Дубай Марины, Палм-Джумейры, Даунтауна, Абу-Даби, Шарджи, Аджмана, Умм-эль-Кайвайна, Рас-эль-Хаймы и Фуджейры. Каждая зима с 1990 года.",
+    cardAlt: (name, emirate, year) => `${name}, ${emirate}, из космоса в ${year} году`,
+    h1: (name, first, last) => `${name} из космоса, ${first}–${last}`,
+    lede: (winters, emirate) => `${ruWinters(winters)} без облаков на настоящих спутниковых снимках, ${emirate}, Объединённые Арабские Эмираты.`,
+    frameAlt: (name, emirate, year, label, metres) =>
+      `${name}, ${emirate}: спутниковый снимок зимы ${year} (${label}, ${metres} м на пиксель)`,
+    metres: (n) => `${n} м`,
+    swipe: (before, after) => `Сравнить ${before} ↔ ${after}`,
+    play: "Смотреть таймлапс",
+    downloadGif: "Скачать GIF",
+    everyWinter: "Каждая зима на карте",
+    compareWith: (last) => `Сравните любой год с ${last}.`,
+    facts: "Факты",
+    emirate: "Эмират",
+    centre: "Центр",
+    years: "Годы",
+    landsat: "Landsat (30 м)",
+    sentinel: "Sentinel-2 (10 м)",
+    frameYear: "Год кадра",
+    frameYearBody: (last) => `Медиана ясных снимков с 1 ноября по 31 марта; ${last} — это ноябрь ${last - 1} – март ${last}.`,
+    more: "Другие места в ОАЭ",
+    open: "Открыть карту",
+  },
   aboutPage: {
     title: "О проекте",
     lede: "Sand to City — личный проект Юрия Аксёнова, сделанный вместе с Ариной Боровиковой в Дубае.",
@@ -356,6 +496,7 @@ const ar: Messages = {
   openOriginal: "الأصل",
   how: "كيف يعمل",
   about: "عن المشروع",
+  places: "الأماكن",
   photoCredit: "الصور © أصحابها",
   close: "إغلاق",
   shotFrom: "من أين",
@@ -368,7 +509,7 @@ const ar: Messages = {
   notAffiliated: "غير تابع لأي جهة حكومية.",
   code: "الشيفرة المصدرية",
   photosCount: (n) => `${n} صور`,
-  winters: (n) => (n === 1 ? "شتاء واحد" : n === 2 ? "شتاءان" : `${n} فصول شتاء`),
+  winters: arWinters,
   searchPlaceholder: "برج أو منطقة أو مكاني أو إحداثيات",
   searchButton: "ابحث",
   searching: "جارٍ البحث…",
@@ -429,6 +570,53 @@ const ar: Messages = {
     reuseTitle: "استخدام الصور",
     reuseBody:
       "نزّل أي إطار أو فيديو قصير وانشره، مع إبقاء سطر المصادر: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. صورة «الآن» ملك Esri وشركائها: ضع رابطًا إليها ولا تنسخها.",
+    open: "افتح الخريطة",
+  },
+  seo: {
+    siteTitle: "من الرمل إلى المدينة — الإمارات السبع من الفضاء",
+    siteDescription:
+      "قبل وبعد وفيديو متسارع في كل الإمارات. صور لاندسات (30 م) وسنتينل-2 (10 م) المجانية، وصور تاريخية حقيقية في أماكن التقاطها.",
+    ogAlt: "دبي مارينا ونخلة جميرا من الفضاء، آنذاك والآن جنبًا إلى جنب",
+    aboutDescription: "يوري أكسيونوف وأرينا بوروفيكوفا. لماذا صارت دبي «من الرمل إلى المدينة».",
+    howDescription: "التغطية والدقة وما يمكن أن يُظهره «من الرمل إلى المدينة» في الإمارات.",
+    faq: [
+      "من أين تأتي صور الأقمار الصناعية؟",
+      "ماذا تعني سنة الإطار؟",
+      "لماذا تبدو السنوات القديمة ضبابية؟",
+      "ما الأماكن التي يغطيها الموقع في الإمارات؟",
+      "هل يمكنني إعادة استخدام الصور؟",
+    ],
+    placeTitle: (name, first, last) => `${name} من الفضاء، ${first} مقابل ${last}`,
+    placeDescription: (name, emirate, winters, first, last) =>
+      `صور قبل وبعد وفيديو متسارع من الأقمار الصناعية لـ${name}، ${emirate}: ${arWinters(winters)} من ${first} إلى ${last}. لاندسات 30 م حتى 2015، وسنتينل-2 10 م منذ 2016. مجانية للمشاركة.`,
+    placeImageAlt: (name, first, last) => `${name} من الفضاء، ${first} و${last} جنبًا إلى جنب`,
+    shareDescription: (name, emirate, before, last, first) =>
+      `اسحب الخط لمقارنة ${name}، ${emirate}، بين ${before} و${last}. صور حقيقية من الأقمار الصناعية لكل شتاء منذ ${first}.`,
+  },
+  placesPage: {
+    title: (places, first, last) => `الإمارات من الفضاء: ${places} مكانًا، من ${first} إلى ${last}`,
+    description:
+      "صور قبل وبعد وفيديوهات متسارعة من الأقمار الصناعية لدبي مارينا ونخلة جميرا ووسط دبي وأبوظبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة. كل شتاء منذ 1990.",
+    cardAlt: (name, emirate, year) => `${name}، ${emirate}، من الفضاء عام ${year}`,
+    h1: (name, first, last) => `${name} من الفضاء، من ${first} إلى ${last}`,
+    lede: (winters, emirate) => `${arWinters(winters)} بلا غيوم في صور حقيقية من الأقمار الصناعية، ${emirate}، الإمارات العربية المتحدة.`,
+    frameAlt: (name, emirate, year, label, metres) =>
+      `${name}، ${emirate}: صورة القمر الصناعي لشتاء ${year} (${label}، ${metres} م لكل بكسل)`,
+    metres: (n) => `${n} م`,
+    swipe: (before, after) => `قارن ${before} ↔ ${after}`,
+    play: "شغّل الفيديو المتسارع",
+    downloadGif: "نزّل GIF",
+    everyWinter: "كل شتاء على الخريطة",
+    compareWith: (last) => `قارن أي سنة بعام ${last}.`,
+    facts: "حقائق",
+    emirate: "الإمارة",
+    centre: "المركز",
+    years: "السنوات",
+    landsat: "لاندسات (30 م)",
+    sentinel: "سنتينل-2 (10 م)",
+    frameYear: "سنة الإطار",
+    frameYearBody: (last) => `الوسيط للصور الصافية من 1 نوفمبر إلى 31 مارس؛ ${last} تعني نوفمبر ${last - 1} إلى مارس ${last}.`,
+    more: "أماكن أخرى في الإمارات",
     open: "افتح الخريطة",
   },
   aboutPage: {
@@ -533,3 +721,57 @@ export function areaName(locale: Locale, id: string, fallback: string): string {
   return AREA_NAMES[locale][id] ?? fallback;
 }
 
+
+/** One line per place: what changes in the frames. Shown on /places, /places/[slug] and in llms.txt (EN). */
+const PLACE_NOTES: Record<Locale, Record<string, string>> = {
+  en: {
+    marina_palm:
+      "Palm Jumeirah was reclaimed from the sea between 2001 and 2006, and the Dubai Marina canal was dug into the desert shore in the early 2000s.",
+    dubai_south:
+      "Open desert around Al Maktoum International Airport (Dubai World Central), which opened to cargo flights in 2010.",
+    downtown: "The district around Burj Khalifa, opened in 2010, and the Business Bay canal.",
+    dubai_hills: "Dubai Hills Estate, a master-planned community built on open desert from the mid-2010s.",
+    palm_jebel_ali:
+      "The second palm island: reclaimed from 2002 to 2008, left untouched for years, and under construction again since 2023.",
+    abu_dhabi_corniche: "The seafront of Abu Dhabi island and the city grid behind the Corniche.",
+    sharjah_creek: "Khalid Lagoon and the old trading creek at the centre of Sharjah city.",
+    ajman_corniche: "The beachfront of the smallest emirate and Ajman city growing along the coast.",
+    uaq_creek: "The lagoon and creek of Umm Al Quwain, one of the least built-up coasts in the UAE.",
+    rak_old_town: "The old town and creek of Ras Al Khaimah, and the city spreading along the water.",
+    fujairah_port: "Fujairah on the Gulf of Oman: the port and the oil terminals north of the city.",
+  },
+  ru: {
+    marina_palm:
+      "Палм-Джумейру намыли в море в 2001–2006 годах, а канал Дубай Марины прорыли в пустынном берегу в начале 2000-х.",
+    dubai_south:
+      "Открытая пустыня вокруг международного аэропорта Аль-Мактум (Dubai World Central), который принял первые грузовые рейсы в 2010 году.",
+    downtown: "Район вокруг Бурдж-Халифы, открытой в 2010 году, и канал Бизнес-Бэй.",
+    dubai_hills: "Dubai Hills Estate — спланированный жилой район, построенный в пустыне с середины 2010-х.",
+    palm_jebel_ali:
+      "Второй пальмовый остров: намыт в 2002–2008 годах, годами стоял нетронутым, с 2023 года строится снова.",
+    abu_dhabi_corniche: "Набережная острова Абу-Даби и городская сетка за Корнишем.",
+    sharjah_creek: "Лагуна Халид и старая торговая бухта в центре Шарджи.",
+    ajman_corniche: "Пляжная набережная самого маленького эмирата и Аджман, растущий вдоль берега.",
+    uaq_creek: "Лагуна и бухта Умм-эль-Кайвайна, одного из наименее застроенных побережий ОАЭ.",
+    rak_old_town: "Старый город и бухта Рас-эль-Хаймы и город, растущий вдоль воды.",
+    fujairah_port: "Фуджейра на берегу Оманского залива: порт и нефтяные терминалы к северу от города.",
+  },
+  ar: {
+    marina_palm:
+      "رُدمت نخلة جميرا في البحر بين 2001 و2006، وحُفرت قناة دبي مارينا في الساحل الصحراوي في أوائل الألفية.",
+    dubai_south: "صحراء مفتوحة حول مطار آل مكتوم الدولي (دبي وورلد سنترال)، الذي استقبل أولى رحلات الشحن عام 2010.",
+    downtown: "المنطقة المحيطة ببرج خليفة الذي افتُتح عام 2010، وقناة الخليج التجاري.",
+    dubai_hills: "دبي هيلز استيت، مجتمع سكني مخطط بُني على صحراء مفتوحة منذ منتصف العقد الثاني من القرن الحادي والعشرين.",
+    palm_jebel_ali: "جزيرة النخلة الثانية: رُدمت بين 2002 و2008، وبقيت على حالها سنوات، ويُعاد البناء فيها منذ 2023.",
+    abu_dhabi_corniche: "الواجهة البحرية لجزيرة أبوظبي وشبكة شوارع المدينة خلف الكورنيش.",
+    sharjah_creek: "بحيرة خالد والخور التجاري القديم في قلب مدينة الشارقة.",
+    ajman_corniche: "شاطئ أصغر الإمارات، ومدينة عجمان تمتد على طول الساحل.",
+    uaq_creek: "بحيرة وخور أم القيوين، من أقل سواحل الإمارات عمرانًا.",
+    rak_old_town: "البلدة القديمة وخور رأس الخيمة، والمدينة تتمدد على طول الماء.",
+    fujairah_port: "الفجيرة على خليج عُمان: الميناء ومحطات النفط شمال المدينة.",
+  },
+};
+
+export function placeNote(locale: Locale, id: string): string {
+  return PLACE_NOTES[locale][id] ?? PLACE_NOTES.en[id] ?? "";
+}

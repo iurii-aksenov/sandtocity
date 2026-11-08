@@ -6,11 +6,11 @@ import { SITE } from "@/lib/site";
 import { LanguageSwitch, useI18n } from "./language";
 
 /** Header + footer for the text pages, so About and How it works link to each other and back to the map. */
-export default function PageShell({ current, children }: { current: "how" | "about"; children: ReactNode }) {
-  const { t } = useI18n();
-  const link = (href: string, id: "how" | "about", label: string) => (
+export default function PageShell({ current, children }: { current: "how" | "about" | "places"; children: ReactNode }) {
+  const { t, href: to } = useI18n();
+  const link = (href: string, id: "how" | "about" | "places", label: string) => (
     <Link
-      href={href}
+      href={to(href)}
       aria-current={current === id ? "page" : undefined}
       className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition ${
         current === id ? "bg-white/10 text-sand" : "text-white/70 hover:bg-white/10 hover:text-white"
@@ -23,10 +23,11 @@ export default function PageShell({ current, children }: { current: "how" | "abo
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/8 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3">
-          <Link href="/" className="font-display me-auto text-xl tracking-tight text-sand">
+          <Link href={to("/")} className="font-display me-auto text-xl tracking-tight text-sand">
             {SITE.name}
           </Link>
           <nav className="order-last -ms-3 flex w-full items-center gap-0.5 sm:order-none sm:ms-0 sm:w-auto">
+            {link("/places", "places", t.places)}
             {link("/how-it-works", "how", t.how)}
             {link("/about", "about", t.about)}
           </nav>
@@ -39,9 +40,10 @@ export default function PageShell({ current, children }: { current: "how" | "abo
 }
 
 export function MapButton({ label }: { label: string }) {
+  const { href } = useI18n();
   return (
     <Link
-      href="/"
+      href={href("/")}
       className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink hover:brightness-105"
     >
       {label}

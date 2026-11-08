@@ -1,0 +1,32 @@
+import type { MetadataRoute } from "next";
+import { languageAlternates, localePath, LOCALES } from "@/lib/locale";
+import { allPlaces, ogImage, placeInfo } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+
+/** Bump when frames or texts change, so search engines re-crawl. */
+const UPDATED = new Date("2026-11-08");
+
+type Entry = MetadataRoute.Sitemap[number];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const at = (path: string) => `${SITE.url}${path}`;
+  // Every page in all three languages, each listing the others as hreflang alternates.
+  const page = (path: string, extra: Omit<Entry, "url" | "alternates">): Entry[] => {
+    const languages = Object.fromEntries(Object.entries(languageAlternates(path)).map(([lang, href]) => [lang, at(href)]));
+    return LOCALES.map((locale) => ({ url: at(localePath(locale, path)), lastModified: UPDATED, alternates: { languages }, ...extra }));
+  };
+  return [
+    ...page("/", { changeFrequency: "monthly", priority: 1 }),
+    ...page("/places", { changeFrequency: "monthly", priority: 0.9 }),
+    ...allPlaces().flatMap((area) =>
+      page(placeInfo(area).path, {
+        changeFrequency: "yearly",
+        priority: 0.8,
+        // Image sitemap: the frames can show up in Google Images, linking back here.
+        images: [at(ogImage(area.id)), ...area.frames.map((f) => at(f.src))],
+      }),
+    ),
+    ...page("/how-it-works", { changeFrequency: "yearly", priority: 0.5 }),
+    ...page("/about", { changeFrequency: "yearly", priority: 0.4 }),
+  ];
+}

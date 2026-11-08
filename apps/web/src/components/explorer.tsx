@@ -105,7 +105,7 @@ function YearSelect({
 }
 
 export default function Explorer() {
-  const { locale, t } = useI18n();
+  const { locale, t, href } = useI18n();
   const inset = useChromeInset();
   const firstArea = CATALOG.areas[0];
   const [areaId, setAreaId] = useState(firstArea?.id ?? "marina_palm");
@@ -432,7 +432,7 @@ export default function Explorer() {
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
-          <Link href="/" className="min-w-0 flex-1 md:flex-none" aria-label={SITE.name}>
+          <Link href={href("/")} className="min-w-0 flex-1 md:flex-none" aria-label={SITE.name}>
             <p className="font-display truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
             <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
           </Link>
@@ -440,10 +440,13 @@ export default function Explorer() {
             <PlaceSearch onPick={goToPlace} />
           </div>
           <nav className="hidden shrink-0 items-center gap-1 sm:flex md:ms-auto">
-            <Link href="/how-it-works" className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+            <Link href={href("/places")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+              {t.places}
+            </Link>
+            <Link href={href("/how-it-works")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.how}
             </Link>
-            <Link href="/about" className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+            <Link href={href("/about")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.about}
             </Link>
           </nav>
@@ -457,7 +460,7 @@ export default function Explorer() {
             {searchOpen ? <CloseIcon size={16} /> : <SearchIcon size={16} />}
           </button>
           <Link
-            href="/how-it-works"
+            href={href("/how-it-works")}
             aria-label={t.how}
             className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md sm:hidden"
           >

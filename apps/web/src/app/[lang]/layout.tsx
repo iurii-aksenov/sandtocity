@@ -1,0 +1,103 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import "../globals.css";
+import { LanguageProvider } from "@/components/language";
+import { dirFor, isLocale, LOCALES } from "@/lib/locale";
+import { MESSAGES } from "@/lib/messages";
+import { KEYWORDS, ogImage, pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
+});
+
+const body = Figtree({
+  subsets: ["latin"],
+  variable: "--font-body",
+  weight: ["400", "500", "600"],
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-mono",
+  weight: ["400", "500"],
+});
+
+const cyr = IBM_Plex_Sans({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-cyr",
+  weight: ["400", "500", "600"],
+});
+
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-ar",
+  weight: ["400", "500", "600", "700"],
+});
+
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  const locale = isLocale(lang) ? lang : "en";
+  const seo = MESSAGES[locale].seo;
+  return {
+    metadataBase: new URL(SITE.url),
+    description: seo.siteDescription,
+    applicationName: "Sand to City",
+    keywords: KEYWORDS,
+    authors: [{ name: "Yurii Aksenov", url: "/about" }, { name: "Arina Borovikova", url: "/about" }],
+    creator: "Yurii Aksenov",
+    category: "maps",
+    // Large previews in Google Search / Discover: the frames are the point of the site.
+    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    ...pageMeta({
+      locale,
+      title: seo.siteTitle,
+      description: seo.siteDescription,
+      path: "/",
+      image: ogImage(),
+      imageAlt: seo.ogAlt,
+      absoluteTitle: true,
+    }),
+    // Canonical is per page; inheriting "/" here would point every page at the home page.
+    alternates: undefined,
+    // After the spread: pageMeta's `{ absolute }` title would drop the template for every page.
+    title: { default: seo.siteTitle, template: `%s · ${SITE.name}` },
+  };
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Draw under the notch / home indicator; header and panel pad themselves with env(safe-area-inset-*).
+  viewportFit: "cover",
+  themeColor: "#0b1215",
+};
+
+/**
+ * The language comes from the URL: /ru/*, /ar/*, or English at the root. Unprefixed URLs are
+ * rewritten to /en, /ru or /ar by the language cookie (next.config.ts), so this layout never
+ * reads cookies and every language prerenders.
+ */
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const locale = lang;
+  return (
+    <html
+      lang={locale}
+      dir={dirFor(locale)}
+      className={`h-full antialiased ${display.variable} ${body.variable} ${mono.variable} ${cyr.variable} ${arabic.variable}`}
+    >
+      <body className="flex min-h-full flex-col font-sans">
+        <LanguageProvider initial={locale}>{children}</LanguageProvider>
+      </body>
+    </html>
+  );
+}
