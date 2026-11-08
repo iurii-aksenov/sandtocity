@@ -1,0 +1,171 @@
+// Link-preview pictures for shared views: old winter | newest winter, split like Swipe mode.
+// Writes public/og/<area>/<before>-<last>.jpg for every frame year of every area, and
+// public/og/photos/<id>.jpg for every archive photo (the originals are up to 5 MB).
+//
+// Why files and not a runtime /og route: ImageResponse only makes PNG (about 2 MB for two
+// satellite frames; WhatsApp drops previews that big), and rendering per request costs far more
+// CPU than a Worker on the free plan gets. JPEG at build time is ~100 KB and free to serve.
+//
+// Incremental: an image is redrawn only when its frames or this script are newer.
+// Runs before `next dev` and `next build` (package.json). Output is git-ignored.
+
+import { mkdir, readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PUBLIC = path.join(ROOT, "public");
+const OUT = path.join(PUBLIC, "og");
+const W = 1200;
+const H = 630;
+const HALF = W / 2;
+const SELF = fileURLToPath(import.meta.url);
+const SITE_TS = path.join(ROOT, "src", "lib", "site.ts");
+// The domain printed on the pictures comes from SITE.domain, the one place it is set.
+const DOMAIN = (await readFile(SITE_TS, "utf8")).match(/domain:\s*"([^"]+)"/)?.[1] ?? "";
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
+// Emirate ids are snake_case of the English names ("umm_al_quwain" → "Umm Al Quwain").
+const titleCase = (id) => id.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+
+async function mtime(file) {
+  try {
+    return (await stat(file)).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
+
+function chip(x, anchor, year, sensor) {
+  // Pill with the year big and the sensor small; width follows the sensor name.
+  const w = 182 + sensor.length * 11;
+  const left = anchor === "start" ? x : x - w;
+  return `
+    <rect x="${left}" y="28" width="${w}" height="76" rx="38" fill="#0b1215" fill-opacity="0.8"/>
+    <text x="${left + 26}" y="86" font-size="54" font-weight="700" fill="#f3e3c3">${year}</text>
+    <text x="${left + 160}" y="84" font-size="20" fill="#f3e3c3" fill-opacity="0.75">${esc(sensor)}</text>`;
+}
+
+function overlay({ name, emirate, before, after }) {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0b1215" stop-opacity="0.94"/>
+      <stop offset="0.55" stop-color="#0b1215" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0b1215" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  ${chip(28, "start", before.year, before.label)}
+  ${chip(W - 28, "end", after.year, after.label)}
+  <rect x="${HALF - 3}" y="0" width="6" height="${H}" fill="#ffffff"/>
+  <circle cx="${HALF}" cy="${H / 2 - 30}" r="40" fill="#ffffff"/>
+  <path d="M${HALF - 23} ${H / 2 - 30} l14 -10 v20 z M${HALF + 23} ${H / 2 - 30} l-14 -10 v20 z" fill="#0b1215"/>
+  <rect x="0" y="${H - 210}" width="${W}" height="210" fill="url(#fade)"/>
+  <text x="36" y="${H - 78}" font-size="50" font-weight="700" fill="#ffffff">${esc(name)}</text>
+  <text x="36" y="${H - 36}" font-size="26" fill="#ffffff" fill-opacity="0.82">${esc(emirate)} · seen from space · ${before.year} to ${after.year}</text>
+  <text x="${W - 36}" y="${H - 36}" font-size="28" font-weight="700" fill="#e4c48a" text-anchor="end">${DOMAIN}</text>
+</svg>`);
+}
+
+async function panel(src) {
+  return sharp(path.join(PUBLIC, src)).resize(HALF, H, { fit: "cover", position: "centre" }).toBuffer();
+}
+
+async function render(area, before, after, out) {
+  const [left, right] = await Promise.all([panel(before.src), panel(after.src)]);
+  await sharp({ create: { width: W, height: H, channels: 3, background: "#0b1215" } })
+    .composite([
+      { input: left, left: 0, top: 0 },
+      { input: right, left: HALF, top: 0 },
+      { input: overlay({ name: area.title, emirate: titleCase(area.emirate ?? "dubai"), before, after }), left: 0, top: 0 },
+    ])
+    .jpeg({ quality: 72, mozjpeg: true })
+    .toFile(out);
+}
+
+const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+
+function photoOverlay(photo) {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0b1215" stop-opacity="0.94"/>
+      <stop offset="0.55" stop-color="#0b1215" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0b1215" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="28" y="28" width="170" height="76" rx="38" fill="#0b1215" fill-opacity="0.8"/>
+  <text x="113" y="86" font-size="54" font-weight="700" fill="#f3e3c3" text-anchor="middle">${photo.year}</text>
+  <rect x="0" y="${H - 210}" width="${W}" height="210" fill="url(#fade)"/>
+  <text x="36" y="${H - 78}" font-size="44" font-weight="700" fill="#ffffff">${esc(clip(photo.title, 50))}</text>
+  <text x="36" y="${H - 36}" font-size="22" fill="#ffffff" fill-opacity="0.75">${esc(clip(`Photo: ${photo.credit} · ${photo.license}`, 64))}</text>
+  <text x="${W - 36}" y="${H - 36}" font-size="28" font-weight="700" fill="#e4c48a" text-anchor="end">${DOMAIN}</text>
+</svg>`);
+}
+
+async function photos(selfTime) {
+  let manifest;
+  try {
+    manifest = JSON.parse(await readFile(path.join(PUBLIC, "archive", "manifest.json"), "utf8"));
+  } catch {
+    return { made: 0, missing: 0 };
+  }
+  await mkdir(path.join(OUT, "photos"), { recursive: true });
+  let made = 0;
+  let missing = 0;
+  for (const photo of manifest.photos) {
+    const src = path.join(PUBLIC, photo.src);
+    const out = path.join(OUT, "photos", `${photo.id}.jpg`);
+    const t = await mtime(src);
+    if (!t) {
+      missing++;
+      continue;
+    }
+    if ((await mtime(out)) > Math.max(t, selfTime)) continue;
+    await sharp(src)
+      .rotate()
+      .resize(W, H, { fit: "cover", position: "attention" })
+      .composite([{ input: photoOverlay(photo), left: 0, top: 0 }])
+      .jpeg({ quality: 72, mozjpeg: true })
+      .toFile(out);
+    made++;
+  }
+  return { made, missing };
+}
+
+async function main() {
+  let catalog;
+  try {
+    catalog = JSON.parse(await readFile(path.join(PUBLIC, "samples", "catalog.json"), "utf8"));
+  } catch {
+    console.warn("og-images: no public/samples/catalog.json, skipped (run scripts/media.sh restore)");
+    return;
+  }
+  // Redraw everything when this script or the domain changes.
+  const selfTime = Math.max(await mtime(SELF), await mtime(SITE_TS));
+  let made = 0;
+  let missing = 0;
+  for (const area of catalog.areas) {
+    const frames = [...area.frames].sort((a, b) => a.year - b.year);
+    const last = frames[frames.length - 1];
+    await mkdir(path.join(OUT, area.id), { recursive: true });
+    for (const before of frames.slice(0, -1)) {
+      const out = path.join(OUT, area.id, `${before.year}-${last.year}.jpg`);
+      const [b, a] = [await mtime(path.join(PUBLIC, before.src)), await mtime(path.join(PUBLIC, last.src))];
+      if (!b || !a) {
+        missing++;
+        continue;
+      }
+      if ((await mtime(out)) > Math.max(a, b, selfTime)) continue;
+      await render(area, before, last, out);
+      made++;
+    }
+  }
+  const p = await photos(selfTime);
+  made += p.made;
+  missing += p.missing;
+  console.log(`og-images: ${made} drawn${missing ? `, ${missing} skipped (source JPEG missing)` : ""}`);
+}
+
+await main();

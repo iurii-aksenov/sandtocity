@@ -1,0 +1,160 @@
+import type { Metadata } from "next";
+import { CATALOG, nearestFrame, withEmirate, type AreaSample } from "./catalog";
+import { languageAlternates, localePath, LOCALES, OG_LOCALE, type Locale } from "./locale";
+import { areaName, emirateName, MESSAGES, placeNote } from "./messages";
+import { SITE } from "./site";
+
+/**
+ * Search, AI-answer and link-preview helpers. Every page exists in English (no prefix),
+ * Russian (/ru) and Arabic (/ar); pageMeta emits canonical + hreflang for all three.
+ */
+
+export const KEYWORDS = [
+  "UAE from space",
+  "Dubai before and after",
+  "Dubai satellite timelapse",
+  "Palm Jumeirah from space",
+  "Dubai 1990 vs 2026",
+  "UAE satellite images by year",
+  "Landsat",
+  "Sentinel-2",
+  "Abu Dhabi",
+  "Sharjah",
+  "Ajman",
+  "Umm Al Quwain",
+  "Ras Al Khaimah",
+  "Fujairah",
+];
+
+export function placeSlug(areaId: string): string {
+  return areaId.replace(/_/g, "-");
+}
+
+export function areaBySlug(slug: string): AreaSample | undefined {
+  const area = CATALOG.areas.find((a) => placeSlug(a.id) === slug);
+  return area ? withEmirate(area) : undefined;
+}
+
+export function allPlaces(): AreaSample[] {
+  return CATALOG.areas.map(withEmirate);
+}
+
+export type PlaceInfo = {
+  area: AreaSample;
+  slug: string;
+  /** Unprefixed path: canonical base for pageMeta and the sitemap. */
+  path: string;
+  /** Link to this place in the page's language. */
+  href: string;
+  name: string;
+  emirate: string;
+  first: number;
+  last: number;
+  years: number[];
+  note: string;
+  title: string;
+  description: string;
+};
+
+export function placeInfo(area: AreaSample, locale: Locale = "en"): PlaceInfo {
+  const years = area.frames.map((f) => f.year).sort((a, b) => a - b);
+  const first = years[0];
+  const last = years[years.length - 1];
+  const name = areaName(locale, area.id, area.title);
+  const emirate = emirateName(locale, area.emirate, area.emirate);
+  const slug = placeSlug(area.id);
+  const seo = MESSAGES[locale].seo;
+  const path = `/places/${slug}`;
+  return {
+    area,
+    slug,
+    path,
+    href: localePath(locale, path),
+    name,
+    emirate,
+    first,
+    last,
+    years,
+    note: placeNote(locale, area.id),
+    title: seo.placeTitle(name, first, last),
+    description: seo.placeDescription(name, emirate, years.length, first, last),
+  };
+}
+
+/** Archive photo preview, 1200×630, drawn by scripts/og-images.mjs. */
+export function ogPhoto(photoId: string): string {
+  return `/og/photos/${photoId}.jpg`;
+}
+
+/**
+ * Link-preview picture: an old winter next to the newest one, drawn at build time by
+ * scripts/og-images.mjs (one JPEG per frame year). Unknown input falls back to the default place.
+ */
+export const DEFAULT_OG_AREA = "marina_palm";
+export const DEFAULT_OG_ALT = MESSAGES.en.seo.ogAlt;
+
+export function ogPair(areaId: string = DEFAULT_OG_AREA, before?: number): { path: string; before: number; last: number } {
+  const raw = CATALOG.areas.find((a) => a.id === areaId) ?? CATALOG.areas.find((a) => a.id === DEFAULT_OG_AREA)!;
+  const area = withEmirate(raw);
+  const years = area.frames.map((f) => f.year).sort((a, b) => a - b);
+  const last = years[years.length - 1];
+  let year = before != null ? nearestFrame(area, before).year : years[0];
+  if (year === last) year = years[0];
+  return { path: `/og/${area.id}/${year}-${last}.jpg`, before: year, last };
+}
+
+export function ogImage(areaId?: string, before?: number): string {
+  return ogPair(areaId, before).path;
+}
+
+/**
+ * Next merges metadata shallowly: a page that sets `openGraph` replaces the parent's,
+ * images included. So every page builds the whole block here.
+ */
+export function pageMeta({
+  locale = "en",
+  title,
+  description,
+  path,
+  image,
+  imageAlt,
+  absoluteTitle = false,
+}: {
+  locale?: Locale;
+  title: string;
+  description: string;
+  /** Unprefixed path; the locale prefix is added here. */
+  path: string;
+  image: string;
+  imageAlt: string;
+  absoluteTitle?: boolean;
+}): Metadata {
+  const images = [{ url: image, width: 1200, height: 630, alt: imageAlt }];
+  // <title> gets the "· sandtocity" template; link previews need the brand spelled out too.
+  const shareTitle = absoluteTitle ? title : `${title} · Sand to City`;
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: localePath(locale, path), languages: languageAlternates(path) },
+    openGraph: {
+      type: "website",
+      siteName: "Sand to City",
+      locale: OG_LOCALE[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      url: localePath(locale, path),
+      title: shareTitle,
+      description,
+      images,
+    },
+    twitter: { card: "summary_large_image", title: shareTitle, description, images },
+  };
+}
+
+export const PUBLISHER = {
+  "@type": "Person",
+  name: "Yurii Aksenov",
+  url: `${SITE.url}/about`,
+};
+
+export const LICENSE_NOTE =
+  "Landsat imagery courtesy of NASA / USGS (public domain). Contains modified Copernicus Sentinel data (free and open).";

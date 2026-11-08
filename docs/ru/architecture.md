@@ -24,15 +24,15 @@ flowchart LR
     WK["Workers<br/>Next.js через OpenNext"]
   end
 
-  OFM["OpenFreeMap<br/>подложка"]
-  U["🌐 Браузер<br/>MapLibre + pmtiles"]
+  ESRI["Esri World Imagery<br/>«Сейчас» и режим фото, без ключа, не скачиваем"]
+  U["🌐 Браузер<br/>MapLibre"]
 
   ES & PC & DLR & OSM & CDSE --> PIPE
   PIPE --> DATA
   DATA -.->|"неделя 3: загрузка тайлов"| R2
   WK -->|HTML/JS| U
   R2 -->|"HTTP Range-запросы"| U
-  OFM -->|векторная подложка| U
+  ESRI -->|тайлы вживую| U
 ```
 
 Ключевая идея: **нет своего бэкенда и тайл-сервера**. Тяжёлые расчёты идут один раз на ноутбуке, результат — статичные файлы в R2, а сайт — статичная страница на Workers.
@@ -68,7 +68,9 @@ flowchart TB
 
 Границы районов шаги берут из `config.AREAS`, а не из `areas/*.geojson`: `make areas` только записывает их в GeoJSON (для QGIS и сайта) и скачивает границу эмирата. В `make gif` на год с несколькими сенсорами берётся самый резкий: MSS → Landsat → Sentinel-2. Если для какого-то года нет S1, `train-s2` выбрасывает радарные признаки во всех годах, чтобы набор признаков совпадал.
 
-Годы по умолчанию (`pipeline/Makefile`): `LANDSAT_YEARS=1990,2000,2005,2010,2015,2025`, `S2_YEARS=2017,2021,2025`, `MSS_YEARS=1975,1980`. Переопределяются: `make landsat LANDSAT_YEARS=2004,2006`.
+Годы по умолчанию (`pipeline/Makefile`): `LANDSAT_YEARS=1990,2000,2005,2010,2015,2026`, `S2_YEARS=2017,2021,2026`, `MSS_YEARS=1975,1980`. Переопределяются: `make landsat LANDSAT_YEARS=2004,2006`.
+
+Сезон `Y` — это **1 ноября (Y−1) … 31 марта Y**. Кадр «2026» — зима, которая закончилась в марте 2026, а не календарный снимок «сегодня». Зима 2027 (с 1 ноября 2026) ещё не собрана: в ноябре слишком мало ясных сцен для медианы.
 
 ## 3. Модули Python (`pipeline/sandtocity/`)
 
@@ -103,7 +105,7 @@ flowchart TB
 | `rasterops.py` | `s2_clear_mask`, `s2_to_reflectance` (сдвиг −1000), `built_year` |
 | `model.py` | `landsat_features`/`s2_features`, `block_split` 32×32, `train_model` (LightGBM), `metrics` с `sand_fp` |
 | `reference.py` | ESA WorldCover и DLR WSF Evolution, перепроецированные на сетку района |
-| `gif.py` | таймлапс с годом и сенсором на кадре, водяной знак `sandtocity.com` |
+| `gif.py` | таймлапс с годом и сенсором на кадре, водяной знак `sandtocity.ae` |
 
 ## 4. Тестовые районы
 
@@ -134,7 +136,7 @@ sequenceDiagram
   participant O as OpenFreeMap
   participant R as R2 (PMTiles)
 
-  U->>W: GET sandtocity.com
+  U->>W: GET sandtocity.ae
   W-->>B: HTML + JS (Next.js)
   B->>O: стиль и векторная подложка
   Note over B: MapView грузится только на клиенте (ssr: false)

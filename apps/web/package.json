@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "sync-maplibre-worker": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/",
-    "predev": "pnpm sync-maplibre-worker",
-    "prebuild": "pnpm sync-maplibre-worker",
+    "og-images": "node scripts/og-images.mjs",
+    "predev": "pnpm sync-maplibre-worker && pnpm og-images",
+    "prebuild": "pnpm sync-maplibre-worker && pnpm og-images",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
+    "sharp": "0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.156.1"

@@ -41,3 +41,5 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 public/maplibre/*.mjs
+# link-preview JPEGs, drawn from public/samples by scripts/og-images.mjs
+public/og/

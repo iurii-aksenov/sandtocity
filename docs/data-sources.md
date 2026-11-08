@@ -14,7 +14,77 @@ All anonymous unless marked. "Verify" = check on first real run, the endpoint/as
 | WSF Evolution | 1985–2015 | 30 m | DLR `download.geoservice.dlr.de/WSF_EVO/` (verify tile naming) | no | CC BY 4.0 (verify) |
 | GHSL built-up (optional) | 1975–2030, 5-yearly | 10/100 m | JRC `ghsl.jrc.ec.europa.eu` | no | CC BY 4.0 |
 | Emirate boundary | — | — | OpenStreetMap via Nominatim | no | ODbL |
-| Basemap | — | — | OpenFreeMap | no | OSM / ODbL |
+| Address search | — | — | Nominatim, proxied by `apps/web/src/app/api/geocode` (`countrycodes=ae`, 1 request/second) | no | ODbL. Public Nominatim is for light use; a busy site needs its own instance |
+| “Now” and the Photos basemap | current | ~0.5 m in UAE cities | Esri World Imagery, live tiles, not copied to disk. `server.arcgisonline.com/.../World_Imagery/MapServer/tile/{z}/{y}/{x}` | no | Esri / Maxar. Attribution must stay on screen. Do not download or rehost the tiles |
+| UAE 30 cm imagery | — | 0.3 m | FGIC NSDI `UAE_30cm_Imagery` | unknown | **Not usable.** The service answers “not started”. Do not claim national 30 cm |
+| Archive photos | 1960s–now | ground / aerial / ISS | Wikimedia Commons and NASA astronaut photos (29 curated files in `apps/web/public/archive`) | no | per file: PD, CC BY, CC BY-SA, GFDL |
+| Archive video | sparse | ground | Wikimedia Commons (same licence filter) | no | per file |
+
+## What a year means
+
+Season **Y** is **1 Nov (Y−1) – 31 Mar Y**. The frame labelled **2026** is the winter that ended in March 2026 (Sentinel-2, 10 m). It is not “a photo taken today”. Winter **2027** starts 1 Nov 2026 and is not composited until enough clear scenes exist (usually late winter). Calendar year and frame year therefore differ by design from November through March.
+
+If a winter window has fewer than three scenes, the composite uses the whole calendar year instead. Dubai is often clear outside winter, so a summer scene is still the place. The file tag `season` records which window was used.
+
+## What is already downloaded
+
+Story tiles only (one box per place, not a national mosaic). Rasters live in git-ignored `data/<area>/`. The site copies the display frames to `apps/web/public/samples` via `make web-samples`.
+
+Places: `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`.
+
+| Sensor | On disk | On the site |
+|---|---|---|
+| Landsat MSS, 60 m | 1975 everywhere; 1980 except Dubai South, Palm Jebel Ali, Abu Dhabi Corniche (no scenes in the archive) | same, labelled 60 m |
+| Landsat, 30 m | 1990, 1995, 2000, 2005, 2010, 2015, plus denser years already fetched for Marina | same. A year whose only satellite is Landsat 7 after May 2003 is exported only when its median has ≥ 8 scenes and full coverage, so the stripes are filled; otherwise the GeoTIFF stays in `data/` |
+| Sentinel-2, 10 m | every year 2016–2026 for every story tile | same |
+| Sentinel-1, WorldCover, WSF | only the areas where `make reference` / `make s1` was run (Marina, Downtown, Dubai South, Dubai Hills, Palm Jebel Ali) | not shown. Built-year clicks stay paused |
+
+The right-hand “Now” picture and the Photos map are Esri tiles fetched by the browser. They are not in `data/` and must not be vendored.
+
+## Ground photos and video
+
+Satellite frames stay anonymous (Planetary Computer / Earth Search). Ground media is a separate, curated layer:
+
+| Source | Key? | What it adds | Why it is or isn’t in the app |
+|---|---|---|---|
+| Wikimedia Commons | no | Geotagged photos and short videos, open licences | **In the app.** Each pin stores shot location, subject, year, credit, licence, source page. |
+| NASA / ISS Earth photos | no | Orbital stills (public domain), already via Commons | **In the app** (Palm Jumeirah, 2005). |
+| Internet Archive | no | Older film and scans; rights vary per item | Search only. Add a file after the licence is checked. |
+| Flickr | **API key** | Huge geotagged set, licence per photo | Not wired. A key would help discovery; each file still needs a Commons-compatible licence. |
+| Mapillary | **client token** | Recent street-level sequences | Not historical “then”. Skip until a street-level mode exists. |
+| YouTube / Vimeo | API key does not grant download | Modern clips, almost always all-rights-reserved | Link only. Do not download or rehost. |
+
+Open clips that exist, and why most are not in the repo:
+
+- **Burj Dubai Evolution** (Commons, CC BY-SA 3.0, ~8 MB Ogg) — poster pin in the app; the file stays on Commons because Ogg playback is uneven.
+- **Ed Dur, Umm Al Quwain** (Commons, CC BY-SA 4.0, ~42 MB WebM) — too large to vendor; open the file page.
+- **Dubai, UAE** and **Google Earth Timelapse: Dubai** (Commons, ~30–50 MB) — reference only. Do not rehost Google Earth frames.
+
+Running the pipeline and the local site needs **no data key**. Publishing the site needs a Cloudflare login, not a satellite key. Full list and where to click: [TODO.md](TODO.md) and [deploy.md](deploy.md).
+
+| Key | Get it from | Needed now? |
+|---|---|---|
+| Cloudflare (`wrangler login`, or `CLOUDFLARE_API_TOKEN` in the shell) | [dash.cloudflare.com](https://dash.cloudflare.com) | **Yes, to publish.** Never commit the token |
+| `CDSE_S3_ACCESS_KEY` / `CDSE_S3_SECRET_KEY` | [Copernicus S3 key manager](https://eodata-s3keysmanager.dataspace.copernicus.eu), after a CDSE account. Put them only in `pipeline/.env` | No. Set `SANDTOCITY_BACKEND=cdse` only if Earth Search and Planetary Computer are both down |
+| R2 token (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`) | Cloudflare R2, write-only, one bucket | No. Only when a country-wide PMTiles mosaic is built |
+| Flickr API key | [flickr.com/services/api](https://www.flickr.com/services/api/) | No. Search only; each photo still needs an open licence |
+| Mapillary client token | Mapillary developer dashboard | No. Street-level, not this archive |
+| Esri Location Platform, with Mapbox or MapTiler as fallback | key, locked to the site domain, not in git | **Before launch.** Live “Now” picture. The key does not allow copying tiles into `public/` or R2. Open World Imagery without a key is not a licence |
+
+`NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_TILES_URL` in `apps/web/.env.local` are public (they ship to the browser). They are not secrets. `TILES_URL` stays empty until the R2 mosaic exists.
+
+## Looked at, and why most stay out
+
+| Source | Licence | What it is | Decision |
+|---|---|---|---|
+| NASA Gateway to Astronaut Photography | US public domain, no key | ISS frames of Dubai, including night | **In the app:** `dubai_night_2009` (ISS020-E-39932) and `dubai_iss_2019` (ISS059-E-078929). More frames: [eol.jsc.nasa.gov](https://eol.jsc.nasa.gov/) search “Dubai” |
+| NOAA / Colorado School of Mines VIIRS night lights, and older DMSP | Public domain, no key | Annual city lights, ~500 m, 1992–now | Right story for “the city turned the lights on”, wrong scale for a villa. A UAE-wide lights layer is a later mode, not another 10 m frame |
+| MBRSC KhalifaSat / DubaiSat mosaics | Free for UAE government entities; commercial use is paid | 0.7 m mosaics of Dubai and Abu Dhabi | Not an open licence for a public site. Do not download |
+| Humans in the Loop × MBRSC | CC0 | 72 small labelled Dubai tiles | The only MBRSC pixels that are public domain. A segmentation demo, not a map of the city |
+| Dubai Pulse building registers | “License not specified” | Construction year, permits, addresses | Do not ingest until the licence is an open one. This is also not a revival of built-year clicks |
+| Bayanat | CC BY 4.0, attribute “Bayanat Portal – UAE Open Data Platform” | Statistics and links to geo portals, not imagery | Fine for a chart later. No satellite pixels |
+| OpenAerialMap | CC BY 4.0 per scene | 4 local drone scenes in the UAE | Too small to cover a story tile |
+| FGIC `UAE_30cm_Imagery` | Terms not published while the service is down | National 30 cm | Still “not started” |
 
 ## Gotchas
 
@@ -23,4 +93,4 @@ All anonymous unless marked. "Verify" = check on first real run, the endpoint/as
 - **2012** is covered only by SLC-off Landsat 7 (Landsat 5 ended Nov 2011, Landsat 8 started Apr 2013). Expect gaps; mark the frame "partial" in the timelapse.
 - **TM/ETM+ vs OLI**: harmonised with Roy et al. 2016 OLS coefficients, otherwise colours jump in 2013.
 - **No radar before 2014.** The Landsat model uses the thermal band (concrete vs sand heat differently) instead.
-- **Summer dust**: composites use only Nov–Mar.
+- **Summer dust**: winter is preferred. A thin winter falls back to the calendar year (`composites._search_with_fallback`).

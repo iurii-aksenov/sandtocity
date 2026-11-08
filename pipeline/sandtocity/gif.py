@@ -63,7 +63,36 @@ def _platform_label(tags: dict, default: str) -> str:
     return top.replace("landsat-", "Landsat ")
 
 
-def render(frames: list[dict], width: int = 720) -> list[Image.Image]:
+def _sharpen(im: Image.Image, metres: int) -> Image.Image:
+    """Edge pop after the stretch. Sentinel-2 can take more; Landsat halos if pushed."""
+    from PIL import ImageFilter
+
+    if metres <= 10:
+        return im.filter(ImageFilter.UnsharpMask(radius=1.3, percent=130, threshold=2))
+    return im.filter(ImageFilter.UnsharpMask(radius=0.6, percent=40, threshold=3))
+
+
+def _stretch_group(frame: dict) -> str:
+    """Frames that share one colour stretch.
+
+    TM / ETM+ (Landsat 5 and 7, up to 2012) come out of Collection 2 surface reflectance
+    noticeably brighter than OLI (Landsat 8/9, 2013 on), even after harmonisation. One shared
+    stretch made 1990-2012 about 1.5x brighter than 2014+, a visible flash in the timelapse.
+    Each instrument family gets its own 2-98 % limits; years inside a family stay comparable.
+    """
+    if frame["sensor"] == "landsat":
+        return "landsat-oli" if frame["year"] >= 2013 else "landsat-tm"
+    return frame["sensor"]
+
+
+def render(
+    frames: list[dict],
+    width: int | None = 720,
+    *,
+    labels: bool = True,
+    sharpen: bool = False,
+    gamma: float = 1.2,
+) -> list[Image.Image]:
     # load + shared limits per sensor
     loaded = []
     limits: dict[str, list[np.ndarray]] = {}
@@ -71,7 +100,7 @@ def render(frames: list[dict], width: int = 720) -> list[Image.Image]:
         data, _, names, tags = read_raster(f["path"])
         rgb = np.stack([band(data, names, n) for n in f["rgb"]])
         loaded.append((f, rgb, tags))
-        limits.setdefault(f["sensor"], []).append(rgb.reshape(3, -1))
+        limits.setdefault(_stretch_group(f), []).append(rgb.reshape(3, -1))
     lims = {}
     for s, parts in limits.items():
         allpx = np.concatenate(parts, axis=1)
@@ -79,24 +108,41 @@ def render(frames: list[dict], width: int = 720) -> list[Image.Image]:
 
     images = []
     for f, rgb, tags in loaded:
-        lo, hi = lims[f["sensor"]]
-        arr = ro.stretch_rgb(rgb, lo, hi, gamma=1.2)
+        # MSS digital numbers are not on one scale across years. A shared stretch
+        # turns a dim year into a flat blue slab. Each MSS frame gets its own limits.
+        if f["sensor"] == "mss":
+            flat = np.where(np.isfinite(rgb), rgb, np.nan).reshape(3, -1)
+            lo, hi = np.nanpercentile(flat, 2, axis=1), np.nanpercentile(flat, 98, axis=1)
+        else:
+            lo, hi = lims[_stretch_group(f)]
+        valid = np.isfinite(rgb).all(axis=0) & (rgb > 0).all(axis=0)
+        arr = ro.stretch_rgb(np.where(valid, rgb, np.nan), lo, hi, gamma=gamma)
+        # The satellite swath is a diagonal. Black nodata reads as a torn photo.
+        arr[~valid] = (10, 22, 36)
         im = Image.fromarray(arr)
-        h = round(width * im.height / im.width)
-        im = im.resize((width, h), Image.LANCZOS if f["res"] <= 10 else Image.BICUBIC)
-        d = ImageDraw.Draw(im)
-        big, small = _font(max(18, width // 18)), _font(max(12, width // 45))
-        label = _platform_label(tags, f["label"]) if f["sensor"] == "landsat" else f["label"]
-        pad = width // 40
-        d.text((pad, h - pad - big.size - small.size - 6), str(f["year"]), font=big, fill="white",
-               stroke_width=2, stroke_fill="black")  # fmt: skip
-        d.text((pad, h - pad - small.size), f"{label} · {f['res']} m", font=small, fill="white",
-               stroke_width=1, stroke_fill="black")  # fmt: skip
-        tw = d.textlength(DOMAIN, font=small)
-        d.text((width - pad - tw, h - pad - small.size), DOMAIN, font=small, fill="white",
-               stroke_width=1, stroke_fill="black")  # fmt: skip
+        # Unsharp on a 60 m frame rings the swath edge into yellow and blue stripes.
+        if sharpen and int(f["res"]) < 60:
+            im = _sharpen(im, int(f["res"]))
+        if width:
+            h = round(width * im.height / im.width)
+            im = im.resize((width, h), Image.LANCZOS if f["res"] <= 10 else Image.BICUBIC)
+        if labels:
+            label_w = im.width
+            d = ImageDraw.Draw(im)
+            big, small = _font(max(18, label_w // 18)), _font(max(12, label_w // 45))
+            label = _platform_label(tags, f["label"]) if f["sensor"] == "landsat" else f["label"]
+            pad = max(8, label_w // 40)
+            d.text((pad, im.height - pad - big.size - small.size - 6), str(f["year"]), font=big,
+                   fill="white", stroke_width=2, stroke_fill="black")  # fmt: skip
+            d.text((pad, im.height - pad - small.size), f"{label} · {f['res']} m", font=small,
+                   fill="white", stroke_width=1, stroke_fill="black")  # fmt: skip
+            tw = d.textlength(DOMAIN, font=small)
+            d.text((im.width - pad - tw, im.height - pad - small.size), DOMAIN, font=small,
+                   fill="white", stroke_width=1, stroke_fill="black")  # fmt: skip
         images.append(im)
-    # all frames to the size of the first one (extents are equal, pixel snapping may differ by 1px)
+    if not images or width is None:
+        return images
+    # GIF frames share one size (extents match; pixel snapping may differ by 1px)
     size = images[0].size
     return [im if im.size == size else im.resize(size) for im in images]
 

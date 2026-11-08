@@ -1,85 +1,669 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import { FIRST_YEAR, LAST_YEAR, sensorFor } from "@/lib/site";
+import Link from "next/link";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { ARCHIVE, photoById, photosForEmirate } from "@/lib/archive";
+import { CATALOG, areaAt, areaById, frameFor, nearestArea, nearestFrame, withEmirate } from "@/lib/catalog";
+import { useChromeInset } from "@/lib/chrome";
+import { EMIRATES, emirateById } from "@/lib/emirates";
+import { dirFor } from "@/lib/locale";
+import { photoCopy } from "@/lib/photo-copy";
+import { areaName, emirateName } from "@/lib/messages";
+import { buildShareUrl, readShareParams, type ShareParams } from "@/lib/share-link";
+import { ATTRIBUTION, SATELLITE_ATTRIBUTION, SITE, type ViewMode } from "@/lib/site";
+import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
+import { LanguageSwitch, useI18n } from "./language";
+import PhotoCard from "./photo-card";
+import PlaceSearch, { type PlaceHit } from "./place-search";
+import ShareSheet from "./share-sheet";
+import SatelliteStage from "./satellite-stage";
+import YearTrack from "./year-track";
 
-const MapView = dynamic(() => import("./map-view"), {
+const PhotoMap = dynamic(() => import("./photo-map"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-sand/30" />,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-ink" />,
 });
 
+const CompareMap = dynamic(() => import("./compare-map"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-ink" />,
+});
+
+const MODE_IDS: ViewMode[] = ["swipe", "animate", "photos"];
+const PLAY_MS = 650;
+
+function subscribeNothing() {
+  return () => {};
+}
+
+// Narrow window (small phone, resizable scene on a foldable) or a phone in landscape,
+// where the panel is a single row: the year pickers drop the resolution.
+const NARROW = "(max-width: 359px), (max-height: 520px)";
+
+function subscribeNarrow(onChange: () => void) {
+  const query = window.matchMedia(NARROW);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function yearsForArea(id: string, shared: ShareParams | null) {
+  let current;
+  try {
+    current = areaById(id);
+  } catch {
+    return null;
+  }
+  const yearOk = (year?: number) => year != null && current.frames.some((frame) => frame.year === year);
+  const playYear = yearOk(shared?.year) ? shared!.year! : current.frames.at(-1)?.year;
+  return {
+    before: yearOk(shared?.year) ? shared!.year! : current.defaultBefore,
+    after: yearOk(shared?.after) ? shared!.after! : current.defaultAfter,
+    sharpNow: !(shared && yearOk(shared.after)),
+    playIdx: Math.max(0, current.frames.findIndex((frame) => frame.year === playYear)),
+  };
+}
+
+type Option = { value: string; label: string };
+
+/** Native select (good on phones), styled as a pill with the side's colour. */
+function YearSelect({
+  label,
+  tone,
+  value,
+  options,
+  onChange,
+  dir,
+}: {
+  dir: "ltr" | "rtl";
+  label: string;
+  tone: "sand" | "gulf";
+  value: string;
+  options: Option[];
+  onChange: (value: string) => void;
+}) {
+  const dot = tone === "sand" ? "bg-sand" : "bg-gulf";
+  const text = tone === "sand" ? "text-sand" : "text-gulf";
+  return (
+    <label dir={dir} className="relative block min-w-0">
+      <span className="sr-only">{label}</span>
+      <span className={`pointer-events-none absolute start-3 top-1/2 size-2 -translate-y-1/2 rounded-full ${dot}`} />
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`w-full cursor-pointer appearance-none truncate rounded-full border border-white/12 bg-white/[0.06] py-2 ps-7 pe-8 max-[359px]:ps-6 max-[359px]:pe-6 text-base font-medium sm:text-sm tabular-nums outline-none transition hover:bg-white/10 focus-visible:border-white/40 ${text}`}
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      <ChevronIcon size={14} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-white/50 max-[359px]:end-2" />
+    </label>
+  );
+}
+
 export default function Explorer() {
-  const [year, setYear] = useState(LAST_YEAR);
+  const { locale, t, href } = useI18n();
+  const inset = useChromeInset();
+  const firstArea = CATALOG.areas[0];
+  const [areaId, setAreaId] = useState(firstArea?.id ?? "marina_palm");
+  const [mode, setMode] = useState<ViewMode>("swipe");
+  const [sharpNow, setSharpNow] = useState(true);
+  const [lookAt, setLookAt] = useState<{ lng: number; lat: number } | null>(null);
+  const [photoFilter, setPhotoFilter] = useState<string | "all">("all");
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const area = useMemo(() => {
+    try {
+      return areaById(areaId);
+    } catch {
+      return firstArea ? withEmirate(firstArea) : null;
+    }
+  }, [areaId, firstArea]);
+
+  const frames = area?.frames ?? [];
+  const [before, setBefore] = useState(area?.defaultBefore ?? 1990);
+  const [after, setAfter] = useState(area?.defaultAfter ?? 2026);
+  const [playIdx, setPlayIdx] = useState(Math.max(0, frames.length - 1));
   const [playing, setPlaying] = useState(false);
-  const [picked, setPicked] = useState<{ lng: number; lat: number } | null>(null);
+
+  const archivePhotos = useMemo(
+    () => photosForEmirate(photoFilter).slice().sort((a, b) => a.year - b.year),
+    [photoFilter],
+  );
+  const [photoId, setPhotoId] = useState<string | null>(ARCHIVE.photos[0]?.id ?? null);
+  const [place, setPlace] = useState<PlaceHit | null>(null);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [urlReady, setUrlReady] = useState(false);
+  const [queuedShare, setQueuedShare] = useState<ShareParams | null>(null);
+  const [yearArea, setYearArea] = useState(firstArea?.id ?? "marina_palm");
+  const [seenFilter, setSeenFilter] = useState<string | "all">("all");
+  const isClient = useSyncExternalStore(subscribeNothing, () => true, () => false);
+  const initialSearch = useSyncExternalStore(subscribeNothing, () => window.location.search, () => "");
+  const [booted, setBooted] = useState(false);
+  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
+
+  const mapFocus = useMemo(() => {
+    if (photoFilter === "all") return { center: [54.5, 24.4] as [number, number], zoom: 7.2 };
+    const e = emirateById(photoFilter);
+    return { center: e.center, zoom: e.zoom };
+  }, [photoFilter]);
+
+  if (yearArea !== areaId) {
+    const shared = queuedShare;
+    const next = yearsForArea(areaId, shared);
+    setYearArea(areaId);
+    if (shared) setQueuedShare(null);
+    if (next) {
+      setBefore(next.before);
+      setAfter(next.after);
+      setSharpNow(next.sharpNow);
+      setPlayIdx(next.playIdx);
+      setPlaying(false);
+    }
+  }
+
+  if (seenFilter !== photoFilter) {
+    setSeenFilter(photoFilter);
+    const list = photosForEmirate(photoFilter).slice().sort((a, b) => a.year - b.year);
+    setPhotoId((current) => {
+      if (list.length === 0) return null;
+      return current && list.some((p) => p.id === current) ? current : list[0].id;
+    });
+  }
+
+  if (isClient && !booted) {
+    setBooted(true);
+    setUrlReady(true);
+    if (initialSearch) {
+      const shared = readShareParams(initialSearch);
+      const tile = (() => {
+        if (shared.area) {
+          try {
+            return areaById(shared.area);
+          } catch {
+            return undefined;
+          }
+        }
+        return shared.lat != null && shared.lng != null ? areaAt(shared.lng, shared.lat) : undefined;
+      })();
+      if (tile) {
+        if (tile.id !== areaId) {
+          setQueuedShare(shared);
+          setAreaId(tile.id);
+        } else {
+          const next = yearsForArea(tile.id, shared);
+          if (next) {
+            setBefore(next.before);
+            setAfter(next.after);
+            setSharpNow(next.sharpNow);
+            setPlayIdx(next.playIdx);
+          }
+        }
+      }
+      if (shared.mode) setMode(shared.mode);
+      if (shared.photo) {
+        const photo = photoById(shared.photo);
+        if (photo) {
+          setPhotoId(photo.id);
+          setPhotoFilter(photo.emirate ?? "all");
+          setSeenFilter(photo.emirate ?? "all");
+          setMode("photos");
+        }
+      }
+      if (shared.lat != null && shared.lng != null) {
+        setPlace({ lat: shared.lat, lng: shared.lng, label: shared.label || "" });
+        setLookAt({ lng: shared.lng, lat: shared.lat });
+        if (!shared.mode) setMode("swipe");
+      }
+    }
+  }
 
   useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => {
-      setYear((y) => (y >= LAST_YEAR ? FIRST_YEAR : y + 1));
-    }, 600);
-    return () => clearInterval(t);
-  }, [playing]);
+    if (mode !== "animate" || !playing || frames.length === 0) return;
+    const timer = setInterval(() => {
+      setPlayIdx((i) => (i + 1) % frames.length);
+    }, PLAY_MS);
+    return () => clearInterval(timer);
+  }, [mode, playing, frames.length]);
 
-  const sensor = sensorFor(year);
+  const beforeFrame = area ? (frameFor(area, before) ?? nearestFrame(area, before)) : null;
+  const afterFrame = area ? (frameFor(area, after) ?? nearestFrame(area, after)) : null;
+  const playFrame = frames[playIdx] ?? afterFrame;
+  const selectedPhoto = photoId ? photoById(photoId) : undefined;
+
+  const writePlaceUrl = (hit: PlaceHit | null) => {
+    const url = new URL(window.location.href);
+    if (!hit) {
+      url.searchParams.delete("lat");
+      url.searchParams.delete("lng");
+      url.searchParams.delete("label");
+    } else {
+      url.searchParams.set("lat", hit.lat.toFixed(5));
+      url.searchParams.set("lng", hit.lng.toFixed(5));
+      url.searchParams.set("label", hit.label);
+    }
+    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+  };
+
+  const clearPlace = () => {
+    setPlace(null);
+    setLookAt(null);
+    writePlaceUrl(null);
+  };
+
+  const goToPlace = (hit: PlaceHit) => {
+    setPlace(hit);
+    writePlaceUrl(hit);
+    setLookAt({ lng: hit.lng, lat: hit.lat });
+    const tile = areaAt(hit.lng, hit.lat);
+    if (tile) setAreaId(tile.id);
+    setMode("swipe");
+    setSearchOpen(false);
+  };
+
+  // Swap the two sides. "Now" is the live picture, not a frame, so it cannot go left:
+  // the left side then takes the newest winter and the right side the old year.
+  const swapSides = () => {
+    if (!beforeFrame) return;
+    const right = sharpNow || !afterFrame ? frames.at(-1)?.year : afterFrame.year;
+    if (right == null) return;
+    setSharpNow(false);
+    setAfter(beforeFrame.year);
+    setBefore(right);
+  };
+
+  const openNearest = () => {
+    if (!place) return;
+    setAreaId(nearestArea(place.lng, place.lat).id);
+    setLookAt(null);
+    setMode("swipe");
+  };
+
+  const shareYear = mode === "animate" ? playFrame?.year : beforeFrame?.year;
+  const shareUrl =
+    typeof window === "undefined"
+      ? SITE.url
+      : buildShareUrl(window.location.href, {
+          areaId,
+          mode,
+          year: mode === "photos" ? selectedPhoto?.year : shareYear,
+          after: mode === "swipe" && !sharpNow ? afterFrame?.year : undefined,
+          photoId: mode === "photos" ? photoId : null,
+          place,
+        });
+
+  useEffect(() => {
+    if (!urlReady || typeof window === "undefined") return;
+    if (window.location.href !== shareUrl) window.history.replaceState(null, "", shareUrl);
+  }, [urlReady, shareUrl]);
+
+  const openShare = () => {
+    window.history.replaceState(null, "", shareUrl);
+    setPlaying(false);
+    setShareOpen(true);
+  };
+
+  const located = place ? areaAt(place.lng, place.lat) : undefined;
+  const pinImg = mode === "animate" && playFrame ? playFrame.src : afterFrame?.src;
+  const pinOnFrame =
+    place && area && located?.id === area.id && pinImg
+      ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace, bbox: area.bbox, imgSrc: pinImg }
+      : null;
+  const nearest = place && !located ? nearestArea(place.lng, place.lat) : null;
+
+  const placeTitle = area ? areaName(locale, area.id, area.title) : t.uae;
+  const photoTitle = selectedPhoto ? (photoCopy(locale, selectedPhoto.id)?.title ?? selectedPhoto.title) : "";
+  const shareTitleText =
+    mode === "photos" && selectedPhoto
+      ? `${photoTitle} · ${selectedPhoto.year}`
+      : mode === "swipe" && beforeFrame
+        ? `${placeTitle} · ${beforeFrame.year} → ${sharpNow ? t.now : (afterFrame?.year ?? "")}`
+        : mode === "animate" && playFrame
+          ? `${placeTitle} · ${playFrame.year}`
+          : placeTitle;
+  const geo = place
+    ? { lat: place.lat, lng: place.lng }
+    : mode === "photos" && selectedPhoto
+      ? { lat: selectedPhoto.subject.lat, lng: selectedPhoto.subject.lng }
+      : area
+        ? { lat: (area.bbox[1] + area.bbox[3]) / 2, lng: (area.bbox[0] + area.bbox[2]) / 2 }
+        : null;
+  const coords = geo ? `${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)}` : null;
+  const showsEsri = mode === "photos" || (mode === "swipe" && sharpNow);
+  const notice = [
+    mode === "photos" && selectedPhoto ? `${selectedPhoto.credit}. ${selectedPhoto.license}` : "",
+    ATTRIBUTION,
+    showsEsri ? SATELLITE_ATTRIBUTION : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const shareBlurb = [shareTitleText, coords].filter(Boolean).join("\n");
+  const shareCaption = [shareBlurb, shareUrl, notice].filter(Boolean).join("\n\n");
+  const stillFrame = mode === "animate" ? playFrame : beforeFrame;
+  const shareStill =
+    mode === "photos" && selectedPhoto
+      ? { href: selectedPhoto.src, filename: `${selectedPhoto.id}.jpg`, label: t.downloadPhoto }
+      : stillFrame && area
+        ? { href: stillFrame.src, filename: `${area.id}-${stillFrame.year}.jpg`, label: t.downloadImage(stillFrame.year) }
+        : null;
+  const shareGif =
+    mode !== "photos" && area ? { href: area.gif, filename: `${area.id}-timelapse.gif`, label: t.downloadGif } : null;
+
+  const unit = locale === "ar" ? "م" : locale === "ru" ? "м" : "m";
+  const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
+  const span = frames.length ? `${frames[0].year}–${frames.at(-1)!.year}` : "";
+  const subtitle =
+    mode === "photos"
+      ? t.photosHint
+      : area
+        ? `${placeTitle} · ${t.winters(frames.length)} · ${span}`
+        : t.uae;
+
+  const chip = (active: boolean, tone: "sand" | "gulf") =>
+    `shrink-0 rounded-full border px-3 py-2 text-xs transition backdrop-blur-md sm:py-1.5 ${
+      active
+        ? tone === "sand"
+          ? "border-sand/80 bg-sand/20 text-sand"
+          : "border-gulf/80 bg-gulf/20 text-gulf"
+        : "border-white/12 bg-ink/55 text-white/75 hover:border-white/35 hover:text-white"
+    }`;
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden">
-      <MapView year={year} onPick={setPicked} />
+    <div className="relative h-dvh w-full overflow-hidden bg-ink text-white">
+      <ShareSheet
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        title={shareTitleText}
+        blurb={shareBlurb}
+        caption={shareCaption}
+        url={shareUrl}
+        coords={coords}
+        mapsUrl={geo ? `https://www.google.com/maps?q=${geo.lat},${geo.lng}` : null}
+        osmUrl={geo ? `https://www.openstreetmap.org/?mlat=${geo.lat}&mlon=${geo.lng}#map=16/${geo.lat}/${geo.lng}` : null}
+        notice={notice}
+        still={shareStill}
+        gif={shareGif}
+      />
+      <h1 className="sr-only">{t.srTitle}</h1>
+      <div className="atmosphere" aria-hidden />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center p-4">
-        <input
-          type="search"
-          disabled
-          placeholder="Find your neighbourhood (coming soon)"
-          className="pointer-events-auto w-full max-w-md rounded-full border border-black/10 bg-white/90 px-5 py-3 text-base text-stone-900 shadow-lg backdrop-blur"
-        />
+      <div className="absolute inset-0 z-0">
+        {mode === "swipe" && area && beforeFrame && afterFrame && (
+          <CompareMap
+            beforeSrc={beforeFrame.src}
+            afterSrc={afterFrame.src}
+            sharpNow={sharpNow}
+            bbox={[area.bbox[0], area.bbox[1], area.bbox[2], area.bbox[3]]}
+            beforeLabel={`${beforeFrame.year}`}
+            afterLabel={`${afterFrame.year}`}
+            lookAt={lookAt}
+            pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
+          />
+        )}
+        {mode === "animate" && area && playFrame && (
+          <SatelliteStage resetKey={area.id} pin={pinOnFrame}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={playFrame.src}
+              src={playFrame.src}
+              alt={`${placeTitle} ${playFrame.year}`}
+              className="absolute inset-0 h-full w-full object-contain animate-fade"
+            />
+          </SatelliteStage>
+        )}
+        {mode === "photos" && (
+          <PhotoMap
+            photos={archivePhotos}
+            selectedId={photoId}
+            onSelect={setPhotoId}
+            focus={mapFocus}
+            userPin={place}
+            frameUser={false}
+          />
+        )}
       </div>
 
-      {picked && (
-        <div className="absolute left-4 top-20 max-w-xs rounded-xl bg-white/95 p-4 text-sm text-stone-900 shadow-lg">
-          <div className="font-medium">
-            {picked.lat.toFixed(4)}, {picked.lng.toFixed(4)}
-          </div>
-          <div className="text-stone-600">Built-up year: available after the first data release.</div>
-          <button className="mt-2 text-accent underline" onClick={() => setPicked(null)}>
-            Close
-          </button>
-        </div>
+      {mode === "photos" && selectedPhoto && (
+        <PhotoCard photo={selectedPhoto} onClose={() => setPhotoId(null)} bottom={inset.bottom} />
       )}
 
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pb-12 text-white">
-        <div className="mx-auto flex max-w-3xl items-center gap-4">
-          <button
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? "Pause" : "Play"}
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-xl text-stone-900 shadow"
-          >
-            {playing ? "❚❚" : "▶"}
-          </button>
-          <div className="flex-1">
-            <div className="flex items-baseline justify-between">
-              <span className="text-3xl font-semibold tabular-nums">{year}</span>
-              <span className="text-xs opacity-80">
-                {sensor.name} · {sensor.metres} m
-              </span>
-            </div>
-            <input
-              type="range"
-              min={FIRST_YEAR}
-              max={LAST_YEAR}
-              value={year}
-              onChange={(e) => {
-                setPlaying(false);
-                setYear(Number(e.target.value));
-              }}
-              className="w-full accent-sand"
-              aria-label="Year"
-            />
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
+        <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
+          <Link href={href("/")} className="min-w-0 flex-1 md:flex-none" aria-label={SITE.name}>
+            <p className="font-display truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
+            <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
+          </Link>
+          <div className="hidden min-w-0 flex-1 md:block md:max-w-sm lg:max-w-md">
+            <PlaceSearch onPick={goToPlace} />
           </div>
+          <nav className="hidden shrink-0 items-center gap-1 sm:flex md:ms-auto">
+            <Link href={href("/places")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+              {t.places}
+            </Link>
+            <Link href={href("/how-it-works")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+              {t.how}
+            </Link>
+            <Link href={href("/about")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+              {t.about}
+            </Link>
+          </nav>
+          <button
+            type="button"
+            onClick={() => setSearchOpen((v) => !v)}
+            aria-label={t.searchOpen}
+            aria-expanded={searchOpen}
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md md:hidden"
+          >
+            {searchOpen ? <CloseIcon size={16} /> : <SearchIcon size={16} />}
+          </button>
+          <Link
+            href={href("/how-it-works")}
+            aria-label={t.how}
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md sm:hidden"
+          >
+            <InfoIcon size={17} />
+          </Link>
+          <LanguageSwitch />
         </div>
-      </div>
+
+        {searchOpen && (
+          <div className="pointer-events-auto relative z-30 mt-2 md:hidden">
+            <PlaceSearch onPick={goToPlace} autoFocus />
+          </div>
+        )}
+
+        <div className="pointer-events-auto mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] short:mt-1.5 sm:mt-3 [&::-webkit-scrollbar]:hidden">
+          {mode === "photos"
+            ? [{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map(
+                (e) => (
+                  <button
+                    key={e.id}
+                    type="button"
+                    onClick={() => setPhotoFilter(e.id)}
+                    className={chip(photoFilter === e.id, "sand")}
+                    title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
+                  >
+                    {e.title}
+                  </button>
+                ),
+              )
+            : CATALOG.areas.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  aria-pressed={a.id === areaId}
+                  onClick={() => {
+                    if (a.id === areaId) return;
+                    clearPlace();
+                    setAreaId(a.id);
+                  }}
+                  className={chip(a.id === areaId, "gulf")}
+                >
+                  {areaName(locale, a.id, a.title)}
+                </button>
+              ))}
+        </div>
+
+        {place && mode === "swipe" && (
+          <div className="pointer-events-auto mt-2 flex max-w-md items-center gap-2 rounded-2xl border border-white/12 bg-ink/80 px-3 py-2 text-xs text-white/80 backdrop-blur-md">
+            <div className="min-w-0 flex-1">
+              <p>{located ? t.yourPlace : t.outsideTile}</p>
+              {place.label && <p className="mt-0.5 truncate text-white/45">{place.label}</p>}
+              {nearest && (
+                <button type="button" onClick={openNearest} className="mt-1.5 text-[11px] text-sand underline underline-offset-2">
+                  {t.openNearest}: {areaName(locale, nearest.id, nearest.title)}
+                </button>
+              )}
+            </div>
+            <button type="button" onClick={clearPlace} aria-label={t.close} className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white">
+              <CloseIcon size={14} />
+            </button>
+          </div>
+        )}
+      </header>
+
+      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
+        <div className="pointer-events-auto mx-auto max-w-2xl rounded-[26px] border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
+          <div className="flex items-center justify-between gap-2 short:order-first">
+            <div role="tablist" aria-label="Mode" className="flex rounded-full bg-white/[0.07] p-0.5">
+              {MODE_IDS.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === id}
+                  onClick={() => {
+                    setMode(id);
+                    setPlaying(id === "animate");
+                  }}
+                  className={`rounded-full px-3.5 py-2 text-xs font-medium transition sm:px-4 sm:py-1.5 ${
+                    mode === id ? "bg-sand text-ink shadow" : "text-white/70 hover:text-white"
+                  }`}
+                >
+                  {t.modes[id]}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={openShare}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white hover:bg-white/15 sm:py-1.5"
+            >
+              <ShareIcon size={14} />
+              <span className="max-[359px]:sr-only">{t.share}</span>
+            </button>
+          </div>
+
+          {mode === "swipe" && area && beforeFrame && (
+            <div dir="ltr" className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[359px]:grid-cols-2 short:mt-0 short:min-w-0 short:flex-1">
+              <YearSelect
+                dir={dirFor(locale)}
+                label={t.leftSide}
+                tone="sand"
+                value={String(beforeFrame.year)}
+                options={frames.map((f) => ({ value: String(f.year), label: yearLabel(f) }))}
+                onChange={(v) => setBefore(Number(v))}
+              />
+              <button
+                type="button"
+                onClick={swapSides}
+                aria-label={t.swapSides}
+                title={t.swapSides}
+                className="grid size-9 place-items-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white active:scale-95 max-[359px]:hidden"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
+                </svg>
+              </button>
+              <YearSelect
+                dir={dirFor(locale)}
+                label={t.rightSide}
+                tone="gulf"
+                value={sharpNow || !afterFrame ? "now" : String(afterFrame.year)}
+                options={[
+                  { value: "now", label: narrow ? t.now : t.nowOption },
+                  ...frames
+                    .slice()
+                    .reverse()
+                    .map((f) => ({ value: String(f.year), label: yearLabel(f) })),
+                ]}
+                onChange={(v) => {
+                  if (v === "now") setSharpNow(true);
+                  else {
+                    setSharpNow(false);
+                    setAfter(Number(v));
+                  }
+                }}
+              />
+            </div>
+          )}
+
+          {mode === "animate" && area && playFrame && (
+            <div dir="ltr" className="mt-2.5 flex items-center gap-3 short:mt-0 short:min-w-0 short:flex-1">
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-sand text-ink shadow-[0_0_28px_rgba(228,196,138,0.3)] hover:brightness-105"
+                aria-label={playing ? t.pause : t.play}
+              >
+                {playing ? <PauseIcon size={18} /> : <PlayIcon size={18} />}
+              </button>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-2xl leading-none tabular-nums text-sand">{playFrame.year}</span>
+                  <span className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
+                    {playFrame.label} · {playFrame.metres} {unit}
+                  </span>
+                </div>
+                <YearTrack
+                  frames={frames}
+                  index={playIdx}
+                  label={t.scrub}
+                  onPick={(i) => {
+                    setPlaying(false);
+                    setPlayIdx(i);
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+          {mode === "photos" && (
+            <div className="mt-2.5 short:mt-0 short:min-w-0 short:flex-1">
+              <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {archivePhotos.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setPhotoId(p.id)}
+                    aria-pressed={photoId === p.id}
+                    className={`flex shrink-0 items-center gap-2 rounded-full border py-1 ps-1 pe-3 text-[11px] transition ${
+                      photoId === p.id ? "border-sand bg-sand/15 text-sand" : "border-white/10 bg-white/[0.04] text-white/70 hover:text-white"
+                    }`}
+                    title={photoCopy(locale, p.id)?.title ?? p.title}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt="" className="size-7 rounded-full object-cover" />
+                    <span className="max-w-[10rem] truncate">
+                      <span className="font-mono tabular-nums">{p.year}</span> · {photoCopy(locale, p.id)?.title ?? p.title}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-1.5 text-[11px] text-white/45 short:hidden">{t.dashed}</p>
+            </div>
+          )}
+
+          <p className="mt-2 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px]">
+            {ATTRIBUTION}
+            {mode === "photos" ? ` · ${t.photoCredit}` : ""}
+            {showsEsri ? ` · ${SATELLITE_ATTRIBUTION}` : ""}
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -1,0 +1,162 @@
+"""Export per-year JPEG frames + GIFs into apps/web/public/samples for the UI."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from sandtocity.config import AREA_EMIRATE, Settings, get_area  # noqa: E402
+from sandtocity.gif import collect_frames, render  # noqa: E402
+
+STORY = [
+    "marina_palm",
+    "dubai_south",
+    "downtown",
+    "dubai_hills",
+    "palm_jebel_ali",
+    "abu_dhabi_corniche",
+    "sharjah_creek",
+    "ajman_corniche",
+    "uaq_creek",
+    "rak_old_town",
+    "fujairah_port",
+]
+
+# Years checked by eye and rejected.
+SKIP_YEARS = {
+    "abu_dhabi_corniche": {2010},  # L7 stripes dominate the JPEG
+}
+
+MIN_VALID = 0.7
+
+# Landsat 7 after May 2003 loses ~22% of each scene to scan-line gaps. The gaps move
+# from pass to pass, so a median of 8+ winter scenes fills them; fewer leaves stripes.
+# These are the 2004-2012 frames where Palm Jumeirah and the Marina appear.
+L7_MIN_SCENES = 8
+L7_MIN_VALID = 0.98
+
+
+def _coverage_ok(path, min_valid: float = MIN_VALID) -> bool:
+    """Reject a frame whose swath misses a corner. That edge looks like a torn photo."""
+    import numpy as np
+    import rasterio
+
+    with rasterio.open(path) as src:
+        band = src.read(1).astype("float32")
+        nodata = src.nodata
+    if nodata is not None and not (isinstance(nodata, float) and np.isnan(nodata)):
+        band[band == nodata] = np.nan
+    valid = np.isfinite(band) & (band > 0)
+    if valid.size == 0 or valid.mean() < min_valid:
+        return False
+    height, width = valid.shape
+    quads = (
+        valid[: height // 2, : width // 2],
+        valid[: height // 2, width // 2 :],
+        valid[height // 2 :, : width // 2],
+        valid[height // 2 :, width // 2 :],
+    )
+    return min(float(quad.mean()) for quad in quads) >= 0.55
+
+
+def _frame_ok(path, year: int, skip: set[int]) -> bool:
+    if year in skip or "mss" in str(path):
+        # Landsat MSS is a 60 m diagonal swath with scan-line striping. It reads as a torn photo.
+        return False
+    try:
+        import rasterio
+
+        with rasterio.open(path) as src:
+            tags = src.tags()
+        plats = json.loads(tags.get("platforms") or "{}")
+        if year >= 2004 and set(plats) == {"landsat-7"}:
+            # Too few striped scenes to fill the gaps: keep the file, not on the site.
+            if sum(plats.values()) < L7_MIN_SCENES:
+                return False
+            return _coverage_ok(path, L7_MIN_VALID)
+        return _coverage_ok(path)
+    except Exception:
+        return True
+
+
+def main() -> None:
+    settings = Settings.from_env()
+    out_root = ROOT.parent / "apps" / "web" / "public" / "samples"
+    out_root.mkdir(parents=True, exist_ok=True)
+    catalog: list[dict] = []
+
+    for name in STORY:
+        area = get_area(name)
+        skip = SKIP_YEARS.get(name, set())
+        frames = [
+            f for f in collect_frames(area, settings) if _frame_ok(f["path"], f["year"], skip)
+        ]
+        if len(frames) < 2:
+            print(f"skip {name}: need ≥2 composites (have {len(frames)})")
+            continue
+        # Native pixels, no burned-in caption. The page already labels the year,
+        # and stretching a 960px upsample of a 137px Landsat frame is what made
+        # the swipe look soft. GIFs stay small and captioned.
+        images = render(frames, width=None, labels=False, sharpen=True, gamma=1.06)
+        gif_images = render(frames, width=720)
+        dest = out_root / name
+        dest.mkdir(parents=True, exist_ok=True)
+        # A rerun with a different year range leaves the old GIF and frames behind.
+        for stale in [*dest.glob("timelapse_*.gif"), *dest.glob("[0-9][0-9][0-9][0-9].jpg")]:
+            stale.unlink()
+        years: list[dict] = []
+        for f, im in zip(frames, images, strict=True):
+            im.convert("RGB").save(dest / f"{f['year']}.jpg", quality=92)
+            years.append(
+                {
+                    "year": f["year"],
+                    "label": f["label"],
+                    "metres": f["res"],
+                    "src": f"/samples/{name}/{f['year']}.jpg",
+                }
+            )
+        gif_name = f"timelapse_{years[0]['year']}_{years[-1]['year']}.gif"
+        gif_images[0].save(
+            dest / gif_name,
+            save_all=True,
+            append_images=gif_images[1:],
+            duration=[480] * (len(images) - 1) + [1400],
+            loop=0,
+            optimize=True,
+        )
+        meta = {
+            "id": name,
+            "title": area.title,
+            "emirate": AREA_EMIRATE.get(name, "dubai"),
+            "bbox": list(area.bbox),
+            "frames": years,
+            "gif": f"/samples/{name}/{gif_name}",
+            # Open on the first 30 m frame. A 60 m MSS swath is a rough intro, not the first impression.
+            "defaultBefore": next(
+                (y["year"] for y in years if y["metres"] <= 30), years[0]["year"]
+            ),
+            "defaultAfter": years[-1]["year"],
+        }
+        (dest / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
+        catalog.append(meta)
+        print(f"→ {name}: {len(years)} frames")
+
+    (out_root / "catalog.json").write_text(
+        json.dumps(
+            {
+                "region": "United Arab Emirates",
+                "areas": catalog,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(f"→ {out_root / 'catalog.json'}")
+
+
+if __name__ == "__main__":
+    main()

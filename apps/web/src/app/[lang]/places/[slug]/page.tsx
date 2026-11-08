@@ -1,0 +1,224 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import JsonLd from "@/components/json-ld";
+import PageShell, { MapButton } from "@/components/page-shell";
+import { frameFor } from "@/lib/catalog";
+import { localePath, toLocale } from "@/lib/locale";
+import { MESSAGES } from "@/lib/messages";
+import { allPlaces, areaBySlug, LICENSE_NOTE, ogImage, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
+import { ATTRIBUTION, SITE } from "@/lib/site";
+
+/**
+ * One indexable page per place: unique title, the first and last frame as real <img>,
+ * every year as a deep link into the map. Search and AI answers land here; shares of
+ * any view of this place point their canonical here.
+ */
+
+export function generateStaticParams() {
+  return allPlaces().map((area) => ({ slug: placeInfo(area).slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/places/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const locale = toLocale(lang);
+  const area = areaBySlug(slug);
+  if (!area) return {};
+  const info = placeInfo(area, locale);
+  return pageMeta({
+    locale,
+    title: info.title,
+    description: info.description,
+    path: info.path,
+    image: ogImage(area.id),
+    imageAlt: MESSAGES[locale].seo.placeImageAlt(info.name, info.first, info.last),
+  });
+}
+
+export default async function PlacePage({ params }: PageProps<"/[lang]/places/[slug]">) {
+  const { lang, slug } = await params;
+  const locale = toLocale(lang);
+  const t = MESSAGES[locale];
+  const page = t.placesPage;
+  const area = areaBySlug(slug);
+  if (!area) notFound();
+  const info = placeInfo(area, locale);
+  const mapHref = (query: Record<string, string | number>) => {
+    const q = new URLSearchParams({ area: area.id });
+    for (const [k, v] of Object.entries(query)) q.set(k, String(v));
+    return localePath(locale, `/?${q.toString()}`);
+  };
+  const firstFrame = frameFor(area, info.first)!;
+  const lastFrame = frameFor(area, info.last)!;
+  const [x0, y0, x1, y1] = area.bbox;
+  const lat = ((y0 + y1) / 2).toFixed(4);
+  const lng = ((x0 + x1) / 2).toFixed(4);
+  const landsat = area.frames.filter((f) => f.metres === 30).length;
+  const sentinel = area.frames.length - landsat;
+  const others = allPlaces()
+    .filter((a) => a.id !== area.id)
+    .map((a) => placeInfo(a, locale));
+  const url = `${SITE.url}${info.href}`;
+
+  const structured = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        "@id": `${url}#dataset`,
+        name: info.title,
+        description: `${info.description} ${info.note}`.trim(),
+        url,
+        inLanguage: locale,
+        isPartOf: { "@id": `${SITE.url}/#website` },
+        creator: PUBLISHER,
+        isAccessibleForFree: true,
+        creditText: LICENSE_NOTE,
+        temporalCoverage: `${info.first}/${info.last}`,
+        spatialCoverage: {
+          "@type": "Place",
+          name: `${info.name}, ${info.emirate}, United Arab Emirates`,
+          geo: { "@type": "GeoShape", box: `${y0} ${x0} ${y1} ${x1}` },
+        },
+        image: [`${SITE.url}${firstFrame.src}`, `${SITE.url}${lastFrame.src}`],
+        distribution: [
+          { "@type": "DataDownload", encodingFormat: "image/gif", contentUrl: `${SITE.url}${area.gif}`, name: "Timelapse GIF" },
+          ...area.frames.map((f) => ({
+            "@type": "DataDownload",
+            encodingFormat: "image/jpeg",
+            contentUrl: `${SITE.url}${f.src}`,
+            name: `Winter ${f.year} (${f.label}, ${f.metres} m)`,
+          })),
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Sand to City", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: t.places, item: `${SITE.url}${localePath(locale, "/places")}` },
+          { "@type": "ListItem", position: 3, name: info.name, item: url },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <PageShell current="places">
+      <JsonLd data={structured} />
+      <nav aria-label="Breadcrumb" className="text-xs text-mist">
+        <Link href={localePath(locale, "/places")} className="hover:text-white">
+          {t.places}
+        </Link>{" "}
+        / {info.emirate}
+      </nav>
+      <h1 className="font-display mt-2 text-4xl tracking-tight sm:text-5xl">
+        {page.h1(info.name, info.first, info.last)}
+      </h1>
+      <p className="mt-4 max-w-2xl text-lg text-mist">
+        {info.note} {page.lede(area.frames.length, info.emirate)}
+      </p>
+
+      <div className="mt-6 grid grid-cols-2 gap-2 sm:gap-3">
+        {[firstFrame, lastFrame].map((f) => (
+          <figure key={f.year} className="overflow-hidden rounded-2xl border border-white/10 bg-ink">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={f.src}
+              alt={page.frameAlt(info.name, info.emirate, f.year, f.label, f.metres)}
+              className="aspect-[3/4] w-full object-cover"
+            />
+            <figcaption className="flex items-baseline justify-between px-3 py-2 text-sm">
+              <span className="font-display text-xl text-sand">{f.year}</span>
+              <span className="text-xs text-white/55">
+                {f.label} · {page.metres(f.metres)}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link
+          href={mapHref({ mode: "swipe", year: info.first, after: info.last })}
+          className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink hover:brightness-105"
+        >
+          {page.swipe(info.first, info.last)}
+        </Link>
+        <Link
+          href={mapHref({ mode: "animate", year: info.first })}
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/90 hover:bg-white/10"
+        >
+          {page.play}
+        </Link>
+        <a
+          href={area.gif}
+          download={`${area.id}-${info.first}-${info.last}.gif`}
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/90 hover:bg-white/10"
+        >
+          {page.downloadGif}
+        </a>
+      </div>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl tracking-tight text-white">{page.everyWinter}</h2>
+        <p className="mt-2 text-sm text-white/65">{page.compareWith(info.last)}</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {info.years.map((year) => (
+            <li key={year}>
+              <Link
+                href={mapHref({ mode: "swipe", year, after: info.last })}
+                className="inline-block rounded-full border border-white/12 px-3 py-1 font-mono text-xs text-white/80 hover:bg-white/10 hover:text-white"
+              >
+                {year}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl tracking-tight text-white">{page.facts}</h2>
+        <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm text-white/80 sm:grid-cols-[max-content_1fr]">
+          <dt className="text-white/50">{page.emirate}</dt>
+          <dd>{info.emirate}</dd>
+          <dt className="text-white/50">{page.centre}</dt>
+          <dd className="font-mono" dir="ltr">
+            {lat}, {lng}
+          </dd>
+          <dt className="text-white/50">{page.years}</dt>
+          <dd>
+            <span dir="ltr">{info.first}–{info.last}</span>, {t.winters(area.frames.length)}
+          </dd>
+          <dt className="text-white/50">{page.landsat}</dt>
+          <dd>
+            {t.winters(landsat)}, <span dir="ltr">1990–2015</span>
+          </dd>
+          <dt className="text-white/50">{page.sentinel}</dt>
+          <dd>
+            {t.winters(sentinel)}, <span dir="ltr">2016–{info.last}</span>
+          </dd>
+          <dt className="text-white/50">{page.frameYear}</dt>
+          <dd>{page.frameYearBody(info.last)}</dd>
+        </dl>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl tracking-tight text-white">{page.more}</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {others.map((o) => (
+            <li key={o.slug}>
+              <Link href={o.href} className="block rounded-xl border border-white/10 px-3 py-2 text-sm text-white/85 hover:bg-white/[0.06]">
+                {o.name} <span className="text-white/45">· {o.emirate}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mt-10">
+        <MapButton label={page.open} />
+      </div>
+      <p className="mt-12 border-t border-white/8 pt-6 text-sm text-mist">{ATTRIBUTION}.</p>
+    </PageShell>
+  );
+}
