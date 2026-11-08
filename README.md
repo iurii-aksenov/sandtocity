@@ -13,7 +13,7 @@ Built entirely on free open data. Product target: **all seven emirates**, tiled 
 | `apps/web/` | Next.js 16 + MapLibre + PMTiles, deployed to Cloudflare Workers (OpenNext). |
 | `areas/` | GeoJSON of test areas (and the emirate boundary after `make areas`). |
 | `labels/` | Hand-labelled points for training ([how to label](labels/README.md)). |
-| `docs/` | How it works, data sources, coverage tables, weekly results. |
+| `docs/` | Start with [stack.md](docs/stack.md) (what runs where, where files live, risks). Then how it works, data sources, coverage, weekly results. |
 | `data/` | All rasters. **Git-ignored**, regenerate with `make`. |
 | `scripts/media.sh` | Site media and rasters are not in git: `backup` / `restore` them to Google Drive. |
 

@@ -15,6 +15,10 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 ## Publish
 
+- [ ] **Licence for the “Now” picture** before a public launch. Esri World Imagery without a key is not a licence; options and links in [stack.md](stack.md#risk-1-licence-of-the-now-picture).
+- [ ] Cloudflare Web Analytics (free, cookie-less) to check devices, countries and the share order.
+- [ ] Frames to WebP, timelapse to MP4/WebM (mobile data).
+
 - [ ] Deploy the Worker (`pnpm --filter web deploy`) and click through Swipe, Animate, Photos, and one UAE address.
 - [ ] Watch the Worker asset size (about 175 MB now, largest file a 13 MB GIF; Cloudflare caps one asset at 25 MiB). If Cloudflare rejects the upload, move `public/samples` to R2 and point the app at that public URL.
 - [ ] Run `scripts/media.sh backup` once, so Google Drive holds the frames, archive photos, `originals/` and `data/` (about 2.7 GB). Media is not in git any more.
@@ -35,8 +39,10 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 ## Product
 
+- [ ] Colour still jumps on a few frames: Landsat 7 2004–2006 (brighter) and Sentinel-2 2016 in Sharjah / Ajman / RAK (darker, few scenes). TM/ETM+ and OLI already get separate stretches (`gif._stretch_group`); next step is per-frame matching to the newest frame.
+
 - [ ] Country mosaic as PMTiles. Do not `make all AREA=uae` on a laptop.
 - [ ] Built-year “click your villa” stays off until `sand_fp` is actually under 5 %.
 - [ ] Animate still plays our JPEG stack, not the live Esri picture. That is intentional.
-- [ ] Share: confirm Copy link, the system share sheet and Instagram (file share) on a real iPhone and Android. The automated browser has no clipboard and no `navigator.share`.
+- [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.
 - [ ] Per-place share picture (`opengraph-image` per area/year), so a shared link previews the frame itself instead of the generic card.
