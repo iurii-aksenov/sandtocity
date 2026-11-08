@@ -11,11 +11,12 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] **Copernicus Data Space S3 keys** (`CDSE_S3_ACCESS_KEY`, `CDSE_S3_SECRET_KEY` in `pipeline/.env`) only as a fallback. Get them at https://eodata-s3keysmanager.dataspace.copernicus.eu after a CDSE account. Use with `SANDTOCITY_BACKEND=cdse` if Earth Search and Planetary Computer are both down. The frames already on disk did not need this.
 - [ ] **Cloudflare R2** write token (one bucket) only when the country mosaic is built. Not used by the current site. Variables are already named in `pipeline/.env.example`.
 - [ ] **Flickr API key** only if we go hunting for more geotagged photos. It does not grant a download right; each file still needs an open licence. Not wired.
-- [ ] **Do not fetch** an Esri, Maxar, or Google key in order to store tiles. World Imagery already loads without a key, and the terms forbid copying it into `public/`.
+- [ ] **ArcGIS Location Platform key** before a public launch — the primary “Now” picture. Free developer account at [location.arcgis.com](https://location.arcgis.com), same World Imagery. Set the spending cap to $0. Free tier is 2 million tiles a month or 1,000 sessions (one session is one visitor and unlimited tiles for 12 hours); sessions are the predictable choice for a public map. Restrict the key to the site domain and keep it out of git. The key lets the browser request live tiles legally. Downloading them into `public/` or R2 stays forbidden. The open `server.arcgisonline.com` URL without a key is not a licence.
+- [ ] **One fallback key: Mapbox Satellite or MapTiler Satellite**, not both. When the Esri free quota runs out, switch the whole basemap to the fallback URL and change the on-map credit to that provider. Do not mix tiles from different providers in one picture: the quotas do not add up, and the pictures are from different days. Restrict this key to the site domain and keep it out of git too.
 
 ## Publish
 
-- [ ] **Licence for the “Now” picture** before a public launch. Esri World Imagery without a key is not a licence; options and links in [stack.md](stack.md#risk-1-licence-of-the-now-picture).
+- [ ] **Wire the “Now” picture to these keys** before a public launch. The map currently calls the open `server.arcgisonline.com` URL with no key. Primary URL is ArcGIS Location Platform; fallback is whichever of Mapbox or MapTiler we picked. The credit on screen names the provider whose tiles are visible. Terms: [stack.md](stack.md#risk-1-licence-of-the-now-picture).
 - [ ] Cloudflare Web Analytics (free, cookie-less) to check devices, countries and the share order.
 - [ ] Frames to WebP, timelapse to MP4/WebM (mobile data).
 

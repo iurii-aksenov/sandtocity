@@ -71,7 +71,7 @@
 | Токен R2 (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`) | Cloudflare R2, только запись, один бакет | Нет. Только когда появится мозаика PMTiles на всю страну |
 | Ключ Flickr API | [flickr.com/services/api](https://www.flickr.com/services/api/) | Нет. Только поиск; у каждого фото всё равно должна быть открытая лицензия |
 | Токен Mapillary | кабинет разработчика Mapillary | Нет. Уровень улицы, не этот архив |
-| Esri / Maxar / Google | — | **Не брать ключ, чтобы скачать тайлы.** Живой слой Esri уже работает без ключа |
+| Esri Location Platform, запасной Mapbox или MapTiler | ключ, домен сайта, не в git | **До запуска.** Живой показ снимка «Сейчас». Ключ не даёт права скачать тайлы в `public/` или R2. Открытый World Imagery без ключа — не лицензия |
 
 `NEXT_PUBLIC_SITE_URL` и `NEXT_PUBLIC_TILES_URL` в `apps/web/.env.local` публичные: они уезжают в браузер. Это не секреты. `TILES_URL` пустой, пока нет мозаики в R2.
 

@@ -55,7 +55,7 @@ Media stays out of git because git keeps every version of every picture forever.
 |---|---|---|
 | Site | Next.js 16 on Cloudflare Workers (OpenNext) | **Keep.** Free tier, own domain, one deploy. |
 | Map | MapLibre | **Keep.** Open, no key. |
-| “Now” picture | Esri World Imagery, no key | **Risk #1, settle before a public launch** (below). |
+| “Now” picture | Esri World Imagery, no key | **Before launch:** an ArcGIS Location Platform key, plus one fallback (Mapbox or MapTiler). Below. |
 | Frames | JPEG in Worker assets | Move to **WebP**: Sentinel-2 frames are 1.3–1.6 MB, WebP is about a third smaller. |
 | Timelapse | GIF, 8–13 MB | Replace with **MP4/WebM** (~1 MB). |
 | Picture hosting | inside the Worker | Move to **Cloudflare R2** past ~300 MB, for the country mosaic, or to update frames without a deploy. |
@@ -64,7 +64,7 @@ Media stays out of git because git keeps every version of every picture forever.
 
 ### Risk #1: licence of the “Now” picture
 
-The tiles open without a key, but that is not a licence. Esri staff say the service needs an ArcGIS Online / Enterprise licence and is not for commercial use ([Esri community](https://community.esri.com/t5/arcgis-location-platform-developers-ques/inquiry-about-world-imagery/m-p/1569266)). Before launch pick one and read its terms: **ArcGIS Location Platform** (Esri developer key with a free quota, same picture), **Mapbox Satellite** or **MapTiler Satellite** (key, free quota), or **EOX Sentinel-2 cloudless** (free, but 10 m, non-commercial for recent years).
+The tiles open without a key, but that is not a licence. Esri staff say the service needs an ArcGIS Online / Enterprise licence and is not for commercial use ([Esri community](https://community.esri.com/t5/arcgis-location-platform-developers-ques/inquiry-about-world-imagery/m-p/1569266)). Before launch, read the terms, then: **ArcGIS Location Platform** as the primary picture (Esri developer key, same World Imagery, 2 million free tiles a month or 1,000 sessions, spending cap $0, key locked to the site domain). **One fallback, Mapbox Satellite or MapTiler Satellite**, not both: when the Esri quota runs out, switch the whole basemap and its credit. Do not mix providers in one picture and do not store the tiles. **EOX Sentinel-2 cloudless** only if both keys are unavailable (free, but 10 m, non-commercial for recent years).
 
 ### When to move to R2
 

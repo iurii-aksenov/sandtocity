@@ -69,7 +69,7 @@ Running the pipeline and the local site needs **no data key**. Publishing the si
 | R2 token (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`) | Cloudflare R2, write-only, one bucket | No. Only when a country-wide PMTiles mosaic is built |
 | Flickr API key | [flickr.com/services/api](https://www.flickr.com/services/api/) | No. Search only; each photo still needs an open licence |
 | Mapillary client token | Mapillary developer dashboard | No. Street-level, not this archive |
-| Esri / Maxar / Google | — | **Do not get one to copy tiles.** The live Esri layer already works without a key |
+| Esri Location Platform, with Mapbox or MapTiler as fallback | key, locked to the site domain, not in git | **Before launch.** Live “Now” picture. The key does not allow copying tiles into `public/` or R2. Open World Imagery without a key is not a licence |
 
 `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_TILES_URL` in `apps/web/.env.local` are public (they ship to the browser). They are not secrets. `TILES_URL` stays empty until the R2 mosaic exists.
 

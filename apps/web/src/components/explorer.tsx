@@ -264,6 +264,17 @@ export default function Explorer() {
     setSearchOpen(false);
   };
 
+  // Swap the two sides. "Now" is the live picture, not a frame, so it cannot go left:
+  // the left side then takes the newest winter and the right side the old year.
+  const swapSides = () => {
+    if (!beforeFrame) return;
+    const right = sharpNow || !afterFrame ? frames.at(-1)?.year : afterFrame.year;
+    if (right == null) return;
+    setSharpNow(false);
+    setAfter(beforeFrame.year);
+    setBefore(right);
+  };
+
   const openNearest = () => {
     if (!place) return;
     setAreaId(nearestArea(place.lng, place.lat).id);
@@ -553,9 +564,17 @@ export default function Explorer() {
                 options={frames.map((f) => ({ value: String(f.year), label: yearLabel(f) }))}
                 onChange={(v) => setBefore(Number(v))}
               />
-              <span className="text-xs text-white/35 max-[359px]:hidden" aria-hidden>
-                ⇆
-              </span>
+              <button
+                type="button"
+                onClick={swapSides}
+                aria-label={t.swapSides}
+                title={t.swapSides}
+                className="grid size-9 place-items-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white active:scale-95 max-[359px]:hidden"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
+                </svg>
+              </button>
               <YearSelect
                 dir={dirFor(locale)}
                 label={t.rightSide}

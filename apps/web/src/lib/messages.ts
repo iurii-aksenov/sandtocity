@@ -62,6 +62,7 @@ export type Messages = {
   zoomReset: string;
   now: string;
   nowOption: string;
+  swapSides: string;
   leftSide: string;
   rightSide: string;
   dragHint: string;
@@ -167,6 +168,7 @@ const en: Messages = {
   zoomReset: "Reset zoom",
   now: "Now",
   nowOption: "Now · 0.5 m",
+  swapSides: "Swap sides",
   leftSide: "Left side",
   rightSide: "Right side",
   dragHint: "drag the line",
@@ -285,6 +287,7 @@ const ru: Messages = {
   zoomReset: "Сбросить масштаб",
   now: "Сейчас",
   nowOption: "Сейчас · 0,5 м",
+  swapSides: "Поменять местами",
   leftSide: "Слева",
   rightSide: "Справа",
   dragHint: "тяните линию",
@@ -397,6 +400,7 @@ const ar: Messages = {
   zoomReset: "إعادة الضبط",
   now: "الآن",
   nowOption: "الآن · 0.5 م",
+  swapSides: "تبديل الجانبين",
   leftSide: "اليسار",
   rightSide: "اليمين",
   dragHint: "اسحب الخط",
