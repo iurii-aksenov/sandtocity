@@ -41,6 +41,12 @@ UAE_STORY = {
     "uaq_creek",
     "rak_old_town",
     "fujairah_port",
+    "saadiyat",
+    "yas_island",
+    "al_ain",
+    "sharjah_aljada",
+    "al_zorah",
+    "rak_marjan",
 }
 
 

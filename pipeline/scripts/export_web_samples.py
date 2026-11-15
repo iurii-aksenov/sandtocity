@@ -23,10 +23,16 @@ STORY = [
     "jumeirah_world",
     "jvc",
     "abu_dhabi_corniche",
+    "saadiyat",
+    "yas_island",
+    "al_ain",
     "sharjah_creek",
+    "sharjah_aljada",
     "ajman_corniche",
+    "al_zorah",
     "uaq_creek",
     "rak_old_town",
+    "rak_marjan",
     "fujairah_port",
 ]
 

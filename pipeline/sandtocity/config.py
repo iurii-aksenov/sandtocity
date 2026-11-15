@@ -51,6 +51,13 @@ AREAS: dict[str, Area] = {
         Area("jvc", "Jumeirah Village Circle", (55.19, 25.035, 55.235, 25.08)),
         # --- Other emirates (story tiles, not whole-emirate boxes) ---
         Area("abu_dhabi_corniche", "Abu Dhabi Corniche", (54.32, 24.45, 54.42, 24.52)),
+        # Landmark districts that grew from empty sand. Boxes cover the whole development.
+        Area("saadiyat", "Saadiyat Island", (54.38, 24.50, 54.48, 24.57)),
+        Area("yas_island", "Yas Island", (54.57, 24.44, 54.645, 24.52)),
+        Area("al_ain", "Al Ain", (55.70, 24.17, 55.80, 24.26)),
+        Area("sharjah_aljada", "University City + Aljada", (55.43, 25.27, 55.51, 25.33)),
+        Area("al_zorah", "Al Zorah", (55.475, 25.415, 55.54, 25.465)),
+        Area("rak_marjan", "Al Marjan Island", (55.70, 25.645, 55.78, 25.70)),
         # Khalid Lagoon reaches south to about 25.325; 25.33 clipped it.
         Area("sharjah_creek", "Sharjah Creek", (55.355, 25.315, 55.42, 25.38)),
         Area("ajman_corniche", "Ajman Corniche", (55.42, 25.39, 55.48, 25.43)),
@@ -93,6 +100,12 @@ AREA_EMIRATE: dict[str, str] = {
     "jumeirah_world": "dubai",
     "jvc": "dubai",
     "abu_dhabi_corniche": "abu_dhabi",
+    "saadiyat": "abu_dhabi",
+    "yas_island": "abu_dhabi",
+    "al_ain": "abu_dhabi",
+    "sharjah_aljada": "sharjah",
+    "al_zorah": "ajman",
+    "rak_marjan": "ras_al_khaimah",
     "sharjah_creek": "sharjah",
     "ajman_corniche": "ajman",
     "uaq_creek": "umm_al_quwain",
