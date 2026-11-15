@@ -1,10 +1,10 @@
-export const LOCALES = ["en", "ru", "ar"] as const;
+export const LOCALES = ["en", "ru", "ar", "es", "fr"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const LOCALE_COOKIE = "sandtocity-lang";
 
 export function isLocale(value: string | undefined | null): value is Locale {
-  return value === "en" || value === "ru" || value === "ar";
+  return (LOCALES as readonly string[]).includes(value ?? "");
 }
 
 export function dirFor(locale: Locale): "ltr" | "rtl" {
@@ -12,11 +12,11 @@ export function dirFor(locale: Locale): "ltr" | "rtl" {
 }
 
 /** Open Graph wants language_TERRITORY. */
-export const OG_LOCALE: Record<Locale, string> = { en: "en_US", ru: "ru_RU", ar: "ar_AE" };
+export const OG_LOCALE: Record<Locale, string> = { en: "en_US", ru: "ru_RU", ar: "ar_AE", es: "es_ES", fr: "fr_FR" };
 
 /**
- * Public URL of a page in one language. English is the unprefixed URL, Russian and Arabic
- * live under /ru and /ar so crawlers (no cookie) can reach them. On unprefixed URLs the
+ * Public URL of a page in one language. English is the unprefixed URL, every other language
+ * lives under its own prefix (/ru, /ar, /es, /fr) so crawlers (no cookie) can reach them. On unprefixed URLs the
  * language cookie still picks the language (rewrites in next.config.ts).
  */
 export function localePath(locale: Locale, path: string): string {
@@ -28,19 +28,15 @@ export function localePath(locale: Locale, path: string): string {
 
 /** "/ru/places" → "/places", "/ar" → "/". */
 export function stripLocale(pathname: string): string {
-  const match = /^\/(en|ru|ar)(?=\/|$)/.exec(pathname);
+  const match = /^\/(en|ru|ar|es|fr)(?=\/|$)/.exec(pathname);
   if (!match) return pathname;
   return pathname.slice(match[0].length) || "/";
 }
 
 /** hreflang map for `alternates.languages` and the sitemap. */
 export function languageAlternates(path: string): Record<Locale | "x-default", string> {
-  return {
-    en: path,
-    ru: localePath("ru", path),
-    ar: localePath("ar", path),
-    "x-default": path,
-  };
+  const languages = Object.fromEntries(LOCALES.map((locale) => [locale, localePath(locale, path)]));
+  return { ...languages, "x-default": path } as Record<Locale | "x-default", string>;
 }
 
 /** Route param → Locale. The root layout already 404s anything else. */

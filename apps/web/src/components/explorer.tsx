@@ -432,14 +432,14 @@ export default function Explorer() {
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
-          <Link href={href("/")} className="min-w-0 flex-1 md:flex-none" aria-label={SITE.name}>
+          <Link href={href("/")} className="min-w-0 flex-1 lg:flex-none" aria-label={SITE.name}>
             <p className="font-display truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
             <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
           </Link>
-          <div className="hidden min-w-0 flex-1 md:block md:max-w-sm lg:max-w-md">
+          <div className="hidden min-w-0 flex-1 lg:block lg:max-w-md">
             <PlaceSearch onPick={goToPlace} />
           </div>
-          <nav className="hidden shrink-0 items-center gap-1 sm:flex md:ms-auto">
+          <nav className="hidden shrink-0 items-center gap-1 sm:flex lg:ms-auto">
             <Link href={href("/places")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.places}
             </Link>
@@ -455,7 +455,7 @@ export default function Explorer() {
             onClick={() => setSearchOpen((v) => !v)}
             aria-label={t.searchOpen}
             aria-expanded={searchOpen}
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md md:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md lg:hidden"
           >
             {searchOpen ? <CloseIcon size={16} /> : <SearchIcon size={16} />}
           </button>
@@ -470,7 +470,7 @@ export default function Explorer() {
         </div>
 
         {searchOpen && (
-          <div className="pointer-events-auto relative z-30 mt-2 md:hidden">
+          <div className="pointer-events-auto relative z-30 mt-2 lg:hidden">
             <PlaceSearch onPick={goToPlace} autoFocus />
           </div>
         )}

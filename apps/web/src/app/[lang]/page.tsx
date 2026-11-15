@@ -5,7 +5,7 @@ import Explorer from "@/components/explorer";
 import JsonLd from "@/components/json-ld";
 import { photoById } from "@/lib/archive";
 import { CATALOG, withEmirate } from "@/lib/catalog";
-import { toLocale } from "@/lib/locale";
+import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { allPlaces, LICENSE_NOTE, ogImage, ogPair, ogPhoto, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
 import { readShareParams } from "@/lib/share-link";
@@ -79,7 +79,7 @@ const STRUCTURED = {
       alternateName: SITE.name,
       url: SITE.url,
       description: SITE.description,
-      inLanguage: ["en", "ru", "ar"],
+      inLanguage: [...LOCALES],
       publisher: PUBLISHER,
     },
     {

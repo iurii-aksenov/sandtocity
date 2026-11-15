@@ -5,8 +5,8 @@ import { areaName, emirateName, MESSAGES, placeNote } from "./messages";
 import { SITE } from "./site";
 
 /**
- * Search, AI-answer and link-preview helpers. Every page exists in English (no prefix),
- * Russian (/ru) and Arabic (/ar); pageMeta emits canonical + hreflang for all three.
+ * Search, AI-answer and link-preview helpers. Every page exists in English (no prefix) and
+ * under /ru, /ar, /es and /fr; pageMeta emits canonical + hreflang for all of them.
  */
 
 export const KEYWORDS = [

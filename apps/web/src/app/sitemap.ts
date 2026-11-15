@@ -10,7 +10,7 @@ type Entry = MetadataRoute.Sitemap[number];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const at = (path: string) => `${SITE.url}${path}`;
-  // Every page in all three languages, each listing the others as hreflang alternates.
+  // Every page in every language, each listing the others as hreflang alternates.
   const page = (path: string, extra: Omit<Entry, "url" | "alternates">): Entry[] => {
     const languages = Object.fromEntries(Object.entries(languageAlternates(path)).map(([lang, href]) => [lang, at(href)]));
     return LOCALES.map((locale) => ({ url: at(localePath(locale, path)), lastModified: UPDATED, alternates: { languages }, ...extra }));

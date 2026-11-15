@@ -80,16 +80,16 @@ function tooMany() {
   return NextResponse.json({ results: [], confident: false }, { status: 429, headers: { "Retry-After": "60" } });
 }
 
-type Lang = "en" | "ru" | "ar";
+type Lang = "en" | "ru" | "ar" | "es" | "fr";
 
 function langOf(value: string | null): Lang {
-  if (value === "ar" || value === "ru") return value;
+  if (value === "ar" || value === "ru" || value === "es" || value === "fr") return value;
   return "en";
 }
 
 function acceptLanguage(query: string, lang: Lang): string {
   if (/[\u0600-\u06ff]/.test(query) || lang === "ar") return "ar,en";
-  if (lang === "ru") return "ru,en";
+  if (lang === "ru" || lang === "es" || lang === "fr") return `${lang},en`;
   return "en,ar";
 }
 
