@@ -718,7 +718,7 @@
     },
     {
       "id": "dubai_creek",
-      "title": "Dubai Creek + Creek Harbour",
+      "title": "Deira, Old Dubai + Creek Harbour",
       "emirate": "dubai",
       "bbox": [
         55.28,
@@ -1261,6 +1261,278 @@
       "defaultAfter": 2026
     },
     {
+      "id": "intl_city",
+      "title": "International City + Silicon Oasis",
+      "emirate": "dubai",
+      "bbox": [
+        55.36,
+        25.1,
+        55.44,
+        25.19
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1990.jpg",
+          "webp": "/samples/intl_city/1990.webp"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1995.jpg",
+          "webp": "/samples/intl_city/1995.webp"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2000.jpg",
+          "webp": "/samples/intl_city/2000.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2002.jpg",
+          "webp": "/samples/intl_city/2002.webp"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2015.jpg",
+          "webp": "/samples/intl_city/2015.webp"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2017.jpg",
+          "webp": "/samples/intl_city/2017.webp"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2018.jpg",
+          "webp": "/samples/intl_city/2018.webp"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2019.jpg",
+          "webp": "/samples/intl_city/2019.webp"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2020.jpg",
+          "webp": "/samples/intl_city/2020.webp"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2021.jpg",
+          "webp": "/samples/intl_city/2021.webp"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2022.jpg",
+          "webp": "/samples/intl_city/2022.webp"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2023.jpg",
+          "webp": "/samples/intl_city/2023.webp"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2024.jpg",
+          "webp": "/samples/intl_city/2024.webp"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2025.jpg",
+          "webp": "/samples/intl_city/2025.webp"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/intl_city/2026.jpg",
+          "webp": "/samples/intl_city/2026.webp"
+        }
+      ],
+      "gif": "/samples/intl_city/timelapse_1990_2026.gif",
+      "thumb": "/samples/intl_city/thumb.webp",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "arabian_ranches",
+      "title": "Arabian Ranches",
+      "emirate": "dubai",
+      "bbox": [
+        55.24,
+        25.025,
+        55.31,
+        25.075
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1990.jpg",
+          "webp": "/samples/arabian_ranches/1990.webp"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1995.jpg",
+          "webp": "/samples/arabian_ranches/1995.webp"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2000.jpg",
+          "webp": "/samples/arabian_ranches/2000.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2002.jpg",
+          "webp": "/samples/arabian_ranches/2002.webp"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2005.jpg",
+          "webp": "/samples/arabian_ranches/2005.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2008.jpg",
+          "webp": "/samples/arabian_ranches/2008.webp"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2010.jpg",
+          "webp": "/samples/arabian_ranches/2010.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2013.jpg",
+          "webp": "/samples/arabian_ranches/2013.webp"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2015.jpg",
+          "webp": "/samples/arabian_ranches/2015.webp"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2017.jpg",
+          "webp": "/samples/arabian_ranches/2017.webp"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2018.jpg",
+          "webp": "/samples/arabian_ranches/2018.webp"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2019.jpg",
+          "webp": "/samples/arabian_ranches/2019.webp"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2020.jpg",
+          "webp": "/samples/arabian_ranches/2020.webp"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2021.jpg",
+          "webp": "/samples/arabian_ranches/2021.webp"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2022.jpg",
+          "webp": "/samples/arabian_ranches/2022.webp"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2023.jpg",
+          "webp": "/samples/arabian_ranches/2023.webp"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2024.jpg",
+          "webp": "/samples/arabian_ranches/2024.webp"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2025.jpg",
+          "webp": "/samples/arabian_ranches/2025.webp"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/arabian_ranches/2026.jpg",
+          "webp": "/samples/arabian_ranches/2026.webp"
+        }
+      ],
+      "gif": "/samples/arabian_ranches/timelapse_1990_2026.gif",
+      "thumb": "/samples/arabian_ranches/thumb.webp",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
       "id": "abu_dhabi_corniche",
       "title": "Abu Dhabi Corniche",
       "emirate": "abu_dhabi",
@@ -1738,6 +2010,142 @@
       ],
       "gif": "/samples/al_ain/timelapse_1990_2026.gif",
       "thumb": "/samples/al_ain/thumb.webp",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "masdar_city",
+      "title": "Masdar City + Abu Dhabi Airport",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        54.58,
+        24.395,
+        54.69,
+        24.455
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1990.jpg",
+          "webp": "/samples/masdar_city/1990.webp"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1995.jpg",
+          "webp": "/samples/masdar_city/1995.webp"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2000.jpg",
+          "webp": "/samples/masdar_city/2000.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2002.jpg",
+          "webp": "/samples/masdar_city/2002.webp"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2005.jpg",
+          "webp": "/samples/masdar_city/2005.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2008.jpg",
+          "webp": "/samples/masdar_city/2008.webp"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2010.jpg",
+          "webp": "/samples/masdar_city/2010.webp"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2015.jpg",
+          "webp": "/samples/masdar_city/2015.webp"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2018.jpg",
+          "webp": "/samples/masdar_city/2018.webp"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2019.jpg",
+          "webp": "/samples/masdar_city/2019.webp"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2020.jpg",
+          "webp": "/samples/masdar_city/2020.webp"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2021.jpg",
+          "webp": "/samples/masdar_city/2021.webp"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2022.jpg",
+          "webp": "/samples/masdar_city/2022.webp"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2023.jpg",
+          "webp": "/samples/masdar_city/2023.webp"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2024.jpg",
+          "webp": "/samples/masdar_city/2024.webp"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2025.jpg",
+          "webp": "/samples/masdar_city/2025.webp"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/masdar_city/2026.jpg",
+          "webp": "/samples/masdar_city/2026.webp"
+        }
+      ],
+      "gif": "/samples/masdar_city/timelapse_1990_2026.gif",
+      "thumb": "/samples/masdar_city/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -2648,6 +3056,128 @@
       ],
       "gif": "/samples/rak_marjan/timelapse_1995_2026.gif",
       "thumb": "/samples/rak_marjan/thumb.webp",
+      "defaultBefore": 1995,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "mina_al_arab",
+      "title": "Mina Al Arab",
+      "emirate": "ras_al_khaimah",
+      "bbox": [
+        55.79,
+        25.69,
+        55.87,
+        25.745
+      ],
+      "frames": [
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1995.jpg",
+          "webp": "/samples/mina_al_arab/1995.webp"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2000.jpg",
+          "webp": "/samples/mina_al_arab/2000.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2002.jpg",
+          "webp": "/samples/mina_al_arab/2002.webp"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2010.jpg",
+          "webp": "/samples/mina_al_arab/2010.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2013.jpg",
+          "webp": "/samples/mina_al_arab/2013.webp"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2015.jpg",
+          "webp": "/samples/mina_al_arab/2015.webp"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2018.jpg",
+          "webp": "/samples/mina_al_arab/2018.webp"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2019.jpg",
+          "webp": "/samples/mina_al_arab/2019.webp"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2020.jpg",
+          "webp": "/samples/mina_al_arab/2020.webp"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2021.jpg",
+          "webp": "/samples/mina_al_arab/2021.webp"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2022.jpg",
+          "webp": "/samples/mina_al_arab/2022.webp"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2023.jpg",
+          "webp": "/samples/mina_al_arab/2023.webp"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2024.jpg",
+          "webp": "/samples/mina_al_arab/2024.webp"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2025.jpg",
+          "webp": "/samples/mina_al_arab/2025.webp"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mina_al_arab/2026.jpg",
+          "webp": "/samples/mina_al_arab/2026.webp"
+        }
+      ],
+      "gif": "/samples/mina_al_arab/timelapse_1995_2026.gif",
+      "thumb": "/samples/mina_al_arab/thumb.webp",
       "defaultBefore": 1995,
       "defaultAfter": 2026
     },

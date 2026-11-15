@@ -12,10 +12,10 @@ In short: **code and docs in git, pictures on the laptop and in Google Drive, th
  pipeline/ (Python)                         Planetary Computer, Earth Search
    │ make landsat / s2  ◀── downloads ────  (Landsat, Sentinel-2, no keys)
    ▼
- data/  GeoTIFF, 4.0 GB
+ data/  GeoTIFF, 4.5 GB
    │ make web-samples
    ▼
- apps/web/public/  JPEG + GIF + photos, 313 MB
+ apps/web/public/  JPEG + WebP + GIF + photos, 456 MB
    │ pnpm --filter web deploy
    ▼
  Cloudflare Worker (site + pictures) ───────▶ visitor's browser
@@ -31,10 +31,10 @@ In short: **code and docs in git, pictures on the laptop and in Google Drive, th
 | What | Size | Lives in | Copy | If lost |
 |---|---|---|---|---|
 | Code, docs, `catalog.json`, `manifest.json` | < 1 MB | GitHub | clones | — |
-| `data/` winter GeoTIFFs | 4.0 GB | laptop | Google Drive | rebuild with `make landsat s2`: hours of downloads |
+| `data/` winter GeoTIFFs | 4.5 GB | laptop | Google Drive | rebuild with `make landsat s2`: hours of downloads |
 | `originals/` archive photo sources | 48 MB | laptop | Google Drive | **hard**: picked and licence-checked by hand |
-| `public/samples` JPEG frames (346, 21 places) | 89 MB | laptop → Cloudflare | Google Drive | `make web-samples`, one minute with `data/` |
-| `public/samples` GIFs (21) | 158 MB | laptop → Cloudflare | Google Drive | same |
+| `public/samples` JPEG frames (412, 25 places) | 105 MB, plus 61 MB of WebP copies and 25 thumbnails | laptop → Cloudflare | Google Drive | `make web-samples`, one minute with `data/` |
+| `public/samples` GIFs (25) | 184 MB | laptop → Cloudflare | Google Drive | same |
 | `public/archive` site photos | 40 MB | laptop → Cloudflare | Google Drive | from `originals/` |
 | Secrets (`.env`, tokens) | — | laptop only | **none**, on purpose | reissue |
 | Esri “Now” picture | — | Esri | — | storing it is not allowed |
@@ -69,7 +69,7 @@ The tiles open without a key, but that is not a licence. Esri staff say the serv
 
 ### When to move to R2
 
-Now: 625 files, 313 MB, just past that line. Free Worker limits: 20,000 files, 25 MiB per file ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)). R2 free tier: 10 GB stored, 10 M reads/month, no egress fees ([R2 pricing](https://developers.cloudflare.com/r2/pricing)). Move: bucket `sandtocity-media`, domain `media.sandtocity.ae`, upload with `rclone`, and a `NEXT_PUBLIC_MEDIA_URL` in the app instead of `/samples`.
+Now: `public/samples` is 352 MB in 900 files and the whole `public/` 456 MB in 1,350 files (the rest: 63 MB of link-preview images in `og/`, 40 MB of archive photos), well past that line. After the move only about 104 MB stays in the Worker. Free Worker limits: 20,000 files, 25 MiB per file ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)). R2 free tier: 10 GB stored, 10 M reads/month, no egress fees ([R2 pricing](https://developers.cloudflare.com/r2/pricing)). Move: bucket `sandtocity-media`, domain `media.sandtocity.ae`, upload with `rclone`, and a `NEXT_PUBLIC_MEDIA_URL` in the app instead of `/samples`.
 
 ## Mobile
 

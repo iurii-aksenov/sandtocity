@@ -32,7 +32,7 @@
 
 Только сюжетные прямоугольники (одно место, не мозаика всей страны). Растры лежат в `data/<area>/`, git их не хранит. На сайт кадры попадают в `apps/web/public/samples` через `make web-samples`.
 
-На сайте (`apps/web/public/samples/catalog.json`) 21 место: `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port` и знаковые районы `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`. У знаковых районов на диске все зимы; годы, отбракованные глазами (рваные края, дыры от маски облаков, слабый Sentinel-2 2016), перечислены в `export_web_samples.SKIP_YEARS`.
+На сайте (`apps/web/public/samples/catalog.json`) 25 мест: `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port` и знаковые районы `dubai_creek` (Дейра, старый Дубай и Крик-Харбор), `sobha_hartland`, `jumeirah_world`, `jvc`, `intl_city`, `arabian_ranches`, `saadiyat`, `yas_island`, `al_ain`, `masdar_city`, `sharjah_aljada`, `al_zorah`, `rak_marjan`, `mina_al_arab`. У знаковых районов на диске все зимы; годы, отбракованные глазами (рваные края, дыры от маски облаков, слабый Sentinel-2 2016), перечислены в `export_web_samples.SKIP_YEARS`.
 
 | Сенсор | На диске | На сайте |
 |---|---|---|

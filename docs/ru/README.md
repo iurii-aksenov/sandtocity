@@ -119,7 +119,7 @@ cd pipeline && uv sync
 
 ## Конвейер
 
-Все команды запускаются из `pipeline/`. На сайте 21 место, хотя бы одно в каждом эмирате: `marina_palm` (по умолчанию), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port` и знаковые районы `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`. Новое место: добавить в `config.AREAS` и `export_web_samples.STORY`, `make fetch-missing NEW_TILES=...` (качает только недостающее, можно прервать и запустить снова), потом `make web-samples`. Имена мозаик (`dubai`, `abu_dhabi`, … `uae`) на ноутбуке целиком не собирать: `make all AREA=uae` не запускать.
+Все команды запускаются из `pipeline/`. На сайте 25 мест, хотя бы одно в каждом эмирате: `marina_palm` (по умолчанию), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port` и знаковые районы `dubai_creek` (Дейра, старый Дубай и Крик-Харбор), `sobha_hartland`, `jumeirah_world`, `jvc`, `intl_city`, `arabian_ranches`, `saadiyat`, `yas_island`, `al_ain`, `masdar_city`, `sharjah_aljada`, `al_zorah`, `rak_marjan`, `mina_al_arab`. Новое место: добавить в `config.AREAS` и `export_web_samples.STORY`, `make fetch-missing NEW_TILES=...` (качает только недостающее, можно прервать и запустить снова), потом `make web-samples`. Имена мозаик (`dubai`, `abu_dhabi`, … `uae`) на ноутбуке целиком не собирать: `make all AREA=uae` не запускать.
 
 ```bash
 make help

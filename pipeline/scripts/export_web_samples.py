@@ -22,10 +22,13 @@ STORY = [
     "sobha_hartland",
     "jumeirah_world",
     "jvc",
+    "intl_city",
+    "arabian_ranches",
     "abu_dhabi_corniche",
     "saadiyat",
     "yas_island",
     "al_ain",
+    "masdar_city",
     "sharjah_creek",
     "sharjah_aljada",
     "ajman_corniche",
@@ -33,6 +36,7 @@ STORY = [
     "uaq_creek",
     "rak_old_town",
     "rak_marjan",
+    "mina_al_arab",
     "fujairah_port",
 ]
 
@@ -51,6 +55,10 @@ SKIP_YEARS = {
     "sharjah_aljada": {2016},
     "al_zorah": {2016},
     "rak_marjan": {1990, 2016, 2017},  # black cloud-mask patches over the sea
+    "intl_city": {2016},
+    "arabian_ranches": {2016},
+    "masdar_city": {2016, 2017},  # 2017: cloud-mask holes at the east edge
+    "mina_al_arab": {1990, 2016, 2017},  # black cloud-mask patches over the sea
 }
 
 MIN_VALID = 0.7

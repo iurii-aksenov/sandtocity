@@ -1,0 +1,122 @@
+{
+  "id": "mina_al_arab",
+  "title": "Mina Al Arab",
+  "emirate": "ras_al_khaimah",
+  "bbox": [
+    55.79,
+    25.69,
+    55.87,
+    25.745
+  ],
+  "frames": [
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mina_al_arab/1995.jpg",
+      "webp": "/samples/mina_al_arab/1995.webp"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mina_al_arab/2000.jpg",
+      "webp": "/samples/mina_al_arab/2000.webp"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mina_al_arab/2002.jpg",
+      "webp": "/samples/mina_al_arab/2002.webp"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mina_al_arab/2010.jpg",
+      "webp": "/samples/mina_al_arab/2010.webp"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mina_al_arab/2013.jpg",
+      "webp": "/samples/mina_al_arab/2013.webp"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mina_al_arab/2015.jpg",
+      "webp": "/samples/mina_al_arab/2015.webp"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2018.jpg",
+      "webp": "/samples/mina_al_arab/2018.webp"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2019.jpg",
+      "webp": "/samples/mina_al_arab/2019.webp"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2020.jpg",
+      "webp": "/samples/mina_al_arab/2020.webp"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2021.jpg",
+      "webp": "/samples/mina_al_arab/2021.webp"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2022.jpg",
+      "webp": "/samples/mina_al_arab/2022.webp"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2023.jpg",
+      "webp": "/samples/mina_al_arab/2023.webp"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2024.jpg",
+      "webp": "/samples/mina_al_arab/2024.webp"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2025.jpg",
+      "webp": "/samples/mina_al_arab/2025.webp"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mina_al_arab/2026.jpg",
+      "webp": "/samples/mina_al_arab/2026.webp"
+    }
+  ],
+  "gif": "/samples/mina_al_arab/timelapse_1995_2026.gif",
+  "thumb": "/samples/mina_al_arab/thumb.webp",
+  "defaultBefore": 1995,
+  "defaultAfter": 2026
+}

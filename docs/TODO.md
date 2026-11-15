@@ -18,16 +18,16 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 - [ ] **Wire the “Now” picture to these keys** before a public launch. The map currently calls the open `server.arcgisonline.com` URL with no key. Primary URL is ArcGIS Location Platform; fallback is whichever of Mapbox or MapTiler we picked. The credit on screen names the provider whose tiles are visible. Terms: [stack.md](stack.md#risk-1-licence-of-the-now-picture).
 - [ ] **(you) Cloudflare Web Analytics**: the page loads the beacon as soon as `NEXT_PUBLIC_CF_BEACON_TOKEN` is set (`app/[lang]/layout.tsx`). Get the token, add it, redeploy. How to read the numbers: [ru/launch.md](ru/launch.md) step 6.
-- [x] **Frames for mobile data** (15 Nov 2026): the page shows WebP (53 MB instead of 89 MB of JPEG), `/places` uses one 30–40 KB thumbnail per place (about 1 MB for the page instead of 10–15 MB, lazy-loaded), and Animate preloads the next winter. JPEG stays for downloads, link previews and search engines.
+- [x] **Frames for mobile data** (15 Nov 2026): the page shows WebP (61 MB instead of 105 MB of JPEG for 412 frames), `/places` uses one 30–40 KB thumbnail per place (about 1 MB for the page instead of 10–15 MB, lazy-loaded), and Animate preloads the next winter. JPEG stays for downloads, link previews and search engines.
 
 - [ ] **(you)** Deploy the Worker (`pnpm --filter web deploy`) and run the checklist in [ru/launch.md](ru/launch.md) step 3.
-- [ ] **(you) Move the frames to R2**: the site assets are past the ~300 MB where [stack.md](stack.md#when-to-move-to-r2) says to move. Code is ready: `scripts/media.sh r2` uploads `public/samples`, `NEXT_PUBLIC_MEDIA_URL=https://media.sandtocity.ae` makes the site load frames from there, and `pnpm deploy` then leaves `public/samples` out of the Worker (`apps/web/scripts/assets-ignore.mjs`). Rollback: remove the variable and redeploy. Step 4.
+- [ ] **(you) Move the frames to R2**: `public/samples` alone is 352 MB in 900 files, past the ~300 MB where [stack.md](stack.md#when-to-move-to-r2) says to move. Code is ready: `scripts/media.sh r2` uploads `public/samples`, `NEXT_PUBLIC_MEDIA_URL=https://media.sandtocity.ae` makes the site load frames from there, and `pnpm deploy` then leaves `public/samples` out of the Worker (`apps/web/scripts/assets-ignore.mjs`). Rollback: remove the variable and redeploy. Step 4.
 - [x] `scripts/media.sh backup` ran on 15 Nov 2026: Google Drive holds the frames, archive photos (with both About portraits), `originals/` and `data/`. Run it again after every `make web-samples`.
 - [ ] Replace the timelapse GIFs (8–13 MB each) with MP4/WebM for the download, or shrink them. A GIF is the slowest way to ship 24 frames.
 
 ## Data still missing, and why
 
-- [x] **Landmark tiles** on the site since 15 Nov 2026: all 200 winters downloaded, frames checked by eye, rejected years in `export_web_samples.SKIP_YEARS`. Saadiyat and City Walk / The World have no frame between 2002 and 2015 (Landsat 7 stripes), so the reclamation of The World is not in their timelapse.
+- [x] **14 landmark tiles** on the site since 15 Nov 2026 (Deira and Old Dubai with Creek Harbour, Sobha Hartland, City Walk / The World, JVC, International City + Silicon Oasis, Arabian Ranches, Saadiyat, Yas, Al Ain, Masdar City + the airport, University City + Aljada, Al Zorah, Al Marjan, Mina Al Arab): all 280 winters downloaded, frames checked by eye, rejected years in `export_web_samples.SKIP_YEARS`. Saadiyat and City Walk / The World have no frame between 2002 and 2015 (Landsat 7 stripes), so the reclamation of The World is not in their timelapse.
 - [ ] **Winter 2027** (from 1 Nov 2026). Do not composite it yet.
 - [ ] **1980 MSS** for Dubai South, Palm Jebel Ali, Abu Dhabi Corniche. The Landsat archive has no scene there. Nothing to download.
 - [x] **Landsat 7-only years 2004–2012** are on the site when the winter median has at least 8 scenes and full coverage: the gaps move between passes and the median fills them (`pipeline/scripts/export_web_samples.py`, `L7_MIN_SCENES`). Marina + Palm now has 2004, 2005, 2006, 2010, 2011, 2012; Dubai South, Dubai Hills and Palm Jebel Ali have 2005 and 2010.
@@ -47,5 +47,5 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] Built-year “click your villa” stays off until `sand_fp` is actually under 5 %.
 - [ ] Animate plays our own frames (WebP), not the live Esri picture. That is intentional.
 - [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.
-- [x] Per-place share picture: `apps/web/scripts/og-images.mjs` draws one per place and year pair before every build (325 for 21 places), so a shared link previews the frame itself.
+- [x] Per-place share picture: `apps/web/scripts/og-images.mjs` draws one per place and year pair before every build (387 for 25 places), so a shared link previews the frame itself.
 - [ ] **(you)** Native speakers check the Arabic, Hindi, Urdu, Chinese, Spanish and French texts (`messages.ts`, `photo-copy.ts`). They were written and proof-read without one.

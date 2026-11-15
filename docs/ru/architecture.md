@@ -127,7 +127,7 @@ flowchart LR
   end
 ```
 
-Каждый из этих пяти выбран так, чтобы история застройки была известна: на них проверяли модель. На сайте сейчас одиннадцать мест: эти пять в Дубае и по одному в остальных эмиратах — `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. В `export_web_samples.py` список длиннее (Dubai Creek, Sobha Hartland, JVC, Saadiyat, Yas, Al Ain и другие), но их кадров в `public/samples` ещё нет. Мозаики эмиратов (`dubai`, `uae`, …) на ноутбуке целиком не собирать.
+Каждый из этих пяти выбран так, чтобы история застройки была известна: на них проверяли модель. На сайте сейчас 25 мест: эти пять в Дубае, по одному в остальных эмиратах (`abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`) и 14 знаковых районов, добавленных позже: `dubai_creek` (Дейра, старый Дубай и Крик-Харбор), `sobha_hartland`, `jumeirah_world`, `jvc`, `intl_city`, `arabian_ranches`, `saadiyat`, `yas_island`, `al_ain`, `masdar_city`, `sharjah_aljada`, `al_zorah`, `rak_marjan`, `mina_al_arab`. Полный список — `STORY` в `pipeline/scripts/export_web_samples.py`. Мозаики эмиратов (`dubai`, `uae`, …) на ноутбуке целиком не собирать.
 
 ## 5. Сайт
 
@@ -199,7 +199,7 @@ timeline
            : решение — таймлапс и сравнение, без года постройки
   Сейчас : сравнение, ролик, фото, поиск адреса
          : восемь языков, включая арабский и урду справа налево
-         : 11 сюжетных мест на сайте
+         : 25 мест на сайте, из них 11 в Дубае
   До запуска : ключ Esri, один запасной Mapbox или MapTiler
   Дальше : мозаика страны в PMTiles и R2
          : клик «год постройки», если sand_fp станет ниже 5 %

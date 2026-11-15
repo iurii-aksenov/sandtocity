@@ -12,10 +12,10 @@
  pipeline/ (Python)                         Planetary Computer, Earth Search
    │ make landsat / s2  ◀── скачивает ────  (Landsat, Sentinel-2, без ключей)
    ▼
- data/  GeoTIFF, 4,0 ГБ
+ data/  GeoTIFF, 4,5 ГБ
    │ make web-samples
    ▼
- apps/web/public/  JPEG + GIF + фото, 313 МБ
+ apps/web/public/  JPEG + WebP + GIF + фото, 456 МБ
    │ pnpm --filter web deploy
    ▼
  Cloudflare Worker (сайт + картинки) ───────▶ браузер посетителя
@@ -31,10 +31,10 @@
 | Что | Размер | Где живёт | Копия | Если потерять |
 |---|---|---|---|---|
 | Код, документы, `catalog.json`, `manifest.json` | < 1 МБ | GitHub | клоны | — |
-| `data/` — зимние GeoTIFF | 4,0 ГБ | ноутбук | Google Drive | пересобрать `make landsat s2`: часы скачивания |
+| `data/` — зимние GeoTIFF | 4,5 ГБ | ноутбук | Google Drive | пересобрать `make landsat s2`: часы скачивания |
 | `originals/` — исходники архивных фото | 48 МБ | ноутбук | Google Drive | **трудно**: отбор и лицензии делались руками |
-| `public/samples` — кадры JPEG (346 шт., 21 место) | 89 МБ | ноутбук → Cloudflare | Google Drive | `make web-samples` за минуту, если есть `data/` |
-| `public/samples` — ролики GIF (21 шт.) | 158 МБ | ноутбук → Cloudflare | Google Drive | там же |
+| `public/samples` — кадры JPEG (412 шт., 25 мест) | 105 МБ, ещё 61 МБ копий в WebP и 25 превью | ноутбук → Cloudflare | Google Drive | `make web-samples` за минуту, если есть `data/` |
+| `public/samples` — ролики GIF (25 шт.) | 184 МБ | ноутбук → Cloudflare | Google Drive | там же |
 | `public/archive` — фото на сайте | 40 МБ | ноутбук → Cloudflare | Google Drive | из `originals/` |
 | Секреты (`.env`, токены) | — | только ноутбук | **нет**, и не нужно | выпустить заново |
 | Снимок Esri «Сейчас» | — | у Esri | — | хранить запрещено |
@@ -85,7 +85,7 @@ scripts/media.sh status    # сравнить размеры
 
 ### Когда переходить на R2
 
-Сейчас 625 файлов и 313 МБ, то есть порог уже пройден. Лимиты бесплатного Worker: 20 000 файлов, до 25 МиБ на файл ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)), по ним запас большой. R2 даёт бесплатно 10 ГБ хранения, 10 млн чтений в месяц и не берёт за трафик ([Cloudflare R2](https://developers.cloudflare.com/r2/pricing)). Переход: бакет `sandtocity-media`, домен `media.sandtocity.ae`, загрузка `rclone` (уже стоит на ноутбуке), в приложении — переменная `NEXT_PUBLIC_MEDIA_URL` вместо `/samples`. После этого Drive остаётся копией только для `originals/` и `data/`.
+Сейчас `public/samples` — 352 МБ и 900 файлов, а вся папка `public/` — 456 МБ и 1 350 файлов (остальное — 63 МБ картинок-превью ссылок в `og/` и 40 МБ архивных фото), то есть порог давно пройден. После переноса в Worker останется около 104 МБ. Лимиты бесплатного Worker: 20 000 файлов, до 25 МиБ на файл ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)), по ним запас большой. R2 даёт бесплатно 10 ГБ хранения, 10 млн чтений в месяц и не берёт за трафик ([Cloudflare R2](https://developers.cloudflare.com/r2/pricing)). Переход: бакет `sandtocity-media`, домен `media.sandtocity.ae`, загрузка `rclone` (уже стоит на ноутбуке), в приложении — переменная `NEXT_PUBLIC_MEDIA_URL` вместо `/samples`. После этого Drive остаётся копией только для `originals/` и `data/`.
 
 ## Мобильные устройства
 

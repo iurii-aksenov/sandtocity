@@ -33,6 +33,8 @@ DUBAI_STORY = {
     "sobha_hartland",
     "jumeirah_world",
     "jvc",
+    "intl_city",
+    "arabian_ranches",
 }
 UAE_STORY = {
     "abu_dhabi_corniche",
@@ -47,6 +49,8 @@ UAE_STORY = {
     "sharjah_aljada",
     "al_zorah",
     "rak_marjan",
+    "masdar_city",
+    "mina_al_arab",
 }
 
 

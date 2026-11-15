@@ -48,7 +48,8 @@ gif: ## timelapse GIF of all composites
 	$(RUN) gif --area $(AREA)
 
 # Tiles added after week 1. Override: make fetch-missing NEW_TILES="saadiyat yas_island"
-NEW_TILES ?= dubai_creek sobha_hartland jumeirah_world jvc saadiyat yas_island al_ain sharjah_aljada al_zorah rak_marjan
+NEW_TILES ?= dubai_creek sobha_hartland jumeirah_world jvc saadiyat yas_island al_ain sharjah_aljada al_zorah rak_marjan \
+             intl_city arabian_ranches masdar_city mina_al_arab
 
 fetch-missing: ## only the missing winters of the new tiles; resumable, retries dropped connections
 	scripts/fetch_missing.sh $(NEW_TILES)

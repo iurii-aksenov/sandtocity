@@ -43,21 +43,28 @@ AREAS: dict[str, Area] = {
         # The old north edge ran through the crescent.
         Area("palm_jebel_ali", "Palm Jebel Ali", (54.95, 24.955, 55.05, 25.05)),
         Area("downtown", "Downtown Dubai", (55.26, 25.18, 55.30, 25.21)),
-        # From the Creek mouth and Dubai Islands down to Creek Harbour and Ras Al Khor.
-        Area("dubai_creek", "Dubai Creek + Creek Harbour", (55.28, 25.18, 55.37, 25.31)),
+        # Old Dubai: Deira, Al Fahidi and Al Shindagha on the Creek (OSM), Dubai Islands to the
+        # north, Creek Harbour and Ras Al Khor to the south.
+        Area("dubai_creek", "Deira, Old Dubai + Creek Harbour", (55.28, 25.18, 55.37, 25.31)),
         Area("sobha_hartland", "Sobha Hartland + Meydan", (55.27, 25.135, 55.34, 25.185)),
         # City Walk and La Mer on the coast, Jumeirah Bay, and The World islands offshore.
         Area("jumeirah_world", "City Walk, La Mer + The World", (55.145, 25.195, 55.275, 25.25)),
         Area("jvc", "Jumeirah Village Circle", (55.19, 25.035, 55.235, 25.08)),
+        # Boxes below from OSM extents (Nominatim, 15 Nov 2026) with a margin.
+        Area("intl_city", "International City + Silicon Oasis", (55.36, 25.10, 55.44, 25.19)),
+        Area("arabian_ranches", "Arabian Ranches", (55.24, 25.025, 55.31, 25.075)),
         # --- Other emirates (story tiles, not whole-emirate boxes) ---
         Area("abu_dhabi_corniche", "Abu Dhabi Corniche", (54.32, 24.45, 54.42, 24.52)),
         # Landmark districts that grew from empty sand. Boxes cover the whole development.
         Area("saadiyat", "Saadiyat Island", (54.38, 24.50, 54.48, 24.57)),
         Area("yas_island", "Yas Island", (54.57, 24.44, 54.645, 24.52)),
         Area("al_ain", "Al Ain", (55.70, 24.17, 55.80, 24.26)),
+        # Masdar City sits beside the airport; the box shows both and the new Terminal A.
+        Area("masdar_city", "Masdar City + Abu Dhabi Airport", (54.58, 24.395, 54.69, 24.455)),
         Area("sharjah_aljada", "University City + Aljada", (55.43, 25.27, 55.51, 25.33)),
         Area("al_zorah", "Al Zorah", (55.475, 25.415, 55.54, 25.465)),
         Area("rak_marjan", "Al Marjan Island", (55.70, 25.645, 55.78, 25.70)),
+        Area("mina_al_arab", "Mina Al Arab", (55.79, 25.69, 55.87, 25.745)),
         # Khalid Lagoon reaches south to about 25.325; 25.33 clipped it.
         Area("sharjah_creek", "Sharjah Creek", (55.355, 25.315, 55.42, 25.38)),
         Area("ajman_corniche", "Ajman Corniche", (55.42, 25.39, 55.48, 25.43)),
@@ -99,13 +106,17 @@ AREA_EMIRATE: dict[str, str] = {
     "sobha_hartland": "dubai",
     "jumeirah_world": "dubai",
     "jvc": "dubai",
+    "intl_city": "dubai",
+    "arabian_ranches": "dubai",
     "abu_dhabi_corniche": "abu_dhabi",
     "saadiyat": "abu_dhabi",
     "yas_island": "abu_dhabi",
     "al_ain": "abu_dhabi",
+    "masdar_city": "abu_dhabi",
     "sharjah_aljada": "sharjah",
     "al_zorah": "ajman",
     "rak_marjan": "ras_al_khaimah",
+    "mina_al_arab": "ras_al_khaimah",
     "sharjah_creek": "sharjah",
     "ajman_corniche": "ajman",
     "uaq_creek": "umm_al_quwain",
