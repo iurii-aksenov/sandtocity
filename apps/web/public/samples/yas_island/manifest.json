@@ -1,0 +1,106 @@
+{
+  "id": "yas_island",
+  "title": "Yas Island",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    54.57,
+    24.44,
+    54.645,
+    24.52
+  ],
+  "frames": [
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/yas_island/1995.jpg"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/yas_island/2005.jpg"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/yas_island/2008.jpg"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/yas_island/2010.jpg"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/yas_island/2015.jpg"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2017.jpg"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2018.jpg"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2019.jpg"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2020.jpg"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2021.jpg"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2022.jpg"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2023.jpg"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2024.jpg"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2025.jpg"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/yas_island/2026.jpg"
+    }
+  ],
+  "gif": "/samples/yas_island/timelapse_1995_2026.gif",
+  "defaultBefore": 1995,
+  "defaultAfter": 2026
+}

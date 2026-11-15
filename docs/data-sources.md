@@ -30,7 +30,7 @@ If a winter window has fewer than three scenes, the composite uses the whole cal
 
 Story tiles only (one box per place, not a national mosaic). Rasters live in git-ignored `data/<area>/`. The site copies the display frames to `apps/web/public/samples` via `make web-samples`.
 
-On the site (`apps/web/public/samples/catalog.json`): `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. Landmark tiles in `config.AREAS` and `export_web_samples.py` whose winters are only partly downloaded (finish with `make fetch-missing`): `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`.
+On the site (`apps/web/public/samples/catalog.json`), 21 places: `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`, plus the landmark tiles `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`. The landmark tiles have every winter on disk; years rejected by eye (torn edges, cloud-mask holes, the thin Sentinel-2 2016) are listed in `export_web_samples.SKIP_YEARS`.
 
 | Sensor | On disk | On the site |
 |---|---|---|

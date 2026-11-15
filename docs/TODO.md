@@ -21,13 +21,13 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] Frames to WebP, timelapse to MP4/WebM (mobile data).
 
 - [ ] Deploy the Worker (`pnpm --filter web deploy`) and click through Swipe, Animate, Photos, and one UAE address.
-- [ ] Watch the Worker asset size (about 175 MB now, largest file a 13 MB GIF; Cloudflare caps one asset at 25 MiB). If Cloudflare rejects the upload, move `public/samples` to R2 and point the app at that public URL.
+- [ ] Watch the Worker asset size: 313 MB and 625 files since the landmark tiles, largest file a 13 MB GIF (Cloudflare caps one asset at 25 MiB). This is past the ~300 MB where [stack.md](stack.md#when-to-move-to-r2) says to move `public/samples` to R2; do it if the upload is rejected or slow, or before adding more places.
 - [x] `scripts/media.sh backup` ran on 15 Nov 2026: Google Drive holds the frames, archive photos (with both About portraits), `originals/` and `data/`. Run it again after every `make web-samples`.
 - [ ] Replace the timelapse GIFs (8–13 MB each) with MP4/WebM for the download, or shrink them. A GIF is the slowest way to ship 24 frames.
 
 ## Data still missing, and why
 
-- [ ] **Landmark tiles**: Dubai Creek + Creek Harbour, Sobha Hartland + Meydan, City Walk / La Mer / The World, JVC, Saadiyat, Yas, Al Ain, University City + Aljada, Al Zorah, Al Marjan. 19 of 200 winters are on disk (stopped on 15 Nov 2026 on a slow connection). On a good connection: `cd pipeline && make fetch-missing`, then `make web-samples`, look at every new place by eye (torn edges, Landsat 7 stripes), `scripts/media.sh backup`, commit `catalog.json`. The “What it covers” text counts places from the catalogue, so it needs no edit.
+- [x] **Landmark tiles** on the site since 15 Nov 2026: all 200 winters downloaded, frames checked by eye, rejected years in `export_web_samples.SKIP_YEARS`. Saadiyat and City Walk / The World have no frame between 2002 and 2015 (Landsat 7 stripes), so the reclamation of The World is not in their timelapse.
 - [ ] **Winter 2027** (from 1 Nov 2026). Do not composite it yet.
 - [ ] **1980 MSS** for Dubai South, Palm Jebel Ali, Abu Dhabi Corniche. The Landsat archive has no scene there. Nothing to download.
 - [x] **Landsat 7-only years 2004–2012** are on the site when the winter median has at least 8 scenes and full coverage: the gaps move between passes and the median fills them (`pipeline/scripts/export_web_samples.py`, `L7_MIN_SCENES`). Marina + Palm now has 2004, 2005, 2006, 2010, 2011, 2012; Dubai South, Dubai Hills and Palm Jebel Ali have 2005 and 2010.

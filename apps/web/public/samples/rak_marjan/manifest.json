@@ -1,0 +1,106 @@
+{
+  "id": "rak_marjan",
+  "title": "Al Marjan Island",
+  "emirate": "ras_al_khaimah",
+  "bbox": [
+    55.7,
+    25.645,
+    55.78,
+    25.7
+  ],
+  "frames": [
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/rak_marjan/1995.jpg"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/rak_marjan/2000.jpg"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/rak_marjan/2002.jpg"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/rak_marjan/2010.jpg"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/rak_marjan/2013.jpg"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/rak_marjan/2015.jpg"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2018.jpg"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2019.jpg"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2020.jpg"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2021.jpg"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2022.jpg"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2023.jpg"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2024.jpg"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2025.jpg"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/rak_marjan/2026.jpg"
+    }
+  ],
+  "gif": "/samples/rak_marjan/timelapse_1995_2026.gif",
+  "defaultBefore": 1995,
+  "defaultAfter": 2026
+}

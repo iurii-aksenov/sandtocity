@@ -622,6 +622,478 @@
       "defaultAfter": 2026
     },
     {
+      "id": "dubai_creek",
+      "title": "Dubai Creek + Creek Harbour",
+      "emirate": "dubai",
+      "bbox": [
+        55.28,
+        25.18,
+        55.37,
+        25.31
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1990.jpg"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2002.jpg"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2013.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/dubai_creek/2026.jpg"
+        }
+      ],
+      "gif": "/samples/dubai_creek/timelapse_1990_2026.gif",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "sobha_hartland",
+      "title": "Sobha Hartland + Meydan",
+      "emirate": "dubai",
+      "bbox": [
+        55.27,
+        25.135,
+        55.34,
+        25.185
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1990.jpg"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2002.jpg"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2008.jpg"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2010.jpg"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2013.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sobha_hartland/2026.jpg"
+        }
+      ],
+      "gif": "/samples/sobha_hartland/timelapse_1990_2026.gif",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "jumeirah_world",
+      "title": "City Walk, La Mer + The World",
+      "emirate": "dubai",
+      "bbox": [
+        55.145,
+        25.195,
+        55.275,
+        25.25
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1990.jpg"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2002.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jumeirah_world/2026.jpg"
+        }
+      ],
+      "gif": "/samples/jumeirah_world/timelapse_1990_2026.gif",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "jvc",
+      "title": "Jumeirah Village Circle",
+      "emirate": "dubai",
+      "bbox": [
+        55.19,
+        25.035,
+        55.235,
+        25.08
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1990.jpg"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2002.jpg"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2005.jpg"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2008.jpg"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2010.jpg"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2013.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jvc/2026.jpg"
+        }
+      ],
+      "gif": "/samples/jvc/timelapse_1990_2026.gif",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
       "id": "abu_dhabi_corniche",
       "title": "Abu Dhabi Corniche",
       "emirate": "abu_dhabi",
@@ -724,6 +1196,318 @@
         }
       ],
       "gif": "/samples/abu_dhabi_corniche/timelapse_1990_2026.gif",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "saadiyat",
+      "title": "Saadiyat Island",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        54.38,
+        24.5,
+        54.48,
+        24.57
+      ],
+      "frames": [
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2002.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/saadiyat/2026.jpg"
+        }
+      ],
+      "gif": "/samples/saadiyat/timelapse_2002_2026.gif",
+      "defaultBefore": 2002,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "yas_island",
+      "title": "Yas Island",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        54.57,
+        24.44,
+        54.645,
+        24.52
+      ],
+      "frames": [
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1995.jpg"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2005.jpg"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2008.jpg"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2010.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/yas_island/2026.jpg"
+        }
+      ],
+      "gif": "/samples/yas_island/timelapse_1995_2026.gif",
+      "defaultBefore": 1995,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "al_ain",
+      "title": "Al Ain",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        55.7,
+        24.17,
+        55.8,
+        24.26
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1990.jpg"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2002.jpg"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2010.jpg"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2013.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_ain/2026.jpg"
+        }
+      ],
+      "gif": "/samples/al_ain/timelapse_1990_2026.gif",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -840,6 +1624,124 @@
       "defaultAfter": 2026
     },
     {
+      "id": "sharjah_aljada",
+      "title": "University City + Aljada",
+      "emirate": "sharjah",
+      "bbox": [
+        55.43,
+        25.27,
+        55.51,
+        25.33
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1990.jpg"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2002.jpg"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2010.jpg"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2013.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sharjah_aljada/2026.jpg"
+        }
+      ],
+      "gif": "/samples/sharjah_aljada/timelapse_1990_2026.gif",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
       "id": "ajman_corniche",
       "title": "Ajman Corniche",
       "emirate": "ajman",
@@ -948,6 +1850,124 @@
         }
       ],
       "gif": "/samples/ajman_corniche/timelapse_1990_2026.gif",
+      "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "al_zorah",
+      "title": "Al Zorah",
+      "emirate": "ajman",
+      "bbox": [
+        55.475,
+        25.415,
+        55.54,
+        25.465
+      ],
+      "frames": [
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1990.jpg"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2002.jpg"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2010.jpg"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2013.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2015.jpg"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2017.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_zorah/2026.jpg"
+        }
+      ],
+      "gif": "/samples/al_zorah/timelapse_1990_2026.gif",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1173,6 +2193,112 @@
       ],
       "gif": "/samples/rak_old_town/timelapse_1990_2026.gif",
       "defaultBefore": 1990,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "rak_marjan",
+      "title": "Al Marjan Island",
+      "emirate": "ras_al_khaimah",
+      "bbox": [
+        55.7,
+        25.645,
+        55.78,
+        25.7
+      ],
+      "frames": [
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1995.jpg"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2000.jpg"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2002.jpg"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2010.jpg"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2013.jpg"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2015.jpg"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2018.jpg"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2019.jpg"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2020.jpg"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2021.jpg"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2022.jpg"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2023.jpg"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2024.jpg"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2025.jpg"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_marjan/2026.jpg"
+        }
+      ],
+      "gif": "/samples/rak_marjan/timelapse_1995_2026.gif",
+      "defaultBefore": 1995,
       "defaultAfter": 2026
     },
     {

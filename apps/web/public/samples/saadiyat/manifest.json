@@ -1,0 +1,88 @@
+{
+  "id": "saadiyat",
+  "title": "Saadiyat Island",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    54.38,
+    24.5,
+    54.48,
+    24.57
+  ],
+  "frames": [
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/saadiyat/2002.jpg"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/saadiyat/2015.jpg"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2017.jpg"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2018.jpg"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2019.jpg"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2020.jpg"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2021.jpg"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2022.jpg"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2023.jpg"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2024.jpg"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2025.jpg"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/saadiyat/2026.jpg"
+    }
+  ],
+  "gif": "/samples/saadiyat/timelapse_2002_2026.gif",
+  "defaultBefore": 2002,
+  "defaultAfter": 2026
+}

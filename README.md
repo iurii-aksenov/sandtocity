@@ -41,7 +41,7 @@ cd pipeline && uv sync  # Python deps (rasterio, odc-stac, lightgbm, …)
 
 ## Pipeline
 
-All commands run from `pipeline/`. Story tiles on the site (one place in every emirate): `marina_palm` (default), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. Landmark tiles added later, not on the site until their winters are downloaded (`make fetch-missing`, then `make web-samples`): `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`. Emirate-scale ids (`dubai`, `abu_dhabi`, … `uae`) are mosaics — do not `make all AREA=uae` on a laptop.
+All commands run from `pipeline/`. 21 story tiles on the site, at least one in every emirate: `marina_palm` (default), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`, and the landmark tiles `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`. To add or extend a tile: put it in `config.AREAS` and `export_web_samples.STORY`, `make fetch-missing NEW_TILES=...`, then `make web-samples`. Emirate-scale ids (`dubai`, `abu_dhabi`, … `uae`) are mosaics — do not `make all AREA=uae` on a laptop.
 
 ```bash
 make help

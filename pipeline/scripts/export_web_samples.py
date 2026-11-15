@@ -39,6 +39,18 @@ STORY = [
 # Years checked by eye and rejected.
 SKIP_YEARS = {
     "abu_dhabi_corniche": {2010},  # L7 stripes dominate the JPEG
+    # Landmark tiles, checked on 15 Nov 2026. Sentinel-2 2016 comes from a handful of
+    # Planetary Computer scenes: brown-black or holed on these boxes, so it is left out.
+    "dubai_creek": {2010, 2016},  # 2010: torn bottom edge
+    "sobha_hartland": {2016},
+    "jumeirah_world": {2016},
+    "jvc": {2016},
+    "saadiyat": {1990, 1995, 2000, 2016},  # cloud-mask blocks; 2000 is empty
+    "yas_island": {1990, 2000, 2002, 2016},  # cloud-mask holes in the lagoon
+    "al_ain": {2016},
+    "sharjah_aljada": {2016},
+    "al_zorah": {2016},
+    "rak_marjan": {1990, 2016, 2017},  # black cloud-mask patches over the sea
 }
 
 MIN_VALID = 0.7

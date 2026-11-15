@@ -4,7 +4,7 @@ import { allPlaces, ogImage, placeInfo } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 /** Bump when frames or texts change, so search engines re-crawl. */
-const UPDATED = new Date("2026-11-08");
+const UPDATED = new Date("2026-11-15");
 
 type Entry = MetadataRoute.Sitemap[number];
 
