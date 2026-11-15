@@ -9,21 +9,33 @@
 
 > Статус: **неделя 1 закрыта, решение NARROW.** Таймлапс и сравнение работают. Клик «год постройки» выключен: `sand_fp` выше 5 %. Итоги — в [week1-results.md](week1-results.md).
 
+## С чего начать
+
+Три страницы, по порядку. Эта — первая. Хватит текста до раздела «Установка».
+
+1. **Эта страница** — что за сайт и какие папки за что отвечают.
+2. [architecture.md](architecture.md) — общая картина и раздел «Сайт»: ноутбук собирает зимние кадры, браузер отдельно берёт снимок «Сейчас».
+3. [stack.md](stack.md) — где лежат файлы и какой риск остался до запуска.
+
+Дальше только по задаче, не подряд. [TODO.md](TODO.md) — что ещё сделать. [data-sources.md](data-sources.md) — откуда кадры и какие ключи нужны. Незнакомое слово — [glossary.md](glossary.md). [how-it-works.md](how-it-works.md), [week1-results.md](week1-results.md), [coverage.md](coverage.md) и [labels.md](labels.md) открывать, когда пойдёте пересобирать кадры или обучать модель. [deploy.md](deploy.md) — когда будете публиковать. [security.md](security.md) — перед первым коммитом секрета.
+
+Код после этих трёх страниц: сайт начинается в `apps/web/src/components/explorer.tsx`, подготовка снимков — в `pipeline/Makefile`.
+
 ## Оглавление
 
-| Документ | О чём | Оригинал |
+| Документ | Когда открывать | Оригинал |
 |---|---|---|
-| [stack.md](stack.md) | **Начать отсюда:** технологии, где что хранится (git, ноутбук, Google Drive, Cloudflare), риски, мобильные, порядок Share | [../stack.md](../stack.md) |
-| [architecture.md](architecture.md) | **Схемы**: общая архитектура, поток данных, модули, CI, веб, хронология спутников | — (новый) |
-| [how-it-works.md](how-it-works.md) | Как работает конвейер: композиты → признаки → модель → год застройки → тайлы | [../how-it-works.md](../how-it-works.md) |
-| [data-sources.md](data-sources.md) | Источники, что уже скачано, что показывается вживую, какие ключи ещё брать | [../data-sources.md](../data-sources.md) |
-| [labels.md](labels.md) | Ручная разметка точек в QGIS | [../../labels/README.md](../../labels/README.md) |
-| [security.md](security.md) | Секреты и что делать при утечке | [../../SECURITY.md](../../SECURITY.md) |
-| [week1-results.md](week1-results.md) | Итоги недели 1 и решение go / no-go | [../week1-results.md](../week1-results.md) |
-| [coverage.md](coverage.md) | Как читать таблицы покрытия снимками | [../coverage-marina_palm.md](../coverage-marina_palm.md) |
+| [architecture.md](architecture.md) | Шаг 2. Схемы: поток данных, модули, сайт | — (новый) |
+| [stack.md](stack.md) | Шаг 3. Где что хранится, риски, мобильные, порядок Share | [../stack.md](../stack.md) |
+| [TODO.md](TODO.md) | Что осталось сделать и какие ключи для этого нужны | [../TODO.md](../TODO.md) |
+| [data-sources.md](data-sources.md) | Источники, что уже скачано, что показывается вживую | [../data-sources.md](../data-sources.md) |
 | [glossary.md](glossary.md) | Словарь терминов (ДЗЗ, ML, веб) | — (новый) |
 | [deploy.md](deploy.md) | Как опубликовать сайт на Cloudflare | [../deploy.md](../deploy.md) |
-| [TODO.md](TODO.md) | Что осталось сделать и какие ключи для этого нужны | [../TODO.md](../TODO.md) |
+| [security.md](security.md) | Секреты и что делать при утечке | [../../SECURITY.md](../../SECURITY.md) |
+| [how-it-works.md](how-it-works.md) | Конвейер снимков: композиты, признаки, модель | [../how-it-works.md](../how-it-works.md) |
+| [week1-results.md](week1-results.md) | Итоги недели 1 и решение go / no-go | [../week1-results.md](../week1-results.md) |
+| [coverage.md](coverage.md) | Как читать таблицы покрытия снимками | [../coverage-marina_palm.md](../coverage-marina_palm.md) |
+| [labels.md](labels.md) | Ручная разметка точек в QGIS | [../../labels/README.md](../../labels/README.md) |
 
 **Не переведено намеренно:** `apps/web/README.md` и `pipeline/README.md` (одна строка со ссылкой на корневой README), `apps/web/AGENTS.md` (служебный блок, его заново создаёт `next dev`), `LICENSE` (юридический текст MIT действует только в оригинале), сами таблицы `docs/coverage-*.md` (машинный вывод, формат объяснён в [coverage.md](coverage.md)).
 
