@@ -16,8 +16,8 @@
 | WSF Evolution | 1985–2015 | 30 м | DLR `download.geoservice.dlr.de/WSF_EVO/` (проверить именование тайлов) | нет | CC BY 4.0 (проверить) |
 | GHSL built-up (необязательно) | 1975–2030, раз в 5 лет | 10/100 м | JRC `ghsl.jrc.ec.europa.eu` | нет | CC BY 4.0 |
 | Граница эмирата | — | — | OpenStreetMap через Nominatim | нет | ODbL |
-| Поиск адреса | — | — | Nominatim через `apps/web/src/app/api/geocode` (`countrycodes=ae`, не чаще 1 запроса в секунду) | нет | ODbL. Публичный Nominatim рассчитан на небольшую нагрузку; при росте трафика нужен свой инстанс |
-| «Сейчас» и подложка режима фото | текущий | в городах ОАЭ около 0,5 м | Esri World Imagery, тайлы вживую, на диск не копируются. `server.arcgisonline.com/.../World_Imagery/MapServer/tile/{z}/{y}/{x}` | нет | Esri / Maxar. Атрибуция должна быть видна. Тайлы не скачивать и не класть к себе |
+| Поиск адреса | — | — | `/api/geocode`: координаты внутри ОАЭ сразу; номер Makani — открытый сервис Makani; название — Nominatim (`countrycodes=ae`, не чаще 1 запроса в секунду) | нет | ODbL у Nominatim. Публичный сервер рассчитан на небольшую нагрузку; при росте трафика нужен свой инстанс |
+| «Сейчас» и подложка режима фото | текущий | в городах ОАЭ около 0,5 м | Esri World Imagery, тайлы вживую, на диск не копируются. Сейчас открытый адрес `server.arcgisonline.com/.../World_Imagery/...` | сейчас нет; **до запуска — да**, [ArcGIS Location Platform](https://location.arcgis.com/sign-up/) | Esri / Maxar. Открытый адрес без ключа — не лицензия. Подпись должна быть видна. Тайлы не скачивать и не класть к себе |
 | Снимки ОАЭ 30 см | — | 0,3 м | FGIC NSDI `UAE_30cm_Imagery` | неизвестно | **Нельзя использовать.** Сервис отвечает «not started». Не писать, что у нас национальные 30 см |
 | Архивные фото | 1960-е–сейчас | с земли / с воздуха / с МКС | Wikimedia Commons и снимки астронавтов NASA (29 отобранных файлов в `apps/web/public/archive`) | нет | у каждого файла: PD, CC BY, CC BY-SA, GFDL |
 | Архивное видео | мало | с земли | Wikimedia Commons (тот же фильтр лицензий) | нет | у каждого файла |
@@ -32,11 +32,11 @@
 
 Только сюжетные прямоугольники (одно место, не мозаика всей страны). Растры лежат в `data/<area>/`, git их не хранит. На сайт кадры попадают в `apps/web/public/samples` через `make web-samples`.
 
-Места: `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`.
+На сайте (`apps/web/public/samples/catalog.json`): `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. В `export_web_samples.py` есть ещё прямоугольники (Dubai Creek, Sobha Hartland, JVC, Saadiyat, Yas, Al Ain, University City / Aljada, Al Zorah, Al Marjan), их кадров в каталоге сайта пока нет: скачано 19 зим из 200. Докачать — `make fetch-missing`.
 
 | Сенсор | На диске | На сайте |
 |---|---|---|
-| Landsat MSS, 60 м | 1975 везде; 1980 везде, кроме Dubai South, Palm Jebel Ali и корниша Абу-Даби (в архиве нет пролётов) | то же, подпись 60 м |
+| Landsat MSS, 60 м | 1975 везде; 1980 везде, кроме Dubai South, Palm Jebel Ali и корниша Абу-Даби (в архиве нет пролётов) | не показываются: диагональная полоса 60 м с полосами сканирования выглядит как рваное фото (`export_web_samples._frame_ok`) |
 | Landsat, 30 м | 1990, 1995, 2000, 2005, 2010, 2015, плюс более плотные годы, уже скачанные для Марины | то же. Год, где единственный спутник — Landsat 7 после мая 2003, экспортируется, только если в медиане ≥ 8 снимков и кадр покрыт целиком, тогда полосы закрыты; иначе GeoTIFF остаётся в `data/` |
 | Sentinel-2, 10 м | каждый год 2016–2026 для каждого сюжетного места | то же |
 | Sentinel-1, WorldCover, WSF | только там, где запускались `make reference` / `make s1` (Марина, Downtown, Dubai South, Dubai Hills, Palm Jebel Ali) | не показываются. Клики «год постройки» остаются выключенными |

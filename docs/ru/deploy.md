@@ -13,7 +13,7 @@
 3. Медиа на диске. В свежем клоне есть только JSON-каталоги, кадров и фото нет. Вернуть их из Google Drive: `scripts/media.sh restore`, или пересобрать кадры: `cd pipeline && uv sync && make web-samples` (нужен `data/`; ключ не нужен, Planetary Computer и Earth Search анонимные). Архивные фото берутся только из Drive или `originals/`.
 4. После нового `make web-samples` запустить `scripts/media.sh backup`, чтобы в Drive были те же кадры, что на сайте.
 
-Для этого деплоя **не** нужны ключи Sentinel, Landsat, Esri или Nominatim. Необязательные ключи — в [data-sources.md](data-sources.md) и [TODO.md](TODO.md).
+Чтобы выложить текущую сборку, **не** нужны ключи Sentinel, Landsat или Nominatim. Ключ Esri для этой сборки тоже не требуется: снимок «Сейчас» пока берётся с открытого адреса. До публичного запуска его надо заменить на ключ ArcGIS Location Platform. Список — в [data-sources.md](data-sources.md) и [TODO.md](TODO.md).
 
 ## Публикация
 

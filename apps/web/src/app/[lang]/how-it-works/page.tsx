@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HowArticle from "@/components/how-article";
 import JsonLd from "@/components/json-ld";
+import { COVERAGE } from "@/lib/catalog";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { ogImage, pageMeta } from "@/lib/seo";
@@ -33,7 +34,7 @@ function structured(locale: Locale) {
       [sources, [page.srcLandsat, page.srcSentinel, page.srcNow, page.srcPhotos].join(" ")],
       [year, page.yearBody],
       [sharp, page.sharpBody],
-      [coverage, page.coverageBody],
+      [coverage, page.coverageBody(COVERAGE.places, COVERAGE.dubai)],
       [reuse, page.reuseBody],
     ].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };

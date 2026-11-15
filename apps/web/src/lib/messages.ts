@@ -98,7 +98,8 @@ export type Messages = {
     sharpTitle: string;
     sharpBody: string;
     coverageTitle: string;
-    coverageBody: string;
+    /** Counted from the catalogue, so it stays true as tiles are added. */
+    coverageBody: (places: number, dubai: number) => string;
     reuseTitle: string;
     reuseBody: string;
     open: string;
@@ -246,8 +247,8 @@ const en: Messages = {
     sharpBody:
       "A 30 m pixel cannot show a single house, only the shape of a district, a road or a new island. Landsat 7 pictures from 2004 to 2012 also carry faint stripes over the sea: the satellite’s scan corrector failed in 2003, and the gaps are filled from other passes of the same winter.",
     coverageTitle: "What it covers",
-    coverageBody:
-      "Eleven places, at least one in every emirate: five in Dubai, the corniches of Abu Dhabi and Ajman, the creeks of Sharjah and Umm Al Quwain, the old town of Ras Al Khaimah and the port of Fujairah. The whole country comes next.",
+    coverageBody: (places, dubai) =>
+      `${places} places, at least one in every emirate, ${dubai} of them in Dubai: the coast, the creeks and old towns, and the districts that grew out of empty sand. The whole country comes next.`,
     reuseTitle: "Using the pictures",
     reuseBody:
       "Download any frame or timelapse and post it. Keep the credit line with it: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. The “Now” picture belongs to Esri and its partners: link to it, do not copy it.",
@@ -406,8 +407,8 @@ const ru: Messages = {
     sharpBody:
       "Пиксель 30 м не покажет отдельный дом, только форму района, дорогу или новый остров. На снимках Landsat 7 за 2004–2012 над морем видны слабые полосы: в 2003 году у спутника сломался корректор сканирования, и пропуски заполнены другими пролётами той же зимы.",
     coverageTitle: "Что покрыто",
-    coverageBody:
-      "Одиннадцать мест, хотя бы одно в каждом эмирате: пять в Дубае, корниши Абу-Даби и Аджмана, бухты Шарджи и Умм-эль-Кайвайна, старый город Рас-эль-Хаймы и порт Фуджейры. Следующий шаг — вся страна.",
+    coverageBody: (places, dubai) =>
+      `${places} ${ruPlural(places, "место", "места", "мест")}, хотя бы одно в каждом эмирате, из них ${dubai} в Дубае: побережье, бухты и старые города, а ещё районы, выросшие на пустом песке. Следующий шаг — вся страна.`,
     reuseTitle: "Как использовать снимки",
     reuseBody:
       "Любой кадр и ролик можно скачать и выложить. Оставьте рядом подпись: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. Снимок «Сейчас» принадлежит Esri и партнёрам: на него можно дать ссылку, копировать нельзя.",
@@ -567,8 +568,8 @@ const ar: Messages = {
     sharpBody:
       "بكسل بحجم 30 م لا يُظهر بيتًا واحدًا، بل شكل الحي أو الطريق أو الجزيرة الجديدة. صور لاندسات 7 من 2004 إلى 2012 تحمل أيضًا خطوطًا خفيفة فوق البحر: تعطّل مصحح المسح في القمر عام 2003، وتُملأ الفجوات من مرورات أخرى في الشتاء نفسه.",
     coverageTitle: "ما الذي يغطيه",
-    coverageBody:
-      "أحد عشر مكانًا، واحد على الأقل في كل إمارة: خمسة في دبي، وكورنيش أبوظبي وعجمان، وخور الشارقة وأم القيوين، والبلدة القديمة في رأس الخيمة، وميناء الفجيرة. الدولة كاملة هي الخطوة التالية.",
+    coverageBody: (places, dubai) =>
+      `${places <= 10 ? `${places} أماكن` : `${places} مكانًا`}، مكان واحد على الأقل في كل إمارة، منها ${dubai} في دبي: الساحل والأخوار والبلدات القديمة، والأحياء التي نشأت على رمال خالية. الخطوة التالية هي الدولة كلها.`,
     reuseTitle: "استخدام الصور",
     reuseBody:
       "نزّل أي إطار أو فيديو قصير وانشره، مع إبقاء سطر المصادر: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. صورة «الآن» ملك Esri وشركائها: ضع رابطًا إليها ولا تنسخها.",
@@ -731,8 +732,8 @@ const es: Messages = {
     sharpBody:
       "Un píxel de 30 m no muestra una casa concreta, solo la forma de un barrio, una carretera o una isla nueva. Las imágenes de Landsat 7 de 2004 a 2012 tienen además unas rayas tenues sobre el mar: en 2003 se averió el corrector de líneas de barrido del satélite, y los huecos se rellenan con otras pasadas del mismo invierno.",
     coverageTitle: "Qué incluye",
-    coverageBody:
-      "Once lugares, al menos uno en cada emirato: cinco en Dubái, el paseo marítimo de Abu Dabi y el de Ajmán, las rías de Sharjah y Umm al Qaywayn, el casco antiguo de Ras al Jaima y el puerto de Fuyaira. Lo siguiente es el país entero.",
+    coverageBody: (places, dubai) =>
+      `${places} lugares, al menos uno en cada emirato, ${dubai} de ellos en Dubái: la costa, las rías y los cascos antiguos, y los barrios que crecieron sobre arena vacía. Lo siguiente es el país entero.`,
     reuseTitle: "Cómo usar las imágenes",
     reuseBody:
       "Puedes descargar y publicar cualquier imagen o timelapse. Mantén estos créditos junto a la imagen: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. La imagen «Hoy» pertenece a Esri y sus socios: puedes enlazarla, pero no copiarla.",
@@ -896,8 +897,8 @@ const fr: Messages = {
     sharpBody:
       "Un pixel de 30\u00a0m ne montre pas une maison, seulement la forme d’un quartier, d’une route ou d’une nouvelle île. Les images Landsat 7 de 2004 à 2012 portent aussi de légères rayures sur la mer\u00a0: le correcteur de lignes de balayage du satellite est tombé en panne en 2003, et les trous sont comblés par d’autres passages du même hiver.",
     coverageTitle: "Ce qui est couvert",
-    coverageBody:
-      "Onze lieux, au moins un par émirat\u00a0: cinq à Dubaï, les corniches d’Abou Dabi et d’Ajman, les criques de Charjah et d’Oumm al Qaïwaïn, la vieille ville de Ras el Khaïmah et le port de Foujaïrah. Le pays entier viendra ensuite.",
+    coverageBody: (places, dubai) =>
+      `${places}\u00a0lieux, au moins un par émirat, dont ${dubai} à Dubaï\u00a0: la côte, les criques et les vieilles villes, et les quartiers sortis du sable. Le pays entier viendra ensuite.`,
     reuseTitle: "Réutiliser les images",
     reuseBody:
       "Vous pouvez télécharger et publier n’importe quelle image ou timelapse. Gardez cette mention de source avec l’image\u00a0: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. L’image «\u00a0Aujourd’hui\u00a0» appartient à Esri et à ses partenaires\u00a0: vous pouvez faire un lien vers elle, mais pas la copier.",
@@ -1062,7 +1063,8 @@ const hi: Messages = {
     sharpBody:
       "30 मीटर का पिक्सेल एक घर नहीं दिखा सकता, सिर्फ़ इलाके, सड़क या नए द्वीप का आकार। 2004 से 2012 तक की Landsat 7 तस्वीरों में समुद्र पर हल्की धारियाँ भी हैं: 2003 में सैटेलाइट का स्कैन लाइन करेक्टर ख़राब हो गया था, और ख़ाली जगहें उसी सर्दी की दूसरी तस्वीरों से भरी गई हैं।",
     coverageTitle: "क्या शामिल है",
-    coverageBody: "ग्यारह जगहें, हर अमीरात में कम से कम एक: दुबई में पाँच, अबू धाबी और अजमान के कॉर्निश, शारजाह और उम्म अल क़ुवैन की क्रीक, रास अल ख़ैमा का पुराना शहर और फ़ुजैरा का बंदरगाह। आगे पूरा देश आएगा।",
+    coverageBody: (places, dubai) =>
+      `${places} जगहें, हर अमीरात में कम से कम एक, इनमें से ${dubai} दुबई में: तट, क्रीक और पुराने शहर, और ख़ाली रेत पर उभरे इलाके। आगे पूरा देश आएगा।`,
     reuseTitle: "तस्वीरों का इस्तेमाल",
     reuseBody:
       "कोई भी फ़्रेम या टाइमलैप्स डाउनलोड करके पोस्ट कर सकते हैं। उसके साथ यह क्रेडिट रखें: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. “आज” वाली तस्वीर Esri और उसके पार्टनरों की है: उसका लिंक दें, कॉपी न करें।",
@@ -1222,7 +1224,8 @@ const ur: Messages = {
     sharpBody:
       "30 میٹر کا پکسل ایک گھر نہیں دکھا سکتا، صرف علاقے، سڑک یا نئے جزیرے کی شکل۔ 2004 سے 2012 تک کی Landsat 7 تصاویر میں سمندر پر ہلکی دھاریاں بھی ہیں: 2003 میں سیٹلائٹ کا اسکین لائن کریکٹر خراب ہو گیا تھا، اور خالی جگہیں اسی سردی کی دوسری تصاویر سے بھری گئی ہیں۔",
     coverageTitle: "کیا شامل ہے",
-    coverageBody: "گیارہ مقامات، ہر امارت میں کم از کم ایک: دبئی میں پانچ، ابوظہبی اور عجمان کے کورنیش، شارجہ اور ام القوین کی کریک، راس الخیمہ کا پرانا شہر اور فجیرہ کی بندرگاہ۔ آگے پورا ملک آئے گا۔",
+    coverageBody: (places, dubai) =>
+      `${places} مقامات، ہر امارت میں کم از کم ایک، ان میں سے ${dubai} دبئی میں: ساحل، کریک اور پرانے شہر، اور خالی ریت پر ابھرے علاقے۔ آگے پورا ملک آئے گا۔`,
     reuseTitle: "تصاویر کا استعمال",
     reuseBody:
       "کوئی بھی فریم یا ٹائم لیپس ڈاؤن لوڈ کر کے پوسٹ کر سکتے ہیں۔ اس کے ساتھ یہ کریڈٹ رکھیں: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. «آج» والی تصویر Esri اور اس کے شراکت داروں کی ہے: اس کا لنک دیں، کاپی نہ کریں۔",
@@ -1382,7 +1385,8 @@ const zh: Messages = {
     sharpBody:
       "30 米的像素看不出单栋房子，只能看出街区、道路或新岛屿的轮廓。2004–2012 年的 Landsat 7 影像在海面上还有淡淡的条纹：卫星的扫描行校正器在 2003 年发生故障，缺口用同一冬季的其他过境影像填补。",
     coverageTitle: "覆盖范围",
-    coverageBody: "十一个地点，每个酋长国至少一个：迪拜五个，阿布扎比和阿治曼的滨海大道，沙迦和乌姆盖万的海湾，哈伊马角老城和富查伊拉港。下一步是覆盖整个国家。",
+    coverageBody: (places, dubai) =>
+      `共 ${places} 个地点，每个酋长国至少一个，其中 ${dubai} 个在迪拜：海岸、海湾和老城，以及在空旷沙地上兴起的城区。下一步是覆盖整个国家。`,
     reuseTitle: "如何使用这些影像",
     reuseBody:
       "任何画面或延时动画都可以下载并发布，请随附署名：Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data。“今天”影像属于 Esri 及其合作伙伴：可以链接，不要复制。",

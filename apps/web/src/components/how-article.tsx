@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { COVERAGE } from "@/lib/catalog";
 import { ATTRIBUTION } from "@/lib/site";
 import { useI18n } from "./language";
 import PageShell, { MapButton } from "./page-shell";
@@ -65,7 +66,7 @@ export default function HowArticle() {
       </Section>
 
       <Section title={page.coverageTitle}>
-        <p>{page.coverageBody}</p>
+        <p>{page.coverageBody(COVERAGE.places, COVERAGE.dubai)}</p>
       </Section>
 
       <Section title={page.reuseTitle}>

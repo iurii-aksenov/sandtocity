@@ -1,6 +1,6 @@
 # Архитектура в схемах
 
-Новый документ, в английских оригиналах его нет. Схемы составлены по коду репозитория на 8 ноября 2026 (ветка `docs/ru-translation`).
+Новый документ, в английских оригиналах его нет. Схемы сверены с кодом 15 ноября 2026.
 
 ## 1. Общая картина
 
@@ -20,22 +20,25 @@ flowchart LR
   end
 
   subgraph cf["Cloudflare"]
-    R2[("R2<br/>PMTiles (неделя 3)")]
-    WK["Workers<br/>Next.js через OpenNext"]
+    R2[("R2 + PMTiles<br/>позже, мозаика страны")]
+    WK["Workers<br/>Next.js через OpenNext<br/>JPEG, GIF, фото, /api/geocode"]
   end
 
-  ESRI["Esri World Imagery<br/>«Сейчас» и режим фото, без ключа, не скачиваем"]
+  GEO["Nominatim и Makani<br/>поиск адреса"]
+  ESRI["Esri World Imagery<br/>«Сейчас» и режим фото<br/>ключ — до публичного запуска"]
   U["🌐 Браузер<br/>MapLibre"]
 
   ES & PC & DLR & OSM & CDSE --> PIPE
   PIPE --> DATA
-  DATA -.->|"неделя 3: загрузка тайлов"| R2
-  WK -->|HTML/JS| U
-  R2 -->|"HTTP Range-запросы"| U
+  DATA -->|"make web-samples"| WK
+  DATA -.->|"позже: мозаика страны"| R2
+  WK -->|HTML/JS и кадры| U
+  U -->|/api/geocode| WK
+  WK --> GEO
   ESRI -->|тайлы вживую| U
 ```
 
-Ключевая идея: **нет своего бэкенда и тайл-сервера**. Тяжёлые расчёты идут один раз на ноутбуке, результат — статичные файлы в R2, а сайт — статичная страница на Workers.
+Ключевая идея: **тяжёлые расчёты один раз на ноутбуке**. На сайт уходят JPEG, GIF и архивные фото внутри Worker. Живой снимок «Сейчас» браузер берёт у Esri и на диск не кладёт. Единственный свой API — поиск адреса. Мозаика всей страны в R2 ещё не собрана.
 
 ## 2. Конвейер: зависимости шагов `make`
 
@@ -99,7 +102,7 @@ flowchart TB
 
 | Модуль | Главное |
 |---|---|
-| `config.py` | `AREAS` (5 районов с bbox), CRS `EPSG:32640`, `season_dates(year)`, класс `Secret`, который не печатает своё значение |
+| `config.py` | `AREAS`: сюжетные прямоугольники и мозаики эмиратов, CRS `EPSG:32640`, `season_dates(year)`, класс `Secret`, который не печатает своё значение |
 | `sources.py` | `open_catalog`, `search`, `load` поверх odc-stac; `configure_cdse` для запасного источника |
 | `composites.py` | сборка медианных композитов; `select_landsat` отбрасывает Landsat 7 с полосами, если есть ≥ 3 других снимков |
 | `rasterops.py` | `s2_clear_mask`, `s2_to_reflectance` (сдвиг −1000), `built_year` |
@@ -124,47 +127,50 @@ flowchart LR
   end
 ```
 
-Каждый район выбран так, чтобы история его застройки была известна: на нём модель можно проверить «на глаз».
+Каждый из этих пяти выбран так, чтобы история застройки была известна: на них проверяли модель. На сайте сейчас одиннадцать мест: эти пять в Дубае и по одному в остальных эмиратах — `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. В `export_web_samples.py` список длиннее (Dubai Creek, Sobha Hartland, JVC, Saadiyat, Yas, Al Ain и другие), но их кадров в `public/samples` ещё нет. Мозаики эмиратов (`dubai`, `uae`, …) на ноутбуке целиком не собирать.
 
-## 5. Веб и доставка тайлов
+## 5. Сайт
 
 ```mermaid
 sequenceDiagram
   actor U as Пользователь
-  participant B as Браузер (Explorer)
+  participant B as Браузер
   participant W as Cloudflare Workers
-  participant O as OpenFreeMap
-  participant R as R2 (PMTiles)
+  participant E as Esri World Imagery
+  participant N as Nominatim или Makani
 
   U->>W: GET sandtocity.ae
-  W-->>B: HTML + JS (Next.js)
-  B->>O: стиль и векторная подложка
-  Note over B: MapView грузится только на клиенте (ssr: false)
-  U->>B: двигает ползунок → year = 2006
-  B->>R: Range-запрос frames/2006.pmtiles (заголовок файла)
-  R-->>B: индекс тайлов
-  B->>R: Range-запрос нужных тайлов z/x/y
-  R-->>B: растровые тайлы
-  U->>B: клик по карте
-  B-->>U: координаты + «год застройки — после первого релиза данных»
+  W-->>B: HTML, JS, JPEG зимы
+  U->>B: двигает год или линию сравнения
+  B->>W: JPEG выбранного года
+  B->>E: тайлы снимка «Сейчас»
+  U->>B: башня, район, Makani или координаты
+  B->>W: GET /api/geocode
+  W->>N: запрос, не чаще лимита
+  N-->>W: точка
+  W-->>B: широта, долгота, подпись
+  B-->>U: пин и сравнение этого места
 ```
 
 Состояние на сейчас (`apps/web/src/`):
 
-- `lib/site.ts`: шкала 1985–2026; до 2015 — Landsat 30 м, с 2016 — Sentinel-2 10 м; `TILES_URL` пуст до недели 3.
-- `components/explorer.tsx`: ползунок, кнопка «▶» (шаг 600 мс), поиск отключён («coming soon»), попап по клику.
-- `components/map-view.tsx`: MapLibre + протокол `pmtiles://`, слой `frames/${year}.pmtiles`.
+- `lib/site.ts`: шкала 1985–2026; до 2015 — Landsat 30 м, с 2016 — Sentinel-2 10 м. `TILES_URL` пуст: мозаики PMTiles нет. Снимок «Сейчас» — живые тайлы Esri. До публичного запуска их надо перевести на ключ ArcGIS Location Platform.
+- `components/explorer.tsx`: три режима. **Сравнение** — зимний JPEG слева и живой снимок или другая зима справа (`compare-map.tsx`). **Ролик** — наши JPEG по шкале (`satellite-stage.tsx`), не живой Esri. **Фото** — пины архива на живой подложке (`photo-map.tsx`).
+- Поиск включён (`place-search.tsx` → `app/api/geocode`). Координаты внутри ОАЭ ставят пин сразу. Номер Makani спрашивает открытый сервис Makani. Название идёт в Nominatim, только ОАЭ. Абонентский ящик без здания не ищется. Если точка попала в сюжетный прямоугольник, открываются его зимы. Если нет — живой снимок остаётся, а зимних кадров здесь нет.
+- Клик «в каком году построен дом» выключен: на неделе 1 `sand_fp` не опустился ниже 5 %.
+- Языки интерфейса: английский, арабский, хинди, урду, русский, китайский, испанский, французский. Тексты — `lib/messages.ts` и `lib/photo-copy.ts`, переключатель — меню (`components/language.tsx`).
 
 ```mermaid
 flowchart TB
-  page["app/page.tsx"] --> ex["Explorer<br/>state: year, playing, picked"]
-  ex -->|"year, onPick"| mv["MapView<br/>MapLibre + pmtiles"]
-  ex --> slider["ползунок + ▶"]
-  ex --> search["поиск адреса<br/>(отключён)"]
-  ex --> popup["попап клика"]
-  site["lib/site.ts<br/>FIRST/LAST_YEAR, sensorFor,<br/>TILES_URL, BASEMAP_STYLE"] -.-> ex & mv
-  how["app/how-it-works/page.tsx"]
-  og["app/opengraph-image.tsx"]
+  page["app/page.tsx"] --> ex["Explorer"]
+  ex --> swipe["Сравнение<br/>compare-map"]
+  ex --> anim["Ролик<br/>satellite-stage + JPEG"]
+  ex --> photos["Фото<br/>photo-map"]
+  ex --> search["Поиск<br/>place-search → /api/geocode"]
+  ex --> share["Share"]
+  site["lib/site.ts<br/>годы, Esri, TILES_URL пуст"] -.-> ex
+  samples["public/samples<br/>JPEG и GIF"] --> swipe & anim
+  esri["Esri, живые тайлы"] --> swipe & photos
 ```
 
 ## 6. Качество и CI
@@ -190,10 +196,11 @@ timeline
   title Недели проекта
   Неделя 1 : проверка сигнала — песок против застройки
            : итог NARROW, лучший sand_fp 0.078 при цели 0.05
-           : решение — таймлапс + тогда/сейчас
-  Неделя 2 : (не описана в репозитории)
-  Неделя 3 : PMTiles для каждого кадра и года застройки
-           : загрузка в R2, ползунок показывает снимки
-  Дальше : поиск адреса
-         : английский / арабский интерфейс (по словам автора)
+           : решение — таймлапс и сравнение, без года постройки
+  Сейчас : сравнение, ролик, фото, поиск адреса
+         : восемь языков, включая арабский и урду справа налево
+         : 11 сюжетных мест на сайте
+  До запуска : ключ Esri, один запасной Mapbox или MapTiler
+  Дальше : мозаика страны в PMTiles и R2
+         : клик «год постройки», если sand_fp станет ниже 5 %
 ```

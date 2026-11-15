@@ -1,6 +1,6 @@
 # TODO
 
-Checked against the repo on 8 Nov 2026. Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
+Checked against the repo on 15 Nov 2026. Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
 
 ## Keys to get
 
@@ -22,11 +22,12 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 - [ ] Deploy the Worker (`pnpm --filter web deploy`) and click through Swipe, Animate, Photos, and one UAE address.
 - [ ] Watch the Worker asset size (about 175 MB now, largest file a 13 MB GIF; Cloudflare caps one asset at 25 MiB). If Cloudflare rejects the upload, move `public/samples` to R2 and point the app at that public URL.
-- [ ] Run `scripts/media.sh backup` once, so Google Drive holds the frames, archive photos, `originals/` and `data/` (about 2.7 GB). Media is not in git any more.
+- [x] `scripts/media.sh backup` ran on 15 Nov 2026: Google Drive holds the frames, archive photos (with both About portraits), `originals/` and `data/`. Run it again after every `make web-samples`.
 - [ ] Replace the timelapse GIFs (8–13 MB each) with MP4/WebM for the download, or shrink them. A GIF is the slowest way to ship 24 frames.
 
 ## Data still missing, and why
 
+- [ ] **Landmark tiles**: Dubai Creek + Creek Harbour, Sobha Hartland + Meydan, City Walk / La Mer / The World, JVC, Saadiyat, Yas, Al Ain, University City + Aljada, Al Zorah, Al Marjan. 19 of 200 winters are on disk (stopped on 15 Nov 2026 on a slow connection). On a good connection: `cd pipeline && make fetch-missing`, then `make web-samples`, look at every new place by eye (torn edges, Landsat 7 stripes), `scripts/media.sh backup`, commit `catalog.json`. The “What it covers” text counts places from the catalogue, so it needs no edit.
 - [ ] **Winter 2027** (from 1 Nov 2026). Do not composite it yet.
 - [ ] **1980 MSS** for Dubai South, Palm Jebel Ali, Abu Dhabi Corniche. The Landsat archive has no scene there. Nothing to download.
 - [x] **Landsat 7-only years 2004–2012** are on the site when the winter median has at least 8 scenes and full coverage: the gaps move between passes and the median fills them (`pipeline/scripts/export_web_samples.py`, `L7_MIN_SCENES`). Marina + Palm now has 2004, 2005, 2006, 2010, 2011, 2012; Dubai South, Dubai Hills and Palm Jebel Ali have 2005 and 2010.
@@ -47,3 +48,4 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] Animate still plays our JPEG stack, not the live Esri picture. That is intentional.
 - [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.
 - [ ] Per-place share picture (`opengraph-image` per area/year), so a shared link previews the frame itself instead of the generic card.
+- [ ] Native speakers check the Arabic, Hindi, Urdu, Chinese, Spanish and French texts (`messages.ts`, `photo-copy.ts`). They were written and proof-read without one.

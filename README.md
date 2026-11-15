@@ -41,7 +41,7 @@ cd pipeline && uv sync  # Python deps (rasterio, odc-stac, lightgbm, …)
 
 ## Pipeline
 
-All commands run from `pipeline/`. Story tiles (one place in every emirate): `marina_palm` (default), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. Emirate-scale ids (`dubai`, `abu_dhabi`, … `uae`) are mosaics — do not `make all AREA=uae` on a laptop.
+All commands run from `pipeline/`. Story tiles on the site (one place in every emirate): `marina_palm` (default), `dubai_south`, `dubai_hills`, `palm_jebel_ali`, `downtown`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. Landmark tiles added later, not on the site until their winters are downloaded (`make fetch-missing`, then `make web-samples`): `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`. Emirate-scale ids (`dubai`, `abu_dhabi`, … `uae`) are mosaics — do not `make all AREA=uae` on a laptop.
 
 ```bash
 make help
@@ -68,6 +68,7 @@ make all AREA=marina_palm        # everything below in one go
 | `make train-s2` | LightGBM on Sentinel-2 + Sentinel-1 | `pred/s2_*`, `report_s2.json` |
 | `make built-year` | first year a pixel stays built ≥2 epochs, compared with WSF | `pred/built_year_landsat.{tif,png}`, `report_built_year.json` |
 | `make gif` | timelapse of all composites, year + sensor on each frame | `timelapse_<first>_<last>.gif` |
+| `make fetch-missing` | only the missing winters of the landmark tiles (Landsat 1990–2015, Sentinel-2 2016–2026); skips finished files, retries dropped connections, safe to stop and rerun | `landsat/`, `s2/`, log in `fetch.log` |
 | `make test` | unit + synthetic end-to-end tests, no network | |
 
 Season `Y` means **1 Nov (Y-1) – 31 Mar Y**: the clearest, least dusty months.
@@ -103,7 +104,7 @@ pnpm --filter web deploy                # publish to Cloudflare Workers
 
 Publish steps, the domain, and which keys are actually required: [docs/deploy.md](docs/deploy.md). Open work and the keys still worth getting: [docs/TODO.md](docs/TODO.md).
 
-UI languages: **English**, **Russian**, **Arabic** (RTL), switched in the corner and stored in a cookie. Modes (same split as Landsat Explorer / Wayback / Earth Timelapse): **Swipe** an old winter (left) against today or another winter (right), **Animate** every winter on a timeline drawn to scale, **Photos** — real pictures pinned across all seven emirates. Frames and the GIF download from the Share sheet. Frame year **Y** is the winter ending in March Y, so the newest full frame is **2026** (Nov 2025–Mar 2026). A whole-country mosaic is still a later PMTiles job; the live samples are one story tile per emirate.
+UI languages: **English**, **Arabic** (RTL), **Hindi**, **Urdu** (RTL), **Russian**, **Chinese**, **Spanish**, **French**. English has no URL prefix, the others live under `/ar`, `/hi`, `/ur`, `/ru`, `/zh`, `/es`, `/fr`; the menu in the corner switches and a cookie remembers the choice. Modes (same split as Landsat Explorer / Wayback / Earth Timelapse): **Swipe** an old winter (left) against today or another winter (right), **Animate** every winter on a timeline drawn to scale, **Photos** — real pictures pinned across all seven emirates. Frames and the GIF download from the Share sheet. Frame year **Y** is the winter ending in March Y, so the newest full frame is **2026** (Nov 2025–Mar 2026). A whole-country mosaic is still a later PMTiles job; the live samples are one story tile per emirate.
 
 `NEXT_PUBLIC_*` variables end up in the browser bundle: only public values (tile URL, site URL) go there. See `apps/web/.env.example`.
 

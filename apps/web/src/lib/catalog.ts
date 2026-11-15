@@ -26,6 +26,12 @@ export type SampleCatalog = {
 
 export const CATALOG = catalogJson as SampleCatalog;
 
+/** Places on the site and how many are in Dubai, for the "What it covers" text. */
+export const COVERAGE = {
+  places: CATALOG.areas.length,
+  dubai: CATALOG.areas.filter((area) => withEmirate(area).emirate === "dubai").length,
+};
+
 /** Ensure every area has an emirate (older catalog exports may omit it). */
 export function withEmirate(area: AreaSample): AreaSample {
   if (area.emirate) return area;

@@ -12,6 +12,7 @@
 | Copernicus Data Space (необязательный запасной источник) | S3 access + secret key | только `pipeline/.env` на ноутбуке |
 | Загрузка тайлов в Cloudflare R2 | R2 access + secret key | только `pipeline/.env` на ноутбуке |
 | Деплой сайта в Cloudflare | API-токен | `wrangler login` (через браузер) или `CLOUDFLARE_API_TOKEN` в shell; никогда в файлах |
+| Снимок «Сейчас» до публичного запуска | ключ ArcGIS Location Platform; один запасной — Mapbox или MapTiler | не в git. Ограничить доменом сайта. В адресе тайла браузер ключ всё равно увидит |
 | Секреты сайта во время работы (не планируются) | — | `wrangler secret put NAME`; локально в `apps/web/.dev.vars` |
 | CI | **Никаких секретов** | — |
 

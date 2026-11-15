@@ -30,11 +30,11 @@ If a winter window has fewer than three scenes, the composite uses the whole cal
 
 Story tiles only (one box per place, not a national mosaic). Rasters live in git-ignored `data/<area>/`. The site copies the display frames to `apps/web/public/samples` via `make web-samples`.
 
-Places: `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`.
+On the site (`apps/web/public/samples/catalog.json`): `marina_palm`, `dubai_south`, `downtown`, `dubai_hills`, `palm_jebel_ali`, `abu_dhabi_corniche`, `sharjah_creek`, `ajman_corniche`, `uaq_creek`, `rak_old_town`, `fujairah_port`. Landmark tiles in `config.AREAS` and `export_web_samples.py` whose winters are only partly downloaded (finish with `make fetch-missing`): `dubai_creek`, `sobha_hartland`, `jumeirah_world`, `jvc`, `saadiyat`, `yas_island`, `al_ain`, `sharjah_aljada`, `al_zorah`, `rak_marjan`.
 
 | Sensor | On disk | On the site |
 |---|---|---|
-| Landsat MSS, 60 m | 1975 everywhere; 1980 except Dubai South, Palm Jebel Ali, Abu Dhabi Corniche (no scenes in the archive) | same, labelled 60 m |
+| Landsat MSS, 60 m | 1975 everywhere; 1980 except Dubai South, Palm Jebel Ali, Abu Dhabi Corniche (no scenes in the archive) | not shown: a 60 m diagonal swath with scan stripes reads as a torn photo (`export_web_samples._frame_ok`) |
 | Landsat, 30 m | 1990, 1995, 2000, 2005, 2010, 2015, plus denser years already fetched for Marina | same. A year whose only satellite is Landsat 7 after May 2003 is exported only when its median has ≥ 8 scenes and full coverage, so the stripes are filled; otherwise the GeoTIFF stays in `data/` |
 | Sentinel-2, 10 m | every year 2016–2026 for every story tile | same |
 | Sentinel-1, WorldCover, WSF | only the areas where `make reference` / `make s1` was run (Marina, Downtown, Dubai South, Dubai Hills, Palm Jebel Ali) | not shown. Built-year clicks stay paused |

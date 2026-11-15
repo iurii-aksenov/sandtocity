@@ -7,7 +7,7 @@ LANDSAT_YEARS ?= 1990,2000,2005,2010,2015,2026
 S2_YEARS      ?= 2017,2021,2026
 MSS_YEARS     ?= 1975,1980
 
-.PHONY: help all areas coverage landsat s2 s1 mss reference train train-s2 built-year gif web-samples test lint
+.PHONY: help all areas coverage landsat s2 s1 mss reference train train-s2 built-year gif fetch-missing web-samples test lint
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-12s %s\n", $$1, $$2}'
@@ -46,6 +46,12 @@ built-year: ## built-year map from the Landsat series
 
 gif: ## timelapse GIF of all composites
 	$(RUN) gif --area $(AREA)
+
+# Tiles added after week 1. Override: make fetch-missing NEW_TILES="saadiyat yas_island"
+NEW_TILES ?= dubai_creek sobha_hartland jumeirah_world jvc saadiyat yas_island al_ain sharjah_aljada al_zorah rak_marjan
+
+fetch-missing: ## only the missing winters of the new tiles; resumable, retries dropped connections
+	scripts/fetch_missing.sh $(NEW_TILES)
 
 web-samples: ## RGB frames + GIFs → apps/web/public/samples (for before/after UI)
 	uv run python scripts/export_web_samples.py

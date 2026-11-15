@@ -1,6 +1,6 @@
 # Stack and storage
 
-Updated 8 Nov 2026. Russian version: [ru/stack.md](ru/stack.md).
+Updated 15 Nov 2026. Russian version: [ru/stack.md](ru/stack.md).
 
 In short: **code and docs in git, pictures on the laptop and in Google Drive, the site on Cloudflare.** The live “Now” picture loads from Esri straight into the browser and is never stored here.
 
@@ -43,7 +43,7 @@ Media stays out of git because git keeps every version of every picture forever.
 
 ## Updating frames
 
-1. `cd pipeline && make landsat s2 AREA=...` for new years or places.
+1. `cd pipeline && make landsat s2 AREA=...` for new years or places, or `make fetch-missing` for the landmark tiles (only what is missing; stop and rerun at will).
 2. `make web-samples`.
 3. `scripts/media.sh backup`.
 4. `pnpm --filter web deploy`.
@@ -76,4 +76,8 @@ Checked 8 Nov 2026 in iOS Safari (iPhone 17 Pro simulator) and Chromium mobile e
 
 ## Share order
 
-Messengers first: most link shares happen in private chats. The order follows the site language: **EN** WhatsApp, Instagram, Facebook, Snapchat, LinkedIn, Telegram, X, email (UAE ad reach Jan 2025: Facebook 9.7 M, Instagram 7.6 M, Snapchat 5.1 M, X 3.0 M, [DataReportal](https://datareportal.com/reports/digital-2025-united-arab-emirates)); **AR** WhatsApp, Snapchat, X, Instagram, Facebook, Telegram, LinkedIn, email; **RU** is a translation of the same UAE site and uses the EN order. TikTok (largest UAE reach, 11.3 M), iMessage and AirDrop take no web link: the **Share via…** button, primary on phones, covers them and sends the frame with the link. Treat the order as a hypothesis and check it against analytics after launch.
+Messengers first: most link shares happen in private chats. The order follows the site language: **EN** WhatsApp, Instagram, Facebook, Snapchat, LinkedIn, Telegram, X, email (UAE ad reach Jan 2025: Facebook 9.7 M, Instagram 7.6 M, Snapchat 5.1 M, X 3.0 M, [DataReportal](https://datareportal.com/reports/digital-2025-united-arab-emirates)); **AR** WhatsApp, Snapchat, X, Instagram, Facebook, Telegram, LinkedIn, email; **RU, ES, FR, HI, UR, ZH** are translations of the same UAE site and use the EN order (WeChat, like TikTok, has no web share link). TikTok (largest UAE reach, 11.3 M), iMessage and AirDrop take no web link: the **Share via…** button, primary on phones, covers them and sends the frame with the link. Treat the order as a hypothesis and check it against analytics after launch.
+
+## Languages
+
+Eight: English (no URL prefix), Arabic and Urdu (right to left), Hindi, Russian, Chinese, Spanish, French, each under its own prefix (`/ar`, `/ur`, …) so search engines index every one. All text is in `apps/web/src/lib/messages.ts` (interface, places, notes) and `photo-copy.ts` (photo captions); TypeScript refuses a language with a missing string. Fonts: Bricolage for the logo in every language, IBM Plex Sans Arabic, Noto Sans Devanagari (Hindi), Noto Nastaliq Urdu, IBM Plex Sans for Cyrillic, system CJK fonts for Chinese (a CJK web font weighs megabytes). The switch is a menu, not buttons: eight buttons do not fit next to the logo. The translations were written and proof-read without native speakers; have one check each before launch.
