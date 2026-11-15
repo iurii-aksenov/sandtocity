@@ -19,6 +19,13 @@ export function generateStaticParams() {
   return allPlaces().map((area) => ({ slug: placeInfo(area).slug }));
 }
 
+/**
+ * The page reads `params` at the top, outside <Suspense>, so it has no instant navigation
+ * shell. Every language × place pair is prerendered above, so blocking costs one static
+ * fetch. Same choice as the home page and the layout.
+ */
+export const instant = false;
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/places/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   const locale = toLocale(lang);
