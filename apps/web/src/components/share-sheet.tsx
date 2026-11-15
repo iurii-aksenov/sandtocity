@@ -40,7 +40,7 @@ async function copyText(value: string) {
   }
 }
 
-export function downloadHref(href: string, filename: string) {
+function clickDownload(href: string, filename: string) {
   const a = document.createElement("a");
   a.href = href;
   a.download = filename;
@@ -48,6 +48,24 @@ export function downloadHref(href: string, filename: string) {
   document.body.appendChild(a);
   a.click();
   a.remove();
+}
+
+/**
+ * Save a frame or GIF. Browsers ignore `download` on another origin (frames on R2), so a
+ * cross-origin file is fetched first and saved from memory; if that fails, it just opens.
+ */
+export async function downloadHref(href: string, filename: string) {
+  const sameOrigin = new URL(href, window.location.href).origin === window.location.origin;
+  if (sameOrigin) return clickDownload(href, filename);
+  try {
+    const res = await fetch(href);
+    if (!res.ok) throw new Error(String(res.status));
+    const url = URL.createObjectURL(await res.blob());
+    clickDownload(url, filename);
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  } catch {
+    clickDownload(href, filename);
+  }
 }
 
 async function fileFrom(link: FileLink): Promise<File | null> {

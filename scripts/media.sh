@@ -5,8 +5,10 @@
 #   scripts/media.sh backup    laptop → Drive (adds and updates, never deletes in Drive)
 #   scripts/media.sh restore   Drive → laptop (fresh clone or new machine)
 #   scripts/media.sh status    sizes on both sides
+#   scripts/media.sh r2        public/samples → Cloudflare R2 (the site serves frames from there)
 #
 # Override the destination:  SANDTOCITY_MEDIA_DIR="/path/to/folder" scripts/media.sh backup
+# R2 needs an rclone remote named "r2" (rclone config, once) and a bucket: docs/ru/launch.md.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -63,8 +65,20 @@ case "${1:-}" in
       printf "%-28s laptop %-6s drive %s\n" "$p" "${here:--}" "${there:--}"
     done
     ;;
+  r2)
+    # Copies new and changed frames, deletes nothing in the bucket. Frames keep their year
+    # as the file name, so a re-export must not be cached forever: one day.
+    bucket="${SANDTOCITY_R2_BUCKET:-sandtocity-media}"
+    command -v rclone >/dev/null || { echo "✖ rclone not found: brew install rclone" >&2; exit 1; }
+    rclone listremotes | grep -qx "r2:" || { echo "✖ no rclone remote \"r2\": see docs/ru/launch.md" >&2; exit 1; }
+    rclone copy "$root/apps/web/public/samples" "r2:$bucket/samples" \
+      --exclude '.DS_Store' --exclude 'catalog.json' \
+      --header-upload "Cache-Control: public, max-age=86400" \
+      --transfers 8 --progress
+    echo "✓ uploaded to r2:$bucket/samples"
+    ;;
   *)
-    sed -n '2,10p' "$0"
+    sed -n '2,11p' "$0"
     exit 1
     ;;
 esac

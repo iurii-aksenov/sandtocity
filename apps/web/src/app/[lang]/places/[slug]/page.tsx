@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
-import { frameFor } from "@/lib/catalog";
+import { absoluteMedia, frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
 import { localePath, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { allPlaces, areaBySlug, LICENSE_NOTE, ogImage, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
@@ -80,13 +80,13 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           name: `${info.name}, ${info.emirate}, United Arab Emirates`,
           geo: { "@type": "GeoShape", box: `${y0} ${x0} ${y1} ${x1}` },
         },
-        image: [`${SITE.url}${firstFrame.src}`, `${SITE.url}${lastFrame.src}`],
+        image: [absoluteMedia(firstFrame.src), absoluteMedia(lastFrame.src)],
         distribution: [
-          { "@type": "DataDownload", encodingFormat: "image/gif", contentUrl: `${SITE.url}${area.gif}`, name: "Timelapse GIF" },
+          { "@type": "DataDownload", encodingFormat: "image/gif", contentUrl: absoluteMedia(area.gif), name: "Timelapse GIF" },
           ...area.frames.map((f) => ({
             "@type": "DataDownload",
             encodingFormat: "image/jpeg",
-            contentUrl: `${SITE.url}${f.src}`,
+            contentUrl: absoluteMedia(f.src),
             name: `Winter ${f.year} (${f.label}, ${f.metres} m)`,
           })),
         ],
@@ -123,7 +123,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           <figure key={f.year} className="overflow-hidden rounded-2xl border border-white/10 bg-ink">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={f.src}
+              src={viewSrc(f)}
+              decoding="async"
               alt={page.frameAlt(info.name, info.emirate, f.year, f.label, f.metres)}
               className="aspect-[3/4] w-full object-cover"
             />
@@ -151,7 +152,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           {page.play}
         </Link>
         <a
-          href={area.gif}
+          href={mediaUrl(area.gif)}
           download={`${area.id}-${info.first}-${info.last}.gif`}
           className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/90 hover:bg-white/10"
         >

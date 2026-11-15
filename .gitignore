@@ -33,6 +33,7 @@ originals/
 # The JSON next to them stays tracked: the build imports catalog.json and manifest.json.
 apps/web/public/samples/**/*.jpg
 apps/web/public/samples/**/*.png
+apps/web/public/samples/**/*.webp
 apps/web/public/archive/*.jpg
 apps/web/public/archive/*.png
 apps/web/public/about/*.jpg

@@ -1,27 +1,27 @@
 # TODO
 
-Checked against the repo on 15 Nov 2026. Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
+Checked against the repo on 15 Nov 2026. **(you)** marks a step only the owner can do (an account, a payment, a key); the step-by-step guide for all of them, in Russian, is [ru/launch.md](ru/launch.md). Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
 
 ## Keys to get
 
 Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
-- [ ] **Cloudflare account**, then `pnpm --filter web exec wrangler login`. Required to publish. Token stays out of git. Steps: [deploy.md](deploy.md).
-- [ ] **Domain** `sandtocity.ae` on that same Cloudflare account, then set `NEXT_PUBLIC_SITE_URL=https://sandtocity.ae` and redeploy.
+- [ ] **(you) Cloudflare account** with two-factor login, then `pnpm --filter web exec wrangler login`. Required to publish. Token stays out of git. [ru/launch.md](ru/launch.md) step 1.
+- [ ] **(you) Domain** `sandtocity.ae`: Cloudflare does not sell `.ae`, so buy it from a `.ae` registrar and point its nameservers at Cloudflare; then `NEXT_PUBLIC_SITE_URL=https://sandtocity.ae` and redeploy. Step 2.
 - [ ] **Copernicus Data Space S3 keys** (`CDSE_S3_ACCESS_KEY`, `CDSE_S3_SECRET_KEY` in `pipeline/.env`) only as a fallback. Get them at https://eodata-s3keysmanager.dataspace.copernicus.eu after a CDSE account. Use with `SANDTOCITY_BACKEND=cdse` if Earth Search and Planetary Computer are both down. The frames already on disk did not need this.
-- [ ] **Cloudflare R2** write token (one bucket) only when the country mosaic is built. Not used by the current site. Variables are already named in `pipeline/.env.example`.
+- [ ] **(you) Cloudflare R2 bucket `sandtocity-media`** for the winter frames, with the domain `media.sandtocity.ae`, a CORS rule and an R2 token for `rclone` (kept in rclone's config on the laptop, never in the repo). Step 4. The country mosaic, later, goes to R2 too (`pipeline/.env.example`).
 - [ ] **Flickr API key** only if we go hunting for more geotagged photos. It does not grant a download right; each file still needs an open licence. Not wired.
-- [ ] **ArcGIS Location Platform key** before a public launch — the primary “Now” picture. Free developer account at [location.arcgis.com](https://location.arcgis.com), same World Imagery. Set the spending cap to $0. Free tier is 2 million tiles a month or 1,000 sessions (one session is one visitor and unlimited tiles for 12 hours); sessions are the predictable choice for a public map. Restrict the key to the site domain and keep it out of git. The key lets the browser request live tiles legally. Downloading them into `public/` or R2 stays forbidden. The open `server.arcgisonline.com` URL without a key is not a licence.
+- [ ] **(you) ArcGIS Location Platform key** before a public launch — the primary “Now” picture. Free developer account at [location.arcgis.com](https://location.arcgis.com), same World Imagery. Set the spending cap to $0. Free tier is 2 million tiles a month or 1,000 sessions (one session is one visitor and unlimited tiles for 12 hours); sessions are the predictable choice for a public map. Restrict the key to the site domain and keep it out of git. The key lets the browser request live tiles legally. Downloading them into `public/` or R2 stays forbidden. The open `server.arcgisonline.com` URL without a key is not a licence.
 - [ ] **One fallback key: Mapbox Satellite or MapTiler Satellite**, not both. When the Esri free quota runs out, switch the whole basemap to the fallback URL and change the on-map credit to that provider. Do not mix tiles from different providers in one picture: the quotas do not add up, and the pictures are from different days. Restrict this key to the site domain and keep it out of git too.
 
 ## Publish
 
 - [ ] **Wire the “Now” picture to these keys** before a public launch. The map currently calls the open `server.arcgisonline.com` URL with no key. Primary URL is ArcGIS Location Platform; fallback is whichever of Mapbox or MapTiler we picked. The credit on screen names the provider whose tiles are visible. Terms: [stack.md](stack.md#risk-1-licence-of-the-now-picture).
-- [ ] Cloudflare Web Analytics (free, cookie-less) to check devices, countries and the share order.
-- [ ] Frames to WebP, timelapse to MP4/WebM (mobile data).
+- [ ] **(you) Cloudflare Web Analytics**: the page loads the beacon as soon as `NEXT_PUBLIC_CF_BEACON_TOKEN` is set (`app/[lang]/layout.tsx`). Get the token, add it, redeploy. How to read the numbers: [ru/launch.md](ru/launch.md) step 6.
+- [x] **Frames for mobile data** (15 Nov 2026): the page shows WebP (53 MB instead of 89 MB of JPEG), `/places` uses one 30–40 KB thumbnail per place (about 1 MB for the page instead of 10–15 MB, lazy-loaded), and Animate preloads the next winter. JPEG stays for downloads, link previews and search engines.
 
-- [ ] Deploy the Worker (`pnpm --filter web deploy`) and click through Swipe, Animate, Photos, and one UAE address.
-- [ ] Watch the Worker asset size: 313 MB and 625 files since the landmark tiles, largest file a 13 MB GIF (Cloudflare caps one asset at 25 MiB). This is past the ~300 MB where [stack.md](stack.md#when-to-move-to-r2) says to move `public/samples` to R2; do it if the upload is rejected or slow, or before adding more places.
+- [ ] **(you)** Deploy the Worker (`pnpm --filter web deploy`) and run the checklist in [ru/launch.md](ru/launch.md) step 3.
+- [ ] **(you) Move the frames to R2**: the site assets are past the ~300 MB where [stack.md](stack.md#when-to-move-to-r2) says to move. Code is ready: `scripts/media.sh r2` uploads `public/samples`, `NEXT_PUBLIC_MEDIA_URL=https://media.sandtocity.ae` makes the site load frames from there, and `pnpm deploy` then leaves `public/samples` out of the Worker (`apps/web/scripts/assets-ignore.mjs`). Rollback: remove the variable and redeploy. Step 4.
 - [x] `scripts/media.sh backup` ran on 15 Nov 2026: Google Drive holds the frames, archive photos (with both About portraits), `originals/` and `data/`. Run it again after every `make web-samples`.
 - [ ] Replace the timelapse GIFs (8–13 MB each) with MP4/WebM for the download, or shrink them. A GIF is the slowest way to ship 24 frames.
 
@@ -45,7 +45,7 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 - [ ] Country mosaic as PMTiles. Do not `make all AREA=uae` on a laptop.
 - [ ] Built-year “click your villa” stays off until `sand_fp` is actually under 5 %.
-- [ ] Animate still plays our JPEG stack, not the live Esri picture. That is intentional.
+- [ ] Animate plays our own frames (WebP), not the live Esri picture. That is intentional.
 - [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.
-- [ ] Per-place share picture (`opengraph-image` per area/year), so a shared link previews the frame itself instead of the generic card.
-- [ ] Native speakers check the Arabic, Hindi, Urdu, Chinese, Spanish and French texts (`messages.ts`, `photo-copy.ts`). They were written and proof-read without one.
+- [x] Per-place share picture: `apps/web/scripts/og-images.mjs` draws one per place and year pair before every build (325 for 21 places), so a shared link previews the frame itself.
+- [ ] **(you)** Native speakers check the Arabic, Hindi, Urdu, Chinese, Spanish and French texts (`messages.ts`, `photo-copy.ts`). They were written and proof-read without one.

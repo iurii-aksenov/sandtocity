@@ -54,10 +54,11 @@ scripts/media.sh status    # сравнить размеры
 ## Как обновить кадры
 
 1. `cd pipeline && make landsat s2 AREA=...` — если нужны новые годы или места; для знаковых районов — `make fetch-missing` (качает только недостающее, можно прервать и запустить снова).
-2. `make web-samples` — пересобрать JPEG и GIF.
-3. `scripts/media.sh backup` — положить копию в Drive.
-4. `pnpm --filter web deploy` — опубликовать.
-5. `git commit` — только если поменялся код или `catalog.json`.
+2. `make web-samples` — пересобрать кадры (JPEG, WebP, превью) и GIF.
+3. `scripts/media.sh r2` — загрузить кадры в хранилище R2, когда сайт уже берёт их оттуда ([launch.md](launch.md), шаг 4).
+4. `scripts/media.sh backup` — положить копию в Google Drive.
+5. `pnpm --filter web deploy` — опубликовать; после переноса в R2 нужно, только если поменялся список мест или годов.
+6. `git commit` — только если поменялся код или `catalog.json`.
 
 ## Стек: что оставить, что поменять
 

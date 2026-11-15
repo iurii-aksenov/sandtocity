@@ -13,76 +13,89 @@
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
-      "src": "/samples/saadiyat/2002.jpg"
+      "src": "/samples/saadiyat/2002.jpg",
+      "webp": "/samples/saadiyat/2002.webp"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
-      "src": "/samples/saadiyat/2015.jpg"
+      "src": "/samples/saadiyat/2015.jpg",
+      "webp": "/samples/saadiyat/2015.webp"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2017.jpg"
+      "src": "/samples/saadiyat/2017.jpg",
+      "webp": "/samples/saadiyat/2017.webp"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2018.jpg"
+      "src": "/samples/saadiyat/2018.jpg",
+      "webp": "/samples/saadiyat/2018.webp"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2019.jpg"
+      "src": "/samples/saadiyat/2019.jpg",
+      "webp": "/samples/saadiyat/2019.webp"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2020.jpg"
+      "src": "/samples/saadiyat/2020.jpg",
+      "webp": "/samples/saadiyat/2020.webp"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2021.jpg"
+      "src": "/samples/saadiyat/2021.jpg",
+      "webp": "/samples/saadiyat/2021.webp"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2022.jpg"
+      "src": "/samples/saadiyat/2022.jpg",
+      "webp": "/samples/saadiyat/2022.webp"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2023.jpg"
+      "src": "/samples/saadiyat/2023.jpg",
+      "webp": "/samples/saadiyat/2023.webp"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2024.jpg"
+      "src": "/samples/saadiyat/2024.jpg",
+      "webp": "/samples/saadiyat/2024.webp"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2025.jpg"
+      "src": "/samples/saadiyat/2025.jpg",
+      "webp": "/samples/saadiyat/2025.webp"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/saadiyat/2026.jpg"
+      "src": "/samples/saadiyat/2026.jpg",
+      "webp": "/samples/saadiyat/2026.webp"
     }
   ],
   "gif": "/samples/saadiyat/timelapse_2002_2026.gif",
+  "thumb": "/samples/saadiyat/thumb.webp",
   "defaultBefore": 2002,
   "defaultAfter": 2026
 }

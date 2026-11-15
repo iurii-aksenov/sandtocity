@@ -55,6 +55,9 @@ SKIP_YEARS = {
 
 MIN_VALID = 0.7
 
+# Longest side of the card thumbnails on /places (two columns on a phone, 2x screens).
+THUMB_PX = 480
+
 # Landsat 7 after May 2003 loses ~22% of each scene to scan-line gaps. The gaps move
 # from pass to pass, so a median of 8+ winter scenes fills them; fewer leaves stripes.
 # These are the 2004-2012 frames where Palm Jumeirah and the Marina appear.
@@ -128,19 +131,33 @@ def main() -> None:
         dest = out_root / name
         dest.mkdir(parents=True, exist_ok=True)
         # A rerun with a different year range leaves the old GIF and frames behind.
-        for stale in [*dest.glob("timelapse_*.gif"), *dest.glob("[0-9][0-9][0-9][0-9].jpg")]:
+        for stale in [
+            *dest.glob("timelapse_*.gif"),
+            *dest.glob("[0-9][0-9][0-9][0-9].jpg"),
+            *dest.glob("[0-9][0-9][0-9][0-9]*.webp"),
+        ]:
             stale.unlink()
         years: list[dict] = []
         for f, im in zip(frames, images, strict=True):
-            im.convert("RGB").save(dest / f"{f['year']}.jpg", quality=92)
+            rgb = im.convert("RGB")
+            year = f["year"]
+            # JPEG: downloads, link previews and search engines. WebP: what the page shows,
+            # about 40 % lighter on mobile data.
+            rgb.save(dest / f"{year}.jpg", quality=92)
+            rgb.save(dest / f"{year}.webp", "WEBP", quality=80, method=6)
             years.append(
                 {
-                    "year": f["year"],
+                    "year": year,
                     "label": f["label"],
                     "metres": f["res"],
-                    "src": f"/samples/{name}/{f['year']}.jpg",
+                    "src": f"/samples/{name}/{year}.jpg",
+                    "webp": f"/samples/{name}/{year}.webp",
                 }
             )
+        # One small picture of the newest winter for the card on /places (36 KB, not 0.5 MB).
+        thumb = images[-1].convert("RGB")
+        thumb.thumbnail((THUMB_PX, THUMB_PX))
+        thumb.save(dest / "thumb.webp", "WEBP", quality=72, method=6)
         gif_name = f"timelapse_{years[0]['year']}_{years[-1]['year']}.gif"
         gif_images[0].save(
             dest / gif_name,
@@ -157,6 +174,7 @@ def main() -> None:
             "bbox": list(area.bbox),
             "frames": years,
             "gif": f"/samples/{name}/{gif_name}",
+            "thumb": f"/samples/{name}/thumb.webp",
             # Open on the first 30 m frame. A 60 m MSS swath is a rough intro, not the first impression.
             "defaultBefore": next(
                 (y["year"] for y in years if y["metres"] <= 30), years[0]["year"]

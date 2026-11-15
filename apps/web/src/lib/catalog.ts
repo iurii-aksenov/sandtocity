@@ -1,11 +1,15 @@
 import catalogJson from "../../public/samples/catalog.json";
 import { EMIRATES } from "./emirates";
+import { SITE } from "./site";
 
 export type FrameMeta = {
   year: number;
   label: string;
   metres: number;
+  /** JPEG: downloads, link previews, search engines. */
   src: string;
+  /** WebP of the same frame, about 40 % lighter: what the page shows. Older exports lack it. */
+  webp?: string;
 };
 
 export type AreaSample = {
@@ -14,6 +18,8 @@ export type AreaSample = {
   emirate: string;
   bbox: number[];
   gif: string;
+  /** Small WebP of the newest winter for the card on /places. */
+  thumb?: string;
   defaultBefore: number;
   defaultAfter: number;
   frames: FrameMeta[];
@@ -25,6 +31,28 @@ export type SampleCatalog = {
 };
 
 export const CATALOG = catalogJson as SampleCatalog;
+
+/**
+ * Where the frames are served from. Empty: from the site itself (`/samples/...` in the Worker).
+ * Set NEXT_PUBLIC_MEDIA_URL (e.g. https://media.sandtocity.ae) once the frames are in R2.
+ */
+const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL ?? "").replace(/\/+$/, "");
+
+/** Frame, GIF or thumbnail path → the URL the browser loads. Other files stay on the site. */
+export function mediaUrl(path: string): string {
+  return MEDIA_URL && path.startsWith("/samples/") ? `${MEDIA_URL}${path}` : path;
+}
+
+/** Full URL for search engines and structured data, wherever the file is served from. */
+export function absoluteMedia(path: string): string {
+  const url = mediaUrl(path);
+  return /^https?:\/\//.test(url) ? url : `${SITE.url}${url}`;
+}
+
+/** The picture shown on screen: WebP when the export has it. */
+export function viewSrc(frame: FrameMeta): string {
+  return mediaUrl(frame.webp ?? frame.src);
+}
 
 /** Places on the site and how many are in Dubai, for the "What it covers" text. */
 export const COVERAGE = {

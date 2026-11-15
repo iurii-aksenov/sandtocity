@@ -13,100 +13,117 @@
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
-      "src": "/samples/ajman_corniche/1990.jpg"
+      "src": "/samples/ajman_corniche/1990.jpg",
+      "webp": "/samples/ajman_corniche/1990.webp"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
-      "src": "/samples/ajman_corniche/1995.jpg"
+      "src": "/samples/ajman_corniche/1995.jpg",
+      "webp": "/samples/ajman_corniche/1995.webp"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
-      "src": "/samples/ajman_corniche/2000.jpg"
+      "src": "/samples/ajman_corniche/2000.jpg",
+      "webp": "/samples/ajman_corniche/2000.webp"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
-      "src": "/samples/ajman_corniche/2010.jpg"
+      "src": "/samples/ajman_corniche/2010.jpg",
+      "webp": "/samples/ajman_corniche/2010.webp"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
-      "src": "/samples/ajman_corniche/2015.jpg"
+      "src": "/samples/ajman_corniche/2015.jpg",
+      "webp": "/samples/ajman_corniche/2015.webp"
     },
     {
       "year": 2016,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2016.jpg"
+      "src": "/samples/ajman_corniche/2016.jpg",
+      "webp": "/samples/ajman_corniche/2016.webp"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2017.jpg"
+      "src": "/samples/ajman_corniche/2017.jpg",
+      "webp": "/samples/ajman_corniche/2017.webp"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2018.jpg"
+      "src": "/samples/ajman_corniche/2018.jpg",
+      "webp": "/samples/ajman_corniche/2018.webp"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2019.jpg"
+      "src": "/samples/ajman_corniche/2019.jpg",
+      "webp": "/samples/ajman_corniche/2019.webp"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2020.jpg"
+      "src": "/samples/ajman_corniche/2020.jpg",
+      "webp": "/samples/ajman_corniche/2020.webp"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2021.jpg"
+      "src": "/samples/ajman_corniche/2021.jpg",
+      "webp": "/samples/ajman_corniche/2021.webp"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2022.jpg"
+      "src": "/samples/ajman_corniche/2022.jpg",
+      "webp": "/samples/ajman_corniche/2022.webp"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2023.jpg"
+      "src": "/samples/ajman_corniche/2023.jpg",
+      "webp": "/samples/ajman_corniche/2023.webp"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2024.jpg"
+      "src": "/samples/ajman_corniche/2024.jpg",
+      "webp": "/samples/ajman_corniche/2024.webp"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2025.jpg"
+      "src": "/samples/ajman_corniche/2025.jpg",
+      "webp": "/samples/ajman_corniche/2025.webp"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
-      "src": "/samples/ajman_corniche/2026.jpg"
+      "src": "/samples/ajman_corniche/2026.jpg",
+      "webp": "/samples/ajman_corniche/2026.webp"
     }
   ],
   "gif": "/samples/ajman_corniche/timelapse_1990_2026.gif",
+  "thumb": "/samples/ajman_corniche/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026
 }

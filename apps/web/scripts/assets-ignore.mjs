@@ -1,0 +1,35 @@
+// Runs after `opennextjs-cloudflare build`, before preview/deploy.
+//
+// When the frames are served from R2 (NEXT_PUBLIC_MEDIA_URL is set), keep public/samples out of
+// the Worker upload: Wrangler skips whatever .assetsignore in the assets directory lists.
+// Without the variable nothing changes and the Worker serves /samples itself.
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+
+/** Same sources Next.js reads for a production build, in its order of precedence. */
+function mediaUrl() {
+  if (process.env.NEXT_PUBLIC_MEDIA_URL) return process.env.NEXT_PUBLIC_MEDIA_URL.trim();
+  for (const file of [".env.production.local", ".env.local", ".env.production", ".env"]) {
+    if (!existsSync(file)) continue;
+    const line = readFileSync(file, "utf8")
+      .split("\n")
+      .find((l) => l.trim().startsWith("NEXT_PUBLIC_MEDIA_URL="));
+    if (line) return line.split("=").slice(1).join("=").trim().replace(/^["']|["']$/g, "");
+  }
+  return "";
+}
+
+const assets = ".open-next/assets";
+const ignore = `${assets}/.assetsignore`;
+if (!existsSync(assets)) {
+  console.error(`assets-ignore: ${assets} not found, run the build first`);
+  process.exit(1);
+}
+
+const url = mediaUrl();
+if (url) {
+  writeFileSync(ignore, "samples/\n");
+  console.log(`assets-ignore: frames come from ${url}, public/samples is not uploaded to the Worker`);
+} else {
+  rmSync(ignore, { force: true });
+  console.log("assets-ignore: no NEXT_PUBLIC_MEDIA_URL, the Worker serves /samples");
+}

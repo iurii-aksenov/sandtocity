@@ -2,6 +2,8 @@
 
 Перевод [../deploy.md](../deploy.md).
 
+> Пошаговая инструкция для владельца, без сокращений и с проверкой каждого шага, — в [launch.md](launch.md). Этот документ — технический справочник к ней.
+
 Сайт — Next.js на Cloudflare Workers через OpenNext. Своей базы и своего тайл-сервера нет. Зимние JPEG, GIF-ролики и 27 архивных фото едут внутри ассетов Worker (`apps/web/public/samples`, `apps/web/public/archive`, около 175 МБ). В git их **нет**: они лежат на ноутбуке и в Google Drive. Резкая картинка «Сейчас» и подложка режима фото — тайлы Esri, их грузит браузер. Поиск адреса ходит в Nominatim с Worker (`/api/geocode`).
 
 Нужен Node **22 или новее**. Конфиг Wrangler — `apps/web/wrangler.jsonc` (имя `sandtocity`). Там специально нет account id и нет секретов.

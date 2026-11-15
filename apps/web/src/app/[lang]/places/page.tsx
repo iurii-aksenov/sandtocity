@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
-import { frameFor } from "@/lib/catalog";
+import { frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { allPlaces, ogImage, pageMeta, placeInfo } from "@/lib/seo";
@@ -59,9 +59,10 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
               <Link href={p.href} className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={last.src}
+                  src={p.area.thumb ? mediaUrl(p.area.thumb) : viewSrc(last)}
                   alt={t.placesPage.cardAlt(p.name, p.emirate, p.last)}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full bg-ink object-cover"
                 />
                 <div className="p-3">

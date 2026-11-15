@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ARCHIVE, photoById, photosForEmirate } from "@/lib/archive";
-import { CATALOG, areaAt, areaById, frameFor, nearestArea, nearestFrame, withEmirate } from "@/lib/catalog";
+import { CATALOG, areaAt, areaById, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
 import { EMIRATES, emirateById } from "@/lib/emirates";
 import { dirFor } from "@/lib/locale";
@@ -234,6 +234,14 @@ export default function Explorer() {
   const playFrame = frames[playIdx] ?? afterFrame;
   const selectedPhoto = photoId ? photoById(photoId) : undefined;
 
+  // On mobile data a frame starts loading only when it is due, and the timelapse blinks.
+  // Fetch the next one while the current one is on screen.
+  const nextFrame = frames.length > 1 ? frames[(playIdx + 1) % frames.length] : undefined;
+  const nextSrc = mode === "animate" && nextFrame ? viewSrc(nextFrame) : "";
+  useEffect(() => {
+    if (nextSrc) new Image().src = nextSrc;
+  }, [nextSrc]);
+
   const writePlaceUrl = (hit: PlaceHit | null) => {
     const url = new URL(window.location.href);
     if (!hit) {
@@ -307,7 +315,7 @@ export default function Explorer() {
   };
 
   const located = place ? areaAt(place.lng, place.lat) : undefined;
-  const pinImg = mode === "animate" && playFrame ? playFrame.src : afterFrame?.src;
+  const pinImg = mode === "animate" && playFrame ? viewSrc(playFrame) : afterFrame ? viewSrc(afterFrame) : undefined;
   const pinOnFrame =
     place && area && located?.id === area.id && pinImg
       ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace, bbox: area.bbox, imgSrc: pinImg }
@@ -347,10 +355,10 @@ export default function Explorer() {
     mode === "photos" && selectedPhoto
       ? { href: selectedPhoto.src, filename: `${selectedPhoto.id}.jpg`, label: t.downloadPhoto }
       : stillFrame && area
-        ? { href: stillFrame.src, filename: `${area.id}-${stillFrame.year}.jpg`, label: t.downloadImage(stillFrame.year) }
+        ? { href: mediaUrl(stillFrame.src), filename: `${area.id}-${stillFrame.year}.jpg`, label: t.downloadImage(stillFrame.year) }
         : null;
   const shareGif =
-    mode !== "photos" && area ? { href: area.gif, filename: `${area.id}-timelapse.gif`, label: t.downloadGif } : null;
+    mode !== "photos" && area ? { href: mediaUrl(area.gif), filename: `${area.id}-timelapse.gif`, label: t.downloadGif } : null;
 
   const unit = t.metreUnit;
   const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
@@ -393,8 +401,8 @@ export default function Explorer() {
       <div className="absolute inset-0 z-0">
         {mode === "swipe" && area && beforeFrame && afterFrame && (
           <CompareMap
-            beforeSrc={beforeFrame.src}
-            afterSrc={afterFrame.src}
+            beforeSrc={viewSrc(beforeFrame)}
+            afterSrc={viewSrc(afterFrame)}
             sharpNow={sharpNow}
             bbox={[area.bbox[0], area.bbox[1], area.bbox[2], area.bbox[3]]}
             beforeLabel={`${beforeFrame.year}`}
@@ -407,8 +415,8 @@ export default function Explorer() {
           <SatelliteStage resetKey={area.id} pin={pinOnFrame}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              key={playFrame.src}
-              src={playFrame.src}
+              key={playFrame.year}
+              src={viewSrc(playFrame)}
               alt={`${placeTitle} ${playFrame.year}`}
               className="absolute inset-0 h-full w-full object-contain animate-fade"
             />

@@ -16,148 +16,173 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/1990.jpg"
+          "src": "/samples/marina_palm/1990.jpg",
+          "webp": "/samples/marina_palm/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/1995.jpg"
+          "src": "/samples/marina_palm/1995.jpg",
+          "webp": "/samples/marina_palm/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2000.jpg"
+          "src": "/samples/marina_palm/2000.jpg",
+          "webp": "/samples/marina_palm/2000.webp"
         },
         {
           "year": 2001,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2001.jpg"
+          "src": "/samples/marina_palm/2001.jpg",
+          "webp": "/samples/marina_palm/2001.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2002.jpg"
+          "src": "/samples/marina_palm/2002.jpg",
+          "webp": "/samples/marina_palm/2002.webp"
         },
         {
           "year": 2004,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2004.jpg"
+          "src": "/samples/marina_palm/2004.jpg",
+          "webp": "/samples/marina_palm/2004.webp"
         },
         {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2005.jpg"
+          "src": "/samples/marina_palm/2005.jpg",
+          "webp": "/samples/marina_palm/2005.webp"
         },
         {
           "year": 2006,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2006.jpg"
+          "src": "/samples/marina_palm/2006.jpg",
+          "webp": "/samples/marina_palm/2006.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2010.jpg"
+          "src": "/samples/marina_palm/2010.jpg",
+          "webp": "/samples/marina_palm/2010.webp"
         },
         {
           "year": 2011,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2011.jpg"
+          "src": "/samples/marina_palm/2011.jpg",
+          "webp": "/samples/marina_palm/2011.webp"
         },
         {
           "year": 2012,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2012.jpg"
+          "src": "/samples/marina_palm/2012.jpg",
+          "webp": "/samples/marina_palm/2012.webp"
         },
         {
           "year": 2014,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2014.jpg"
+          "src": "/samples/marina_palm/2014.jpg",
+          "webp": "/samples/marina_palm/2014.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/marina_palm/2015.jpg"
+          "src": "/samples/marina_palm/2015.jpg",
+          "webp": "/samples/marina_palm/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2016.jpg"
+          "src": "/samples/marina_palm/2016.jpg",
+          "webp": "/samples/marina_palm/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2017.jpg"
+          "src": "/samples/marina_palm/2017.jpg",
+          "webp": "/samples/marina_palm/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2018.jpg"
+          "src": "/samples/marina_palm/2018.jpg",
+          "webp": "/samples/marina_palm/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2019.jpg"
+          "src": "/samples/marina_palm/2019.jpg",
+          "webp": "/samples/marina_palm/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2020.jpg"
+          "src": "/samples/marina_palm/2020.jpg",
+          "webp": "/samples/marina_palm/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2021.jpg"
+          "src": "/samples/marina_palm/2021.jpg",
+          "webp": "/samples/marina_palm/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2022.jpg"
+          "src": "/samples/marina_palm/2022.jpg",
+          "webp": "/samples/marina_palm/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2023.jpg"
+          "src": "/samples/marina_palm/2023.jpg",
+          "webp": "/samples/marina_palm/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2024.jpg"
+          "src": "/samples/marina_palm/2024.jpg",
+          "webp": "/samples/marina_palm/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2025.jpg"
+          "src": "/samples/marina_palm/2025.jpg",
+          "webp": "/samples/marina_palm/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/marina_palm/2026.jpg"
+          "src": "/samples/marina_palm/2026.jpg",
+          "webp": "/samples/marina_palm/2026.webp"
         }
       ],
       "gif": "/samples/marina_palm/timelapse_1990_2026.gif",
+      "thumb": "/samples/marina_palm/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -176,106 +201,124 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_south/1990.jpg"
+          "src": "/samples/dubai_south/1990.jpg",
+          "webp": "/samples/dubai_south/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_south/1995.jpg"
+          "src": "/samples/dubai_south/1995.jpg",
+          "webp": "/samples/dubai_south/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_south/2000.jpg"
+          "src": "/samples/dubai_south/2000.jpg",
+          "webp": "/samples/dubai_south/2000.webp"
         },
         {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_south/2005.jpg"
+          "src": "/samples/dubai_south/2005.jpg",
+          "webp": "/samples/dubai_south/2005.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_south/2010.jpg"
+          "src": "/samples/dubai_south/2010.jpg",
+          "webp": "/samples/dubai_south/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_south/2015.jpg"
+          "src": "/samples/dubai_south/2015.jpg",
+          "webp": "/samples/dubai_south/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2016.jpg"
+          "src": "/samples/dubai_south/2016.jpg",
+          "webp": "/samples/dubai_south/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2017.jpg"
+          "src": "/samples/dubai_south/2017.jpg",
+          "webp": "/samples/dubai_south/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2018.jpg"
+          "src": "/samples/dubai_south/2018.jpg",
+          "webp": "/samples/dubai_south/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2019.jpg"
+          "src": "/samples/dubai_south/2019.jpg",
+          "webp": "/samples/dubai_south/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2020.jpg"
+          "src": "/samples/dubai_south/2020.jpg",
+          "webp": "/samples/dubai_south/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2021.jpg"
+          "src": "/samples/dubai_south/2021.jpg",
+          "webp": "/samples/dubai_south/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2022.jpg"
+          "src": "/samples/dubai_south/2022.jpg",
+          "webp": "/samples/dubai_south/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2023.jpg"
+          "src": "/samples/dubai_south/2023.jpg",
+          "webp": "/samples/dubai_south/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2024.jpg"
+          "src": "/samples/dubai_south/2024.jpg",
+          "webp": "/samples/dubai_south/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2025.jpg"
+          "src": "/samples/dubai_south/2025.jpg",
+          "webp": "/samples/dubai_south/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_south/2026.jpg"
+          "src": "/samples/dubai_south/2026.jpg",
+          "webp": "/samples/dubai_south/2026.webp"
         }
       ],
       "gif": "/samples/dubai_south/timelapse_1990_2026.gif",
+      "thumb": "/samples/dubai_south/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -294,94 +337,110 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/downtown/1990.jpg"
+          "src": "/samples/downtown/1990.jpg",
+          "webp": "/samples/downtown/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/downtown/1995.jpg"
+          "src": "/samples/downtown/1995.jpg",
+          "webp": "/samples/downtown/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/downtown/2000.jpg"
+          "src": "/samples/downtown/2000.jpg",
+          "webp": "/samples/downtown/2000.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/downtown/2015.jpg"
+          "src": "/samples/downtown/2015.jpg",
+          "webp": "/samples/downtown/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2016.jpg"
+          "src": "/samples/downtown/2016.jpg",
+          "webp": "/samples/downtown/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2017.jpg"
+          "src": "/samples/downtown/2017.jpg",
+          "webp": "/samples/downtown/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2018.jpg"
+          "src": "/samples/downtown/2018.jpg",
+          "webp": "/samples/downtown/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2019.jpg"
+          "src": "/samples/downtown/2019.jpg",
+          "webp": "/samples/downtown/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2020.jpg"
+          "src": "/samples/downtown/2020.jpg",
+          "webp": "/samples/downtown/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2021.jpg"
+          "src": "/samples/downtown/2021.jpg",
+          "webp": "/samples/downtown/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2022.jpg"
+          "src": "/samples/downtown/2022.jpg",
+          "webp": "/samples/downtown/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2023.jpg"
+          "src": "/samples/downtown/2023.jpg",
+          "webp": "/samples/downtown/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2024.jpg"
+          "src": "/samples/downtown/2024.jpg",
+          "webp": "/samples/downtown/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2025.jpg"
+          "src": "/samples/downtown/2025.jpg",
+          "webp": "/samples/downtown/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/downtown/2026.jpg"
+          "src": "/samples/downtown/2026.jpg",
+          "webp": "/samples/downtown/2026.webp"
         }
       ],
       "gif": "/samples/downtown/timelapse_1990_2026.gif",
+      "thumb": "/samples/downtown/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -400,106 +459,124 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_hills/1990.jpg"
+          "src": "/samples/dubai_hills/1990.jpg",
+          "webp": "/samples/dubai_hills/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_hills/1995.jpg"
+          "src": "/samples/dubai_hills/1995.jpg",
+          "webp": "/samples/dubai_hills/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_hills/2000.jpg"
+          "src": "/samples/dubai_hills/2000.jpg",
+          "webp": "/samples/dubai_hills/2000.webp"
         },
         {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_hills/2005.jpg"
+          "src": "/samples/dubai_hills/2005.jpg",
+          "webp": "/samples/dubai_hills/2005.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_hills/2010.jpg"
+          "src": "/samples/dubai_hills/2010.jpg",
+          "webp": "/samples/dubai_hills/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_hills/2015.jpg"
+          "src": "/samples/dubai_hills/2015.jpg",
+          "webp": "/samples/dubai_hills/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2016.jpg"
+          "src": "/samples/dubai_hills/2016.jpg",
+          "webp": "/samples/dubai_hills/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2017.jpg"
+          "src": "/samples/dubai_hills/2017.jpg",
+          "webp": "/samples/dubai_hills/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2018.jpg"
+          "src": "/samples/dubai_hills/2018.jpg",
+          "webp": "/samples/dubai_hills/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2019.jpg"
+          "src": "/samples/dubai_hills/2019.jpg",
+          "webp": "/samples/dubai_hills/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2020.jpg"
+          "src": "/samples/dubai_hills/2020.jpg",
+          "webp": "/samples/dubai_hills/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2021.jpg"
+          "src": "/samples/dubai_hills/2021.jpg",
+          "webp": "/samples/dubai_hills/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2022.jpg"
+          "src": "/samples/dubai_hills/2022.jpg",
+          "webp": "/samples/dubai_hills/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2023.jpg"
+          "src": "/samples/dubai_hills/2023.jpg",
+          "webp": "/samples/dubai_hills/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2024.jpg"
+          "src": "/samples/dubai_hills/2024.jpg",
+          "webp": "/samples/dubai_hills/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2025.jpg"
+          "src": "/samples/dubai_hills/2025.jpg",
+          "webp": "/samples/dubai_hills/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_hills/2026.jpg"
+          "src": "/samples/dubai_hills/2026.jpg",
+          "webp": "/samples/dubai_hills/2026.webp"
         }
       ],
       "gif": "/samples/dubai_hills/timelapse_1990_2026.gif",
+      "thumb": "/samples/dubai_hills/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -518,106 +595,124 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/palm_jebel_ali/1990.jpg"
+          "src": "/samples/palm_jebel_ali/1990.jpg",
+          "webp": "/samples/palm_jebel_ali/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/palm_jebel_ali/1995.jpg"
+          "src": "/samples/palm_jebel_ali/1995.jpg",
+          "webp": "/samples/palm_jebel_ali/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/palm_jebel_ali/2000.jpg"
+          "src": "/samples/palm_jebel_ali/2000.jpg",
+          "webp": "/samples/palm_jebel_ali/2000.webp"
         },
         {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/palm_jebel_ali/2005.jpg"
+          "src": "/samples/palm_jebel_ali/2005.jpg",
+          "webp": "/samples/palm_jebel_ali/2005.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/palm_jebel_ali/2010.jpg"
+          "src": "/samples/palm_jebel_ali/2010.jpg",
+          "webp": "/samples/palm_jebel_ali/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/palm_jebel_ali/2015.jpg"
+          "src": "/samples/palm_jebel_ali/2015.jpg",
+          "webp": "/samples/palm_jebel_ali/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2016.jpg"
+          "src": "/samples/palm_jebel_ali/2016.jpg",
+          "webp": "/samples/palm_jebel_ali/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2017.jpg"
+          "src": "/samples/palm_jebel_ali/2017.jpg",
+          "webp": "/samples/palm_jebel_ali/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2018.jpg"
+          "src": "/samples/palm_jebel_ali/2018.jpg",
+          "webp": "/samples/palm_jebel_ali/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2019.jpg"
+          "src": "/samples/palm_jebel_ali/2019.jpg",
+          "webp": "/samples/palm_jebel_ali/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2020.jpg"
+          "src": "/samples/palm_jebel_ali/2020.jpg",
+          "webp": "/samples/palm_jebel_ali/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2021.jpg"
+          "src": "/samples/palm_jebel_ali/2021.jpg",
+          "webp": "/samples/palm_jebel_ali/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2022.jpg"
+          "src": "/samples/palm_jebel_ali/2022.jpg",
+          "webp": "/samples/palm_jebel_ali/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2023.jpg"
+          "src": "/samples/palm_jebel_ali/2023.jpg",
+          "webp": "/samples/palm_jebel_ali/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2024.jpg"
+          "src": "/samples/palm_jebel_ali/2024.jpg",
+          "webp": "/samples/palm_jebel_ali/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2025.jpg"
+          "src": "/samples/palm_jebel_ali/2025.jpg",
+          "webp": "/samples/palm_jebel_ali/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/palm_jebel_ali/2026.jpg"
+          "src": "/samples/palm_jebel_ali/2026.jpg",
+          "webp": "/samples/palm_jebel_ali/2026.webp"
         }
       ],
       "gif": "/samples/palm_jebel_ali/timelapse_1990_2026.gif",
+      "thumb": "/samples/palm_jebel_ali/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -636,100 +731,117 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_creek/1990.jpg"
+          "src": "/samples/dubai_creek/1990.jpg",
+          "webp": "/samples/dubai_creek/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_creek/1995.jpg"
+          "src": "/samples/dubai_creek/1995.jpg",
+          "webp": "/samples/dubai_creek/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_creek/2000.jpg"
+          "src": "/samples/dubai_creek/2000.jpg",
+          "webp": "/samples/dubai_creek/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_creek/2002.jpg"
+          "src": "/samples/dubai_creek/2002.jpg",
+          "webp": "/samples/dubai_creek/2002.webp"
         },
         {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_creek/2013.jpg"
+          "src": "/samples/dubai_creek/2013.jpg",
+          "webp": "/samples/dubai_creek/2013.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/dubai_creek/2015.jpg"
+          "src": "/samples/dubai_creek/2015.jpg",
+          "webp": "/samples/dubai_creek/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2017.jpg"
+          "src": "/samples/dubai_creek/2017.jpg",
+          "webp": "/samples/dubai_creek/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2018.jpg"
+          "src": "/samples/dubai_creek/2018.jpg",
+          "webp": "/samples/dubai_creek/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2019.jpg"
+          "src": "/samples/dubai_creek/2019.jpg",
+          "webp": "/samples/dubai_creek/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2020.jpg"
+          "src": "/samples/dubai_creek/2020.jpg",
+          "webp": "/samples/dubai_creek/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2021.jpg"
+          "src": "/samples/dubai_creek/2021.jpg",
+          "webp": "/samples/dubai_creek/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2022.jpg"
+          "src": "/samples/dubai_creek/2022.jpg",
+          "webp": "/samples/dubai_creek/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2023.jpg"
+          "src": "/samples/dubai_creek/2023.jpg",
+          "webp": "/samples/dubai_creek/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2024.jpg"
+          "src": "/samples/dubai_creek/2024.jpg",
+          "webp": "/samples/dubai_creek/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2025.jpg"
+          "src": "/samples/dubai_creek/2025.jpg",
+          "webp": "/samples/dubai_creek/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/dubai_creek/2026.jpg"
+          "src": "/samples/dubai_creek/2026.jpg",
+          "webp": "/samples/dubai_creek/2026.webp"
         }
       ],
       "gif": "/samples/dubai_creek/timelapse_1990_2026.gif",
+      "thumb": "/samples/dubai_creek/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -748,112 +860,131 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/1990.jpg"
+          "src": "/samples/sobha_hartland/1990.jpg",
+          "webp": "/samples/sobha_hartland/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/1995.jpg"
+          "src": "/samples/sobha_hartland/1995.jpg",
+          "webp": "/samples/sobha_hartland/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/2000.jpg"
+          "src": "/samples/sobha_hartland/2000.jpg",
+          "webp": "/samples/sobha_hartland/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/2002.jpg"
+          "src": "/samples/sobha_hartland/2002.jpg",
+          "webp": "/samples/sobha_hartland/2002.webp"
         },
         {
           "year": 2008,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/2008.jpg"
+          "src": "/samples/sobha_hartland/2008.jpg",
+          "webp": "/samples/sobha_hartland/2008.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/2010.jpg"
+          "src": "/samples/sobha_hartland/2010.jpg",
+          "webp": "/samples/sobha_hartland/2010.webp"
         },
         {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/2013.jpg"
+          "src": "/samples/sobha_hartland/2013.jpg",
+          "webp": "/samples/sobha_hartland/2013.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sobha_hartland/2015.jpg"
+          "src": "/samples/sobha_hartland/2015.jpg",
+          "webp": "/samples/sobha_hartland/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2017.jpg"
+          "src": "/samples/sobha_hartland/2017.jpg",
+          "webp": "/samples/sobha_hartland/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2018.jpg"
+          "src": "/samples/sobha_hartland/2018.jpg",
+          "webp": "/samples/sobha_hartland/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2019.jpg"
+          "src": "/samples/sobha_hartland/2019.jpg",
+          "webp": "/samples/sobha_hartland/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2020.jpg"
+          "src": "/samples/sobha_hartland/2020.jpg",
+          "webp": "/samples/sobha_hartland/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2021.jpg"
+          "src": "/samples/sobha_hartland/2021.jpg",
+          "webp": "/samples/sobha_hartland/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2022.jpg"
+          "src": "/samples/sobha_hartland/2022.jpg",
+          "webp": "/samples/sobha_hartland/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2023.jpg"
+          "src": "/samples/sobha_hartland/2023.jpg",
+          "webp": "/samples/sobha_hartland/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2024.jpg"
+          "src": "/samples/sobha_hartland/2024.jpg",
+          "webp": "/samples/sobha_hartland/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2025.jpg"
+          "src": "/samples/sobha_hartland/2025.jpg",
+          "webp": "/samples/sobha_hartland/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sobha_hartland/2026.jpg"
+          "src": "/samples/sobha_hartland/2026.jpg",
+          "webp": "/samples/sobha_hartland/2026.webp"
         }
       ],
       "gif": "/samples/sobha_hartland/timelapse_1990_2026.gif",
+      "thumb": "/samples/sobha_hartland/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -872,94 +1003,110 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jumeirah_world/1990.jpg"
+          "src": "/samples/jumeirah_world/1990.jpg",
+          "webp": "/samples/jumeirah_world/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jumeirah_world/1995.jpg"
+          "src": "/samples/jumeirah_world/1995.jpg",
+          "webp": "/samples/jumeirah_world/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jumeirah_world/2000.jpg"
+          "src": "/samples/jumeirah_world/2000.jpg",
+          "webp": "/samples/jumeirah_world/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jumeirah_world/2002.jpg"
+          "src": "/samples/jumeirah_world/2002.jpg",
+          "webp": "/samples/jumeirah_world/2002.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jumeirah_world/2015.jpg"
+          "src": "/samples/jumeirah_world/2015.jpg",
+          "webp": "/samples/jumeirah_world/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2017.jpg"
+          "src": "/samples/jumeirah_world/2017.jpg",
+          "webp": "/samples/jumeirah_world/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2018.jpg"
+          "src": "/samples/jumeirah_world/2018.jpg",
+          "webp": "/samples/jumeirah_world/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2019.jpg"
+          "src": "/samples/jumeirah_world/2019.jpg",
+          "webp": "/samples/jumeirah_world/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2020.jpg"
+          "src": "/samples/jumeirah_world/2020.jpg",
+          "webp": "/samples/jumeirah_world/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2021.jpg"
+          "src": "/samples/jumeirah_world/2021.jpg",
+          "webp": "/samples/jumeirah_world/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2022.jpg"
+          "src": "/samples/jumeirah_world/2022.jpg",
+          "webp": "/samples/jumeirah_world/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2023.jpg"
+          "src": "/samples/jumeirah_world/2023.jpg",
+          "webp": "/samples/jumeirah_world/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2024.jpg"
+          "src": "/samples/jumeirah_world/2024.jpg",
+          "webp": "/samples/jumeirah_world/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2025.jpg"
+          "src": "/samples/jumeirah_world/2025.jpg",
+          "webp": "/samples/jumeirah_world/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jumeirah_world/2026.jpg"
+          "src": "/samples/jumeirah_world/2026.jpg",
+          "webp": "/samples/jumeirah_world/2026.webp"
         }
       ],
       "gif": "/samples/jumeirah_world/timelapse_1990_2026.gif",
+      "thumb": "/samples/jumeirah_world/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -978,118 +1125,138 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/1990.jpg"
+          "src": "/samples/jvc/1990.jpg",
+          "webp": "/samples/jvc/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/1995.jpg"
+          "src": "/samples/jvc/1995.jpg",
+          "webp": "/samples/jvc/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/2000.jpg"
+          "src": "/samples/jvc/2000.jpg",
+          "webp": "/samples/jvc/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/2002.jpg"
+          "src": "/samples/jvc/2002.jpg",
+          "webp": "/samples/jvc/2002.webp"
         },
         {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/2005.jpg"
+          "src": "/samples/jvc/2005.jpg",
+          "webp": "/samples/jvc/2005.webp"
         },
         {
           "year": 2008,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/2008.jpg"
+          "src": "/samples/jvc/2008.jpg",
+          "webp": "/samples/jvc/2008.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/2010.jpg"
+          "src": "/samples/jvc/2010.jpg",
+          "webp": "/samples/jvc/2010.webp"
         },
         {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/2013.jpg"
+          "src": "/samples/jvc/2013.jpg",
+          "webp": "/samples/jvc/2013.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/jvc/2015.jpg"
+          "src": "/samples/jvc/2015.jpg",
+          "webp": "/samples/jvc/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2017.jpg"
+          "src": "/samples/jvc/2017.jpg",
+          "webp": "/samples/jvc/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2018.jpg"
+          "src": "/samples/jvc/2018.jpg",
+          "webp": "/samples/jvc/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2019.jpg"
+          "src": "/samples/jvc/2019.jpg",
+          "webp": "/samples/jvc/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2020.jpg"
+          "src": "/samples/jvc/2020.jpg",
+          "webp": "/samples/jvc/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2021.jpg"
+          "src": "/samples/jvc/2021.jpg",
+          "webp": "/samples/jvc/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2022.jpg"
+          "src": "/samples/jvc/2022.jpg",
+          "webp": "/samples/jvc/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2023.jpg"
+          "src": "/samples/jvc/2023.jpg",
+          "webp": "/samples/jvc/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2024.jpg"
+          "src": "/samples/jvc/2024.jpg",
+          "webp": "/samples/jvc/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2025.jpg"
+          "src": "/samples/jvc/2025.jpg",
+          "webp": "/samples/jvc/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/jvc/2026.jpg"
+          "src": "/samples/jvc/2026.jpg",
+          "webp": "/samples/jvc/2026.webp"
         }
       ],
       "gif": "/samples/jvc/timelapse_1990_2026.gif",
+      "thumb": "/samples/jvc/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1108,94 +1275,110 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/abu_dhabi_corniche/1990.jpg"
+          "src": "/samples/abu_dhabi_corniche/1990.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/abu_dhabi_corniche/1995.jpg"
+          "src": "/samples/abu_dhabi_corniche/1995.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/abu_dhabi_corniche/2000.jpg"
+          "src": "/samples/abu_dhabi_corniche/2000.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2000.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/abu_dhabi_corniche/2015.jpg"
+          "src": "/samples/abu_dhabi_corniche/2015.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2016.jpg"
+          "src": "/samples/abu_dhabi_corniche/2016.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2017.jpg"
+          "src": "/samples/abu_dhabi_corniche/2017.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2018.jpg"
+          "src": "/samples/abu_dhabi_corniche/2018.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2019.jpg"
+          "src": "/samples/abu_dhabi_corniche/2019.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2020.jpg"
+          "src": "/samples/abu_dhabi_corniche/2020.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2021.jpg"
+          "src": "/samples/abu_dhabi_corniche/2021.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2022.jpg"
+          "src": "/samples/abu_dhabi_corniche/2022.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2023.jpg"
+          "src": "/samples/abu_dhabi_corniche/2023.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2024.jpg"
+          "src": "/samples/abu_dhabi_corniche/2024.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2025.jpg"
+          "src": "/samples/abu_dhabi_corniche/2025.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/abu_dhabi_corniche/2026.jpg"
+          "src": "/samples/abu_dhabi_corniche/2026.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2026.webp"
         }
       ],
       "gif": "/samples/abu_dhabi_corniche/timelapse_1990_2026.gif",
+      "thumb": "/samples/abu_dhabi_corniche/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1214,76 +1397,89 @@
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/saadiyat/2002.jpg"
+          "src": "/samples/saadiyat/2002.jpg",
+          "webp": "/samples/saadiyat/2002.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/saadiyat/2015.jpg"
+          "src": "/samples/saadiyat/2015.jpg",
+          "webp": "/samples/saadiyat/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2017.jpg"
+          "src": "/samples/saadiyat/2017.jpg",
+          "webp": "/samples/saadiyat/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2018.jpg"
+          "src": "/samples/saadiyat/2018.jpg",
+          "webp": "/samples/saadiyat/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2019.jpg"
+          "src": "/samples/saadiyat/2019.jpg",
+          "webp": "/samples/saadiyat/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2020.jpg"
+          "src": "/samples/saadiyat/2020.jpg",
+          "webp": "/samples/saadiyat/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2021.jpg"
+          "src": "/samples/saadiyat/2021.jpg",
+          "webp": "/samples/saadiyat/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2022.jpg"
+          "src": "/samples/saadiyat/2022.jpg",
+          "webp": "/samples/saadiyat/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2023.jpg"
+          "src": "/samples/saadiyat/2023.jpg",
+          "webp": "/samples/saadiyat/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2024.jpg"
+          "src": "/samples/saadiyat/2024.jpg",
+          "webp": "/samples/saadiyat/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2025.jpg"
+          "src": "/samples/saadiyat/2025.jpg",
+          "webp": "/samples/saadiyat/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/saadiyat/2026.jpg"
+          "src": "/samples/saadiyat/2026.jpg",
+          "webp": "/samples/saadiyat/2026.webp"
         }
       ],
       "gif": "/samples/saadiyat/timelapse_2002_2026.gif",
+      "thumb": "/samples/saadiyat/thumb.webp",
       "defaultBefore": 2002,
       "defaultAfter": 2026
     },
@@ -1302,94 +1498,110 @@
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/yas_island/1995.jpg"
+          "src": "/samples/yas_island/1995.jpg",
+          "webp": "/samples/yas_island/1995.webp"
         },
         {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/yas_island/2005.jpg"
+          "src": "/samples/yas_island/2005.jpg",
+          "webp": "/samples/yas_island/2005.webp"
         },
         {
           "year": 2008,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/yas_island/2008.jpg"
+          "src": "/samples/yas_island/2008.jpg",
+          "webp": "/samples/yas_island/2008.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/yas_island/2010.jpg"
+          "src": "/samples/yas_island/2010.jpg",
+          "webp": "/samples/yas_island/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/yas_island/2015.jpg"
+          "src": "/samples/yas_island/2015.jpg",
+          "webp": "/samples/yas_island/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2017.jpg"
+          "src": "/samples/yas_island/2017.jpg",
+          "webp": "/samples/yas_island/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2018.jpg"
+          "src": "/samples/yas_island/2018.jpg",
+          "webp": "/samples/yas_island/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2019.jpg"
+          "src": "/samples/yas_island/2019.jpg",
+          "webp": "/samples/yas_island/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2020.jpg"
+          "src": "/samples/yas_island/2020.jpg",
+          "webp": "/samples/yas_island/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2021.jpg"
+          "src": "/samples/yas_island/2021.jpg",
+          "webp": "/samples/yas_island/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2022.jpg"
+          "src": "/samples/yas_island/2022.jpg",
+          "webp": "/samples/yas_island/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2023.jpg"
+          "src": "/samples/yas_island/2023.jpg",
+          "webp": "/samples/yas_island/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2024.jpg"
+          "src": "/samples/yas_island/2024.jpg",
+          "webp": "/samples/yas_island/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2025.jpg"
+          "src": "/samples/yas_island/2025.jpg",
+          "webp": "/samples/yas_island/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/yas_island/2026.jpg"
+          "src": "/samples/yas_island/2026.jpg",
+          "webp": "/samples/yas_island/2026.webp"
         }
       ],
       "gif": "/samples/yas_island/timelapse_1995_2026.gif",
+      "thumb": "/samples/yas_island/thumb.webp",
       "defaultBefore": 1995,
       "defaultAfter": 2026
     },
@@ -1408,106 +1620,124 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_ain/1990.jpg"
+          "src": "/samples/al_ain/1990.jpg",
+          "webp": "/samples/al_ain/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_ain/1995.jpg"
+          "src": "/samples/al_ain/1995.jpg",
+          "webp": "/samples/al_ain/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_ain/2000.jpg"
+          "src": "/samples/al_ain/2000.jpg",
+          "webp": "/samples/al_ain/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_ain/2002.jpg"
+          "src": "/samples/al_ain/2002.jpg",
+          "webp": "/samples/al_ain/2002.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_ain/2010.jpg"
+          "src": "/samples/al_ain/2010.jpg",
+          "webp": "/samples/al_ain/2010.webp"
         },
         {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_ain/2013.jpg"
+          "src": "/samples/al_ain/2013.jpg",
+          "webp": "/samples/al_ain/2013.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_ain/2015.jpg"
+          "src": "/samples/al_ain/2015.jpg",
+          "webp": "/samples/al_ain/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2017.jpg"
+          "src": "/samples/al_ain/2017.jpg",
+          "webp": "/samples/al_ain/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2018.jpg"
+          "src": "/samples/al_ain/2018.jpg",
+          "webp": "/samples/al_ain/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2019.jpg"
+          "src": "/samples/al_ain/2019.jpg",
+          "webp": "/samples/al_ain/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2020.jpg"
+          "src": "/samples/al_ain/2020.jpg",
+          "webp": "/samples/al_ain/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2021.jpg"
+          "src": "/samples/al_ain/2021.jpg",
+          "webp": "/samples/al_ain/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2022.jpg"
+          "src": "/samples/al_ain/2022.jpg",
+          "webp": "/samples/al_ain/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2023.jpg"
+          "src": "/samples/al_ain/2023.jpg",
+          "webp": "/samples/al_ain/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2024.jpg"
+          "src": "/samples/al_ain/2024.jpg",
+          "webp": "/samples/al_ain/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2025.jpg"
+          "src": "/samples/al_ain/2025.jpg",
+          "webp": "/samples/al_ain/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_ain/2026.jpg"
+          "src": "/samples/al_ain/2026.jpg",
+          "webp": "/samples/al_ain/2026.webp"
         }
       ],
       "gif": "/samples/al_ain/timelapse_1990_2026.gif",
+      "thumb": "/samples/al_ain/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1526,100 +1756,117 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_creek/1990.jpg"
+          "src": "/samples/sharjah_creek/1990.jpg",
+          "webp": "/samples/sharjah_creek/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_creek/1995.jpg"
+          "src": "/samples/sharjah_creek/1995.jpg",
+          "webp": "/samples/sharjah_creek/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_creek/2000.jpg"
+          "src": "/samples/sharjah_creek/2000.jpg",
+          "webp": "/samples/sharjah_creek/2000.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_creek/2010.jpg"
+          "src": "/samples/sharjah_creek/2010.jpg",
+          "webp": "/samples/sharjah_creek/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_creek/2015.jpg"
+          "src": "/samples/sharjah_creek/2015.jpg",
+          "webp": "/samples/sharjah_creek/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2016.jpg"
+          "src": "/samples/sharjah_creek/2016.jpg",
+          "webp": "/samples/sharjah_creek/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2017.jpg"
+          "src": "/samples/sharjah_creek/2017.jpg",
+          "webp": "/samples/sharjah_creek/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2018.jpg"
+          "src": "/samples/sharjah_creek/2018.jpg",
+          "webp": "/samples/sharjah_creek/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2019.jpg"
+          "src": "/samples/sharjah_creek/2019.jpg",
+          "webp": "/samples/sharjah_creek/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2020.jpg"
+          "src": "/samples/sharjah_creek/2020.jpg",
+          "webp": "/samples/sharjah_creek/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2021.jpg"
+          "src": "/samples/sharjah_creek/2021.jpg",
+          "webp": "/samples/sharjah_creek/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2022.jpg"
+          "src": "/samples/sharjah_creek/2022.jpg",
+          "webp": "/samples/sharjah_creek/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2023.jpg"
+          "src": "/samples/sharjah_creek/2023.jpg",
+          "webp": "/samples/sharjah_creek/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2024.jpg"
+          "src": "/samples/sharjah_creek/2024.jpg",
+          "webp": "/samples/sharjah_creek/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2025.jpg"
+          "src": "/samples/sharjah_creek/2025.jpg",
+          "webp": "/samples/sharjah_creek/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_creek/2026.jpg"
+          "src": "/samples/sharjah_creek/2026.jpg",
+          "webp": "/samples/sharjah_creek/2026.webp"
         }
       ],
       "gif": "/samples/sharjah_creek/timelapse_1990_2026.gif",
+      "thumb": "/samples/sharjah_creek/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1638,106 +1885,124 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_aljada/1990.jpg"
+          "src": "/samples/sharjah_aljada/1990.jpg",
+          "webp": "/samples/sharjah_aljada/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_aljada/1995.jpg"
+          "src": "/samples/sharjah_aljada/1995.jpg",
+          "webp": "/samples/sharjah_aljada/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_aljada/2000.jpg"
+          "src": "/samples/sharjah_aljada/2000.jpg",
+          "webp": "/samples/sharjah_aljada/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_aljada/2002.jpg"
+          "src": "/samples/sharjah_aljada/2002.jpg",
+          "webp": "/samples/sharjah_aljada/2002.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_aljada/2010.jpg"
+          "src": "/samples/sharjah_aljada/2010.jpg",
+          "webp": "/samples/sharjah_aljada/2010.webp"
         },
         {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_aljada/2013.jpg"
+          "src": "/samples/sharjah_aljada/2013.jpg",
+          "webp": "/samples/sharjah_aljada/2013.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/sharjah_aljada/2015.jpg"
+          "src": "/samples/sharjah_aljada/2015.jpg",
+          "webp": "/samples/sharjah_aljada/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2017.jpg"
+          "src": "/samples/sharjah_aljada/2017.jpg",
+          "webp": "/samples/sharjah_aljada/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2018.jpg"
+          "src": "/samples/sharjah_aljada/2018.jpg",
+          "webp": "/samples/sharjah_aljada/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2019.jpg"
+          "src": "/samples/sharjah_aljada/2019.jpg",
+          "webp": "/samples/sharjah_aljada/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2020.jpg"
+          "src": "/samples/sharjah_aljada/2020.jpg",
+          "webp": "/samples/sharjah_aljada/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2021.jpg"
+          "src": "/samples/sharjah_aljada/2021.jpg",
+          "webp": "/samples/sharjah_aljada/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2022.jpg"
+          "src": "/samples/sharjah_aljada/2022.jpg",
+          "webp": "/samples/sharjah_aljada/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2023.jpg"
+          "src": "/samples/sharjah_aljada/2023.jpg",
+          "webp": "/samples/sharjah_aljada/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2024.jpg"
+          "src": "/samples/sharjah_aljada/2024.jpg",
+          "webp": "/samples/sharjah_aljada/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2025.jpg"
+          "src": "/samples/sharjah_aljada/2025.jpg",
+          "webp": "/samples/sharjah_aljada/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/sharjah_aljada/2026.jpg"
+          "src": "/samples/sharjah_aljada/2026.jpg",
+          "webp": "/samples/sharjah_aljada/2026.webp"
         }
       ],
       "gif": "/samples/sharjah_aljada/timelapse_1990_2026.gif",
+      "thumb": "/samples/sharjah_aljada/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1756,100 +2021,117 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/ajman_corniche/1990.jpg"
+          "src": "/samples/ajman_corniche/1990.jpg",
+          "webp": "/samples/ajman_corniche/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/ajman_corniche/1995.jpg"
+          "src": "/samples/ajman_corniche/1995.jpg",
+          "webp": "/samples/ajman_corniche/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/ajman_corniche/2000.jpg"
+          "src": "/samples/ajman_corniche/2000.jpg",
+          "webp": "/samples/ajman_corniche/2000.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/ajman_corniche/2010.jpg"
+          "src": "/samples/ajman_corniche/2010.jpg",
+          "webp": "/samples/ajman_corniche/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/ajman_corniche/2015.jpg"
+          "src": "/samples/ajman_corniche/2015.jpg",
+          "webp": "/samples/ajman_corniche/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2016.jpg"
+          "src": "/samples/ajman_corniche/2016.jpg",
+          "webp": "/samples/ajman_corniche/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2017.jpg"
+          "src": "/samples/ajman_corniche/2017.jpg",
+          "webp": "/samples/ajman_corniche/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2018.jpg"
+          "src": "/samples/ajman_corniche/2018.jpg",
+          "webp": "/samples/ajman_corniche/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2019.jpg"
+          "src": "/samples/ajman_corniche/2019.jpg",
+          "webp": "/samples/ajman_corniche/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2020.jpg"
+          "src": "/samples/ajman_corniche/2020.jpg",
+          "webp": "/samples/ajman_corniche/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2021.jpg"
+          "src": "/samples/ajman_corniche/2021.jpg",
+          "webp": "/samples/ajman_corniche/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2022.jpg"
+          "src": "/samples/ajman_corniche/2022.jpg",
+          "webp": "/samples/ajman_corniche/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2023.jpg"
+          "src": "/samples/ajman_corniche/2023.jpg",
+          "webp": "/samples/ajman_corniche/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2024.jpg"
+          "src": "/samples/ajman_corniche/2024.jpg",
+          "webp": "/samples/ajman_corniche/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2025.jpg"
+          "src": "/samples/ajman_corniche/2025.jpg",
+          "webp": "/samples/ajman_corniche/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/ajman_corniche/2026.jpg"
+          "src": "/samples/ajman_corniche/2026.jpg",
+          "webp": "/samples/ajman_corniche/2026.webp"
         }
       ],
       "gif": "/samples/ajman_corniche/timelapse_1990_2026.gif",
+      "thumb": "/samples/ajman_corniche/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1868,106 +2150,124 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_zorah/1990.jpg"
+          "src": "/samples/al_zorah/1990.jpg",
+          "webp": "/samples/al_zorah/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_zorah/1995.jpg"
+          "src": "/samples/al_zorah/1995.jpg",
+          "webp": "/samples/al_zorah/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_zorah/2000.jpg"
+          "src": "/samples/al_zorah/2000.jpg",
+          "webp": "/samples/al_zorah/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_zorah/2002.jpg"
+          "src": "/samples/al_zorah/2002.jpg",
+          "webp": "/samples/al_zorah/2002.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_zorah/2010.jpg"
+          "src": "/samples/al_zorah/2010.jpg",
+          "webp": "/samples/al_zorah/2010.webp"
         },
         {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_zorah/2013.jpg"
+          "src": "/samples/al_zorah/2013.jpg",
+          "webp": "/samples/al_zorah/2013.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/al_zorah/2015.jpg"
+          "src": "/samples/al_zorah/2015.jpg",
+          "webp": "/samples/al_zorah/2015.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2017.jpg"
+          "src": "/samples/al_zorah/2017.jpg",
+          "webp": "/samples/al_zorah/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2018.jpg"
+          "src": "/samples/al_zorah/2018.jpg",
+          "webp": "/samples/al_zorah/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2019.jpg"
+          "src": "/samples/al_zorah/2019.jpg",
+          "webp": "/samples/al_zorah/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2020.jpg"
+          "src": "/samples/al_zorah/2020.jpg",
+          "webp": "/samples/al_zorah/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2021.jpg"
+          "src": "/samples/al_zorah/2021.jpg",
+          "webp": "/samples/al_zorah/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2022.jpg"
+          "src": "/samples/al_zorah/2022.jpg",
+          "webp": "/samples/al_zorah/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2023.jpg"
+          "src": "/samples/al_zorah/2023.jpg",
+          "webp": "/samples/al_zorah/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2024.jpg"
+          "src": "/samples/al_zorah/2024.jpg",
+          "webp": "/samples/al_zorah/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2025.jpg"
+          "src": "/samples/al_zorah/2025.jpg",
+          "webp": "/samples/al_zorah/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/al_zorah/2026.jpg"
+          "src": "/samples/al_zorah/2026.jpg",
+          "webp": "/samples/al_zorah/2026.webp"
         }
       ],
       "gif": "/samples/al_zorah/timelapse_1990_2026.gif",
+      "thumb": "/samples/al_zorah/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -1986,100 +2286,117 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/uaq_creek/1990.jpg"
+          "src": "/samples/uaq_creek/1990.jpg",
+          "webp": "/samples/uaq_creek/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/uaq_creek/1995.jpg"
+          "src": "/samples/uaq_creek/1995.jpg",
+          "webp": "/samples/uaq_creek/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/uaq_creek/2000.jpg"
+          "src": "/samples/uaq_creek/2000.jpg",
+          "webp": "/samples/uaq_creek/2000.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/uaq_creek/2010.jpg"
+          "src": "/samples/uaq_creek/2010.jpg",
+          "webp": "/samples/uaq_creek/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/uaq_creek/2015.jpg"
+          "src": "/samples/uaq_creek/2015.jpg",
+          "webp": "/samples/uaq_creek/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2016.jpg"
+          "src": "/samples/uaq_creek/2016.jpg",
+          "webp": "/samples/uaq_creek/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2017.jpg"
+          "src": "/samples/uaq_creek/2017.jpg",
+          "webp": "/samples/uaq_creek/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2018.jpg"
+          "src": "/samples/uaq_creek/2018.jpg",
+          "webp": "/samples/uaq_creek/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2019.jpg"
+          "src": "/samples/uaq_creek/2019.jpg",
+          "webp": "/samples/uaq_creek/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2020.jpg"
+          "src": "/samples/uaq_creek/2020.jpg",
+          "webp": "/samples/uaq_creek/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2021.jpg"
+          "src": "/samples/uaq_creek/2021.jpg",
+          "webp": "/samples/uaq_creek/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2022.jpg"
+          "src": "/samples/uaq_creek/2022.jpg",
+          "webp": "/samples/uaq_creek/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2023.jpg"
+          "src": "/samples/uaq_creek/2023.jpg",
+          "webp": "/samples/uaq_creek/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2024.jpg"
+          "src": "/samples/uaq_creek/2024.jpg",
+          "webp": "/samples/uaq_creek/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2025.jpg"
+          "src": "/samples/uaq_creek/2025.jpg",
+          "webp": "/samples/uaq_creek/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/uaq_creek/2026.jpg"
+          "src": "/samples/uaq_creek/2026.jpg",
+          "webp": "/samples/uaq_creek/2026.webp"
         }
       ],
       "gif": "/samples/uaq_creek/timelapse_1990_2026.gif",
+      "thumb": "/samples/uaq_creek/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -2098,100 +2415,117 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_old_town/1990.jpg"
+          "src": "/samples/rak_old_town/1990.jpg",
+          "webp": "/samples/rak_old_town/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_old_town/1995.jpg"
+          "src": "/samples/rak_old_town/1995.jpg",
+          "webp": "/samples/rak_old_town/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_old_town/2000.jpg"
+          "src": "/samples/rak_old_town/2000.jpg",
+          "webp": "/samples/rak_old_town/2000.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_old_town/2010.jpg"
+          "src": "/samples/rak_old_town/2010.jpg",
+          "webp": "/samples/rak_old_town/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_old_town/2015.jpg"
+          "src": "/samples/rak_old_town/2015.jpg",
+          "webp": "/samples/rak_old_town/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2016.jpg"
+          "src": "/samples/rak_old_town/2016.jpg",
+          "webp": "/samples/rak_old_town/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2017.jpg"
+          "src": "/samples/rak_old_town/2017.jpg",
+          "webp": "/samples/rak_old_town/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2018.jpg"
+          "src": "/samples/rak_old_town/2018.jpg",
+          "webp": "/samples/rak_old_town/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2019.jpg"
+          "src": "/samples/rak_old_town/2019.jpg",
+          "webp": "/samples/rak_old_town/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2020.jpg"
+          "src": "/samples/rak_old_town/2020.jpg",
+          "webp": "/samples/rak_old_town/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2021.jpg"
+          "src": "/samples/rak_old_town/2021.jpg",
+          "webp": "/samples/rak_old_town/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2022.jpg"
+          "src": "/samples/rak_old_town/2022.jpg",
+          "webp": "/samples/rak_old_town/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2023.jpg"
+          "src": "/samples/rak_old_town/2023.jpg",
+          "webp": "/samples/rak_old_town/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2024.jpg"
+          "src": "/samples/rak_old_town/2024.jpg",
+          "webp": "/samples/rak_old_town/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2025.jpg"
+          "src": "/samples/rak_old_town/2025.jpg",
+          "webp": "/samples/rak_old_town/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_old_town/2026.jpg"
+          "src": "/samples/rak_old_town/2026.jpg",
+          "webp": "/samples/rak_old_town/2026.webp"
         }
       ],
       "gif": "/samples/rak_old_town/timelapse_1990_2026.gif",
+      "thumb": "/samples/rak_old_town/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     },
@@ -2210,94 +2544,110 @@
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_marjan/1995.jpg"
+          "src": "/samples/rak_marjan/1995.jpg",
+          "webp": "/samples/rak_marjan/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_marjan/2000.jpg"
+          "src": "/samples/rak_marjan/2000.jpg",
+          "webp": "/samples/rak_marjan/2000.webp"
         },
         {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_marjan/2002.jpg"
+          "src": "/samples/rak_marjan/2002.jpg",
+          "webp": "/samples/rak_marjan/2002.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_marjan/2010.jpg"
+          "src": "/samples/rak_marjan/2010.jpg",
+          "webp": "/samples/rak_marjan/2010.webp"
         },
         {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_marjan/2013.jpg"
+          "src": "/samples/rak_marjan/2013.jpg",
+          "webp": "/samples/rak_marjan/2013.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/rak_marjan/2015.jpg"
+          "src": "/samples/rak_marjan/2015.jpg",
+          "webp": "/samples/rak_marjan/2015.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2018.jpg"
+          "src": "/samples/rak_marjan/2018.jpg",
+          "webp": "/samples/rak_marjan/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2019.jpg"
+          "src": "/samples/rak_marjan/2019.jpg",
+          "webp": "/samples/rak_marjan/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2020.jpg"
+          "src": "/samples/rak_marjan/2020.jpg",
+          "webp": "/samples/rak_marjan/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2021.jpg"
+          "src": "/samples/rak_marjan/2021.jpg",
+          "webp": "/samples/rak_marjan/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2022.jpg"
+          "src": "/samples/rak_marjan/2022.jpg",
+          "webp": "/samples/rak_marjan/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2023.jpg"
+          "src": "/samples/rak_marjan/2023.jpg",
+          "webp": "/samples/rak_marjan/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2024.jpg"
+          "src": "/samples/rak_marjan/2024.jpg",
+          "webp": "/samples/rak_marjan/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2025.jpg"
+          "src": "/samples/rak_marjan/2025.jpg",
+          "webp": "/samples/rak_marjan/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/rak_marjan/2026.jpg"
+          "src": "/samples/rak_marjan/2026.jpg",
+          "webp": "/samples/rak_marjan/2026.webp"
         }
       ],
       "gif": "/samples/rak_marjan/timelapse_1995_2026.gif",
+      "thumb": "/samples/rak_marjan/thumb.webp",
       "defaultBefore": 1995,
       "defaultAfter": 2026
     },
@@ -2316,100 +2666,117 @@
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/fujairah_port/1990.jpg"
+          "src": "/samples/fujairah_port/1990.jpg",
+          "webp": "/samples/fujairah_port/1990.webp"
         },
         {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/fujairah_port/1995.jpg"
+          "src": "/samples/fujairah_port/1995.jpg",
+          "webp": "/samples/fujairah_port/1995.webp"
         },
         {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/fujairah_port/2000.jpg"
+          "src": "/samples/fujairah_port/2000.jpg",
+          "webp": "/samples/fujairah_port/2000.webp"
         },
         {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/fujairah_port/2010.jpg"
+          "src": "/samples/fujairah_port/2010.jpg",
+          "webp": "/samples/fujairah_port/2010.webp"
         },
         {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
-          "src": "/samples/fujairah_port/2015.jpg"
+          "src": "/samples/fujairah_port/2015.jpg",
+          "webp": "/samples/fujairah_port/2015.webp"
         },
         {
           "year": 2016,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2016.jpg"
+          "src": "/samples/fujairah_port/2016.jpg",
+          "webp": "/samples/fujairah_port/2016.webp"
         },
         {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2017.jpg"
+          "src": "/samples/fujairah_port/2017.jpg",
+          "webp": "/samples/fujairah_port/2017.webp"
         },
         {
           "year": 2018,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2018.jpg"
+          "src": "/samples/fujairah_port/2018.jpg",
+          "webp": "/samples/fujairah_port/2018.webp"
         },
         {
           "year": 2019,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2019.jpg"
+          "src": "/samples/fujairah_port/2019.jpg",
+          "webp": "/samples/fujairah_port/2019.webp"
         },
         {
           "year": 2020,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2020.jpg"
+          "src": "/samples/fujairah_port/2020.jpg",
+          "webp": "/samples/fujairah_port/2020.webp"
         },
         {
           "year": 2021,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2021.jpg"
+          "src": "/samples/fujairah_port/2021.jpg",
+          "webp": "/samples/fujairah_port/2021.webp"
         },
         {
           "year": 2022,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2022.jpg"
+          "src": "/samples/fujairah_port/2022.jpg",
+          "webp": "/samples/fujairah_port/2022.webp"
         },
         {
           "year": 2023,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2023.jpg"
+          "src": "/samples/fujairah_port/2023.jpg",
+          "webp": "/samples/fujairah_port/2023.webp"
         },
         {
           "year": 2024,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2024.jpg"
+          "src": "/samples/fujairah_port/2024.jpg",
+          "webp": "/samples/fujairah_port/2024.webp"
         },
         {
           "year": 2025,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2025.jpg"
+          "src": "/samples/fujairah_port/2025.jpg",
+          "webp": "/samples/fujairah_port/2025.webp"
         },
         {
           "year": 2026,
           "label": "Sentinel-2",
           "metres": 10,
-          "src": "/samples/fujairah_port/2026.jpg"
+          "src": "/samples/fujairah_port/2026.jpg",
+          "webp": "/samples/fujairah_port/2026.webp"
         }
       ],
       "gif": "/samples/fujairah_port/timelapse_1990_2026.gif",
+      "thumb": "/samples/fujairah_port/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
     }

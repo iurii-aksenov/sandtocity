@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import {
   Bricolage_Grotesque,
   Figtree,
@@ -45,6 +46,9 @@ const arabic = IBM_Plex_Sans_Arabic({
   variable: "--font-ar",
   weight: ["400", "500", "600", "700"],
 });
+
+/** Cloudflare Web Analytics site token, public. Empty: no analytics script. */
+const BEACON_TOKEN = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN ?? "";
 
 // Loaded only on pages in that language (not preloaded everywhere).
 const devanagari = Noto_Sans_Devanagari({
@@ -123,6 +127,14 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     >
       <body className="flex min-h-full flex-col font-sans">
         <LanguageProvider initial={locale}>{children}</LanguageProvider>
+        {BEACON_TOKEN && (
+          // Cloudflare Web Analytics: no cookies, no personal data; pages, countries, devices.
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: BEACON_TOKEN })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

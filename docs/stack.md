@@ -44,10 +44,11 @@ Media stays out of git because git keeps every version of every picture forever.
 ## Updating frames
 
 1. `cd pipeline && make landsat s2 AREA=...` for new years or places, or `make fetch-missing` for the landmark tiles (only what is missing; stop and rerun at will).
-2. `make web-samples`.
-3. `scripts/media.sh backup`.
-4. `pnpm --filter web deploy`.
-5. `git commit` only when code or `catalog.json` changed.
+2. `make web-samples` (JPEG, WebP, thumbnails, GIF).
+3. `scripts/media.sh r2` once the site loads frames from R2 ([ru/launch.md](ru/launch.md) step 4).
+4. `scripts/media.sh backup`.
+5. `pnpm --filter web deploy`; after the move to R2 only when the list of places or years changed.
+6. `git commit` only when code or `catalog.json` changed.
 
 ## Stack: keep or change
 
