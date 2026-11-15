@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ATTRIBUTION, SITE } from "@/lib/site";
+import { ATTRIBUTION } from "@/lib/site";
 import { useI18n } from "./language";
 import PageShell, { MapButton } from "./page-shell";
 
@@ -73,10 +73,7 @@ export default function HowArticle() {
       </Section>
 
       <p className="mt-12 border-t border-white/8 pt-6 text-sm text-mist">
-        {ATTRIBUTION}. {t.notAffiliated}{" "}
-        <a href={SITE.repo} target="_blank" rel="noreferrer" className="underline hover:text-white">
-          {t.code}
-        </a>
+        {ATTRIBUTION}. {t.notAffiliated}
       </p>
     </PageShell>
   );

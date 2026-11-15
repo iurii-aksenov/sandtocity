@@ -1,6 +1,5 @@
 "use client";
 
-import { SITE } from "@/lib/site";
 import { useI18n } from "./language";
 import PageShell, { MapButton } from "./page-shell";
 
@@ -78,9 +77,6 @@ export default function AboutArticle() {
 
       <div className="mt-10 flex flex-wrap items-center gap-4">
         <MapButton label={page.open} />
-        <a href={SITE.repo} target="_blank" rel="noreferrer" className="text-sm text-mist underline hover:text-white">
-          {t.code}
-        </a>
       </div>
       <p className="mt-8 text-sm text-mist">{t.notAffiliated}</p>
     </PageShell>

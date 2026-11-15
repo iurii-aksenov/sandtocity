@@ -41,7 +41,6 @@ export type Messages = {
   source: string;
   back: string;
   notAffiliated: string;
-  code: string;
   photosCount: (n: number) => string;
   winters: (n: number) => string;
   searchPlaceholder: string;
@@ -185,7 +184,6 @@ const en: Messages = {
   source: "Source on Wikimedia Commons",
   back: "Back to the map",
   notAffiliated: "Not affiliated with any government body.",
-  code: "Source code",
   photosCount: (n) => `${n} photos`,
   winters: (n) => (n === 1 ? "1 winter" : `${n} winters`),
   searchPlaceholder: "Tower, community, Makani, or coordinates",
@@ -344,7 +342,6 @@ const ru: Messages = {
   source: "Источник на Wikimedia Commons",
   back: "К карте",
   notAffiliated: "Не связано ни с одним государственным органом.",
-  code: "Исходный код",
   photosCount: (n) => `${n} фото`,
   winters: ruWinters,
   searchPlaceholder: "Башня, район, Makani или координаты",
@@ -504,7 +501,6 @@ const ar: Messages = {
   source: "المصدر على ويكيميديا كومنز",
   back: "العودة إلى الخريطة",
   notAffiliated: "غير تابع لأي جهة حكومية.",
-  code: "الشيفرة المصدرية",
   photosCount: (n) => `${n} صور`,
   winters: arWinters,
   searchPlaceholder: "برج أو منطقة أو مكاني أو إحداثيات",
