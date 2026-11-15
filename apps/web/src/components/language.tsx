@@ -64,54 +64,50 @@ export function useI18n(): LanguageValue {
   return ctx;
 }
 
-const LABELS: Record<Locale, string> = { en: "EN", es: "ES", fr: "FR", ru: "RU", ar: "ع" };
-/** Names in their own language, for the phone menu. */
-const NAMES: Record<Locale, string> = { en: "English", es: "Español", fr: "Français", ru: "Русский", ar: "العربية" };
+/** Short label on the closed menu. */
+const LABELS: Record<Locale, string> = {
+  en: "EN",
+  ar: "ع",
+  hi: "हि",
+  ur: "اردو",
+  ru: "RU",
+  zh: "中文",
+  es: "ES",
+  fr: "FR",
+};
+/** Names in their own language, in the open menu. */
+const NAMES: Record<Locale, string> = {
+  en: "English",
+  ar: "العربية",
+  hi: "हिन्दी",
+  ur: "اردو",
+  ru: "Русский",
+  zh: "中文",
+  es: "Español",
+  fr: "Français",
+};
 
+/** Eight buttons do not fit next to the logo on any screen, so a native menu with the current language. */
 export function LanguageSwitch() {
   const { locale, setLocale } = useI18n();
   return (
-    <>
-      {/* Phones: five buttons would push the logo out, so a native menu with the current language. */}
-      <label className="relative flex h-10 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-ink/65 px-3 text-xs font-medium text-sand backdrop-blur-md focus-within:border-sand/60 sm:hidden">
-        <span aria-hidden>{LABELS[locale]}</span>
-        <span className="text-[9px] text-white/55" aria-hidden>
-          ▾
-        </span>
-        <select
-          value={locale}
-          onChange={(event) => setLocale(event.target.value as Locale)}
-          aria-label="Language"
-          className="absolute inset-0 cursor-pointer appearance-none rounded-full opacity-0"
-        >
-          {(Object.keys(LABELS) as Locale[]).map((id) => (
-            <option key={id} value={id} lang={id}>
-              {NAMES[id]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <LanguageButtons locale={locale} setLocale={setLocale} />
-    </>
-  );
-}
-
-function LanguageButtons({ locale, setLocale }: { locale: Locale; setLocale: (locale: Locale) => void }) {
-  return (
-    <div className="hidden rounded-full border border-white/15 bg-ink/65 p-0.5 backdrop-blur-md sm:flex" role="group" aria-label="Language">
-      {(Object.keys(LABELS) as Locale[]).map((id) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => setLocale(id)}
-          aria-pressed={locale === id}
-          className={`rounded-full px-2 py-1 text-[11px] font-medium transition ${
-            locale === id ? "bg-white/15 text-sand" : "text-white/55 hover:text-white"
-          }`}
-        >
-          {LABELS[id]}
-        </button>
-      ))}
-    </div>
+    <label className="relative flex h-10 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-ink/65 px-3 text-xs font-medium text-sand backdrop-blur-md focus-within:border-sand/60 hover:border-white/30 sm:h-9">
+      <span aria-hidden>{LABELS[locale]}</span>
+      <span className="text-[9px] text-white/55" aria-hidden>
+        ▾
+      </span>
+      <select
+        value={locale}
+        onChange={(event) => setLocale(event.target.value as Locale)}
+        aria-label="Language"
+        className="absolute inset-0 cursor-pointer appearance-none rounded-full opacity-0"
+      >
+        {(Object.keys(LABELS) as Locale[]).map((id) => (
+          <option key={id} value={id} lang={id}>
+            {NAMES[id]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
-import { LOCALE_COOKIE } from "./src/lib/locale";
+import { LOCALE_COOKIE, LOCALES, type Locale } from "./src/lib/locale";
 
 /** Any path that does not already start with a locale segment. */
-const UNPREFIXED = "/:path((?!(?:en|ru|ar|es|fr)(?:/|$)).+)";
+const UNPREFIXED = "/:path((?!(?:en|ru|ar|es|fr|hi|ur|zh)(?:/|$)).+)";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -21,20 +21,17 @@ const nextConfig: NextConfig = {
       { source: "/en/:path*", destination: "/:path*", permanent: true },
     ];
   },
-  // Unprefixed URLs keep the old behaviour: the language cookie picks ru/ar/es/fr, English otherwise.
+  // Unprefixed URLs keep the old behaviour: the language cookie picks any other language, English otherwise.
   // afterFiles runs after public files, API and metadata routes, so only pages are rewritten.
   async rewrites() {
-    const byCookie = (locale: "ru" | "ar" | "es" | "fr") => [
+    const byCookie = (locale: Exclude<Locale, "en">) => [
       { source: "/", has: [{ type: "cookie" as const, key: LOCALE_COOKIE, value: locale }], destination: `/${locale}` },
       { source: UNPREFIXED, has: [{ type: "cookie" as const, key: LOCALE_COOKIE, value: locale }], destination: `/${locale}/:path` },
     ];
     return {
       beforeFiles: [],
       afterFiles: [
-        ...byCookie("ru"),
-        ...byCookie("ar"),
-        ...byCookie("es"),
-        ...byCookie("fr"),
+        ...LOCALES.filter((locale) => locale !== "en").flatMap((locale) => byCookie(locale)),
         { source: "/", destination: "/en" },
         { source: UNPREFIXED, destination: "/en/:path" },
       ],

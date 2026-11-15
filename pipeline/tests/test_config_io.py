@@ -23,7 +23,17 @@ def test_season_spans_new_year():
     assert season_range(1990) == "1989-11-01/1990-03-31"
 
 
-DUBAI_STORY = {"marina_palm", "dubai_south", "dubai_hills", "palm_jebel_ali", "downtown"}
+DUBAI_STORY = {
+    "marina_palm",
+    "dubai_south",
+    "dubai_hills",
+    "palm_jebel_ali",
+    "downtown",
+    "dubai_creek",
+    "sobha_hartland",
+    "jumeirah_world",
+    "jvc",
+}
 UAE_STORY = {
     "abu_dhabi_corniche",
     "sharjah_creek",

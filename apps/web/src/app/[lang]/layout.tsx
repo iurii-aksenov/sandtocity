@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Figtree,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  IBM_Plex_Sans_Arabic,
+  Noto_Nastaliq_Urdu,
+  Noto_Sans_Devanagari,
+} from "next/font/google";
 import "../globals.css";
 import { LanguageProvider } from "@/components/language";
 import { dirFor, isLocale, LOCALES } from "@/lib/locale";
@@ -10,7 +18,7 @@ import { SITE } from "@/lib/site";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-bricolage",
   weight: ["500", "600", "700"],
 });
 
@@ -36,6 +44,24 @@ const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-ar",
   weight: ["400", "500", "600", "700"],
+});
+
+// Loaded only on pages in that language (not preloaded everywhere).
+const devanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-deva",
+  weight: ["400", "500", "600"],
+  preload: false,
+  // The generated metric-matched fallback would also catch Latin (the logo) and draw it oversized.
+  adjustFontFallback: false,
+});
+
+const urdu = Noto_Nastaliq_Urdu({
+  subsets: ["arabic"],
+  variable: "--font-urdu",
+  weight: ["400", "500", "600"],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export function generateStaticParams() {
@@ -93,7 +119,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={locale}
       dir={dirFor(locale)}
-      className={`h-full antialiased ${display.variable} ${body.variable} ${mono.variable} ${cyr.variable} ${arabic.variable}`}
+      className={`h-full antialiased ${display.variable} ${body.variable} ${mono.variable} ${cyr.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
     >
       <body className="flex min-h-full flex-col font-sans">
         <LanguageProvider initial={locale}>{children}</LanguageProvider>

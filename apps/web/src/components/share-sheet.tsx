@@ -66,7 +66,8 @@ async function fileFrom(link: FileLink): Promise<File | null> {
  * messengers first, because most link shares happen in private chats.
  * UAE: WhatsApp is the default messenger; Instagram, Facebook, Snapchat, LinkedIn are
  * the big feeds (DataReportal 2025). Arabic-speaking Gulf users lean on Snapchat and X.
- * RU, ES and FR are translations of the same UAE site, so they use the EN order.
+ * The other languages are translations of the same UAE site, so they use the EN order.
+ * WeChat (zh) has no web share link either: the system share button covers it.
  * TikTok, iMessage, AirDrop have no web share link: the system share button covers them.
  */
 const ORDER: Record<Locale, string[]> = {
@@ -75,6 +76,9 @@ const ORDER: Record<Locale, string[]> = {
   ru: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
   es: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
   fr: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
+  hi: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
+  ur: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
+  zh: ["whatsapp", "instagram", "facebook", "snapchat", "linkedin", "telegram", "x", "email"],
 };
 
 export default function ShareSheet({

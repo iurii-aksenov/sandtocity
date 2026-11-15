@@ -25,8 +25,13 @@
   --color-gulf: var(--gulf);
   --color-mist: var(--mist);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-serif, Georgia, serif;
+  --font-display: var(--font-bricolage), ui-serif, Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Headings follow the language below; the logo always stays in the brand face. */
+html {
+  --font-display: var(--font-bricolage);
 }
 
 html[lang="ru"] {
@@ -37,6 +42,25 @@ html[lang="ru"] {
 html[lang="ar"] {
   --font-sans: var(--font-ar), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-ar), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Script fonts below carry no Latin; Latin words (the logo, Landsat, LinkedIn) fall back to Figtree. */
+html[lang="hi"] {
+  --font-sans: var(--font-deva), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-deva), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Nastaliq is what Urdu readers expect. It sits tall, so give lines more room. */
+html[lang="ur"] {
+  --font-sans: var(--font-urdu), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-urdu), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.9;
+}
+
+/* CJK web fonts weigh megabytes; every phone and desktop already ships a good one. */
+html[lang="zh"] {
+  --font-sans: var(--font-body), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
@@ -76,6 +100,10 @@ summary,
 
 .font-display {
   font-family: var(--font-display), ui-serif, Georgia, serif;
+}
+
+.font-brand {
+  font-family: var(--font-bricolage), ui-serif, Georgia, serif;
 }
 
 .font-mono {

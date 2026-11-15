@@ -352,7 +352,7 @@ export default function Explorer() {
   const shareGif =
     mode !== "photos" && area ? { href: area.gif, filename: `${area.id}-timelapse.gif`, label: t.downloadGif } : null;
 
-  const unit = locale === "ar" ? "م" : locale === "ru" ? "м" : "m";
+  const unit = t.metreUnit;
   const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
   const span = frames.length ? `${frames[0].year}–${frames.at(-1)!.year}` : "";
   const subtitle =
@@ -433,7 +433,7 @@ export default function Explorer() {
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
           <Link href={href("/")} className="min-w-0 flex-1 lg:flex-none" aria-label={SITE.name}>
-            <p className="font-display truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
+            <p className="font-brand truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
             <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
           </Link>
           <div className="hidden min-w-0 flex-1 lg:block lg:max-w-md">

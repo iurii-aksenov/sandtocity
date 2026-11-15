@@ -54,6 +54,7 @@ export default function AboutArticle() {
       <section className="mt-10">
         <h2 className="font-display text-2xl tracking-tight">{page.ideaTitle}</h2>
         <p className="mt-3 text-white/80">{page.idea}</p>
+        <p className="mt-3 text-white/80">{page.languages}</p>
       </section>
 
       <section className="mt-10 grid gap-4">

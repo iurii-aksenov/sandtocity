@@ -43,6 +43,12 @@ AREAS: dict[str, Area] = {
         # The old north edge ran through the crescent.
         Area("palm_jebel_ali", "Palm Jebel Ali", (54.95, 24.955, 55.05, 25.05)),
         Area("downtown", "Downtown Dubai", (55.26, 25.18, 55.30, 25.21)),
+        # From the Creek mouth and Dubai Islands down to Creek Harbour and Ras Al Khor.
+        Area("dubai_creek", "Dubai Creek + Creek Harbour", (55.28, 25.18, 55.37, 25.31)),
+        Area("sobha_hartland", "Sobha Hartland + Meydan", (55.27, 25.135, 55.34, 25.185)),
+        # City Walk and La Mer on the coast, Jumeirah Bay, and The World islands offshore.
+        Area("jumeirah_world", "City Walk, La Mer + The World", (55.145, 25.195, 55.275, 25.25)),
+        Area("jvc", "Jumeirah Village Circle", (55.19, 25.035, 55.235, 25.08)),
         # --- Other emirates (story tiles, not whole-emirate boxes) ---
         Area("abu_dhabi_corniche", "Abu Dhabi Corniche", (54.32, 24.45, 54.42, 24.52)),
         # Khalid Lagoon reaches south to about 25.325; 25.33 clipped it.
@@ -82,6 +88,10 @@ AREA_EMIRATE: dict[str, str] = {
     "dubai_hills": "dubai",
     "palm_jebel_ali": "dubai",
     "downtown": "dubai",
+    "dubai_creek": "dubai",
+    "sobha_hartland": "dubai",
+    "jumeirah_world": "dubai",
+    "jvc": "dubai",
     "abu_dhabi_corniche": "abu_dhabi",
     "sharjah_creek": "sharjah",
     "ajman_corniche": "ajman",

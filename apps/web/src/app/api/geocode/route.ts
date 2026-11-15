@@ -1,5 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
+import { isLocale, type Locale } from "@/lib/locale";
 import { SITE } from "@/lib/site";
 import {
   isConfident,
@@ -80,16 +81,17 @@ function tooMany() {
   return NextResponse.json({ results: [], confident: false }, { status: 429, headers: { "Retry-After": "60" } });
 }
 
-type Lang = "en" | "ru" | "ar" | "es" | "fr";
+type Lang = Locale;
 
 function langOf(value: string | null): Lang {
-  if (value === "ar" || value === "ru" || value === "es" || value === "fr") return value;
+  if (isLocale(value)) return value;
   return "en";
 }
 
 function acceptLanguage(query: string, lang: Lang): string {
+  if (lang === "ur") return "ur,en";
   if (/[\u0600-\u06ff]/.test(query) || lang === "ar") return "ar,en";
-  if (lang === "ru" || lang === "es" || lang === "fr") return `${lang},en`;
+  if (lang !== "en") return `${lang},en`;
   return "en,ar";
 }
 
