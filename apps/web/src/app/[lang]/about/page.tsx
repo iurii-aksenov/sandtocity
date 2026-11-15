@@ -44,9 +44,10 @@ function structured(locale: Locale) {
       {
         "@type": "Person",
         name: page.arinaName,
-        jobTitle: "Architect",
+        jobTitle: "Architecture Specialist",
         worksFor: { "@type": "Organization", name: "Loci architecture + design" },
         homeLocation: { "@type": "Place", name: "Dubai, United Arab Emirates" },
+        image: `${SITE.url}/about/arina.jpg`,
         description: page.arinaBio,
         sameAs: ["https://www.linkedin.com/in/arina-borovik/"],
       },

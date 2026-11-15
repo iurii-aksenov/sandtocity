@@ -20,24 +20,20 @@ function Person({
   bio: string;
   href: string;
   linkLabel: string;
-  photo?: { src: string; alt: string };
+  photo: string;
 }) {
-  const initials = name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
   return (
     <article className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-      {photo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo.src} alt={photo.alt} width={96} height={96} className="size-20 shrink-0 rounded-2xl object-cover sm:size-24" />
-      ) : (
-        <span className="font-display grid size-20 shrink-0 place-items-center rounded-2xl bg-sand/15 text-2xl text-sand sm:size-24" aria-hidden>
-          {initials}
-        </span>
-      )}
+      <a href={href} target="_blank" rel="noreferrer" className="shrink-0" tabIndex={-1} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo} alt="" width={96} height={96} className="size-20 rounded-2xl object-cover sm:size-24" />
+      </a>
       <div className="min-w-0">
-        <h3 className="font-display text-xl text-white">{name}</h3>
+        <h3 className="font-display text-xl text-white">
+          <a href={href} target="_blank" rel="noreferrer" className="hover:underline">
+            {name}
+          </a>
+        </h3>
         <p className="mt-0.5 text-sm text-sand">{role}</p>
         <p className="mt-2 text-sm text-white/75">{bio}</p>
         <a href={href} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-gulf underline underline-offset-2">
@@ -68,9 +64,16 @@ export default function AboutArticle() {
           bio={page.yuriiBio}
           href={YURII_LINKEDIN}
           linkLabel={page.linkedin}
-          photo={{ src: "/about/yurii.jpg", alt: page.photoAlt }}
+          photo="/about/yurii.jpg"
         />
-        <Person name={page.arinaName} role={page.arinaRole} bio={page.arinaBio} href={ARINA_LINKEDIN} linkLabel={page.linkedin} />
+        <Person
+          name={page.arinaName}
+          role={page.arinaRole}
+          bio={page.arinaBio}
+          href={ARINA_LINKEDIN}
+          linkLabel={page.linkedin}
+          photo="/about/arina.jpg"
+        />
       </section>
 
       <div className="mt-10 flex flex-wrap items-center gap-4">

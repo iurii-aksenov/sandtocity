@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     description: seo.siteDescription,
     applicationName: "Sand to City",
     keywords: KEYWORDS,
-    authors: [{ name: "Yurii Aksenov", url: "/about" }, { name: "Arina Borovikova", url: "/about" }],
+    authors: [{ name: "Yurii Aksenov", url: "/about" }, { name: "Arina Borovik", url: "/about" }],
     creator: "Yurii Aksenov",
     category: "maps",
     // Large previews in Google Search / Discover: the frames are the point of the site.

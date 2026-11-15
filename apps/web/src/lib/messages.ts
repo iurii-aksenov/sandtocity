@@ -152,7 +152,6 @@ export type Messages = {
     arinaRole: string;
     arinaBio: string;
     linkedin: string;
-    photoAlt: string;
     open: string;
   };
 };
@@ -255,7 +254,7 @@ const en: Messages = {
     siteTitle: SITE.title,
     siteDescription: SITE.description,
     ogAlt: "Dubai Marina and Palm Jumeirah from space, then and now side by side",
-    aboutDescription: "Yurii Aksenov and Arina Borovikova. Why Dubai became Sand to City.",
+    aboutDescription: "Who made Sand to City and why: Yurii Aksenov and Arina Borovik, Dubai.",
     howDescription: "Coverage, resolution and what Sand to City can show across the UAE.",
     faq: [
       "Where do the satellite pictures come from?",
@@ -299,20 +298,19 @@ const en: Messages = {
   },
   aboutPage: {
     title: "About",
-    lede: "Sand to City is a personal project by Yurii Aksenov, made with Arina Borovikova in Dubai.",
+    lede: "Sand to City is a project by Yurii Aksenov and Arina Borovik. We live in Dubai. Yurii works in IT, Arina is an architect, and we wanted to make something together that needs both.",
     ideaTitle: "Why we made it",
     idea:
-      "Dubai went from sand to skyline within one lifetime. We wanted to see that change from space, in all seven emirates, on open data anyone can check: find a place, move through the years and watch it appear.",
+      "Dubai grew from sand into a city within one lifetime. We wanted to see that from space, in all seven emirates, using open satellite data that anyone can check. Pick a place, move through the years and watch it being built.",
     yuriiName: "Yurii Aksenov",
     yuriiRole: "Acting CTO, Emex DWC · Dubai",
     yuriiBio:
-      "Software engineer in Dubai: ten years from backend systems to leading technology teams, now acting CTO at Emex DWC. Built the satellite pipeline and this site.",
-    arinaName: "Arina Borovikova",
-    arinaRole: "Architect, Loci architecture + design · Dubai",
+      "Software engineer with ten years in backend development and engineering management. Acting CTO at Emex DWC. Built the satellite pipeline and the site.",
+    arinaName: "Arina Borovik",
+    arinaRole: "Architecture Specialist, Loci architecture + design · Dubai",
     arinaBio:
-      "Yurii’s partner, and the one who argued over every frame. Architect at Loci architecture + design in Dubai since 2023, after practice in Moscow; architecture degree from USPTU. She knows these buildings from her work, not from photos.",
+      "Architecture Specialist at Loci architecture + design in Dubai since 2023, before that worked in Moscow. Studied architecture at USPTU. Went through every frame and knows many of these buildings from work.",
     linkedin: "LinkedIn",
-    photoAlt: "Yurii Aksenov",
     open: "Open the map",
   },
 };
@@ -416,7 +414,7 @@ const ru: Messages = {
     siteDescription:
       "«До и после» и таймлапс по всем ОАЭ. Бесплатные снимки Landsat (30 м) и Sentinel-2 (10 м) и настоящие исторические фото на месте съёмки.",
     ogAlt: "Дубай Марина и Палм-Джумейра из космоса: тогда и сейчас рядом",
-    aboutDescription: "Юрий Аксёнов и Арина Боровикова. Почему Дубай стал Sand to City.",
+    aboutDescription: "Кто и зачем сделал Sand to City: Юрий Аксёнов и Арина Боровик, Дубай.",
     howDescription: "Покрытие, разрешение и что Sand to City может показать по всем ОАЭ.",
     faq: [
       "Откуда берутся спутниковые снимки?",
@@ -460,20 +458,19 @@ const ru: Messages = {
   },
   aboutPage: {
     title: "О проекте",
-    lede: "Sand to City — личный проект Юрия Аксёнова, сделанный вместе с Ариной Боровиковой в Дубае.",
+    lede: "Sand to City — проект Юрия Аксёнова и Арины Боровик. Мы живём в Дубае. Юрий работает в ИТ, Арина — архитектор, и нам захотелось сделать вместе что-то на стыке этих двух областей.",
     ideaTitle: "Зачем",
     idea:
-      "Дубай за одну жизнь прошёл путь от песка до небоскрёбов. Нам хотелось увидеть это из космоса, во всех семи эмиратах и на открытых данных, которые может проверить каждый: найти место, пройти по годам и посмотреть, как оно появляется.",
+      "Дубай за одну жизнь вырос из песка в город. Мы хотели посмотреть на это из космоса во всех семи эмиратах, на открытых спутниковых данных, которые может проверить любой. Выберите место, листайте годы и смотрите, как его строят.",
     yuriiName: "Юрий Аксёнов",
     yuriiRole: "Acting CTO, Emex DWC · Дубай",
     yuriiBio:
-      "Инженер-программист в Дубае: десять лет от бэкенд-систем до руководства технологическими командами, сейчас acting CTO в Emex DWC. Сделал спутниковый конвейер и этот сайт.",
-    arinaName: "Арина Боровикова",
-    arinaRole: "Архитектор, Loci architecture + design · Дубай",
+      "Программист, десять лет в бэкенд-разработке и управлении командами. Acting CTO в Emex DWC. Сделал обработку спутниковых снимков и сайт.",
+    arinaName: "Арина Боровик",
+    arinaRole: "Architecture Specialist, Loci architecture + design · Дубай",
     arinaBio:
-      "Партнёр Юрия и человек, который спорил о каждом кадре. Архитектор в Loci architecture + design в Дубае с 2023 года, до этого практика в Москве; архитектурное образование в USPTU. Эти здания она знает по работе, а не по фотографиям.",
+      "Architecture Specialist в Loci architecture + design в Дубае с 2023 года, до этого работала в Москве. Училась архитектуре в USPTU. Просмотрела каждый кадр, многие из этих зданий знает по работе.",
     linkedin: "LinkedIn",
-    photoAlt: "Юрий Аксёнов",
     open: "Открыть карту",
   },
 };
@@ -577,7 +574,7 @@ const ar: Messages = {
     siteDescription:
       "قبل وبعد وفيديو متسارع في كل الإمارات. صور لاندسات (30 م) وسنتينل-2 (10 م) المجانية، وصور تاريخية حقيقية في أماكن التقاطها.",
     ogAlt: "دبي مارينا ونخلة جميرا من الفضاء، آنذاك والآن جنبًا إلى جنب",
-    aboutDescription: "يوري أكسيونوف وأرينا بوروفيكوفا. لماذا صارت دبي «من الرمل إلى المدينة».",
+    aboutDescription: "من صنع «من الرمل إلى المدينة» ولماذا: يوري أكسيونوف وأرينا بوروفيك، دبي.",
     howDescription: "التغطية والدقة وما يمكن أن يُظهره «من الرمل إلى المدينة» في الإمارات.",
     faq: [
       "من أين تأتي صور الأقمار الصناعية؟",
@@ -621,20 +618,19 @@ const ar: Messages = {
   },
   aboutPage: {
     title: "عن المشروع",
-    lede: "من الرمل إلى المدينة مشروع شخصي ليوري أكسيونوف، صُنع مع أرينا بوروفيكوفا في دبي.",
+    lede: "من الرمل إلى المدينة مشروع يوري أكسيونوف وأرينا بوروفيك. نعيش في دبي. يوري يعمل في تقنية المعلومات، وأرينا مهندسة معمارية، وأردنا أن نصنع معًا شيئًا يحتاج إلى المجالين.",
     ideaTitle: "لماذا صنعناه",
     idea:
-      "انتقلت دبي من الرمل إلى ناطحات السحاب خلال عمر واحد. أردنا أن نرى هذا التغيّر من الفضاء، في الإمارات السبع، وعلى بيانات مفتوحة يستطيع أي شخص التحقق منها: ابحث عن مكان، وتنقّل بين السنوات، وشاهده يظهر.",
+      "تحوّلت دبي من رمل إلى مدينة خلال عمر واحد. أردنا أن نرى ذلك من الفضاء في الإمارات السبع، ببيانات أقمار صناعية مفتوحة يستطيع أي شخص التحقق منها. اختر مكانًا وتنقّل بين السنوات وشاهده وهو يُبنى.",
     yuriiName: "يوري أكسيونوف",
     yuriiRole: "المدير التقني بالوكالة، Emex DWC · دبي",
     yuriiBio:
-      "مهندس برمجيات في دبي: عشر سنوات من أنظمة الخلفية إلى قيادة فرق التقنية، والآن مدير تقني بالوكالة في Emex DWC. بنى معالجة صور القمر الصناعي وهذا الموقع.",
-    arinaName: "أرينا بوروفيكوفا",
-    arinaRole: "مهندسة معمارية، Loci architecture + design · دبي",
+      "مهندس برمجيات، عشر سنوات في تطوير الأنظمة الخلفية وإدارة الفرق التقنية. مدير تقني بالوكالة في Emex DWC. بنى معالجة صور الأقمار الصناعية والموقع.",
+    arinaName: "أرينا بوروفيك",
+    arinaRole: "أخصائية عمارة، Loci architecture + design · دبي",
     arinaBio:
-      "شريكة يوري، والتي ناقشت كل إطار. مهندسة معمارية في Loci architecture + design في دبي منذ 2023، بعد ممارسة في موسكو؛ شهادة في العمارة من USPTU. تعرف هذه المباني من عملها، لا من الصور.",
+      "أخصائية عمارة في Loci architecture + design في دبي منذ 2023، وعملت قبل ذلك في موسكو. درست العمارة في USPTU. راجعت كل إطار، وتعرف كثيرًا من هذه المباني من عملها.",
     linkedin: "لينكدإن",
-    photoAlt: "يوري أكسيونوف",
     open: "افتح الخريطة",
   },
 };

@@ -16,7 +16,7 @@ export function GET() {
 - 1990–2015: Landsat 5, 7 and 8 (NASA / USGS), 30 m per pixel. 2016 onward: Sentinel-2 (ESA), 10 m per pixel.
 - The live "Now" layer is Esri World Imagery and is not stored on the site.
 - Frames and timelapse GIFs can be downloaded and reposted with the credit: ${ATTRIBUTION}.
-- Made by Yurii Aksenov with Arina Borovikova, Dubai. Open source: ${SITE.repo}. Not affiliated with any government body.
+- Made by Yurii Aksenov with Arina Borovik, Dubai. Open source: ${SITE.repo}. Not affiliated with any government body.
 
 ## Places
 
