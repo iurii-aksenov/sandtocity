@@ -13,13 +13,15 @@
 
 **Если вы владелец и хотите запустить сайт:** сразу открывайте [launch.md](launch.md). Там по шагам, без сокращений: аккаунт Cloudflare, домен, публикация, перенос картинок в хранилище, ключ для снимка «Сейчас», аналитика и как её читать. Что осталось сделать вам и что остаётся в коде — [TODO.md](TODO.md).
 
-Если вы разбираетесь в устройстве проекта — три страницы, по порядку. Эта — первая. Хватит текста до раздела «Установка».
+Если непонятно, почему проект вообще работает, сначала одна картинка: [pipeline.md](pipeline.md). Там же список, какие библиотеки чужие, а какой код наш.
+
+Если разбираетесь дальше — три страницы, по порядку. Эта — первая. Хватит текста до раздела «Установка».
 
 1. **Эта страница** — что за сайт и какие папки за что отвечают.
 2. [architecture.md](architecture.md) — общая картина и раздел «Сайт»: ноутбук собирает зимние кадры, браузер отдельно берёт снимок «Сейчас».
 3. [stack.md](stack.md) — где лежат файлы и какой риск остался до запуска.
 
-Дальше только по задаче, не подряд. [TODO.md](TODO.md) — что ещё сделать. [data-sources.md](data-sources.md) — откуда кадры и какие ключи нужны. Незнакомое слово — [glossary.md](glossary.md). [how-it-works.md](how-it-works.md), [week1-results.md](week1-results.md), [coverage.md](coverage.md) и [labels.md](labels.md) открывать, когда пойдёте пересобирать кадры или обучать модель. [deploy.md](deploy.md) — когда будете публиковать. [security.md](security.md) — перед первым коммитом секрета.
+Дальше только по задаче, не подряд. [TODO.md](TODO.md) — что ещё сделать. [data-sources.md](data-sources.md) — откуда кадры и какие ключи нужны. Незнакомое слово — [glossary.md](glossary.md). Как человек видит сайт и как получается зимняя картинка — [how-it-works.md](how-it-works.md), сначала папка `how/now`. Выключенные «здесь дом» и год постройки — там же, папка `how/off`, её можно не открывать. [week1-results.md](week1-results.md), [coverage.md](coverage.md) и [labels.md](labels.md) открывать, когда пойдёте пересобирать кадры или смотреть, почему модель не пошла на сайт. [deploy.md](deploy.md) — когда будете публиковать. [security.md](security.md) — перед первым коммитом секрета.
 
 Код после этих трёх страниц: сайт начинается в `apps/web/src/components/explorer.tsx`, подготовка снимков — в `pipeline/Makefile`.
 
@@ -27,14 +29,16 @@
 
 | Документ | Когда открывать | Оригинал |
 |---|---|---|
-| [architecture.md](architecture.md) | Шаг 2. Схемы: поток данных, модули, сайт | — (новый) |
+| [pipeline.md](pipeline.md) | Сначала это: одна схема и что чужое, а что наше | — (новый) |
+| [architecture.md](architecture.md) | Шаг 2. Схемы подробнее: поток данных, модули, сайт | — (новый) |
 | [stack.md](stack.md) | Шаг 3. Где что хранится, риски, мобильные, порядок Share | [../stack.md](../stack.md) |
 | [TODO.md](TODO.md) | Что осталось сделать и какие ключи для этого нужны | [../TODO.md](../TODO.md) |
 | [data-sources.md](data-sources.md) | Источники, что уже скачано, что показывается вживую | [../data-sources.md](../data-sources.md) |
-| [glossary.md](glossary.md) | Словарь терминов (ДЗЗ, ML, веб) | — (новый) |
+| [launch.md](launch.md) | Запуск сайта руками: аккаунт, домен, публикация, ключ снимка | — (новый) |
+| [glossary.md](glossary.md) | Словарь: спутники, модель, сайт и программы (Wrangler, pnpm, uv) | — (новый) |
 | [deploy.md](deploy.md) | Как опубликовать сайт на Cloudflare | [../deploy.md](../deploy.md) |
 | [security.md](security.md) | Секреты и что делать при утечке | [../../SECURITY.md](../../SECURITY.md) |
-| [how-it-works.md](how-it-works.md) | Конвейер снимков: композиты, признаки, модель | [../how-it-works.md](../how-it-works.md) |
+| [how-it-works.md](how-it-works.md) | Сначала что видно на сайте (`how/now`), потом выключенная модель (`how/off`) | [../how-it-works.md](../how-it-works.md) |
 | [week1-results.md](week1-results.md) | Итоги недели 1 и решение go / no-go | [../week1-results.md](../week1-results.md) |
 | [coverage.md](coverage.md) | Как читать таблицы покрытия снимками | [../coverage-marina_palm.md](../coverage-marina_palm.md) |
 | [labels.md](labels.md) | Ручная разметка точек в QGIS | [../../labels/README.md](../../labels/README.md) |
@@ -80,6 +84,8 @@ flowchart LR
 ```bash
 brew install uv pnpm gitleaks
 ```
+
+`brew` ставит программы на Mac. `uv` — библиотеки Python для снимков, `pnpm` — команды сайта, `gitleaks` ищет пароли в git. Что делает каждая — в [glossary.md](glossary.md).
 
 ```bash
 git clone git@github.com:iurii-aksenov/sandtocity.git && cd sandtocity
@@ -191,7 +197,7 @@ pnpm --filter web exec wrangler login
 pnpm --filter web run deploy
 ```
 
-`wrangler login` один раз открывает браузер, токен остаётся вне репозитория. `deploy` публикует сайт на Cloudflare Workers. Шаги, домен и какие ключи для этого не нужны: [deploy.md](deploy.md). Открытые задачи: [TODO.md](TODO.md).
+`wrangler` — программа Cloudflare для публикации. `wrangler login` один раз открывает браузер, ключ входа остаётся на ноутбуке. `deploy` собирает сайт и загружает его. Шаги, домен и какие ключи для этого не нужны: [deploy.md](deploy.md). Пошагово для владельца: [launch.md](launch.md). Открытые задачи: [TODO.md](TODO.md).
 
 Переменные `NEXT_PUBLIC_*` попадают в браузерный бандл: туда кладём только публичное (URL тайлов, URL сайта). См. `apps/web/.env.example`.
 

@@ -6,7 +6,7 @@
 
 Сайт — Next.js на Cloudflare Workers через OpenNext. Своей базы и своего тайл-сервера нет. Зимние кадры (JPEG и WebP), ролики MP4 и 27 архивных фото едут внутри ассетов Worker (`apps/web/public/samples`, `apps/web/public/archive`, около 175 МБ). В git их **нет**: они лежат на ноутбуке и в Google Drive. Резкая картинка «Сейчас» и подложка режима фото — тайлы Esri, их грузит браузер. Поиск адреса ходит в Nominatim с Worker (`/api/geocode`).
 
-Нужен Node **22 или новее**. Конфиг Wrangler — `apps/web/wrangler.jsonc` (имя `sandtocity`). Там специально нет account id и нет секретов.
+Нужен Node **22 или новее**: это программа, которая собирает сайт на ноутбуке. Wrangler — программа Cloudflare, которая загружает собранный сайт на её серверы. Она уже лежит в зависимостях сайта, отдельно её не ставят. Её настройки — `apps/web/wrangler.jsonc` (имя `sandtocity`). Там специально нет account id и нет секретов. `pnpm --filter web` значит «запусти команду только в папке сайта». Остальные имена программ — в [glossary.md](glossary.md).
 
 ## Что нужно перед первой публикацией
 
@@ -57,7 +57,7 @@ NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 
 Уже в коде:
 
-- `/api/geocode` пропускает 20 запросов в минуту с одного IP (`ratelimits` → `GEOCODE_LIMITER` в `wrangler.jsonc`) и сутки хранит ответы в кеше Cloudflare: один и тот же адрес не уходит в Nominatim или Makani дважды. Кеш работает только на своём домене, не на `workers.dev`.
+- `/api/geocode` пропускает 20 запросов в минуту с одного IP (`ratelimits` → `GEOCODE_LIMITER` в `wrangler.jsonc`) и сутки хранит ответы в кеше Cloudflare: один и тот же адрес не уходит в Nominatim или Makani дважды. Кеш работает только на своём домене, не на `workers.dev`. На Worker, если лимитера или IP посетителя нет, ответ 429 и до Nominatim запрос не доходит. Запрос из браузера, который помечен как чужой сайт, получает 403. В `next dev` привязки нет, локальный поиск работает.
 - `preview_urls: false`: у версий нет публичных копий сайта.
 - `robots.txt` закрывает `/api/` для всех. Остальной сайт открыт поисковикам и ИИ-краулерам намеренно (GEO): цитаты в ответах ChatGPT, Claude, Perplexity и Google AI Overviews дают охват. Слушаются его только вежливые боты.
 

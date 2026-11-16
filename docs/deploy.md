@@ -55,7 +55,7 @@ Money is not at risk on the **Workers Free** plan: past 100,000 requests a day t
 
 Already in the code:
 
-- `/api/geocode` allows 20 lookups per visitor IP per minute (`ratelimits` → `GEOCODE_LIMITER` in `wrangler.jsonc`) and keeps answers for a day in the edge cache, so the same address never reaches Nominatim or Makani twice. The cache works only on the custom domain, not on `workers.dev`.
+- `/api/geocode` allows 20 lookups per visitor IP per minute (`ratelimits` → `GEOCODE_LIMITER` in `wrangler.jsonc`) and keeps answers for a day in the edge cache, so the same address never reaches Nominatim or Makani twice. The cache works only on the custom domain, not on `workers.dev`. On the Worker, a missing limiter or a missing visitor IP answers 429 instead of calling upstream. A browser request that says it comes from another site answers 403. `next dev` has no binding, so local search stays open.
 - `preview_urls: false`: no public preview copy of every version.
 - `robots.txt` closes `/api/` to everyone. The rest of the site is open to search engines and AI crawlers on purpose (GEO): being quoted by ChatGPT, Claude, Perplexity or Google AI Overviews is reach. Only polite bots obey it.
 

@@ -27,19 +27,51 @@ const CACHE_SECONDS = 86_400;
 /**
  * Per-visitor limit, counted across all Worker isolates. The in-memory `lastLookup` below only
  * throttles one isolate, so on its own it cannot stop a script from flooding Nominatim or Makani.
- * Absent under `next dev`: no limit there.
+ * On the Worker a missing binding or a missing visitor IP refuses the lookup. `next dev` has no
+ * Worker context at all, so the limit stays off there and local search still works.
  */
 async function allowed(req: Request): Promise<boolean> {
-  const ip = req.headers.get("cf-connecting-ip");
-  if (!ip) return true;
   let limiter: Limiter | undefined;
   try {
     limiter = (getCloudflareContext().env as { GEOCODE_LIMITER?: Limiter }).GEOCODE_LIMITER;
   } catch {
     return true;
   }
-  if (!limiter) return true;
+  const ip = req.headers.get("cf-connecting-ip");
+  if (!limiter || !ip) return false;
   return (await limiter.limit({ key: ip })).success;
+}
+
+/** Hosts that may call this route. The browser sets these; a page cannot pretend to be one of them. */
+function ownHost(req: Request, value: string): boolean {
+  let host: string;
+  try {
+    host = new URL(value).hostname;
+  } catch {
+    return false;
+  }
+  if (host === "localhost" || host === "127.0.0.1") return true;
+  if (host === SITE.domain || host === `www.${SITE.domain}`) return true;
+  try {
+    return host === new URL(req.url).hostname;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The address form on this site is same-origin. Another site can still fire the GET and spend
+ * the Nominatim quota; browsers mark that `cross-site` and send the other site's Origin.
+ * A script with no browser headers is left to the rate limit.
+ */
+function fromOurSite(req: Request): boolean {
+  const fetchSite = req.headers.get("sec-fetch-site");
+  if (fetchSite === "cross-site") return false;
+  const origin = req.headers.get("origin");
+  if (origin && !ownHost(req, origin)) return false;
+  const referer = req.headers.get("referer");
+  if (referer && !ownHost(req, referer)) return false;
+  return true;
 }
 
 /** Cloudflare's edge cache (`caches.default`). Undefined under `next dev` and on workers.dev it stores nothing. */
@@ -79,6 +111,10 @@ async function remember(key: Request, body: unknown): Promise<Response> {
 
 function tooMany() {
   return NextResponse.json({ results: [], confident: false }, { status: 429, headers: { "Retry-After": "60" } });
+}
+
+function refused() {
+  return NextResponse.json({ results: [], confident: false }, { status: 403 });
 }
 
 type Lang = Locale;
@@ -164,6 +200,7 @@ async function makani(digits: string, lang: Lang) {
 
 /** UAE address lookup. Nominatim asks for a real User-Agent and no bulk traffic. */
 export async function GET(req: Request) {
+  if (!fromOurSite(req)) return refused();
   const url = new URL(req.url);
   const raw = (url.searchParams.get("q") ?? "").trim().slice(0, 160);
   const lang = langOf(url.searchParams.get("lang"));

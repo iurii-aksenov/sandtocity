@@ -51,6 +51,8 @@ Cloudflare — компания, на серверах которой будет
 
 1. Войдите в Cloudflare из терминала. Откроется браузер, нажмите **Allow**. Ключ входа сохранится на ноутбуке, в проект он не попадёт.
 
+`pnpm` — программа, которая запускает команды сайта. `wrangler` — программа Cloudflare, которая этот сайт публикует. Отдельно её ставить не нужно. `wrangler login` только запоминает вход. Остальные такие слова — в [glossary.md](glossary.md).
+
 ```bash
 cd ~/Documents/projects/sandtocity/code && pnpm --filter web exec wrangler login
 ```
