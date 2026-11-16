@@ -45,13 +45,6 @@
       "webp": "/samples/sharjah_creek/2015.webp"
     },
     {
-      "year": 2016,
-      "label": "Sentinel-2",
-      "metres": 10,
-      "src": "/samples/sharjah_creek/2016.jpg",
-      "webp": "/samples/sharjah_creek/2016.webp"
-    },
-    {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,

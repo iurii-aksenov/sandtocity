@@ -43,6 +43,12 @@ STORY = [
 # Years checked by eye and rejected.
 SKIP_YEARS = {
     "abu_dhabi_corniche": {2010},  # L7 stripes dominate the JPEG
+    # Rechecked by eye on 16 Nov 2026: Sentinel-2 2016 is dark and blotchy on the northern tiles.
+    "sharjah_creek": {2016},
+    "ajman_corniche": {2016},
+    "uaq_creek": {2016},
+    "rak_old_town": {2016},
+    "fujairah_port": {2010, 2016},  # 2010: black cloud-mask blobs over land and sea
     # Landmark tiles, checked on 15 Nov 2026. Sentinel-2 2016 comes from a handful of
     # Planetary Computer scenes: brown-black or holed on these boxes, so it is left out.
     "dubai_creek": {2010, 2016},  # 2010: torn bottom edge

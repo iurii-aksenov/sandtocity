@@ -41,7 +41,7 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 ## Product
 
-- [ ] Colour still jumps on a few frames: Landsat 7 2004–2006 (brighter) and Sentinel-2 2016 in Sharjah / Ajman / RAK (darker, few scenes). TM/ETM+ and OLI already get separate stretches (`gif._stretch_group`); next step is per-frame matching to the newest frame.
+- [ ] Colour still jumps on Landsat 7 2004–2006 (brighter than the years around them). The dark, blotchy Sentinel-2 2016 composites were removed on 16 Nov 2026 wherever they looked off (the four northern tiles, Fujairah and every landmark tile; see `SKIP_YEARS`), as was Fujairah 2010 with its cloud-mask holes. TM/ETM+ and OLI already get separate stretches (`gif._stretch_group`); next step is per-frame matching to the newest frame.
 
 - [ ] Country mosaic as PMTiles. Do not `make all AREA=uae` on a laptop.
 - [ ] Built-year “click your villa” stays off until `sand_fp` is actually under 5 %.

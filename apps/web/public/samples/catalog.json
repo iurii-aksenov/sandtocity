@@ -2196,13 +2196,6 @@
           "webp": "/samples/sharjah_creek/2015.webp"
         },
         {
-          "year": 2016,
-          "label": "Sentinel-2",
-          "metres": 10,
-          "src": "/samples/sharjah_creek/2016.jpg",
-          "webp": "/samples/sharjah_creek/2016.webp"
-        },
-        {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
@@ -2459,13 +2452,6 @@
           "metres": 30,
           "src": "/samples/ajman_corniche/2015.jpg",
           "webp": "/samples/ajman_corniche/2015.webp"
-        },
-        {
-          "year": 2016,
-          "label": "Sentinel-2",
-          "metres": 10,
-          "src": "/samples/ajman_corniche/2016.jpg",
-          "webp": "/samples/ajman_corniche/2016.webp"
         },
         {
           "year": 2017,
@@ -2726,13 +2712,6 @@
           "webp": "/samples/uaq_creek/2015.webp"
         },
         {
-          "year": 2016,
-          "label": "Sentinel-2",
-          "metres": 10,
-          "src": "/samples/uaq_creek/2016.jpg",
-          "webp": "/samples/uaq_creek/2016.webp"
-        },
-        {
           "year": 2017,
           "label": "Sentinel-2",
           "metres": 10,
@@ -2853,13 +2832,6 @@
           "metres": 30,
           "src": "/samples/rak_old_town/2015.jpg",
           "webp": "/samples/rak_old_town/2015.webp"
-        },
-        {
-          "year": 2016,
-          "label": "Sentinel-2",
-          "metres": 10,
-          "src": "/samples/rak_old_town/2016.jpg",
-          "webp": "/samples/rak_old_town/2016.webp"
         },
         {
           "year": 2017,
@@ -3214,25 +3186,11 @@
           "webp": "/samples/fujairah_port/2000.webp"
         },
         {
-          "year": 2010,
-          "label": "Landsat",
-          "metres": 30,
-          "src": "/samples/fujairah_port/2010.jpg",
-          "webp": "/samples/fujairah_port/2010.webp"
-        },
-        {
           "year": 2015,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/fujairah_port/2015.jpg",
           "webp": "/samples/fujairah_port/2015.webp"
-        },
-        {
-          "year": 2016,
-          "label": "Sentinel-2",
-          "metres": 10,
-          "src": "/samples/fujairah_port/2016.jpg",
-          "webp": "/samples/fujairah_port/2016.webp"
         },
         {
           "year": 2017,

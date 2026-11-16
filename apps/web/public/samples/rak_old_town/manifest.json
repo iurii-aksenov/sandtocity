@@ -45,13 +45,6 @@
       "webp": "/samples/rak_old_town/2015.webp"
     },
     {
-      "year": 2016,
-      "label": "Sentinel-2",
-      "metres": 10,
-      "src": "/samples/rak_old_town/2016.jpg",
-      "webp": "/samples/rak_old_town/2016.webp"
-    },
-    {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,

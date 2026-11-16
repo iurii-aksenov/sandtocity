@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ARCHIVE, photoById, photosForEmirate } from "@/lib/archive";
 import { CATALOG, areaAt, areaById, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
@@ -32,10 +33,6 @@ const CompareMap = dynamic(() => import("./compare-map"), {
 
 const MODE_IDS: ViewMode[] = ["swipe", "animate", "photos"];
 const PLAY_MS = 650;
-
-function subscribeNothing() {
-  return () => {};
-}
 
 // Narrow window (small phone, resizable scene on a foldable) or a phone in landscape,
 // where the panel is a single row: the year pickers drop the resolution.
@@ -140,8 +137,9 @@ export default function Explorer() {
   const [queuedShare, setQueuedShare] = useState<ShareParams | null>(null);
   const [yearArea, setYearArea] = useState(firstArea?.id ?? "marina_palm");
   const [seenFilter, setSeenFilter] = useState<string | "all">("all");
-  const isClient = useSyncExternalStore(subscribeNothing, () => true, () => false);
-  const initialSearch = useSyncExternalStore(subscribeNothing, () => window.location.search, () => "");
+  // The path of the page being rendered. During a client-side navigation the address bar
+  // still shows the previous page while this renders, so never build URLs from it here.
+  const pathname = usePathname();
   const [booted, setBooted] = useState(false);
   const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
 
@@ -174,11 +172,12 @@ export default function Explorer() {
     });
   }
 
-  if (isClient && !booted) {
+  /** Restore the view a link or a shared URL asks for: place, years, mode, photo, pin. */
+  const bootFrom = (search: string) => {
     setBooted(true);
     setUrlReady(true);
-    if (initialSearch) {
-      const shared = readShareParams(initialSearch);
+    if (search) {
+      const shared = readShareParams(search);
       const tile = (() => {
         if (shared.area) {
           try {
@@ -217,9 +216,36 @@ export default function Explorer() {
         setPlace({ lat: shared.lat, lng: shared.lng, label: shared.label || "" });
         setLookAt({ lng: shared.lng, lat: shared.lat });
         if (!shared.mode) setMode("swipe");
+      } else {
+        // A link into the map without a pin: drop the pin of an earlier address search.
+        setPlace(null);
+        setLookAt(null);
       }
     }
-  }
+  };
+
+  // The query this view last read from or wrote to the address bar.
+  const syncedSearch = useRef<string | null>(null);
+  // Each read of the address gets a number. The URL-writing effect below only writes state
+  // rendered after the latest read, so the view from before a read never reaches the address
+  // bar (React runs effects twice in development, and a revealed page runs them again).
+  const latestBoot = useRef(0);
+  const [bootSeq, setBootSeq] = useState(0);
+
+  // Read the address after the navigation has committed, never during render: a link from
+  // a place page ("Compare 1990 ↔ 2026") renders this page while the address bar still shows
+  // the place page. The effect also runs again when Next shows this page from its cache
+  // (cacheComponents keeps visited pages alive), so a second link into the map applies its
+  // own place and years instead of the old view. Back to the same address keeps the view.
+  useEffect(() => {
+    const search = window.location.search;
+    if (search === syncedSearch.current) return;
+    syncedSearch.current = search;
+    latestBoot.current += 1;
+    setBootSeq(latestBoot.current);
+    bootFrom(search);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- on mount and on every reveal, not on state changes
+  }, []);
 
   useEffect(() => {
     if (mode !== "animate" || !playing || frames.length === 0) return;
@@ -294,7 +320,7 @@ export default function Explorer() {
   const shareUrl =
     typeof window === "undefined"
       ? SITE.url
-      : buildShareUrl(window.location.href, {
+      : buildShareUrl(`${window.location.origin}${pathname}`, {
           areaId,
           mode,
           year: mode === "photos" ? selectedPhoto?.year : shareYear,
@@ -304,9 +330,10 @@ export default function Explorer() {
         });
 
   useEffect(() => {
-    if (!urlReady || typeof window === "undefined") return;
+    if (!urlReady || bootSeq !== latestBoot.current || typeof window === "undefined") return;
+    syncedSearch.current = new URL(shareUrl).search;
     if (window.location.href !== shareUrl) window.history.replaceState(null, "", shareUrl);
-  }, [urlReady, shareUrl]);
+  }, [urlReady, shareUrl, bootSeq]);
 
   const openShare = () => {
     window.history.replaceState(null, "", shareUrl);
@@ -332,6 +359,28 @@ export default function Explorer() {
         : mode === "animate" && playFrame
           ? `${placeTitle} · ${playFrame.year}`
           : placeTitle;
+  // A link can open any of the 25 places; the chip row starts at the first one. Bring the
+  // selected chip into view (scrollIntoView also handles right-to-left rows).
+  const chipRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const active = chipRow.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    active?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [areaId, mode, photoFilter]);
+
+  // The server sets the tab title for the address it was asked for. Choosing another place,
+  // year or photo on the map changes the view, so the title follows it (same wording).
+  const docTitle =
+    mode === "photos" && selectedPhoto
+      ? `${photoTitle} · ${selectedPhoto.year}`
+      : area && beforeFrame && afterFrame && mode === "swipe" && !sharpNow
+        ? t.seo.placeTitle(placeTitle, beforeFrame.year, afterFrame.year)
+        : area && frames.length
+          ? t.seo.placeTitle(placeTitle, frames[0].year, frames.at(-1)!.year)
+          : t.seo.siteTitle;
+  useEffect(() => {
+    if (booted) document.title = docTitle;
+  }, [booted, docTitle]);
+
   const geo = place
     ? { lat: place.lat, lng: place.lng }
     : mode === "photos" && selectedPhoto
@@ -399,7 +448,7 @@ export default function Explorer() {
       <div className="atmosphere" aria-hidden />
 
       <div className="absolute inset-0 z-0">
-        {mode === "swipe" && area && beforeFrame && afterFrame && (
+        {booted && mode === "swipe" && area && beforeFrame && afterFrame && (
           <CompareMap
             beforeSrc={viewSrc(beforeFrame)}
             afterSrc={viewSrc(afterFrame)}
@@ -411,7 +460,7 @@ export default function Explorer() {
             pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
           />
         )}
-        {mode === "animate" && area && playFrame && (
+        {booted && mode === "animate" && area && playFrame && (
           <SatelliteStage resetKey={area.id} pin={pinOnFrame}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -483,7 +532,7 @@ export default function Explorer() {
           </div>
         )}
 
-        <div className="pointer-events-auto mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] short:mt-1.5 sm:mt-3 [&::-webkit-scrollbar]:hidden">
+        <div ref={chipRow} className="pointer-events-auto mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] short:mt-1.5 sm:mt-3 [&::-webkit-scrollbar]:hidden">
           {mode === "photos"
             ? [{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map(
                 (e) => (
@@ -491,6 +540,7 @@ export default function Explorer() {
                     key={e.id}
                     type="button"
                     onClick={() => setPhotoFilter(e.id)}
+                    aria-pressed={photoFilter === e.id}
                     className={chip(photoFilter === e.id, "sand")}
                     title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
                   >
