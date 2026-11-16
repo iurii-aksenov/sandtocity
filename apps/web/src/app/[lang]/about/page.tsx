@@ -34,8 +34,8 @@ function structured(locale: Locale) {
       {
         "@type": "Person",
         name: page.yuriiName,
-        jobTitle: "Acting CTO",
-        worksFor: { "@type": "Organization", name: "Emex DWC" },
+        jobTitle: "CTO",
+        worksFor: { "@type": "Organization", name: "Startup Studio" },
         homeLocation: { "@type": "Place", name: "Dubai, United Arab Emirates" },
         image: `${SITE.url}/about/yurii.jpg`,
         description: page.yuriiBio,
