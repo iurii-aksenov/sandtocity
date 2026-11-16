@@ -4,7 +4,7 @@ import JsonLd from "@/components/json-ld";
 import { COVERAGE } from "@/lib/catalog";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { ogImage, pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/how-it-works">): Promise<Metadata> {
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/how-it-wor
     title: t.howPage.title,
     description: t.seo.howDescription,
     path: "/how-it-works",
-    image: ogImage(),
+    image: SITE_OG,
     imageAlt: t.seo.ogAlt,
   });
 }

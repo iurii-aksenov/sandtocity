@@ -109,6 +109,9 @@ export function ogPair(areaId: string = DEFAULT_OG_AREA, before?: number): { pat
   return { path: `/og/${area.id}/${year}-${last}.jpg`, before: year, last };
 }
 
+/** Card for pages that are not one place (home, /places, /about, /how-it-works); drawn by scripts/og-images.mjs. */
+export const SITE_OG = "/og/site.jpg";
+
 export function ogImage(areaId?: string, before?: number): string {
   return ogPair(areaId, before).path;
 }

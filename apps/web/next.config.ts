@@ -14,6 +14,27 @@ const nextConfig: NextConfig = {
   // are not in the default bot list and would miss streamed metadata, so the link preview breaks.
   htmlLimitedBots: /.*/,
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  // Do not advertise the framework in every response.
+  poweredByHeader: false,
+  // Browser hardening for every page and API answer. No script-src policy: Next's inline
+  // bootstrap scripts would need per-request nonces, which turns off the static page cache.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // HTTPS only for a year, so a café Wi-Fi cannot downgrade a visit to plain HTTP.
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // No other site may frame ours (clickjacking); no plugins; no <base> or form hijacking.
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+        ],
+      },
+    ];
+  },
   // Pages live under app/[lang]. English has no prefix: /en/* would be a duplicate of /*.
   async redirects() {
     return [

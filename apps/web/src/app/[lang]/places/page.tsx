@@ -5,7 +5,7 @@ import PageShell from "@/components/page-shell";
 import { frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { allPlaces, ogImage, pageMeta, placeInfo } from "@/lib/seo";
+import { allPlaces, pageMeta, placeInfo, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 function copy(locale: Locale) {
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/places">):
     title,
     description,
     path: "/places",
-    image: ogImage(),
+    image: SITE_OG,
     imageAlt: MESSAGES[locale].seo.ogAlt,
   });
 }

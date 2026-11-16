@@ -3,7 +3,7 @@ import AboutArticle from "@/components/about-article";
 import JsonLd from "@/components/json-ld";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { ogImage, pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
     title: t.aboutPage.title,
     description: t.seo.aboutDescription,
     path: "/about",
-    image: ogImage(),
+    image: SITE_OG,
     imageAlt: t.seo.ogAlt,
   });
 }

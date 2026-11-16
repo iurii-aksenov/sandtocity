@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Sand to City: a dune on the left, the city on the right, split by the Swipe line. -->
+  <defs>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16252b"/>
+      <stop offset="1" stop-color="#0b1215"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <path d="M0 64V36C9 27 21 27 32 38V64Z" fill="#e4c48a"/>
+    <path d="M0 64V48C10 41 22 43 32 51V64Z" fill="#c9a66a"/>
+    <path d="M36 64V33h7v31Z" fill="#e4c48a"/>
+    <path d="M49.5 6 51.6 21H54V64H45V21h2.4Z" fill="#f3e3c3"/>
+    <path d="M56 64V39h8v25Z" fill="#e4c48a"/>
+    <rect x="30.5" y="0" width="3" height="64" fill="#ffffff"/>
+  </g>
+</svg>

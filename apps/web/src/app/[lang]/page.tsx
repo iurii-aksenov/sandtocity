@@ -7,7 +7,7 @@ import { photoById } from "@/lib/archive";
 import { CATALOG, withEmirate } from "@/lib/catalog";
 import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { allPlaces, LICENSE_NOTE, ogImage, ogPair, ogPhoto, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
+import { allPlaces, LICENSE_NOTE, ogPair, ogPhoto, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
 import { readShareParams } from "@/lib/share-link";
 import { FIRST_YEAR, LAST_YEAR, SITE } from "@/lib/site";
 
@@ -63,7 +63,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
     title: seo.siteTitle,
     description: seo.siteDescription,
     path: "/",
-    image: ogImage(),
+    image: SITE_OG,
     imageAlt: seo.ogAlt,
     absoluteTitle: true,
   });

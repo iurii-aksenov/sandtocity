@@ -14,7 +14,7 @@ import "../globals.css";
 import { LanguageProvider } from "@/components/language";
 import { dirFor, isLocale, LOCALES } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { KEYWORDS, ogImage, pageMeta } from "@/lib/seo";
+import { KEYWORDS, pageMeta, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 const display = Bricolage_Grotesque({
@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: seo.siteTitle,
       description: seo.siteDescription,
       path: "/",
-      image: ogImage(),
+      image: SITE_OG,
       imageAlt: seo.ogAlt,
       absoluteTitle: true,
     }),
