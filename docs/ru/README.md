@@ -188,7 +188,7 @@ pnpm --filter web preview
 
 ```bash
 pnpm --filter web exec wrangler login
-pnpm --filter web deploy
+pnpm --filter web run deploy
 ```
 
 `wrangler login` один раз открывает браузер, токен остаётся вне репозитория. `deploy` публикует сайт на Cloudflare Workers. Шаги, домен и какие ключи для этого не нужны: [deploy.md](deploy.md). Открытые задачи: [TODO.md](TODO.md).

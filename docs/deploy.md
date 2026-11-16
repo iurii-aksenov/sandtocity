@@ -26,7 +26,7 @@ pnpm --filter web exec wrangler login
 The first time this opens a browser and stores the OAuth token outside the repo. To deploy from CI instead, put `CLOUDFLARE_API_TOKEN` in the shell or the CI secret store, never in a file that is committed.
 
 ```bash
-pnpm --filter web deploy
+pnpm --filter web run deploy
 ```
 
 That builds with OpenNext and uploads the Worker. The URL looks like `https://sandtocity.<account>.workers.dev` until a custom domain is attached.
@@ -45,7 +45,7 @@ NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 
 This value is public. It is not a secret. Leave `NEXT_PUBLIC_TILES_URL` empty until a PMTiles mosaic exists.
 
-Redeploy after changing it: `pnpm --filter web deploy`.
+Redeploy after changing it: `pnpm --filter web run deploy`.
 
 4. Close the `workers.dev` address: add `"workers_dev": false` to `apps/web/wrangler.jsonc` and redeploy. Do it only after the domain opens the site, otherwise the site has no address at all.
 

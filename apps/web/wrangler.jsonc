@@ -11,10 +11,15 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  // No preview URLs per version: each one would be a public copy of the site without the domain's protection.
-  // Once sandtocity.ae is attached (docs/deploy.md), also add "workers_dev": false so the
-  // sandtocity.<account>.workers.dev address cannot be used to bypass the domain's WAF and bot rules.
+  // No preview URLs and no sandtocity.<account>.workers.dev address: each would be a public copy
+  // of the site that bypasses the domain's rate limiting and hotlink rules.
   "preview_urls": false,
+  "workers_dev": false,
+  // The site's own addresses. Cloudflare creates the DNS records and certificates for them.
+  "routes": [
+    { "pattern": "sandtocity.ae", "custom_domain": true },
+    { "pattern": "www.sandtocity.ae", "custom_domain": true }
+  ],
   // /api/geocode: at most 20 address lookups per visitor IP per minute, across all isolates (free).
   "ratelimits": [
     { "name": "GEOCODE_LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }

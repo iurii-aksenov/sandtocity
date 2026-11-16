@@ -16,7 +16,7 @@ In short: **code and docs in git, pictures on the laptop and in Google Drive, th
    │ make web-samples
    ▼
  apps/web/public/  JPEG + WebP + MP4 + photos, 299 MB
-   │ pnpm --filter web deploy
+   │ pnpm --filter web run deploy
    ▼
  Cloudflare Worker (site + pictures) ───────▶ visitor's browser
                                                ▲  ▲
@@ -47,7 +47,7 @@ Media stays out of git because git keeps every version of every picture forever.
 2. `make web-samples` (JPEG, WebP, thumbnails, MP4).
 3. `scripts/media.sh r2` once the site loads frames from R2 ([ru/launch.md](ru/launch.md) step 4).
 4. `scripts/media.sh backup`.
-5. `pnpm --filter web deploy`; after the move to R2 only when the list of places or years changed.
+5. `pnpm --filter web run deploy`; after the move to R2 only when the list of places or years changed.
 6. `git commit` only when code or `catalog.json` changed.
 
 ## Stack: keep or change

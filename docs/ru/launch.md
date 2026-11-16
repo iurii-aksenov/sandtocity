@@ -58,7 +58,7 @@ cd ~/Documents/projects/sandtocity/code && pnpm --filter web exec wrangler login
 2. Опубликуйте сайт. Команда собирает сайт и загружает его в Cloudflare. Первая сборка занимает несколько минут.
 
 ```bash
-cd ~/Documents/projects/sandtocity/code && pnpm --filter web deploy
+cd ~/Documents/projects/sandtocity/code && pnpm --filter web run deploy
 ```
 
 3. В конце команда напечатает временный адрес вида `https://sandtocity.<имя-аккаунта>.workers.dev`. Откройте его и пройдите проверку ниже.
@@ -181,7 +181,7 @@ NEXT_PUBLIC_MEDIA_URL=https://media.sandtocity.ae
 
 1. `scripts/media.sh r2` — загрузить кадры в хранилище;
 2. `scripts/media.sh backup` — копия в Google Drive;
-3. `pnpm --filter web deploy` — только если поменялся список мест или годов (файл `catalog.json`). Если вы только перезаписали существующие кадры, публикация не нужна. Браузеры держат кадр в памяти до суток, после этого увидят новый.
+3. `pnpm --filter web run deploy` — только если поменялся список мест или годов (файл `catalog.json`). Если вы только перезаписали существующие кадры, публикация не нужна. Браузеры держат кадр в памяти до суток, после этого увидят новый.
 
 ## Шаг 5. Ключ для снимка «Сейчас»
 

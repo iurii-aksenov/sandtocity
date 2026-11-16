@@ -39,8 +39,16 @@ export const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
  * About 0.5 m in UAE cities. Winter frames stay Landsat 30 m / Sentinel-2 10 m.
  * Attribution must stay visible: https://www.esri.com/en-us/legal/terms/data-attributions
  */
-export const SATELLITE_TILES =
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const ARCGIS_KEY = process.env.NEXT_PUBLIC_ARCGIS_KEY ?? "";
+
+/**
+ * With an ArcGIS Location Platform key (public by design: the browser sends it, so it is
+ * restricted to the site's addresses in the ArcGIS dashboard) the same World Imagery comes
+ * from the licensed basemap endpoint. Without one, the open URL, fine for local work only.
+ */
+export const SATELLITE_TILES = ARCGIS_KEY
+  ? `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(ARCGIS_KEY)}`
+  : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 
 export const SATELLITE_ATTRIBUTION =
   "Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community";
