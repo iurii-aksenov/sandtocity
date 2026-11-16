@@ -372,8 +372,9 @@ export default function Explorer() {
   const docTitle =
     mode === "photos" && selectedPhoto
       ? `${photoTitle} · ${selectedPhoto.year}`
-      : area && beforeFrame && afterFrame && mode === "swipe" && !sharpNow
-        ? t.seo.placeTitle(placeTitle, beforeFrame.year, afterFrame.year)
+      : area && beforeFrame && frames.length && mode === "swipe"
+        ? // Against "Now" the pair is the chosen year and the newest winter, as in the server title.
+          t.seo.placeTitle(placeTitle, beforeFrame.year, (sharpNow ? undefined : afterFrame?.year) ?? frames.at(-1)!.year)
         : area && frames.length
           ? t.seo.placeTitle(placeTitle, frames[0].year, frames.at(-1)!.year)
           : t.seo.siteTitle;
