@@ -115,7 +115,7 @@
       "webp": "/samples/rak_marjan/2026.webp"
     }
   ],
-  "gif": "/samples/rak_marjan/timelapse_1995_2026.gif",
+  "video": "/samples/rak_marjan/timelapse_1995_2026.mp4",
   "thumb": "/samples/rak_marjan/thumb.webp",
   "defaultBefore": 1995,
   "defaultAfter": 2026

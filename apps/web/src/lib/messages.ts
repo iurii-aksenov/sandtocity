@@ -18,7 +18,7 @@ export type Messages = {
   allUae: string;
   uae: string;
   photosHint: string;
-  downloadGif: string;
+  downloadVideo: string;
   downloadImage: (year: number) => string;
   downloadPhoto: string;
   play: string;
@@ -128,7 +128,7 @@ export type Messages = {
     metres: (n: number) => string;
     swipe: (before: number, after: number) => string;
     play: string;
-    downloadGif: string;
+    downloadVideo: string;
     everyWinter: string;
     compareWith: (last: number) => string;
     facts: string;
@@ -166,7 +166,7 @@ const en: Messages = {
   allUae: "All UAE",
   uae: "United Arab Emirates",
   photosHint: "All 7 Emirates · tap a pin for camera → subject",
-  downloadGif: "Timelapse · GIF",
+  downloadVideo: "Timelapse · MP4",
   downloadImage: (year) => `Frame ${year} · JPG`,
   downloadPhoto: "Photo · JPG",
   play: "Play",
@@ -286,7 +286,7 @@ const en: Messages = {
     metres: (n) => `${n} m`,
     swipe: (before, after) => `Swipe ${before} ↔ ${after}`,
     play: "Play the timelapse",
-    downloadGif: "Download GIF",
+    downloadVideo: "Download video",
     everyWinter: "Every winter on the map",
     compareWith: (last) => `Compare any year with ${last}.`,
     facts: "Facts",
@@ -326,7 +326,7 @@ const ru: Messages = {
   allUae: "Все ОАЭ",
   uae: "Объединённые Арабские Эмираты",
   photosHint: "Все 7 эмиратов · нажмите пин: камера → объект",
-  downloadGif: "Ролик · GIF",
+  downloadVideo: "Ролик · MP4",
   downloadImage: (year) => `Кадр ${year} · JPG`,
   downloadPhoto: "Фото · JPG",
   play: "Пуск",
@@ -447,7 +447,7 @@ const ru: Messages = {
     metres: (n) => `${n} м`,
     swipe: (before, after) => `Сравнить ${before} ↔ ${after}`,
     play: "Смотреть таймлапс",
-    downloadGif: "Скачать GIF",
+    downloadVideo: "Скачать видео",
     everyWinter: "Каждая зима на карте",
     compareWith: (last) => `Сравните любой год с ${last}.`,
     facts: "Факты",
@@ -487,7 +487,7 @@ const ar: Messages = {
   allUae: "كل الإمارات",
   uae: "الإمارات العربية المتحدة",
   photosHint: "الإمارات السبع · اضغط الدبوس: الكاميرا ← الموضوع",
-  downloadGif: "فيديو قصير · GIF",
+  downloadVideo: "فيديو قصير · MP4",
   downloadImage: (year) => `إطار ${year} · JPG`,
   downloadPhoto: "الصورة · JPG",
   play: "تشغيل",
@@ -608,7 +608,7 @@ const ar: Messages = {
     metres: (n) => `${n} م`,
     swipe: (before, after) => `قارن ${before} ↔ ${after}`,
     play: "شغّل الفيديو المتسارع",
-    downloadGif: "نزّل GIF",
+    downloadVideo: "نزّل الفيديو",
     everyWinter: "كل شتاء على الخريطة",
     compareWith: (last) => `قارن أي سنة بعام ${last}.`,
     facts: "حقائق",
@@ -651,7 +651,7 @@ const es: Messages = {
   allUae: "Todos los EAU",
   uae: "Emiratos Árabes Unidos",
   photosHint: "Los 7 emiratos · toca un marcador: cámara → lugar",
-  downloadGif: "Timelapse · GIF",
+  downloadVideo: "Timelapse · MP4",
   downloadImage: (year) => `Imagen ${year} · JPG`,
   downloadPhoto: "Foto · JPG",
   play: "Reproducir",
@@ -772,7 +772,7 @@ const es: Messages = {
     metres: (n) => `${n} m`,
     swipe: (before, after) => `Comparar ${before} ↔ ${after}`,
     play: "Ver el timelapse",
-    downloadGif: "Descargar GIF",
+    downloadVideo: "Descargar vídeo",
     everyWinter: "Todos los inviernos en el mapa",
     compareWith: (last) => `Compara cualquier año con ${last}.`,
     facts: "Datos",
@@ -814,7 +814,7 @@ const fr: Messages = {
   allUae: "Tous les EAU",
   uae: "Émirats arabes unis",
   photosHint: "Les 7 émirats · touchez un repère\u00a0: appareil → sujet",
-  downloadGif: "Timelapse · GIF",
+  downloadVideo: "Timelapse · MP4",
   downloadImage: (year) => `Image ${year} · JPG`,
   downloadPhoto: "Photo · JPG",
   play: "Lecture",
@@ -937,7 +937,7 @@ const fr: Messages = {
     metres: (n) => `${n}\u00a0m`,
     swipe: (before, after) => `Comparer ${before} ↔ ${after}`,
     play: "Voir le timelapse",
-    downloadGif: "Télécharger le GIF",
+    downloadVideo: "Télécharger la vidéo",
     everyWinter: "Chaque hiver sur la carte",
     compareWith: (last) => `Comparez n’importe quelle année avec ${last}.`,
     facts: "En bref",
@@ -982,7 +982,7 @@ const hi: Messages = {
   allUae: "पूरा यूएई",
   uae: "संयुक्त अरब अमीरात",
   photosHint: "सभी 7 अमीरात · पिन दबाएँ: कैमरा → दृश्य",
-  downloadGif: "टाइमलैप्स · GIF",
+  downloadVideo: "टाइमलैप्स · MP4",
   downloadImage: (year) => `फ़्रेम ${year} · JPG`,
   downloadPhoto: "तस्वीर · JPG",
   play: "चलाएँ",
@@ -1103,7 +1103,7 @@ const hi: Messages = {
     metres: (n) => `${n} मी`,
     swipe: (before, after) => `तुलना करें ${before} ↔ ${after}`,
     play: "टाइमलैप्स देखें",
-    downloadGif: "GIF डाउनलोड करें",
+    downloadVideo: "वीडियो डाउनलोड करें",
     everyWinter: "नक्शे पर हर सर्दी",
     compareWith: (last) => `किसी भी साल की तुलना ${last} से करें।`,
     facts: "तथ्य",
@@ -1143,7 +1143,7 @@ const ur: Messages = {
   allUae: "پورا یو اے ای",
   uae: "متحدہ عرب امارات",
   photosHint: "تمام 7 امارات · پن دبائیں: کیمرا ← منظر",
-  downloadGif: "ٹائم لیپس · GIF",
+  downloadVideo: "ٹائم لیپس · MP4",
   downloadImage: (year) => `فریم ${year} · JPG`,
   downloadPhoto: "تصویر · JPG",
   play: "چلائیں",
@@ -1264,7 +1264,7 @@ const ur: Messages = {
     metres: (n) => `${n} میٹر`,
     swipe: (before, after) => `موازنہ ${before} ↔ ${after}`,
     play: "ٹائم لیپس دیکھیں",
-    downloadGif: "GIF ڈاؤن لوڈ کریں",
+    downloadVideo: "ویڈیو ڈاؤن لوڈ کریں",
     everyWinter: "نقشے پر ہر سردی",
     compareWith: (last) => `کسی بھی سال کا موازنہ ${last} سے کریں۔`,
     facts: "حقائق",
@@ -1304,7 +1304,7 @@ const zh: Messages = {
   allUae: "阿联酋全境",
   uae: "阿拉伯联合酋长国",
   photosHint: "全部 7 个酋长国 · 点击图钉：相机 → 拍摄对象",
-  downloadGif: "延时动画 · GIF",
+  downloadVideo: "延时动画 · MP4",
   downloadImage: (year) => `${year} 年画面 · JPG`,
   downloadPhoto: "照片 · JPG",
   play: "播放",
@@ -1425,7 +1425,7 @@ const zh: Messages = {
     metres: (n) => `${n} 米`,
     swipe: (before, after) => `对比 ${before} ↔ ${after}`,
     play: "观看延时动画",
-    downloadGif: "下载 GIF",
+    downloadVideo: "下载视频",
     everyWinter: "在地图上查看每个冬季",
     compareWith: (last) => `可将任意年份与 ${last} 年对比。`,
     facts: "概况",

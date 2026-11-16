@@ -15,7 +15,7 @@ In short: **code and docs in git, pictures on the laptop and in Google Drive, th
  data/  GeoTIFF, 4.5 GB
    │ make web-samples
    ▼
- apps/web/public/  JPEG + WebP + GIF + photos, 456 MB
+ apps/web/public/  JPEG + WebP + MP4 + photos, 299 MB
    │ pnpm --filter web deploy
    ▼
  Cloudflare Worker (site + pictures) ───────▶ visitor's browser
@@ -33,8 +33,8 @@ In short: **code and docs in git, pictures on the laptop and in Google Drive, th
 | Code, docs, `catalog.json`, `manifest.json` | < 1 MB | GitHub | clones | — |
 | `data/` winter GeoTIFFs | 4.5 GB | laptop | Google Drive | rebuild with `make landsat s2`: hours of downloads |
 | `originals/` archive photo sources | 48 MB | laptop | Google Drive | **hard**: picked and licence-checked by hand |
-| `public/samples` JPEG frames (412, 25 places) | 105 MB, plus 61 MB of WebP copies and 25 thumbnails | laptop → Cloudflare | Google Drive | `make web-samples`, one minute with `data/` |
-| `public/samples` GIFs (25) | 184 MB | laptop → Cloudflare | Google Drive | same |
+| `public/samples` JPEG frames (406, 25 places) | 103 MB, plus 60 MB of WebP copies and 25 thumbnails | laptop → Cloudflare | Google Drive | `make web-samples`, one minute with `data/` |
+| `public/samples` timelapse videos, MP4 (25) | 29 MB (the GIFs they replaced were 184 MB) | laptop → Cloudflare | Google Drive | same |
 | `public/archive` site photos | 40 MB | laptop → Cloudflare | Google Drive | from `originals/` |
 | Secrets (`.env`, tokens) | — | laptop only | **none**, on purpose | reissue |
 | Esri “Now” picture | — | Esri | — | storing it is not allowed |
@@ -44,7 +44,7 @@ Media stays out of git because git keeps every version of every picture forever.
 ## Updating frames
 
 1. `cd pipeline && make landsat s2 AREA=...` for new years or places, or `make fetch-missing` for the landmark tiles (only what is missing; stop and rerun at will).
-2. `make web-samples` (JPEG, WebP, thumbnails, GIF).
+2. `make web-samples` (JPEG, WebP, thumbnails, MP4).
 3. `scripts/media.sh r2` once the site loads frames from R2 ([ru/launch.md](ru/launch.md) step 4).
 4. `scripts/media.sh backup`.
 5. `pnpm --filter web deploy`; after the move to R2 only when the list of places or years changed.
@@ -58,7 +58,7 @@ Media stays out of git because git keeps every version of every picture forever.
 | Map | MapLibre | **Keep.** Open, no key. |
 | “Now” picture | Esri World Imagery, no key | **Before launch:** an ArcGIS Location Platform key, plus one fallback (Mapbox or MapTiler). Below. |
 | Frames | JPEG in Worker assets | Move to **WebP**: Sentinel-2 frames are 1.3–1.6 MB, WebP is about a third smaller. |
-| Timelapse | GIF, 8–13 MB | Replace with **MP4/WebM** (~1 MB). |
+| Timelapse | MP4, 0.6–2.1 MB (was GIF, 8–13 MB) | **Done** 16 Nov 2026. |
 | Picture hosting | inside the Worker | Move to **Cloudflare R2** past ~300 MB, for the country mosaic, or to update frames without a deploy. |
 | Address search | public Nominatim via the Worker | Own or paid geocoder before real traffic: the public server allows about 1 request/second. |
 | Analytics | none | Add **Cloudflare Web Analytics** (free, no cookies) to check devices, countries, and the share order. |
@@ -69,7 +69,7 @@ The tiles open without a key, but that is not a licence. Esri staff say the serv
 
 ### When to move to R2
 
-Now: `public/samples` is 352 MB in 900 files and the whole `public/` 456 MB in 1,350 files (the rest: 63 MB of link-preview images in `og/`, 40 MB of archive photos), well past that line. After the move only about 104 MB stays in the Worker. Free Worker limits: 20,000 files, 25 MiB per file ([Cloudflare](https://developers.cloudflare.com/workers/platform/limits)). R2 free tier: 10 GB stored, 10 M reads/month, no egress fees ([R2 pricing](https://developers.cloudflare.com/r2/pricing)). Move: bucket `sandtocity-media`, domain `media.sandtocity.ae`, upload with `rclone`, and a `NEXT_PUBLIC_MEDIA_URL` in the app instead of `/samples`.
+Now: `public/samples` is 194 MB in 888 files and the whole `public/` 299 MB in 1,332 files (65 MB of link-preview images in `og/`, 40 MB of archive photos), just under that line since the timelapses became MP4. Wrangler uploads only changed files, so a deploy after a text change does not resend the frames. After the move about 105 MB stays in the Worker.
 
 ## Mobile
 

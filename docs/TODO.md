@@ -18,12 +18,12 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 - [ ] **Wire the “Now” picture to these keys** before a public launch. The map currently calls the open `server.arcgisonline.com` URL with no key. Primary URL is ArcGIS Location Platform; fallback is whichever of Mapbox or MapTiler we picked. The credit on screen names the provider whose tiles are visible. Terms: [stack.md](stack.md#risk-1-licence-of-the-now-picture).
 - [ ] **(you) Cloudflare Web Analytics**: the page loads the beacon as soon as `NEXT_PUBLIC_CF_BEACON_TOKEN` is set (`app/[lang]/layout.tsx`). Get the token, add it, redeploy. How to read the numbers: [ru/launch.md](ru/launch.md) step 6.
-- [x] **Frames for mobile data** (15 Nov 2026): the page shows WebP (61 MB instead of 105 MB of JPEG for 412 frames), `/places` uses one 30–40 KB thumbnail per place (about 1 MB for the page instead of 10–15 MB, lazy-loaded), and Animate preloads the next winter. JPEG stays for downloads, link previews and search engines.
+- [x] **Frames for mobile data** (15 Nov 2026): the page shows WebP (60 MB instead of 103 MB of JPEG for 406 frames), `/places` uses one 30–40 KB thumbnail per place (about 1 MB for the page instead of 10–15 MB, lazy-loaded), and Animate preloads the next winter. JPEG stays for downloads, link previews and search engines.
 
 - [ ] **(you)** Deploy the Worker (`pnpm --filter web deploy`) and run the checklist in [ru/launch.md](ru/launch.md) step 3.
-- [ ] **(you) Move the frames to R2**: `public/samples` alone is 352 MB in 900 files, past the ~300 MB where [stack.md](stack.md#when-to-move-to-r2) says to move. Code is ready: `scripts/media.sh r2` uploads `public/samples`, `NEXT_PUBLIC_MEDIA_URL=https://media.sandtocity.ae` makes the site load frames from there, and `pnpm deploy` then leaves `public/samples` out of the Worker (`apps/web/scripts/assets-ignore.mjs`). Rollback: remove the variable and redeploy. Step 4.
+- [ ] **(you) Move the frames to R2 when needed**: frames are 194 MB in 888 files and the whole `public/` 299 MB, just under the ~300 MB in [stack.md](stack.md#when-to-move-to-r2). Wrangler only uploads changed assets, so there is no rush: move before adding more places, to update frames without a deploy, or for the country mosaic. Code is ready: `scripts/media.sh r2` uploads `public/samples`, `NEXT_PUBLIC_MEDIA_URL=https://media.sandtocity.ae` makes the site load frames from there, and `pnpm deploy` then leaves `public/samples` out of the Worker (`apps/web/scripts/assets-ignore.mjs`). Rollback: remove the variable and redeploy. Step 4.
 - [x] `scripts/media.sh backup` ran on 15 Nov 2026: Google Drive holds the frames, archive photos (with both About portraits), `originals/` and `data/`. Run it again after every `make web-samples`.
-- [ ] Replace the timelapse GIFs (8–13 MB each) with MP4/WebM for the download, or shrink them. A GIF is the slowest way to ship 24 frames.
+- [x] **Timelapse is MP4, not GIF** (16 Nov 2026): 0.6–2.1 MB per place instead of 8–13 MB, 29 MB for all 25 instead of 184 MB. Instagram, WhatsApp and Telegram take MP4 as a video; Instagram does not take GIF files. Encoded with the ffmpeg from `imageio-ffmpeg` (`write_mp4` in `pipeline/scripts/export_web_samples.py`).
 
 ## Data still missing, and why
 
@@ -47,5 +47,5 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] Built-year “click your villa” stays off until `sand_fp` is actually under 5 %.
 - [ ] Animate plays our own frames (WebP), not the live Esri picture. That is intentional.
 - [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.
-- [x] Per-place share picture: `apps/web/scripts/og-images.mjs` draws one per place and year pair before every build (387 for 25 places), so a shared link previews the frame itself.
+- [x] Per-place share picture: `apps/web/scripts/og-images.mjs` draws one per place and year pair before every build (about 400 for 25 places; previews of years taken off the site are deleted), so a shared link previews the frame itself.
 - [ ] **(you)** Native speakers check the Arabic, Hindi, Urdu, Chinese, Spanish and French texts (`messages.ts`, `photo-copy.ts`). They were written and proof-read without one.

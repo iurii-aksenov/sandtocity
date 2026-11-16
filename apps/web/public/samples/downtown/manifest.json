@@ -115,7 +115,7 @@
       "webp": "/samples/downtown/2026.webp"
     }
   ],
-  "gif": "/samples/downtown/timelapse_1990_2026.gif",
+  "video": "/samples/downtown/timelapse_1990_2026.mp4",
   "thumb": "/samples/downtown/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

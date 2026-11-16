@@ -45,7 +45,7 @@
 
 | Папка | Что внутри |
 |---|---|
-| `pipeline/` | Python: композиты, классификатор застройки, карта года застройки, GIF. Запускается на ноутбуке. |
+| `pipeline/` | Python: композиты, классификатор застройки, карта года застройки, ролики. Запускается на ноутбуке. |
 | `apps/web/` | Next.js 16 + MapLibre, деплой в Cloudflare Workers (через OpenNext). Кадры сейчас JPEG. PMTiles — позже, для мозаики страны. |
 | `areas/` | GeoJSON тестовых районов (и граница эмирата после `make areas`). |
 | `labels/` | Размеченные вручную точки для обучения ([как размечать](labels.md)). |
@@ -67,7 +67,7 @@ flowchart LR
   L --> P
   P --> D
   P -->|отчёты coverage| DOC
-  D -->|make web-samples: JPEG и GIF| W
+  D -->|make web-samples: кадры и ролики MP4| W
   D -.->|позже: PMTiles в R2| W
 ```
 
@@ -166,7 +166,7 @@ scripts/media.sh restore
 cd pipeline && make web-samples
 ```
 
-Или пересобрать JPEG и GIF в `apps/web/public/samples`.
+Или пересобрать кадры (JPEG, WebP) и ролики MP4 в `apps/web/public/samples`.
 
 ```bash
 scripts/media.sh backup

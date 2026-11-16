@@ -115,7 +115,7 @@
       "webp": "/samples/yas_island/2026.webp"
     }
   ],
-  "gif": "/samples/yas_island/timelapse_1995_2026.gif",
+  "video": "/samples/yas_island/timelapse_1995_2026.mp4",
   "thumb": "/samples/yas_island/thumb.webp",
   "defaultBefore": 1995,
   "defaultAfter": 2026

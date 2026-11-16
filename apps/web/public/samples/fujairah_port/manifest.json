@@ -108,7 +108,7 @@
       "webp": "/samples/fujairah_port/2026.webp"
     }
   ],
-  "gif": "/samples/fujairah_port/timelapse_1990_2026.gif",
+  "video": "/samples/fujairah_port/timelapse_1990_2026.mp4",
   "thumb": "/samples/fujairah_port/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

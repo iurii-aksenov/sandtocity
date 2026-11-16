@@ -19,7 +19,8 @@ type Props = {
   osmUrl: string | null;
   notice: string;
   still: FileLink | null;
-  gif: FileLink | null;
+  /** Timelapse video (MP4). */
+  video: FileLink | null;
 };
 
 async function copyText(value: string) {
@@ -51,7 +52,7 @@ function clickDownload(href: string, filename: string) {
 }
 
 /**
- * Save a frame or GIF. Browsers ignore `download` on another origin (frames on R2), so a
+ * Save a frame or the timelapse video. Browsers ignore `download` on another origin (frames on R2), so a
  * cross-origin file is fetched first and saved from memory; if that fails, it just opens.
  */
 export async function downloadHref(href: string, filename: string) {
@@ -111,7 +112,7 @@ export default function ShareSheet({
   osmUrl,
   notice,
   still,
-  gif,
+  video,
 }: Props) {
   const { locale, t } = useI18n();
   const [note, setNote] = useState<string | null>(null);
@@ -308,7 +309,7 @@ export default function ShareSheet({
           )}
         </div>
 
-        {(still || gif) && (
+        {(still || video) && (
           <div className="mt-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/40">{t.shareDownload}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -322,14 +323,14 @@ export default function ShareSheet({
                   {still.label}
                 </button>
               )}
-              {gif && (
+              {video && (
                 <button
                   type="button"
                   className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 px-3 py-2.5 text-sm text-white/90 hover:bg-white/10"
-                  onClick={() => downloadHref(gif.href, gif.filename)}
+                  onClick={() => downloadHref(video.href, video.filename)}
                 >
                   <DownloadIcon size={16} />
-                  {gif.label}
+                  {video.label}
                 </button>
               )}
             </div>

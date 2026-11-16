@@ -129,7 +129,7 @@
       "webp": "/samples/sharjah_aljada/2026.webp"
     }
   ],
-  "gif": "/samples/sharjah_aljada/timelapse_1990_2026.gif",
+  "video": "/samples/sharjah_aljada/timelapse_1990_2026.mp4",
   "thumb": "/samples/sharjah_aljada/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

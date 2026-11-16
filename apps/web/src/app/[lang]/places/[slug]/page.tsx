@@ -89,7 +89,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         },
         image: [absoluteMedia(firstFrame.src), absoluteMedia(lastFrame.src)],
         distribution: [
-          { "@type": "DataDownload", encodingFormat: "image/gif", contentUrl: absoluteMedia(area.gif), name: "Timelapse GIF" },
+          { "@type": "DataDownload", encodingFormat: "video/mp4", contentUrl: absoluteMedia(area.video), name: "Timelapse video" },
           ...area.frames.map((f) => ({
             "@type": "DataDownload",
             encodingFormat: "image/jpeg",
@@ -159,11 +159,11 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           {page.play}
         </Link>
         <a
-          href={mediaUrl(area.gif)}
-          download={`${area.id}-${info.first}-${info.last}.gif`}
+          href={mediaUrl(area.video)}
+          download={`${area.id}-${info.first}-${info.last}.mp4`}
           className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/90 hover:bg-white/10"
         >
-          {page.downloadGif}
+          {page.downloadVideo}
         </a>
       </div>
 

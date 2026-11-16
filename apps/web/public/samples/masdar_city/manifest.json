@@ -129,7 +129,7 @@
       "webp": "/samples/masdar_city/2026.webp"
     }
   ],
-  "gif": "/samples/masdar_city/timelapse_1990_2026.gif",
+  "video": "/samples/masdar_city/timelapse_1990_2026.mp4",
   "thumb": "/samples/masdar_city/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

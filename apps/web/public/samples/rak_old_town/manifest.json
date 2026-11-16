@@ -115,7 +115,7 @@
       "webp": "/samples/rak_old_town/2026.webp"
     }
   ],
-  "gif": "/samples/rak_old_town/timelapse_1990_2026.gif",
+  "video": "/samples/rak_old_town/timelapse_1990_2026.mp4",
   "thumb": "/samples/rak_old_town/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

@@ -17,7 +17,8 @@ export type AreaSample = {
   title: string;
   emirate: string;
   bbox: number[];
-  gif: string;
+  /** H.264 MP4 timelapse with captions, for downloading and posting. */
+  video: string;
   /** Small WebP of the newest winter for the card on /places. */
   thumb?: string;
   defaultBefore: number;

@@ -143,7 +143,7 @@
       "webp": "/samples/arabian_ranches/2026.webp"
     }
   ],
-  "gif": "/samples/arabian_ranches/timelapse_1990_2026.gif",
+  "video": "/samples/arabian_ranches/timelapse_1990_2026.mp4",
   "thumb": "/samples/arabian_ranches/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

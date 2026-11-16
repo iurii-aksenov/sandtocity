@@ -129,7 +129,7 @@
       "webp": "/samples/palm_jebel_ali/2026.webp"
     }
   ],
-  "gif": "/samples/palm_jebel_ali/timelapse_1990_2026.gif",
+  "video": "/samples/palm_jebel_ali/timelapse_1990_2026.mp4",
   "thumb": "/samples/palm_jebel_ali/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

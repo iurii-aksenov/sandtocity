@@ -115,7 +115,7 @@
       "webp": "/samples/intl_city/2026.webp"
     }
   ],
-  "gif": "/samples/intl_city/timelapse_1990_2026.gif",
+  "video": "/samples/intl_city/timelapse_1990_2026.mp4",
   "thumb": "/samples/intl_city/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

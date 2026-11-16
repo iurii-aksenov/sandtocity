@@ -136,7 +136,7 @@
       "webp": "/samples/sobha_hartland/2026.webp"
     }
   ],
-  "gif": "/samples/sobha_hartland/timelapse_1990_2026.gif",
+  "video": "/samples/sobha_hartland/timelapse_1990_2026.mp4",
   "thumb": "/samples/sobha_hartland/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

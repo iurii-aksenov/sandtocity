@@ -1,8 +1,9 @@
-"""Export per-year JPEG frames + GIFs into apps/web/public/samples for the UI."""
+"""Export per-year frames (JPEG, WebP) and an MP4 timelapse per place into apps/web/public/samples."""
 
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -68,6 +69,41 @@ SKIP_YEARS = {
 }
 
 MIN_VALID = 0.7
+
+# Timelapse timing: each winter on screen for FRAME_MS, the last one held for HOLD_MS.
+VIDEO_FPS = 25
+FRAME_MS = 480
+HOLD_MS = 1400
+
+
+def write_mp4(images, path: Path) -> None:
+    """Captioned frames → H.264 MP4. About 1 MB where the GIF of the same frames was 8–13 MB,
+    and Instagram, WhatsApp and Telegram accept it as a video (they do not post GIF files)."""
+    import imageio_ffmpeg
+
+    first = images[0].convert("RGB")
+    width, height = first.size
+    repeats = [round(FRAME_MS * VIDEO_FPS / 1000)] * (len(images) - 1)
+    repeats.append(round(HOLD_MS * VIDEO_FPS / 1000))
+    cmd = [
+        imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(VIDEO_FPS),
+        "-i", "-",
+        "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart", "-an", str(path),
+    ]  # fmt: skip
+    # Fixed argument list: the bundled ffmpeg and our own output path, no outside input.
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)  # noqa: S603
+    assert proc.stdin is not None
+    for im, n in zip(images, repeats, strict=True):
+        raw = im.convert("RGB").resize((width, height)).tobytes()
+        for _ in range(n):
+            proc.stdin.write(raw)
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg failed for {path}")
+
 
 # Longest side of the card thumbnails on /places (two columns on a phone, 2x screens).
 THUMB_PX = 480
@@ -139,14 +175,15 @@ def main() -> None:
             continue
         # Native pixels, no burned-in caption. The page already labels the year,
         # and stretching a 960px upsample of a 137px Landsat frame is what made
-        # the swipe look soft. GIFs stay small and captioned.
+        # the swipe look soft. The timelapse video is 720 px wide and captioned.
         images = render(frames, width=None, labels=False, sharpen=True, gamma=1.06)
-        gif_images = render(frames, width=720)
+        video_images = render(frames, width=720)
         dest = out_root / name
         dest.mkdir(parents=True, exist_ok=True)
-        # A rerun with a different year range leaves the old GIF and frames behind.
+        # A rerun with a different year range leaves the old video and frames behind.
         for stale in [
             *dest.glob("timelapse_*.gif"),
+            *dest.glob("timelapse_*.mp4"),
             *dest.glob("[0-9][0-9][0-9][0-9].jpg"),
             *dest.glob("[0-9][0-9][0-9][0-9]*.webp"),
         ]:
@@ -172,22 +209,15 @@ def main() -> None:
         thumb = images[-1].convert("RGB")
         thumb.thumbnail((THUMB_PX, THUMB_PX))
         thumb.save(dest / "thumb.webp", "WEBP", quality=72, method=6)
-        gif_name = f"timelapse_{years[0]['year']}_{years[-1]['year']}.gif"
-        gif_images[0].save(
-            dest / gif_name,
-            save_all=True,
-            append_images=gif_images[1:],
-            duration=[480] * (len(images) - 1) + [1400],
-            loop=0,
-            optimize=True,
-        )
+        video_name = f"timelapse_{years[0]['year']}_{years[-1]['year']}.mp4"
+        write_mp4(video_images, dest / video_name)
         meta = {
             "id": name,
             "title": area.title,
             "emirate": AREA_EMIRATE.get(name, "dubai"),
             "bbox": list(area.bbox),
             "frames": years,
-            "gif": f"/samples/{name}/{gif_name}",
+            "video": f"/samples/{name}/{video_name}",
             "thumb": f"/samples/{name}/thumb.webp",
             # Open on the first 30 m frame. A 60 m MSS swath is a rough intro, not the first impression.
             "defaultBefore": next(

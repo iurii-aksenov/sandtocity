@@ -129,7 +129,7 @@
       "webp": "/samples/dubai_south/2026.webp"
     }
   ],
-  "gif": "/samples/dubai_south/timelapse_1990_2026.gif",
+  "video": "/samples/dubai_south/timelapse_1990_2026.mp4",
   "thumb": "/samples/dubai_south/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

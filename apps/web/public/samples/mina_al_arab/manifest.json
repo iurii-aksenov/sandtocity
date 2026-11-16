@@ -115,7 +115,7 @@
       "webp": "/samples/mina_al_arab/2026.webp"
     }
   ],
-  "gif": "/samples/mina_al_arab/timelapse_1995_2026.gif",
+  "video": "/samples/mina_al_arab/timelapse_1995_2026.mp4",
   "thumb": "/samples/mina_al_arab/thumb.webp",
   "defaultBefore": 1995,
   "defaultAfter": 2026

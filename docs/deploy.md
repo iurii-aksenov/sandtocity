@@ -1,6 +1,6 @@
 # Deploy
 
-The site is a Next.js app on Cloudflare Workers via OpenNext. There is no database and no tile server of our own. Winter JPEGs, timelapse GIFs and the 27 archive photos ship inside the Worker assets (`apps/web/public/samples`, `apps/web/public/archive`, about 175 MB). They are **not in git**: they live on the laptop and in Google Drive. The sharp “Now” picture and the Photos basemap are Esri tiles loaded by the browser. Address search calls Nominatim from the Worker (`/api/geocode`).
+The site is a Next.js app on Cloudflare Workers via OpenNext. There is no database and no tile server of our own. Winter frames (JPEG and WebP), timelapse videos (MP4) and the 27 archive photos ship inside the Worker assets (`apps/web/public/samples`, `apps/web/public/archive`, about 175 MB). They are **not in git**: they live on the laptop and in Google Drive. The sharp “Now” picture and the Photos basemap are Esri tiles loaded by the browser. Address search calls Nominatim from the Worker (`/api/geocode`).
 
 Node **22 or newer**. Wrangler config is `apps/web/wrangler.jsonc` (name `sandtocity`). It deliberately has no account id and no secrets.
 
@@ -51,7 +51,7 @@ Redeploy after changing it: `pnpm --filter web deploy`.
 
 ## Protection against bots and quota abuse
 
-Money is not at risk on the **Workers Free** plan: past 100,000 requests a day the site answers with error 1027 until midnight UTC, and no bill comes. Requests for files in `public/` (frames, GIFs, photos) are static assets and do not count. If you ever move to Workers Paid, set a usage notification in Billing first.
+Money is not at risk on the **Workers Free** plan: past 100,000 requests a day the site answers with error 1027 until midnight UTC, and no bill comes. Requests for files in `public/` (frames, videos, photos) are static assets and do not count. If you ever move to Workers Paid, set a usage notification in Billing first.
 
 Already in the code:
 
@@ -63,7 +63,7 @@ In the Cloudflare dashboard, once `sandtocity.ae` is a zone in the account (free
 
 1. **Security → Bots**: turn on **Bot Fight Mode**. Leave **Block AI bots** off: it would hide the site from AI answers, the opposite of `robots.txt`.
 2. **Security → WAF → Rate limiting rules**: one rule, path starts with `/api/`, 30 requests per 10 seconds per IP → Block. A second layer in front of the Worker.
-3. **Scrape Shield → Hotlink Protection**: on, so other sites cannot embed the GIFs directly.
+3. **Scrape Shield → Hotlink Protection**: on, so other sites cannot embed the frames and videos directly.
 4. Under attack: **Overview → Under Attack Mode**, one switch, turn it off afterwards.
 
 Accounts: two-factor login (app or key, not SMS) on Cloudflare, GitHub and Google (Drive holds `originals/`). Deploy tokens for CI: **Edit Cloudflare Workers** on this one account only, never the Global API Key.

@@ -406,8 +406,8 @@ export default function Explorer() {
       : stillFrame && area
         ? { href: mediaUrl(stillFrame.src), filename: `${area.id}-${stillFrame.year}.jpg`, label: t.downloadImage(stillFrame.year) }
         : null;
-  const shareGif =
-    mode !== "photos" && area ? { href: mediaUrl(area.gif), filename: `${area.id}-timelapse.gif`, label: t.downloadGif } : null;
+  const shareVideo =
+    mode !== "photos" && area ? { href: mediaUrl(area.video), filename: `${area.id}-timelapse.mp4`, label: t.downloadVideo } : null;
 
   const unit = t.metreUnit;
   const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
@@ -442,7 +442,7 @@ export default function Explorer() {
         osmUrl={geo ? `https://www.openstreetmap.org/?mlat=${geo.lat}&mlon=${geo.lng}#map=16/${geo.lat}/${geo.lng}` : null}
         notice={notice}
         still={shareStill}
-        gif={shareGif}
+        video={shareVideo}
       />
       <h1 className="sr-only">{t.srTitle}</h1>
       <div className="atmosphere" aria-hidden />

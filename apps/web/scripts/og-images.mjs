@@ -9,7 +9,7 @@
 // Incremental: an image is redrawn only when its frames or this script are newer.
 // Runs before `next dev` and `next build` (package.json). Output is git-ignored.
 
-import { mkdir, readFile, stat } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -146,12 +146,14 @@ async function main() {
   const selfTime = Math.max(await mtime(SELF), await mtime(SITE_TS));
   let made = 0;
   let missing = 0;
+  const wanted = new Set(); // every file this run should leave in public/og
   for (const area of catalog.areas) {
     const frames = [...area.frames].sort((a, b) => a.year - b.year);
     const last = frames[frames.length - 1];
     await mkdir(path.join(OUT, area.id), { recursive: true });
     for (const before of frames.slice(0, -1)) {
       const out = path.join(OUT, area.id, `${before.year}-${last.year}.jpg`);
+      wanted.add(out);
       const [b, a] = [await mtime(path.join(PUBLIC, before.src)), await mtime(path.join(PUBLIC, last.src))];
       if (!b || !a) {
         missing++;
@@ -165,7 +167,27 @@ async function main() {
   const p = await photos(selfTime);
   made += p.made;
   missing += p.missing;
-  console.log(`og-images: ${made} drawn${missing ? `, ${missing} skipped (source JPEG missing)` : ""}`);
+  // A year dropped from the site (SKIP_YEARS) or a removed place leaves its previews behind.
+  let removed = 0;
+  for (const dir of await readdir(OUT, { withFileTypes: true })) {
+    if (!dir.isDirectory() || dir.name === "photos") continue;
+    const folder = path.join(OUT, dir.name);
+    if (!catalog.areas.some((a) => a.id === dir.name)) {
+      await rm(folder, { recursive: true, force: true });
+      removed++;
+      continue;
+    }
+    for (const file of await readdir(folder)) {
+      const full = path.join(folder, file);
+      if (!wanted.has(full)) {
+        await rm(full, { force: true });
+        removed++;
+      }
+    }
+  }
+  console.log(
+    `og-images: ${made} drawn${missing ? `, ${missing} skipped (source JPEG missing)` : ""}${removed ? `, ${removed} stale removed` : ""}`,
+  );
 }
 
 await main();

@@ -4,7 +4,7 @@
 
 > Пошаговая инструкция для владельца, без сокращений и с проверкой каждого шага, — в [launch.md](launch.md). Этот документ — технический справочник к ней.
 
-Сайт — Next.js на Cloudflare Workers через OpenNext. Своей базы и своего тайл-сервера нет. Зимние JPEG, GIF-ролики и 27 архивных фото едут внутри ассетов Worker (`apps/web/public/samples`, `apps/web/public/archive`, около 175 МБ). В git их **нет**: они лежат на ноутбуке и в Google Drive. Резкая картинка «Сейчас» и подложка режима фото — тайлы Esri, их грузит браузер. Поиск адреса ходит в Nominatim с Worker (`/api/geocode`).
+Сайт — Next.js на Cloudflare Workers через OpenNext. Своей базы и своего тайл-сервера нет. Зимние кадры (JPEG и WebP), ролики MP4 и 27 архивных фото едут внутри ассетов Worker (`apps/web/public/samples`, `apps/web/public/archive`, около 175 МБ). В git их **нет**: они лежат на ноутбуке и в Google Drive. Резкая картинка «Сейчас» и подложка режима фото — тайлы Esri, их грузит браузер. Поиск адреса ходит в Nominatim с Worker (`/api/geocode`).
 
 Нужен Node **22 или новее**. Конфиг Wrangler — `apps/web/wrangler.jsonc` (имя `sandtocity`). Там специально нет account id и нет секретов.
 
@@ -53,7 +53,7 @@ NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 
 ## Защита от ботов и выжигания квот
 
-На тарифе **Workers Free** деньги не под угрозой: после 100 000 запросов в сутки сайт до полуночи UTC отвечает ошибкой 1027, счёт не приходит. Файлы из `public/` (кадры, GIF, фото) — статические ассеты, в лимит не входят. Если когда-нибудь перейдёте на Workers Paid, сначала включите уведомление о расходах в Billing.
+На тарифе **Workers Free** деньги не под угрозой: после 100 000 запросов в сутки сайт до полуночи UTC отвечает ошибкой 1027, счёт не приходит. Файлы из `public/` (кадры, ролики, фото) — статические ассеты, в лимит не входят. Если когда-нибудь перейдёте на Workers Paid, сначала включите уведомление о расходах в Billing.
 
 Уже в коде:
 
@@ -65,7 +65,7 @@ NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 
 1. **Security → Bots**: включить **Bot Fight Mode**. **Block AI bots** не включать: он спрячет сайт из ответов ИИ, вопреки `robots.txt`.
 2. **Security → WAF → Rate limiting rules**: одно правило, путь начинается с `/api/`, 30 запросов за 10 секунд с IP → Block. Второй слой перед Worker'ом.
-3. **Scrape Shield → Hotlink Protection**: включить, чтобы чужие сайты не встраивали GIF напрямую.
+3. **Scrape Shield → Hotlink Protection**: включить, чтобы чужие сайты не встраивали кадры и ролики напрямую.
 4. Во время атаки: **Overview → Under Attack Mode**, один переключатель, потом выключить.
 
 Аккаунты: двухфакторный вход (приложение или ключ, не SMS) в Cloudflare, GitHub и Google (на Drive лежит `originals/`). Токен для деплоя из CI: только **Edit Cloudflare Workers** на этот аккаунт, никогда Global API Key.

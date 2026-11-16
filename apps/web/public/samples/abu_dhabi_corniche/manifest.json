@@ -115,7 +115,7 @@
       "webp": "/samples/abu_dhabi_corniche/2026.webp"
     }
   ],
-  "gif": "/samples/abu_dhabi_corniche/timelapse_1990_2026.gif",
+  "video": "/samples/abu_dhabi_corniche/timelapse_1990_2026.mp4",
   "thumb": "/samples/abu_dhabi_corniche/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

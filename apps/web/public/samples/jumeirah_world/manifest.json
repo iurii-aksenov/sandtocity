@@ -115,7 +115,7 @@
       "webp": "/samples/jumeirah_world/2026.webp"
     }
   ],
-  "gif": "/samples/jumeirah_world/timelapse_1990_2026.gif",
+  "video": "/samples/jumeirah_world/timelapse_1990_2026.mp4",
   "thumb": "/samples/jumeirah_world/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

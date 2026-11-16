@@ -94,7 +94,7 @@
       "webp": "/samples/saadiyat/2026.webp"
     }
   ],
-  "gif": "/samples/saadiyat/timelapse_2002_2026.gif",
+  "video": "/samples/saadiyat/timelapse_2002_2026.mp4",
   "thumb": "/samples/saadiyat/thumb.webp",
   "defaultBefore": 2002,
   "defaultAfter": 2026

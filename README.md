@@ -1,7 +1,7 @@
 # sandtocity
 
 **How the UAE grew from sand to city, seen from space, 1985–2026.**
-Before/after, GIF timelapse and still photos from free Landsat (30 m) and Copernicus Sentinel-2 (10 m).
+Before/after, timelapse video and still photos from free Landsat (30 m) and Copernicus Sentinel-2 (10 m).
 
 Built entirely on free open data. Product target: **all seven emirates**, tiled — not one giant raster.
 
@@ -9,7 +9,7 @@ Built entirely on free open data. Product target: **all seven emirates**, tiled 
 
 | | |
 |---|---|
-| `pipeline/` | Python: composites, built-up classifier, built-year map, GIFs. Runs on a laptop. |
+| `pipeline/` | Python: composites, built-up classifier, built-year map, timelapses. Runs on a laptop. |
 | `apps/web/` | Next.js 16 + MapLibre + PMTiles, deployed to Cloudflare Workers (OpenNext). |
 | `areas/` | GeoJSON of test areas (and the emirate boundary after `make areas`). |
 | `labels/` | Hand-labelled points for training ([how to label](labels/README.md)). |
@@ -82,7 +82,7 @@ scripts/media.sh restore          # fresh clone: frames, archive photos, origina
 ```
 
 ```bash
-cd pipeline && make web-samples   # or rebuild JPEG frames + GIFs → apps/web/public/samples
+cd pipeline && make web-samples   # or rebuild frames (JPEG, WebP) + MP4 timelapses → apps/web/public/samples
 ```
 
 ```bash
@@ -104,7 +104,7 @@ pnpm --filter web deploy                # publish to Cloudflare Workers
 
 Publish steps, the domain, and which keys are actually required: [docs/deploy.md](docs/deploy.md). Open work and the keys still worth getting: [docs/TODO.md](docs/TODO.md).
 
-UI languages: **English**, **Arabic** (RTL), **Hindi**, **Urdu** (RTL), **Russian**, **Chinese**, **Spanish**, **French**. English has no URL prefix, the others live under `/ar`, `/hi`, `/ur`, `/ru`, `/zh`, `/es`, `/fr`; the menu in the corner switches and a cookie remembers the choice. Modes (same split as Landsat Explorer / Wayback / Earth Timelapse): **Swipe** an old winter (left) against today or another winter (right), **Animate** every winter on a timeline drawn to scale, **Photos** — real pictures pinned across all seven emirates. Frames and the GIF download from the Share sheet. Frame year **Y** is the winter ending in March Y, so the newest full frame is **2026** (Nov 2025–Mar 2026). A whole-country mosaic is still a later PMTiles job; the live samples are one story tile per emirate.
+UI languages: **English**, **Arabic** (RTL), **Hindi**, **Urdu** (RTL), **Russian**, **Chinese**, **Spanish**, **French**. English has no URL prefix, the others live under `/ar`, `/hi`, `/ur`, `/ru`, `/zh`, `/es`, `/fr`; the menu in the corner switches and a cookie remembers the choice. Modes (same split as Landsat Explorer / Wayback / Earth Timelapse): **Swipe** an old winter (left) against today or another winter (right), **Animate** every winter on a timeline drawn to scale, **Photos** — real pictures pinned across all seven emirates. Frames (JPEG) and the timelapse video (MP4) download from the Share sheet. Frame year **Y** is the winter ending in March Y, so the newest full frame is **2026** (Nov 2025–Mar 2026). A whole-country mosaic is still a later PMTiles job; the live samples are one story tile per emirate.
 
 `NEXT_PUBLIC_*` variables end up in the browser bundle: only public values (tile URL, site URL) go there. See `apps/web/.env.example`.
 

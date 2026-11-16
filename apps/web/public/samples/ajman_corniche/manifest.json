@@ -115,7 +115,7 @@
       "webp": "/samples/ajman_corniche/2026.webp"
     }
   ],
-  "gif": "/samples/ajman_corniche/timelapse_1990_2026.gif",
+  "video": "/samples/ajman_corniche/timelapse_1990_2026.mp4",
   "thumb": "/samples/ajman_corniche/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

@@ -181,7 +181,7 @@
           "webp": "/samples/marina_palm/2026.webp"
         }
       ],
-      "gif": "/samples/marina_palm/timelapse_1990_2026.gif",
+      "video": "/samples/marina_palm/timelapse_1990_2026.mp4",
       "thumb": "/samples/marina_palm/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -317,7 +317,7 @@
           "webp": "/samples/dubai_south/2026.webp"
         }
       ],
-      "gif": "/samples/dubai_south/timelapse_1990_2026.gif",
+      "video": "/samples/dubai_south/timelapse_1990_2026.mp4",
       "thumb": "/samples/dubai_south/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -439,7 +439,7 @@
           "webp": "/samples/downtown/2026.webp"
         }
       ],
-      "gif": "/samples/downtown/timelapse_1990_2026.gif",
+      "video": "/samples/downtown/timelapse_1990_2026.mp4",
       "thumb": "/samples/downtown/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -575,7 +575,7 @@
           "webp": "/samples/dubai_hills/2026.webp"
         }
       ],
-      "gif": "/samples/dubai_hills/timelapse_1990_2026.gif",
+      "video": "/samples/dubai_hills/timelapse_1990_2026.mp4",
       "thumb": "/samples/dubai_hills/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -711,7 +711,7 @@
           "webp": "/samples/palm_jebel_ali/2026.webp"
         }
       ],
-      "gif": "/samples/palm_jebel_ali/timelapse_1990_2026.gif",
+      "video": "/samples/palm_jebel_ali/timelapse_1990_2026.mp4",
       "thumb": "/samples/palm_jebel_ali/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -840,7 +840,7 @@
           "webp": "/samples/dubai_creek/2026.webp"
         }
       ],
-      "gif": "/samples/dubai_creek/timelapse_1990_2026.gif",
+      "video": "/samples/dubai_creek/timelapse_1990_2026.mp4",
       "thumb": "/samples/dubai_creek/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -983,7 +983,7 @@
           "webp": "/samples/sobha_hartland/2026.webp"
         }
       ],
-      "gif": "/samples/sobha_hartland/timelapse_1990_2026.gif",
+      "video": "/samples/sobha_hartland/timelapse_1990_2026.mp4",
       "thumb": "/samples/sobha_hartland/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -1105,7 +1105,7 @@
           "webp": "/samples/jumeirah_world/2026.webp"
         }
       ],
-      "gif": "/samples/jumeirah_world/timelapse_1990_2026.gif",
+      "video": "/samples/jumeirah_world/timelapse_1990_2026.mp4",
       "thumb": "/samples/jumeirah_world/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -1255,7 +1255,7 @@
           "webp": "/samples/jvc/2026.webp"
         }
       ],
-      "gif": "/samples/jvc/timelapse_1990_2026.gif",
+      "video": "/samples/jvc/timelapse_1990_2026.mp4",
       "thumb": "/samples/jvc/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -1377,7 +1377,7 @@
           "webp": "/samples/intl_city/2026.webp"
         }
       ],
-      "gif": "/samples/intl_city/timelapse_1990_2026.gif",
+      "video": "/samples/intl_city/timelapse_1990_2026.mp4",
       "thumb": "/samples/intl_city/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -1527,7 +1527,7 @@
           "webp": "/samples/arabian_ranches/2026.webp"
         }
       ],
-      "gif": "/samples/arabian_ranches/timelapse_1990_2026.gif",
+      "video": "/samples/arabian_ranches/timelapse_1990_2026.mp4",
       "thumb": "/samples/arabian_ranches/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -1649,7 +1649,7 @@
           "webp": "/samples/abu_dhabi_corniche/2026.webp"
         }
       ],
-      "gif": "/samples/abu_dhabi_corniche/timelapse_1990_2026.gif",
+      "video": "/samples/abu_dhabi_corniche/timelapse_1990_2026.mp4",
       "thumb": "/samples/abu_dhabi_corniche/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -1750,7 +1750,7 @@
           "webp": "/samples/saadiyat/2026.webp"
         }
       ],
-      "gif": "/samples/saadiyat/timelapse_2002_2026.gif",
+      "video": "/samples/saadiyat/timelapse_2002_2026.mp4",
       "thumb": "/samples/saadiyat/thumb.webp",
       "defaultBefore": 2002,
       "defaultAfter": 2026
@@ -1872,7 +1872,7 @@
           "webp": "/samples/yas_island/2026.webp"
         }
       ],
-      "gif": "/samples/yas_island/timelapse_1995_2026.gif",
+      "video": "/samples/yas_island/timelapse_1995_2026.mp4",
       "thumb": "/samples/yas_island/thumb.webp",
       "defaultBefore": 1995,
       "defaultAfter": 2026
@@ -2008,7 +2008,7 @@
           "webp": "/samples/al_ain/2026.webp"
         }
       ],
-      "gif": "/samples/al_ain/timelapse_1990_2026.gif",
+      "video": "/samples/al_ain/timelapse_1990_2026.mp4",
       "thumb": "/samples/al_ain/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -2144,7 +2144,7 @@
           "webp": "/samples/masdar_city/2026.webp"
         }
       ],
-      "gif": "/samples/masdar_city/timelapse_1990_2026.gif",
+      "video": "/samples/masdar_city/timelapse_1990_2026.mp4",
       "thumb": "/samples/masdar_city/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -2266,7 +2266,7 @@
           "webp": "/samples/sharjah_creek/2026.webp"
         }
       ],
-      "gif": "/samples/sharjah_creek/timelapse_1990_2026.gif",
+      "video": "/samples/sharjah_creek/timelapse_1990_2026.mp4",
       "thumb": "/samples/sharjah_creek/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -2402,7 +2402,7 @@
           "webp": "/samples/sharjah_aljada/2026.webp"
         }
       ],
-      "gif": "/samples/sharjah_aljada/timelapse_1990_2026.gif",
+      "video": "/samples/sharjah_aljada/timelapse_1990_2026.mp4",
       "thumb": "/samples/sharjah_aljada/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -2524,7 +2524,7 @@
           "webp": "/samples/ajman_corniche/2026.webp"
         }
       ],
-      "gif": "/samples/ajman_corniche/timelapse_1990_2026.gif",
+      "video": "/samples/ajman_corniche/timelapse_1990_2026.mp4",
       "thumb": "/samples/ajman_corniche/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -2660,7 +2660,7 @@
           "webp": "/samples/al_zorah/2026.webp"
         }
       ],
-      "gif": "/samples/al_zorah/timelapse_1990_2026.gif",
+      "video": "/samples/al_zorah/timelapse_1990_2026.mp4",
       "thumb": "/samples/al_zorah/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -2782,7 +2782,7 @@
           "webp": "/samples/uaq_creek/2026.webp"
         }
       ],
-      "gif": "/samples/uaq_creek/timelapse_1990_2026.gif",
+      "video": "/samples/uaq_creek/timelapse_1990_2026.mp4",
       "thumb": "/samples/uaq_creek/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -2904,7 +2904,7 @@
           "webp": "/samples/rak_old_town/2026.webp"
         }
       ],
-      "gif": "/samples/rak_old_town/timelapse_1990_2026.gif",
+      "video": "/samples/rak_old_town/timelapse_1990_2026.mp4",
       "thumb": "/samples/rak_old_town/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026
@@ -3026,7 +3026,7 @@
           "webp": "/samples/rak_marjan/2026.webp"
         }
       ],
-      "gif": "/samples/rak_marjan/timelapse_1995_2026.gif",
+      "video": "/samples/rak_marjan/timelapse_1995_2026.mp4",
       "thumb": "/samples/rak_marjan/thumb.webp",
       "defaultBefore": 1995,
       "defaultAfter": 2026
@@ -3148,7 +3148,7 @@
           "webp": "/samples/mina_al_arab/2026.webp"
         }
       ],
-      "gif": "/samples/mina_al_arab/timelapse_1995_2026.gif",
+      "video": "/samples/mina_al_arab/timelapse_1995_2026.mp4",
       "thumb": "/samples/mina_al_arab/thumb.webp",
       "defaultBefore": 1995,
       "defaultAfter": 2026
@@ -3263,7 +3263,7 @@
           "webp": "/samples/fujairah_port/2026.webp"
         }
       ],
-      "gif": "/samples/fujairah_port/timelapse_1990_2026.gif",
+      "video": "/samples/fujairah_port/timelapse_1990_2026.mp4",
       "thumb": "/samples/fujairah_port/thumb.webp",
       "defaultBefore": 1990,
       "defaultAfter": 2026

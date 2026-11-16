@@ -122,7 +122,7 @@
       "webp": "/samples/dubai_creek/2026.webp"
     }
   ],
-  "gif": "/samples/dubai_creek/timelapse_1990_2026.gif",
+  "video": "/samples/dubai_creek/timelapse_1990_2026.mp4",
   "thumb": "/samples/dubai_creek/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

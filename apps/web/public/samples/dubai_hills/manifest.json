@@ -129,7 +129,7 @@
       "webp": "/samples/dubai_hills/2026.webp"
     }
   ],
-  "gif": "/samples/dubai_hills/timelapse_1990_2026.gif",
+  "video": "/samples/dubai_hills/timelapse_1990_2026.mp4",
   "thumb": "/samples/dubai_hills/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

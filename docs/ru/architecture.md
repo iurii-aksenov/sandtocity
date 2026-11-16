@@ -21,7 +21,7 @@ flowchart LR
 
   subgraph cf["Cloudflare"]
     R2[("R2 + PMTiles<br/>позже, мозаика страны")]
-    WK["Workers<br/>Next.js через OpenNext<br/>JPEG, GIF, фото, /api/geocode"]
+    WK["Workers<br/>Next.js через OpenNext<br/>кадры, ролики MP4, фото, /api/geocode"]
   end
 
   GEO["Nominatim и Makani<br/>поиск адреса"]
@@ -38,7 +38,7 @@ flowchart LR
   ESRI -->|тайлы вживую| U
 ```
 
-Ключевая идея: **тяжёлые расчёты один раз на ноутбуке**. На сайт уходят JPEG, GIF и архивные фото внутри Worker. Живой снимок «Сейчас» браузер берёт у Esri и на диск не кладёт. Единственный свой API — поиск адреса. Мозаика всей страны в R2 ещё не собрана.
+Ключевая идея: **тяжёлые расчёты один раз на ноутбуке**. На сайт уходят кадры (JPEG и WebP), ролики MP4 и архивные фото внутри Worker. Живой снимок «Сейчас» браузер берёт у Esri и на диск не кладёт. Единственный свой API — поиск адреса. Мозаика всей страны в R2 ещё не собрана.
 
 ## 2. Конвейер: зависимости шагов `make`
 
@@ -169,7 +169,7 @@ flowchart TB
   ex --> search["Поиск<br/>place-search → /api/geocode"]
   ex --> share["Share"]
   site["lib/site.ts<br/>годы, Esri, TILES_URL пуст"] -.-> ex
-  samples["public/samples<br/>JPEG и GIF"] --> swipe & anim
+  samples["public/samples<br/>JPEG, WebP, MP4"] --> swipe & anim
   esri["Esri, живые тайлы"] --> swipe & photos
 ```
 

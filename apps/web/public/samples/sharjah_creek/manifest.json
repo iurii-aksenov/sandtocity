@@ -115,7 +115,7 @@
       "webp": "/samples/sharjah_creek/2026.webp"
     }
   ],
-  "gif": "/samples/sharjah_creek/timelapse_1990_2026.gif",
+  "video": "/samples/sharjah_creek/timelapse_1990_2026.mp4",
   "thumb": "/samples/sharjah_creek/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

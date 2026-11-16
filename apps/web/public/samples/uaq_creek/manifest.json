@@ -115,7 +115,7 @@
       "webp": "/samples/uaq_creek/2026.webp"
     }
   ],
-  "gif": "/samples/uaq_creek/timelapse_1990_2026.gif",
+  "video": "/samples/uaq_creek/timelapse_1990_2026.mp4",
   "thumb": "/samples/uaq_creek/thumb.webp",
   "defaultBefore": 1990,
   "defaultAfter": 2026

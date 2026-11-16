@@ -15,7 +15,7 @@ export function GET() {
 - Every frame is the median of clear pictures from 1 November to 31 March. Frame year Y means November Y-1 to March Y.
 - 1990–2015: Landsat 5, 7 and 8 (NASA / USGS), 30 m per pixel. 2016 onward: Sentinel-2 (ESA), 10 m per pixel.
 - The live "Now" layer is Esri World Imagery and is not stored on the site.
-- Frames and timelapse GIFs can be downloaded and reposted with the credit: ${ATTRIBUTION}.
+- Frames (JPEG) and timelapse videos (MP4) can be downloaded and reposted with the credit: ${ATTRIBUTION}.
 - Made by Yurii Aksenov with Arina Borovik, Dubai. Not affiliated with any government body.
 
 ## Places
