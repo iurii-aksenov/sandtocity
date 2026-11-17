@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ARCHIVE, photoById, photosForEmirate } from "@/lib/archive";
-import { CATALOG, areaAt, areaById, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate } from "@/lib/catalog";
+import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
 import { EMIRATES, emirateById } from "@/lib/emirates";
 import { dirFor } from "@/lib/locale";
@@ -36,7 +36,8 @@ const PLAY_MS = 650;
 
 // Narrow window (small phone, resizable scene on a foldable) or a phone in landscape,
 // where the panel is a single row: the year pickers drop the resolution.
-const NARROW = "(max-width: 359px), (max-height: 520px)";
+// Phones up to 439 px (every iPhone): the year pickers show the year alone, "1990 · 30 m" does not fit.
+const NARROW = "(max-width: 439px), (max-height: 520px)";
 
 function subscribeNarrow(onChange: () => void) {
   const query = window.matchMedia(NARROW);
@@ -362,10 +363,18 @@ export default function Explorer() {
   // A link can open any of the 25 places; the chip row starts at the first one. Bring the
   // selected chip into view (scrollIntoView also handles right-to-left rows).
   const chipRow = useRef<HTMLDivElement>(null);
+  const chipsPlaced = useRef(false);
+  // Centre the chosen chip by scrolling the row itself. scrollIntoView also nudges the page and its
+  // smooth animation was cut short while the map loaded, leaving the chosen place off screen.
+  // The first placement jumps; later ones (a tap on a chip) glide.
   useEffect(() => {
-    const active = chipRow.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    active?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  }, [areaId, mode, photoFilter]);
+    const row = chipRow.current;
+    const active = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !active) return;
+    const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+    row.scrollTo({ left, behavior: chipsPlaced.current ? "smooth" : "instant" });
+    chipsPlaced.current = true;
+  }, [areaId, mode, photoFilter, booted]);
 
   // The server sets the tab title for the address it was asked for. Choosing another place,
   // year or photo on the map changes the view, so the title follows it (same wording).
@@ -419,6 +428,8 @@ export default function Explorer() {
       : area
         ? `${placeTitle} · ${t.winters(frames.length)} · ${span}`
         : t.uae;
+
+  const currentEmirate = area ? withEmirate(area).emirate : EMIRATES[0].id;
 
   const chip = (active: boolean, tone: "sand" | "gulf") =>
     `shrink-0 rounded-full border px-3 py-2 text-xs transition backdrop-blur-md sm:py-1.5 ${
@@ -533,37 +544,69 @@ export default function Explorer() {
           </div>
         )}
 
-        <div ref={chipRow} className="pointer-events-auto mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] short:mt-1.5 sm:mt-3 [&::-webkit-scrollbar]:hidden">
-          {mode === "photos"
-            ? [{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map(
-                (e) => (
-                  <button
-                    key={e.id}
-                    type="button"
-                    onClick={() => setPhotoFilter(e.id)}
-                    aria-pressed={photoFilter === e.id}
-                    className={chip(photoFilter === e.id, "sand")}
-                    title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
-                  >
-                    {e.title}
-                  </button>
-                ),
-              )
-            : CATALOG.areas.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  aria-pressed={a.id === areaId}
-                  onClick={() => {
-                    if (a.id === areaId) return;
+        {/* One emirate at a time: 25 places in one row read as noise. The emirate picker stays put
+            (a native select, so phones show their own list); only that emirate's places scroll. */}
+        <div className="pointer-events-auto mt-2.5 flex items-center gap-1.5 short:mt-1.5 sm:mt-3">
+          {mode !== "photos" && (
+            <>
+              <label className={`${chip(true, "sand")} relative flex items-center gap-1.5 pe-7`}>
+                <span className="sr-only">{t.emiratePicker}</span>
+                <select
+                  value={currentEmirate}
+                  onChange={(event) => {
+                    const next = areasForEmirate(event.target.value)[0];
+                    if (!next || next.id === areaId) return;
                     clearPlace();
-                    setAreaId(a.id);
+                    setAreaId(next.id);
                   }}
-                  className={chip(a.id === areaId, "gulf")}
+                  className="absolute inset-0 cursor-pointer appearance-none opacity-0"
                 >
-                  {areaName(locale, a.id, a.title)}
-                </button>
-              ))}
+                  {EMIRATES.filter((e) => areasForEmirate(e.id).length).map((e) => (
+                    <option key={e.id} value={e.id}>
+                      {emirateName(locale, e.id, e.title)} · {areasForEmirate(e.id).length}
+                    </option>
+                  ))}
+                </select>
+                <span aria-hidden className="font-medium">
+                  {emirateName(locale, currentEmirate, emirateById(currentEmirate).title)}
+                </span>
+                <ChevronIcon size={13} className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2" />
+              </label>
+              <span aria-hidden className="h-6 w-px shrink-0 bg-white/15" />
+            </>
+          )}
+          <div ref={chipRow} className="relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {mode === "photos"
+              ? [{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map(
+                  (e) => (
+                    <button
+                      key={e.id}
+                      type="button"
+                      onClick={() => setPhotoFilter(e.id)}
+                      aria-pressed={photoFilter === e.id}
+                      className={chip(photoFilter === e.id, "sand")}
+                      title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
+                    >
+                      {e.title}
+                    </button>
+                  ),
+                )
+              : areasForEmirate(currentEmirate).map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    aria-pressed={a.id === areaId}
+                    onClick={() => {
+                      if (a.id === areaId) return;
+                      clearPlace();
+                      setAreaId(a.id);
+                    }}
+                    className={chip(a.id === areaId, "gulf")}
+                  >
+                    {areaName(locale, a.id, a.title)}
+                  </button>
+                ))}
+          </div>
         </div>
 
         {place && mode === "swipe" && (

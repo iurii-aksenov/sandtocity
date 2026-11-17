@@ -31,6 +31,9 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 ## Data still missing, and why
 
+- [ ] **Winters 1986–1989 (Landsat 5, 30 m, colour)** for all 25 places: Planetary Computer `landsat-c2-l2` has 6–15 clear winter scenes over Dubai in each of those years (checked 17 Nov 2026), and `pipeline/Makefile` simply starts at 1990. Same pipeline and sensor as 1990, so the frames match. Four more winters per place.
+- [ ] **1972–1979 (Landsat MSS, 60 m)** stays off the timeline: frames for 1975 and 1980 are on disk and were rejected by eye (scan stripes, torn swath edges, a quarter of the Landsat 5 detail). Could become one labelled “1970s” intro frame per place, not a winter in the slider.
+- [ ] **1960s–1984 declassified spy photos (CORONA, HEXAGON)**: black and white, 2–9 m, public domain at USGS EarthExplorer (needs a free USGS account; some films are scanned on request for a fee). Each film strip must be pinned to the map by hand, so they fit the Photos layer, not the winter slider.
 - [x] **14 landmark tiles** on the site since 15 Nov 2026 (Deira and Old Dubai with Creek Harbour, Sobha Hartland, City Walk / The World, JVC, International City + Silicon Oasis, Arabian Ranches, Saadiyat, Yas, Al Ain, Masdar City + the airport, University City + Aljada, Al Zorah, Al Marjan, Mina Al Arab): all 280 winters downloaded, frames checked by eye, rejected years in `export_web_samples.SKIP_YEARS`. Saadiyat and City Walk / The World have no frame between 2002 and 2015 (Landsat 7 stripes), so the reclamation of The World is not in their timelapse.
 - [ ] **Winter 2027** (from 1 Nov 2026). Do not composite it yet.
 - [ ] **1980 MSS** for Dubai South, Palm Jebel Ali, Abu Dhabi Corniche. The Landsat archive has no scene there. Nothing to download.

@@ -16,6 +16,8 @@ export type Messages = {
   srTitle: string;
   modes: { swipe: string; animate: string; photos: string };
   allUae: string;
+  /** Label of the emirate picker in front of the place chips (screen readers). */
+  emiratePicker: string;
   uae: string;
   photosHint: string;
   downloadVideo: string;
@@ -164,6 +166,7 @@ const en: Messages = {
   srTitle: "Sand to City — all seven Emirates from space, then and now",
   modes: { swipe: "Swipe", animate: "Animate", photos: "Photos" },
   allUae: "All UAE",
+  emiratePicker: "Emirate",
   uae: "United Arab Emirates",
   photosHint: "All 7 Emirates · tap a pin for camera → subject",
   downloadVideo: "Timelapse · MP4",
@@ -324,6 +327,7 @@ const ru: Messages = {
   srTitle: "Sand to City — все семь эмиратов из космоса, тогда и сейчас",
   modes: { swipe: "Сравнение", animate: "Ролик", photos: "Фото" },
   allUae: "Все ОАЭ",
+  emiratePicker: "Эмират",
   uae: "Объединённые Арабские Эмираты",
   photosHint: "Все 7 эмиратов · нажмите пин: камера → объект",
   downloadVideo: "Ролик · MP4",
@@ -485,6 +489,7 @@ const ar: Messages = {
   srTitle: "من الرمل إلى المدينة — الإمارات السبع من الفضاء، آنذاك والآن",
   modes: { swipe: "مقارنة", animate: "تحريك", photos: "صور" },
   allUae: "كل الإمارات",
+  emiratePicker: "الإمارة",
   uae: "الإمارات العربية المتحدة",
   photosHint: "الإمارات السبع · اضغط الدبوس: الكاميرا ← الموضوع",
   downloadVideo: "فيديو قصير · MP4",
@@ -649,6 +654,7 @@ const es: Messages = {
   srTitle: "Sand to City — los siete emiratos desde el espacio, antes y ahora",
   modes: { swipe: "Comparar", animate: "Animación", photos: "Fotos" },
   allUae: "Todos los EAU",
+  emiratePicker: "Emirato",
   uae: "Emiratos Árabes Unidos",
   photosHint: "Los 7 emiratos · toca un marcador: cámara → lugar",
   downloadVideo: "Timelapse · MP4",
@@ -812,6 +818,7 @@ const fr: Messages = {
   srTitle: "Sand to City — les sept émirats vus de l’espace, hier et aujourd’hui",
   modes: { swipe: "Comparer", animate: "Animation", photos: "Photos" },
   allUae: "Tous les EAU",
+  emiratePicker: "Émirat",
   uae: "Émirats arabes unis",
   photosHint: "Les 7 émirats · touchez un repère\u00a0: appareil → sujet",
   downloadVideo: "Timelapse · MP4",
@@ -980,6 +987,7 @@ const hi: Messages = {
   srTitle: "Sand to City — अंतरिक्ष से सातों अमीरात, तब और अब",
   modes: { swipe: "तुलना", animate: "टाइमलैप्स", photos: "तस्वीरें" },
   allUae: "पूरा यूएई",
+  emiratePicker: "अमीरात",
   uae: "संयुक्त अरब अमीरात",
   photosHint: "सभी 7 अमीरात · पिन दबाएँ: कैमरा → दृश्य",
   downloadVideo: "टाइमलैप्स · MP4",
@@ -1141,6 +1149,7 @@ const ur: Messages = {
   srTitle: "Sand to City — خلا سے ساتوں امارات، تب اور اب",
   modes: { swipe: "موازنہ", animate: "ٹائم لیپس", photos: "تصاویر" },
   allUae: "پورا یو اے ای",
+  emiratePicker: "امارت",
   uae: "متحدہ عرب امارات",
   photosHint: "تمام 7 امارات · پن دبائیں: کیمرا ← منظر",
   downloadVideo: "ٹائم لیپس · MP4",
@@ -1302,6 +1311,7 @@ const zh: Messages = {
   srTitle: "Sand to City — 从太空看七个酋长国的今昔",
   modes: { swipe: "对比", animate: "延时", photos: "照片" },
   allUae: "阿联酋全境",
+  emiratePicker: "酋长国",
   uae: "阿拉伯联合酋长国",
   photosHint: "全部 7 个酋长国 · 点击图钉：相机 → 拍摄对象",
   downloadVideo: "延时动画 · MP4",
