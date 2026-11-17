@@ -9,8 +9,10 @@ set -uo pipefail
 
 cd "$(dirname "$0")/.." || exit 1
 data="../data"
-landsat_years=(1990 1995 2000 2002 2005 2008 2010 2013 2015)
-s2_years=(2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026)
+# Override per run, space-separated; an empty list skips that sensor:
+#   LANDSAT_YEARS="1986 1987 1988 1989" S2_YEARS="" scripts/fetch_missing.sh marina_palm
+read -r -a landsat_years <<< "${LANDSAT_YEARS-1990 1995 2000 2002 2005 2008 2010 2013 2015}"
+read -r -a s2_years <<< "${S2_YEARS-2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026}"
 jobs="${JOBS:-3}"
 
 if [ "$#" -eq 0 ]; then
@@ -38,6 +40,6 @@ export -f one
 export data
 
 for area in "$@"; do
-  for y in "${landsat_years[@]}"; do echo "$area landsat $y"; done
-  for y in "${s2_years[@]}"; do echo "$area s2 $y"; done
+  for y in "${landsat_years[@]+"${landsat_years[@]}"}"; do echo "$area landsat $y"; done
+  for y in "${s2_years[@]+"${s2_years[@]}"}"; do echo "$area s2 $y"; done
 done | xargs -P "$jobs" -L 1 bash -c 'one "$@"' _

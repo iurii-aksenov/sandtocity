@@ -194,6 +194,36 @@ def built_year(built: np.ndarray, years: list[int], persist: int = 2) -> np.ndar
 # ── Display ───────────────────────────────────────────────────────────────────
 
 
+def stable_gains(
+    stack: np.ndarray, max_gain: float = 1.2, stable_share: float = 0.2, min_pixels: int = 500
+) -> np.ndarray:
+    """Per-frame, per-band brightness factors from pixels that barely change over the years.
+
+    stack: (frames, 3, y, x) reflectance of one place and one sensor family. Old town, untouched
+    desert and open sea keep their colour for decades; new districts do not. The quietest
+    ``stable_share`` of pixels (lowest year-to-year variation) anchor each frame to their median
+    across frames, which removes a frame-wide brightness jump (Landsat 7 2004-2006) without
+    touching what was built. Factors are clipped to [1/max_gain, max_gain]; too few stable
+    pixels returns ones.
+    """
+    n = stack.shape[0]
+    ones = np.ones((n, stack.shape[1]), dtype="float32")
+    if n < 3:
+        return ones
+    valid = np.isfinite(stack).all(axis=(0, 1)) & (stack > 0).all(axis=(0, 1))
+    if valid.sum() < min_pixels:
+        return ones
+    bright = stack.mean(axis=1)[:, valid]  # (frames, pixels)
+    cv = bright.std(axis=0) / np.maximum(bright.mean(axis=0), 1e-6)
+    stable = cv <= np.quantile(cv, stable_share)
+    if stable.sum() < min_pixels:
+        return ones
+    per_frame = np.median(stack[:, :, valid][:, :, stable], axis=2)  # (frames, bands)
+    target = np.median(per_frame, axis=0, keepdims=True)
+    gains = target / np.maximum(per_frame, 1e-6)
+    return np.clip(gains, 1 / max_gain, max_gain).astype("float32")
+
+
 def stretch_rgb(
     rgb: np.ndarray, lo: np.ndarray | float, hi: np.ndarray | float, gamma: float = 1.0
 ) -> np.ndarray:

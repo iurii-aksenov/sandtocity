@@ -105,3 +105,22 @@ def test_stretch_rgb_shape_and_range():
     lo, hi = ro.percentile_limits(rgb)
     out = ro.stretch_rgb(rgb, lo, hi)
     assert out.shape == (4, 5, 3) and out.dtype == np.uint8
+
+
+def test_stable_gains_undo_a_bright_frame_but_keep_new_buildings():
+    rng = np.random.default_rng(0)
+    base = rng.uniform(0.1, 0.3, size=(3, 40, 40)).astype("float32")
+    frames = [base.copy() for _ in range(5)]
+    for k, f in enumerate(frames):  # a district grows: the right half brightens every year
+        f[:, :, 20:] += 0.05 * k
+    frames[2] = frames[2] * 1.15  # one frame is 15 % too bright everywhere
+    gains = ro.stable_gains(np.stack(frames), min_pixels=50)
+    assert np.allclose(gains[2], 1 / 1.15, atol=0.02)
+    assert np.allclose(gains[[0, 1, 3, 4]], 1.0, atol=0.02)
+
+
+def test_stable_gains_are_clipped_and_neutral_for_few_frames():
+    base = np.full((3, 30, 30), 0.2, dtype="float32")
+    stack = np.stack([base, base, base * 2.0])
+    assert ro.stable_gains(stack, min_pixels=10).max() <= 1.2 + 1e-6
+    assert np.all(ro.stable_gains(stack[:2]) == 1)

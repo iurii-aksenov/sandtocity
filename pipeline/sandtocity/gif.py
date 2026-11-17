@@ -95,11 +95,22 @@ def render(
 ) -> list[Image.Image]:
     # load + shared limits per sensor
     loaded = []
-    limits: dict[str, list[np.ndarray]] = {}
     for f in frames:
         data, _, names, tags = read_raster(f["path"])
         rgb = np.stack([band(data, names, n) for n in f["rgb"]])
-        loaded.append((f, rgb, tags))
+        loaded.append([f, rgb, tags])
+    # One frame brighter than its neighbours (Landsat 7 2004-2006) flashes in the timelapse.
+    # Anchor each frame to the pixels that did not change over the years (ro.stable_gains).
+    groups: dict[tuple, list[int]] = {}
+    for i, (f, rgb, _) in enumerate(loaded):
+        if f["sensor"] != "mss":
+            groups.setdefault((_stretch_group(f), rgb.shape), []).append(i)
+    for idx in groups.values():
+        gains = ro.stable_gains(np.stack([loaded[i][1] for i in idx]))
+        for i, g in zip(idx, gains, strict=True):
+            loaded[i][1] = loaded[i][1] * g.reshape(3, 1, 1)
+    limits: dict[str, list[np.ndarray]] = {}
+    for f, rgb, _ in loaded:
         limits.setdefault(_stretch_group(f), []).append(rgb.reshape(3, -1))
     lims = {}
     for s, parts in limits.items():

@@ -109,10 +109,12 @@ def s2_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) 
 # ── Landsat (TM / ETM+ / OLI), harmonised to OLI ─────────────────────────────
 
 SLC_OFF = date(2003, 5, 31)
+# The web export shows a Landsat 7-only frame from 8 scenes up (export_web_samples.L7_MIN_SCENES).
+L7_FILL_SCENES = 8
 
 
 def select_landsat(items: list, min_good: int = 3) -> list:
-    """Prefer Landsat 5/8/9. Use SLC-off Landsat 7 only when there are too few other scenes."""
+    """Prefer Landsat 4/5/8/9. Use SLC-off Landsat 7 only when there are too few other scenes."""
     good = [
         it
         for it in items
@@ -124,7 +126,8 @@ def select_landsat(items: list, min_good: int = 3) -> list:
 def landsat_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) -> Path:
     src.configure_public()
     ls_query = {
-        "platform": {"in": ["landsat-5", "landsat-7", "landsat-8", "landsat-9"]},
+        # Landsat 4 carries the same TM sensor as Landsat 5 and fills 1982–1989 winters.
+        "platform": {"in": ["landsat-4", "landsat-5", "landsat-7", "landsat-8", "landsat-9"]},
         "landsat:collection_category": {"in": ["T1"]},
     }
     items, window = _search_with_fallback(
@@ -132,6 +135,24 @@ def landsat_season(area: Area, year: int, settings: Settings, max_cloud: float =
     )
     if not items:
         raise SystemExit(f"Landsat {year}: no scenes found for {area.name}")
+    # A thin winter leaves holes: Landsat 7 after May 2003 loses ~22 % of every scene to scan-line
+    # gaps, and 3-4 passes may not cover the box. The gaps move from pass to pass, so the whole
+    # calendar year (15-25 passes over the UAE, mostly clear) fills them. Same place, same year.
+    only_l7 = {it.properties.get("platform") for it in items} == {"landsat-7"}
+    if ("01-01" not in window) and (len(items) < 5 or (only_l7 and len(items) < L7_FILL_SCENES)):
+        full = f"{year}-01-01/{year}-12-31"
+        wider = src.search(
+            "planetary", src.LANDSAT_L2, area, full, max_cloud=max_cloud, query=ls_query
+        )
+        if len(wider) > len(items):
+            log.info(
+                "%s %s: thin winter (%d scenes), using the full year (%d)",
+                area.name,
+                year,
+                len(items),
+                len(wider),
+            )
+            items, window = wider, full
     items = select_landsat(items)
     platforms = Counter(it.properties.get("platform") for it in items)
     log.info("Landsat %s %s: %d scenes %s", area.name, year, len(items), dict(platforms))
