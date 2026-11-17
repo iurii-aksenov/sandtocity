@@ -6,6 +6,11 @@
 // satellite frames; WhatsApp drops previews that big), and rendering per request costs far more
 // CPU than a Worker on the free plan gets. JPEG at build time is ~100 KB and free to serve.
 //
+// public/og/<area>/me-<year>.jpg is the "My year" card: the frame nearest to the year someone
+// arrived in the UAE | newest winter, with "My first year in the UAE: <year>" on it. One per place
+// and year from the place's first frame to the year before its newest one (ogMine in src/lib/my-year.ts
+// uses the same rule). Earlier years fall back to the plain pair card.
+//
 // public/og/site.jpg is the card for pages that are not one place (home, /places, /about, /how-it-works).
 //
 // Incremental: an image is redrawn only when its frames or this script are newer.
@@ -70,17 +75,55 @@ function overlay({ name, emirate, before, after }) {
 </svg>`);
 }
 
+function mineOverlay({ name, since, before, after }) {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0b1215" stop-opacity="0.96"/>
+      <stop offset="0.6" stop-color="#0b1215" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#0b1215" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  ${chip(28, "start", before.year, before.label)}
+  ${chip(W - 28, "end", after.year, after.label)}
+  <rect x="${HALF - 3}" y="0" width="6" height="${H}" fill="#ffffff"/>
+  <circle cx="${HALF}" cy="${H / 2 - 60}" r="40" fill="#ffffff"/>
+  <path d="M${HALF - 23} ${H / 2 - 60} l14 -10 v20 z M${HALF + 23} ${H / 2 - 60} l-14 -10 v20 z" fill="#0b1215"/>
+  <rect x="0" y="${H - 290}" width="${W}" height="290" fill="url(#fade)"/>
+  <text x="36" y="${H - 168}" font-size="28" font-weight="700" fill="#e4c48a" letter-spacing="3">MY FIRST YEAR IN THE UAE</text>
+  <text x="36" y="${H - 92}" font-size="76" font-weight="800" fill="#ffffff" letter-spacing="-1">${since} <tspan fill="#e4c48a">→</tspan> today</text>
+  <text x="36" y="${H - 36}" font-size="28" fill="#ffffff" fill-opacity="0.85">${esc(clip(name, 40))} · What’s your year?</text>
+  <text x="${W - 36}" y="${H - 36}" font-size="28" font-weight="700" fill="#e4c48a" text-anchor="end">${DOMAIN}</text>
+</svg>`);
+}
+
+/** Same rule as ogMine() in src/lib/my-year.ts: which "My year" cards exist for a place. */
+function mineYears(frames) {
+  const first = frames[0].year;
+  const last = frames[frames.length - 1].year;
+  const out = [];
+  for (let since = first; since < last; since++) {
+    const before = frames.reduce((best, f) => (Math.abs(f.year - since) < Math.abs(best.year - since) ? f : best));
+    if (before.year !== last) out.push({ since, before });
+  }
+  return out;
+}
+
 async function panel(src) {
   return sharp(path.join(PUBLIC, src)).resize(HALF, H, { fit: "cover", position: "centre" }).toBuffer();
 }
 
-async function render(area, before, after, out) {
+async function render(area, before, after, out, since) {
   const [left, right] = await Promise.all([panel(before.src), panel(after.src)]);
+  const text =
+    since != null
+      ? mineOverlay({ name: area.title, since, before, after })
+      : overlay({ name: area.title, emirate: titleCase(area.emirate ?? "dubai"), before, after });
   await sharp({ create: { width: W, height: H, channels: 3, background: "#0b1215" } })
     .composite([
       { input: left, left: 0, top: 0 },
       { input: right, left: HALF, top: 0 },
-      { input: overlay({ name: area.title, emirate: titleCase(area.emirate ?? "dubai"), before, after }), left: 0, top: 0 },
+      { input: text, left: 0, top: 0 },
     ])
     .jpeg({ quality: 72, mozjpeg: true })
     .toFile(out);
@@ -260,6 +303,18 @@ async function main() {
       }
       if ((await mtime(out)) > Math.max(a, b, selfTime)) continue;
       await render(area, before, last, out);
+      made++;
+    }
+    for (const { since, before } of mineYears(frames)) {
+      const out = path.join(OUT, area.id, `me-${since}.jpg`);
+      wanted.add(out);
+      const [b, a] = [await mtime(path.join(PUBLIC, before.src)), await mtime(path.join(PUBLIC, last.src))];
+      if (!b || !a) {
+        missing++;
+        continue;
+      }
+      if ((await mtime(out)) > Math.max(a, b, selfTime)) continue;
+      await render(area, before, last, out, since);
       made++;
     }
   }

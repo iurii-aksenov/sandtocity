@@ -7,6 +7,7 @@ import { photoById } from "@/lib/archive";
 import { CATALOG, withEmirate } from "@/lib/catalog";
 import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
+import { myYearCopy, ogMine } from "@/lib/my-year";
 import { allPlaces, LICENSE_NOTE, ogPair, ogPhoto, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
 import { readShareParams } from "@/lib/share-link";
 import { FIRST_YEAR, LAST_YEAR, SITE } from "@/lib/site";
@@ -47,13 +48,17 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
     const info = placeInfo(withEmirate(raw), locale);
     // The preview always pairs the shared year with the newest winter (one JPEG per year).
     const { path: image, before } = ogPair(info.area.id, shared.year);
+    // "My year" link: the preview speaks in the first person.
+    const mine = shared.mode === "swipe" && shared.since ? myYearCopy(locale) : null;
     return pageMeta({
       locale,
-      title: seo.placeTitle(info.name, before, info.last),
-      description: seo.shareDescription(info.name, info.emirate, before, info.last, info.first),
+      title: mine ? mine.shareTitle(info.name, shared.since!) : seo.placeTitle(info.name, before, info.last),
+      description: mine
+        ? mine.shareDescription(info.name, shared.since!)
+        : seo.shareDescription(info.name, info.emirate, before, info.last, info.first),
       // Every share-link variant points search engines at the one page for this place.
       path: info.path,
-      image,
+      image: (mine && ogMine(info.area.id, shared.since!)) || image,
       imageAlt: seo.placeImageAlt(info.name, before, info.last),
     });
   }

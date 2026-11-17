@@ -1,0 +1,293 @@
+import { CATALOG, nearestFrame } from "./catalog";
+import type { Locale } from "./locale";
+import { LAST_YEAR } from "./site";
+
+/**
+ * "My year": the visitor enters the year they arrived in the UAE (or were born here) and,
+ * optionally, their home or office. The swipe then shows that winter against today, and the
+ * share link carries `since=<year>` so the preview speaks in the first person.
+ *
+ * Texts other than en and ru were written without a native speaker (see docs/TODO.md).
+ */
+export type MyYearCopy = {
+  /** Floating invitation above the panel. */
+  cta: string;
+  title: string;
+  yearLabel: string;
+  placeLabel: string;
+  show: string;
+  close: string;
+  clear: string;
+  headline: (since: number) => string;
+  body: (years: number) => string;
+  /** No frame for that winter: the nearest one is shown instead. */
+  nearest: (frameYear: number) => string;
+  shareTitle: (place: string, since: number) => string;
+  shareDescription: (place: string, since: number) => string;
+  /** Someone opened a friend's link: their year, not the viewer's. */
+  theirHeadline: (since: number) => string;
+  theirBody: string;
+  /** The question that turns a viewer into the next sharer. */
+  invite: string;
+  shareMine: string;
+  /** Download button for the "My year" card. */
+  cardLabel: string;
+  searching: string;
+  /** About page: why the project exists. */
+  aboutTitle: string;
+  aboutBody: string[];
+  aboutCta: string;
+};
+
+const ruYears = (n: number) => {
+  const d = n % 10;
+  const dd = n % 100;
+  if (d === 1 && dd !== 11) return `${n} год`;
+  if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return `${n} года`;
+  return `${n} лет`;
+};
+
+const COPY: Record<Locale, MyYearCopy> = {
+  en: {
+    cta: "When did you arrive in the UAE?",
+    title: "Your year in the Emirates",
+    yearLabel: "The year you arrived, or were born here",
+    placeLabel: "Your home or work (optional)",
+    show: "Show me",
+    close: "Close",
+    clear: "Clear",
+    headline: (since) => `Your first year here: ${since}`,
+    body: (n) =>
+      n <= 0 ? "Left: this place this winter. Right: today." : `Left: this place back then. Right: today. ${n} ${n === 1 ? "year" : "years"} in between.`,
+    nearest: (y) => `No clear picture that year, so this is the winter of ${y}.`,
+    shareTitle: (place, since) => `My first year in the UAE: ${since}. ${place}, then and now`,
+    shareDescription: (place, since) => `${place} in ${since} next to today, from space. Enter your own year on Sand to City.`,
+    theirHeadline: (since) => `Their first year in the UAE: ${since}`,
+    theirBody: "Someone shared the place as it was when they arrived. Left: then. Right: today.",
+    invite: "And when did you arrive?",
+    shareMine: "Share my year",
+    cardLabel: "My year card · JPG",
+    searching: "Finding the address…",
+    aboutTitle: "What was here when you arrived",
+    aboutBody: [
+      "Google can show you an old satellite picture of almost any address. That is an archive. We wanted a story: the Emirates grew from sand into cities within one lifetime, and for most people who live here it was their lifetime.",
+      "Everyone here has a year: the year they landed, or the year they were born. Tell us yours and your home or office, and the map puts that winter next to today. Then send it to the people who were here with you.",
+    ],
+    aboutCta: "Find my year",
+  },
+  ru: {
+    cta: "Когда вы приехали в ОАЭ?",
+    title: "Ваш год в Эмиратах",
+    yearLabel: "Год, когда вы приехали или родились здесь",
+    placeLabel: "Ваш дом или работа (можно пропустить)",
+    show: "Показать",
+    close: "Закрыть",
+    clear: "Сбросить",
+    headline: (since) => `Ваш первый год здесь — ${since}`,
+    body: (n) =>
+      n <= 0 ? "Слева — это место этой зимой. Справа — сегодня." : `Слева — это место тогда. Справа — сегодня. Между ними ${ruYears(n)}.`,
+    nearest: (y) => `Ясного снимка за тот год нет, поэтому здесь зима ${y}.`,
+    shareTitle: (place, since) => `Мой первый год в ОАЭ — ${since}. ${place} тогда и сейчас`,
+    shareDescription: (place, since) => `${place}: ${since} и сегодня, снимки из космоса. Введите свой год на Sand to City.`,
+    theirHeadline: (since) => `Первый год в ОАЭ — ${since}`,
+    theirBody: "С вами поделились местом таким, каким оно было в год приезда. Слева — тогда, справа — сегодня.",
+    invite: "А когда приехали вы?",
+    shareMine: "Поделиться своим годом",
+    cardLabel: "Карточка «Мой год» · JPG",
+    searching: "Ищем адрес…",
+    aboutTitle: "Что было здесь, когда вы приехали",
+    aboutBody: [
+      "В Google можно найти старый спутниковый снимок почти любого адреса. Это архив. Нам хотелось истории: Эмираты выросли из песка в города за одну человеческую жизнь, и для многих, кто здесь живёт, это была их жизнь.",
+      "У каждого здесь есть свой год: год приезда или год рождения. Назовите свой и укажите дом или работу, и карта поставит ту зиму рядом с сегодняшним днём. А потом отправьте это тем, кто был здесь с вами.",
+    ],
+    aboutCta: "Найти мой год",
+  },
+  ar: {
+    cta: "متى وصلت إلى الإمارات؟",
+    title: "سنتك في الإمارات",
+    yearLabel: "سنة وصولك أو سنة ولادتك هنا",
+    placeLabel: "منزلك أو عملك (اختياري)",
+    show: "اعرض",
+    close: "إغلاق",
+    clear: "مسح",
+    headline: (since) => `سنتك الأولى هنا: ${since}`,
+    body: (n) => (n <= 0 ? "يسارًا: هذا المكان هذا الشتاء. يمينًا: اليوم." : `يسارًا: هذا المكان آنذاك. يمينًا: اليوم. بينهما ${n} سنة.`),
+    nearest: (y) => `لا توجد صورة واضحة لتلك السنة، لذا هذا شتاء ${y}.`,
+    shareTitle: (place, since) => `سنتي الأولى في الإمارات: ${since}. ${place} آنذاك واليوم`,
+    shareDescription: (place, since) => `${place} في ${since} مقارنة باليوم، من الفضاء. أدخل سنتك على «من الرمل إلى المدينة».`,
+    theirHeadline: (since) => `السنة الأولى في الإمارات: ${since}`,
+    theirBody: "شاركك أحدهم المكان كما كان عند وصوله. يسارًا: آنذاك. يمينًا: اليوم.",
+    invite: "ومتى وصلت أنت؟",
+    shareMine: "شارك سنتي",
+    cardLabel: "بطاقة سنتي · JPG",
+    searching: "جارٍ البحث عن العنوان…",
+    aboutTitle: "ماذا كان هنا عندما وصلت",
+    aboutBody: [
+      "يمكن لـGoogle أن يعرض صورة قمر صناعي قديمة لأي عنوان تقريبًا. هذا أرشيف. أردنا قصة: نمت الإمارات من الرمل إلى مدن خلال عمر إنسان واحد، ولكثير ممن يعيشون هنا كان ذلك عمرهم.",
+      "لكل من هنا سنة: سنة وصوله أو سنة ولادته. أخبرنا بسنتك وبمنزلك أو عملك، فتضع الخريطة ذلك الشتاء بجانب اليوم. ثم أرسلها لمن كانوا هنا معك.",
+    ],
+    aboutCta: "اعثر على سنتي",
+  },
+  es: {
+    cta: "¿Cuándo llegaste a los EAU?",
+    title: "Tu año en los Emiratos",
+    yearLabel: "El año en que llegaste o naciste aquí",
+    placeLabel: "Tu casa o trabajo (opcional)",
+    show: "Ver",
+    close: "Cerrar",
+    clear: "Borrar",
+    headline: (since) => `Tu primer año aquí: ${since}`,
+    body: (n) =>
+      n <= 0 ? "Izquierda: este lugar este invierno. Derecha: hoy." : `Izquierda: este lugar entonces. Derecha: hoy. ${n} ${n === 1 ? "año" : "años"} entre ambos.`,
+    nearest: (y) => `No hay imagen clara de ese año; esta es la del invierno de ${y}.`,
+    shareTitle: (place, since) => `Mi primer año en los EAU: ${since}. ${place}, antes y ahora`,
+    shareDescription: (place, since) => `${place} en ${since} junto a hoy, desde el espacio. Pon tu propio año en Sand to City.`,
+    theirHeadline: (since) => `Primer año en los EAU: ${since}`,
+    theirBody: "Alguien compartió este lugar tal como era cuando llegó. Izquierda: entonces. Derecha: hoy.",
+    invite: "¿Y tú cuándo llegaste?",
+    shareMine: "Compartir mi año",
+    cardLabel: "Tarjeta de mi año · JPG",
+    searching: "Buscando la dirección…",
+    aboutTitle: "Qué había aquí cuando llegaste",
+    aboutBody: [
+      "Google puede mostrar una foto satelital antigua de casi cualquier dirección. Eso es un archivo. Queríamos una historia: los Emiratos pasaron de arena a ciudades en una sola vida, y para muchos de los que viven aquí fue su vida.",
+      "Aquí todos tienen un año: el año en que llegaron o en que nacieron. Dinos el tuyo y tu casa o trabajo, y el mapa pone ese invierno junto a hoy. Luego envíalo a quienes estuvieron aquí contigo.",
+    ],
+    aboutCta: "Buscar mi año",
+  },
+  fr: {
+    cta: "Votre année d’arrivée aux Émirats ?",
+    title: "Votre année aux Émirats",
+    yearLabel: "L’année de votre arrivée, ou de votre naissance ici",
+    placeLabel: "Votre domicile ou travail (facultatif)",
+    show: "Voir",
+    close: "Fermer",
+    clear: "Effacer",
+    headline: (since) => `Votre première année ici : ${since}`,
+    body: (n) =>
+      n <= 0
+        ? "À gauche : ce lieu cet hiver. À droite : aujourd’hui."
+        : `À gauche : ce lieu à l’époque. À droite : aujourd’hui. ${n} ${n === 1 ? "an" : "ans"} d’écart.`,
+    nearest: (y) => `Pas d’image claire cette année-là : voici l’hiver ${y}.`,
+    shareTitle: (place, since) => `Ma première année aux Émirats : ${since}. ${place}, avant et aujourd’hui`,
+    shareDescription: (place, since) => `${place} en ${since} face à aujourd’hui, vu de l’espace. Entrez votre année sur Sand to City.`,
+    theirHeadline: (since) => `Première année aux Émirats\u00a0: ${since}`,
+    theirBody: "On vous a partagé ce lieu tel qu’il était l’année de son arrivée. À gauche\u00a0: alors. À droite\u00a0: aujourd’hui.",
+    invite: "Et vous, en quelle année\u00a0?",
+    shareMine: "Partager mon année",
+    cardLabel: "Carte de mon année · JPG",
+    searching: "Recherche de l’adresse…",
+    aboutTitle: "Ce qu’il y avait ici à votre arrivée",
+    aboutBody: [
+      "Google peut montrer une ancienne image satellite de presque n’importe quelle adresse. C’est une archive. Nous voulions une histoire\u00a0: les Émirats sont passés du sable aux villes en une seule vie, et pour beaucoup de ceux qui vivent ici, c’était la leur.",
+      "Ici, chacun a son année\u00a0: celle de son arrivée ou de sa naissance. Indiquez la vôtre et votre domicile ou travail, et la carte place cet hiver à côté d’aujourd’hui. Puis envoyez-la à ceux qui étaient là avec vous.",
+    ],
+    aboutCta: "Trouver mon année",
+  },
+  hi: {
+    cta: "आप यूएई कब आए?",
+    title: "अमीरात में आपका साल",
+    yearLabel: "जिस साल आप आए या यहाँ पैदा हुए",
+    placeLabel: "आपका घर या काम (वैकल्पिक)",
+    show: "दिखाएँ",
+    close: "बंद करें",
+    clear: "हटाएँ",
+    headline: (since) => `यहाँ आपका पहला साल: ${since}`,
+    body: (n) => (n <= 0 ? "बाएँ: इस सर्दी यह जगह। दाएँ: आज।" : `बाएँ: तब यह जगह। दाएँ: आज। बीच में ${n} साल।`),
+    nearest: (y) => `उस साल की साफ़ तस्वीर नहीं है, इसलिए यह ${y} की सर्दी है।`,
+    shareTitle: (place, since) => `यूएई में मेरा पहला साल: ${since}. ${place}, तब और अब`,
+    shareDescription: (place, since) => `${place}, ${since} और आज, अंतरिक्ष से। Sand to City पर अपना साल डालें।`,
+    theirHeadline: (since) => `यूएई में पहला साल: ${since}`,
+    theirBody: "किसी ने यह जगह वैसी साझा की जैसी उनके आने के साल थी। बाएँ: तब। दाएँ: आज।",
+    invite: "और आप कब आए?",
+    shareMine: "मेरा साल शेयर करें",
+    cardLabel: "मेरे साल का कार्ड · JPG",
+    searching: "पता खोज रहे हैं…",
+    aboutTitle: "जब आप आए, तब यहाँ क्या था",
+    aboutBody: [
+      "Google लगभग किसी भी पते की पुरानी सैटेलाइट तस्वीर दिखा सकता है। वह एक संग्रह है। हम एक कहानी चाहते थे: अमीरात एक ही जीवनकाल में रेत से शहर बने, और यहाँ रहने वाले बहुत से लोगों के लिए वह उनका ही जीवन था।",
+      "यहाँ हर किसी का एक साल है: जिस साल वे आए या पैदा हुए। अपना साल और घर या दफ़्तर बताइए, और नक्शा उस सर्दी को आज के बगल में रख देगा। फिर इसे उन लोगों को भेजिए जो आपके साथ यहाँ थे।",
+    ],
+    aboutCta: "मेरा साल खोजें",
+  },
+  ur: {
+    cta: "آپ امارات کب آئے؟",
+    title: "امارات میں آپ کا سال",
+    yearLabel: "جس سال آپ آئے یا یہاں پیدا ہوئے",
+    placeLabel: "آپ کا گھر یا کام (اختیاری)",
+    show: "دکھائیں",
+    close: "بند کریں",
+    clear: "صاف کریں",
+    headline: (since) => `یہاں آپ کا پہلا سال: ${since}`,
+    body: (n) => (n <= 0 ? "بائیں: اس سردی یہ جگہ۔ دائیں: آج۔" : `بائیں: تب یہ جگہ۔ دائیں: آج۔ درمیان میں ${n} سال۔`),
+    nearest: (y) => `اس سال کی صاف تصویر نہیں، اس لیے یہ ${y} کی سردی ہے۔`,
+    shareTitle: (place, since) => `امارات میں میرا پہلا سال: ${since}۔ ${place}، تب اور اب`,
+    shareDescription: (place, since) => `${place}، ${since} اور آج، خلا سے۔ Sand to City پر اپنا سال درج کریں۔`,
+    theirHeadline: (since) => `امارات میں پہلا سال: ${since}`,
+    theirBody: "کسی نے یہ جگہ ویسی شیئر کی جیسی ان کے آنے کے سال تھی۔ بائیں: تب۔ دائیں: آج۔",
+    invite: "اور آپ کب آئے؟",
+    shareMine: "میرا سال شیئر کریں",
+    cardLabel: "میرے سال کا کارڈ · JPG",
+    searching: "پتہ تلاش ہو رہا ہے…",
+    aboutTitle: "جب آپ آئے تو یہاں کیا تھا",
+    aboutBody: [
+      "Google تقریباً کسی بھی پتے کی پرانی سیٹلائٹ تصویر دکھا سکتا ہے۔ وہ ایک آرکائیو ہے۔ ہم ایک کہانی چاہتے تھے: امارات ایک ہی زندگی میں ریت سے شہر بنے، اور یہاں رہنے والے بہت سے لوگوں کے لیے وہ ان کی اپنی زندگی تھی۔",
+      "یہاں ہر ایک کا ایک سال ہے: جس سال وہ آئے یا پیدا ہوئے۔ اپنا سال اور گھر یا دفتر بتائیں، اور نقشہ اس سردی کو آج کے ساتھ رکھ دے گا۔ پھر اسے ان لوگوں کو بھیجیں جو یہاں آپ کے ساتھ تھے۔",
+    ],
+    aboutCta: "میرا سال تلاش کریں",
+  },
+  zh: {
+    cta: "你哪一年来到阿联酋？",
+    title: "你在阿联酋的那一年",
+    yearLabel: "你来到这里或在这里出生的年份",
+    placeLabel: "你的家或工作地点（可不填）",
+    show: "查看",
+    close: "关闭",
+    clear: "清除",
+    headline: (since) => `你在这里的第一年：${since}`,
+    body: (n) => (n <= 0 ? "左边：今年冬天的这里。右边：今天。" : `左边：当年的这里。右边：今天。相隔 ${n} 年。`),
+    nearest: (y) => `那一年没有清晰的影像，这里是 ${y} 年冬季。`,
+    shareTitle: (place, since) => `我在阿联酋的第一年：${since}。${place}，当年与现在`,
+    shareDescription: (place, since) => `从太空看 ${place}：${since} 年与今天。在 Sand to City 输入你自己的年份。`,
+    theirHeadline: (since) => `在阿联酋的第一年：${since}`,
+    theirBody: "有人分享了他们刚来时这里的样子。左边：当年。右边：今天。",
+    invite: "那你是哪一年来的？",
+    shareMine: "分享我的年份",
+    cardLabel: "我的年份卡片 · JPG",
+    searching: "正在查找地址…",
+    aboutTitle: "你来的时候，这里是什么样子",
+    aboutBody: [
+      "Google 可以显示几乎任何地址的旧卫星图。那是档案。我们想讲一个故事：阿联酋在一代人的时间里从沙漠长成城市，对许多住在这里的人来说，那就是他们的一生。",
+      "这里的每个人都有一个年份：来到这里的那一年，或出生的那一年。告诉我们你的年份和你的家或工作地点，地图会把那年冬天和今天放在一起。然后把它发给当年和你一起在这里的人。",
+    ],
+    aboutCta: "找到我的年份",
+  },
+};
+
+export function myYearCopy(locale: Locale): MyYearCopy {
+  return COPY[locale];
+}
+
+/** Oldest year offered. Frames start in 1990; earlier arrivals see the oldest frame. */
+export const MY_YEAR_FIRST = 1970;
+
+/** Years in the picker, newest first: most visitors arrived recently. */
+export const MY_YEAR_OPTIONS = Array.from({ length: LAST_YEAR - MY_YEAR_FIRST + 1 }, (_, i) => LAST_YEAR - i);
+
+export function yearsSince(since: number): number {
+  return LAST_YEAR - since;
+}
+
+/**
+ * The "My year" link-preview card, or null when there is none (year before the place's first
+ * frame, or nearest frame is the newest one). Same rule as mineYears() in scripts/og-images.mjs.
+ */
+export function ogMine(areaId: string, since: number): string | null {
+  const area = CATALOG.areas.find((a) => a.id === areaId);
+  if (!area || area.frames.length < 2) return null;
+  const years = area.frames.map((f) => f.year).sort((a, b) => a - b);
+  const last = years[years.length - 1];
+  if (since < years[0] || since >= last) return null;
+  if (nearestFrame(area, since).year === last) return null;
+  return `/og/${area.id}/me-${since}.jpg`;
+}

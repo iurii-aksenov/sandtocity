@@ -9,6 +9,8 @@ export type ShareParams = {
   lat?: number;
   lng?: number;
   label?: string;
+  /** "My year": the year the visitor arrived in the UAE. */
+  since?: number;
 };
 
 export type SharePlace = { lat: number; lng: number; label: string };
@@ -32,6 +34,8 @@ export function readShareParams(search: string): ShareParams {
   const after = yearOf(params.get("after"));
   if (year) out.year = year;
   if (after) out.after = after;
+  const since = yearOf(params.get("since"));
+  if (since) out.since = since;
   const photo = params.get("photo");
   if (photo) out.photo = photo;
   if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= 22 && lat <= 27 && lng >= 51 && lng <= 57) {
@@ -51,6 +55,7 @@ export function buildShareUrl(
     after?: number;
     photoId?: string | null;
     place?: SharePlace | null;
+    since?: number | null;
   },
 ): string {
   const url = new URL(href);
@@ -62,6 +67,7 @@ export function buildShareUrl(
   } else if (state.year) {
     next.set("year", String(state.year));
     if (state.mode === "swipe" && state.after) next.set("after", String(state.after));
+    if (state.mode === "swipe" && state.since) next.set("since", String(state.since));
   }
   if (state.place) {
     next.set("lat", state.place.lat.toFixed(5));

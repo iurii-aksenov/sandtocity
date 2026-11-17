@@ -9,12 +9,14 @@ import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearest
 import { useChromeInset } from "@/lib/chrome";
 import { EMIRATES, emirateById } from "@/lib/emirates";
 import { dirFor } from "@/lib/locale";
+import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
 import { areaName, emirateName } from "@/lib/messages";
 import { buildShareUrl, readShareParams, type ShareParams } from "@/lib/share-link";
 import { ATTRIBUTION, SATELLITE_ATTRIBUTION, SITE, type ViewMode } from "@/lib/site";
 import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
 import { LanguageSwitch, useI18n } from "./language";
+import MyYearSheet from "./my-year-sheet";
 import PhotoCard from "./photo-card";
 import PlaceSearch, { type PlaceHit } from "./place-search";
 import ShareSheet from "./share-sheet";
@@ -45,7 +47,8 @@ function subscribeNarrow(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-function yearsForArea(id: string, shared: ShareParams | null) {
+/** `since` ("My year") puts the nearest frame to the visitor's year on the left. */
+function yearsForArea(id: string, shared: ShareParams | null, since: number | null = null) {
   let current;
   try {
     current = areaById(id);
@@ -55,7 +58,7 @@ function yearsForArea(id: string, shared: ShareParams | null) {
   const yearOk = (year?: number) => year != null && current.frames.some((frame) => frame.year === year);
   const playYear = yearOk(shared?.year) ? shared!.year! : current.frames.at(-1)?.year;
   return {
-    before: yearOk(shared?.year) ? shared!.year! : current.defaultBefore,
+    before: since != null ? nearestFrame(current, since).year : yearOk(shared?.year) ? shared!.year! : current.defaultBefore,
     after: yearOk(shared?.after) ? shared!.after! : current.defaultAfter,
     sharpNow: !(shared && yearOk(shared.after)),
     playIdx: Math.max(0, current.frames.findIndex((frame) => frame.year === playYear)),
@@ -112,6 +115,10 @@ export default function Explorer() {
   const [lookAt, setLookAt] = useState<{ lng: number; lat: number } | null>(null);
   const [photoFilter, setPhotoFilter] = useState<string | "all">("all");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [since, setSince] = useState<number | null>(null);
+  // false: the year came with someone else's link, so the card speaks about them, not the viewer.
+  const [sinceOwn, setSinceOwn] = useState(false);
+  const [myYearOpen, setMyYearOpen] = useState(false);
 
   const area = useMemo(() => {
     try {
@@ -152,7 +159,7 @@ export default function Explorer() {
 
   if (yearArea !== areaId) {
     const shared = queuedShare;
-    const next = yearsForArea(areaId, shared);
+    const next = yearsForArea(areaId, shared, since);
     setYearArea(areaId);
     if (shared) setQueuedShare(null);
     if (next) {
@@ -189,12 +196,16 @@ export default function Explorer() {
         }
         return shared.lat != null && shared.lng != null ? areaAt(shared.lng, shared.lat) : undefined;
       })();
+      setSince(shared.since ?? null);
+      setSinceOwn(false);
+      // "/?my=1" (the About page button) opens the question straight away.
+      if (new URLSearchParams(search).get("my") === "1") setMyYearOpen(true);
       if (tile) {
         if (tile.id !== areaId) {
           setQueuedShare(shared);
           setAreaId(tile.id);
         } else {
-          const next = yearsForArea(tile.id, shared);
+          const next = yearsForArea(tile.id, shared, shared.since ?? null);
           if (next) {
             setBefore(next.before);
             setAfter(next.after);
@@ -305,6 +316,7 @@ export default function Explorer() {
     if (!beforeFrame) return;
     const right = sharpNow || !afterFrame ? frames.at(-1)?.year : afterFrame.year;
     if (right == null) return;
+    setSince(null);
     setSharpNow(false);
     setAfter(beforeFrame.year);
     setBefore(right);
@@ -315,6 +327,25 @@ export default function Explorer() {
     setAreaId(nearestArea(place.lng, place.lat).id);
     setLookAt(null);
     setMode("swipe");
+  };
+
+  /** "My year": the visitor's year on the left, today on the right, their pin if they gave one. */
+  const showMyYear = (year: number, hit: PlaceHit | null) => {
+    setMyYearOpen(false);
+    setSince(year);
+    setSinceOwn(true);
+    setMode("swipe");
+    setPlaying(false);
+    setSharpNow(true);
+    const tile = hit ? areaAt(hit.lng, hit.lat) : undefined;
+    if (hit) {
+      setPlace(hit);
+      writePlaceUrl(hit);
+      setLookAt({ lng: hit.lng, lat: hit.lat });
+    }
+    // Another tile: the area-change block above picks the frame from `since`.
+    if (tile && tile.id !== areaId) setAreaId(tile.id);
+    else if (area) setBefore(nearestFrame(area, year).year);
   };
 
   const shareYear = mode === "animate" ? playFrame?.year : beforeFrame?.year;
@@ -328,6 +359,7 @@ export default function Explorer() {
           after: mode === "swipe" && !sharpNow ? afterFrame?.year : undefined,
           photoId: mode === "photos" ? photoId : null,
           place,
+          since: mode === "swipe" ? since : null,
         });
 
   useEffect(() => {
@@ -352,8 +384,12 @@ export default function Explorer() {
 
   const placeTitle = area ? areaName(locale, area.id, area.title) : t.uae;
   const photoTitle = selectedPhoto ? (photoCopy(locale, selectedPhoto.id)?.title ?? selectedPhoto.title) : "";
+  const myYear = myYearCopy(locale);
+  const mine = mode === "swipe" && since != null && beforeFrame ? since : null;
   const shareTitleText =
-    mode === "photos" && selectedPhoto
+    mine != null
+      ? myYear.shareTitle(placeTitle, mine)
+      : mode === "photos" && selectedPhoto
       ? `${photoTitle} · ${selectedPhoto.year}`
       : mode === "swipe" && beforeFrame
         ? `${placeTitle} · ${beforeFrame.year} → ${sharpNow ? t.now : (afterFrame?.year ?? "")}`
@@ -379,7 +415,9 @@ export default function Explorer() {
   // The server sets the tab title for the address it was asked for. Choosing another place,
   // year or photo on the map changes the view, so the title follows it (same wording).
   const docTitle =
-    mode === "photos" && selectedPhoto
+    mine != null
+      ? shareTitleText
+      : mode === "photos" && selectedPhoto
       ? `${photoTitle} · ${selectedPhoto.year}`
       : area && beforeFrame && frames.length && mode === "swipe"
         ? // Against "Now" the pair is the chosen year and the newest winter, as in the server title.
@@ -407,11 +445,14 @@ export default function Explorer() {
   ]
     .filter(Boolean)
     .join("\n");
-  const shareBlurb = [shareTitleText, coords].filter(Boolean).join("\n");
+  const shareBlurb = [shareTitleText, mine != null ? myYear.invite : coords].filter(Boolean).join("\n");
   const shareCaption = [shareBlurb, shareUrl, notice].filter(Boolean).join("\n\n");
   const stillFrame = mode === "animate" ? playFrame : beforeFrame;
+  const mineCard = mine != null && area ? ogMine(area.id, mine) : null;
   const shareStill =
-    mode === "photos" && selectedPhoto
+    mineCard && area && mine != null
+      ? { href: mineCard, filename: `sandtocity-${area.id}-${mine}.jpg`, label: myYear.cardLabel }
+      : mode === "photos" && selectedPhoto
       ? { href: selectedPhoto.src, filename: `${selectedPhoto.id}.jpg`, label: t.downloadPhoto }
       : stillFrame && area
         ? { href: mediaUrl(stillFrame.src), filename: `${area.id}-${stillFrame.year}.jpg`, label: t.downloadImage(stillFrame.year) }
@@ -456,6 +497,7 @@ export default function Explorer() {
         still={shareStill}
         video={shareVideo}
       />
+      <MyYearSheet key={myYearOpen ? "open" : "closed"} open={myYearOpen} initialYear={since} onClose={() => setMyYearOpen(false)} onShow={showMyYear} />
       <h1 className="sr-only">{t.srTitle}</h1>
       <div className="atmosphere" aria-hidden />
 
@@ -609,7 +651,30 @@ export default function Explorer() {
           </div>
         </div>
 
-        {place && mode === "swipe" && (
+        {mine != null && beforeFrame && (
+          <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 rounded-2xl border border-sand/35 bg-ink/85 px-3.5 py-2.5 backdrop-blur-md animate-fade">
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-lg leading-tight text-sand">{sinceOwn ? myYear.headline(mine) : myYear.theirHeadline(mine)}</p>
+              <p className="mt-1 text-xs text-white/75">{sinceOwn ? myYear.body(yearsSince(mine)) : myYear.theirBody}</p>
+              {beforeFrame.year !== mine && <p className="mt-1 text-[11px] text-white/45">{myYear.nearest(beforeFrame.year)}</p>}
+              {place?.label && located && <p className="mt-1 truncate text-[11px] text-white/45">📍 {place.label}</p>}
+              {/* The loop: your year → share → a friend sees theirs asked. */}
+              <button
+                type="button"
+                onClick={sinceOwn ? openShare : () => setMyYearOpen(true)}
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-medium text-ink shadow-[0_0_24px_rgba(228,196,138,0.3)] hover:brightness-105"
+              >
+                {sinceOwn && <ShareIcon size={13} />}
+                {sinceOwn ? myYear.shareMine : myYear.invite}
+              </button>
+            </div>
+            <button type="button" onClick={() => setSince(null)} aria-label={myYear.clear} className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white">
+              <CloseIcon size={14} />
+            </button>
+          </div>
+        )}
+
+        {place && mode === "swipe" && !(mine != null && located) && (
           <div className="pointer-events-auto mt-2 flex max-w-md items-center gap-2 rounded-2xl border border-white/12 bg-ink/80 px-3 py-2 text-xs text-white/80 backdrop-blur-md">
             <div className="min-w-0 flex-1">
               <p>{located ? t.yourPlace : t.outsideTile}</p>
@@ -628,6 +693,17 @@ export default function Explorer() {
       </header>
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
+        {booted && mode === "swipe" && since == null && (
+          <div className="mb-2 flex justify-center short:hidden">
+            <button
+              type="button"
+              onClick={() => setMyYearOpen(true)}
+              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-4 py-2 text-sm text-sand shadow-[0_0_28px_rgba(228,196,138,0.18)] backdrop-blur-md transition hover:bg-sand/15"
+            >
+              {myYear.cta}
+            </button>
+          </div>
+        )}
         <div className="pointer-events-auto mx-auto max-w-2xl rounded-[26px] border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
           <div className="flex items-center justify-between gap-2 short:order-first">
             <div role="tablist" aria-label="Mode" className="flex rounded-full bg-white/[0.07] p-0.5">
@@ -667,7 +743,10 @@ export default function Explorer() {
                 tone="sand"
                 value={String(beforeFrame.year)}
                 options={frames.map((f) => ({ value: String(f.year), label: yearLabel(f) }))}
-                onChange={(v) => setBefore(Number(v))}
+                onChange={(v) => {
+                  setSince(null);
+                  setBefore(Number(v));
+                }}
               />
               <button
                 type="button"
