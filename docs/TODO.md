@@ -17,7 +17,7 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 ## Publish
 
 - [x] **Wire the “Now” picture to the ArcGIS key** (16 Nov 2026): with `NEXT_PUBLIC_ARCGIS_KEY` set, `SATELLITE_TILES` in `apps/web/src/lib/site.ts` uses `ibasemaps-api.arcgis.com`; without it, the open URL for local work. Still open: the Mapbox or MapTiler fallback. Primary URL is ArcGIS Location Platform; fallback is whichever of Mapbox or MapTiler we picked. The credit on screen names the provider whose tiles are visible. Terms: [stack.md](stack.md#risk-1-licence-of-the-now-picture).
-- [ ] **(you) Cloudflare Web Analytics**: the page loads the beacon as soon as `NEXT_PUBLIC_CF_BEACON_TOKEN` is set (`app/[lang]/layout.tsx`). Get the token, add it, redeploy. How to read the numbers: [ru/launch.md](ru/launch.md) step 6.
+- [x] **Cloudflare Web Analytics** (on since 17 Nov 2026): automatic setup, Cloudflare injects the beacon into every HTML page on the zone and SPA route changes are counted. Leave `NEXT_PUBLIC_CF_BEACON_TOKEN` empty: only one beacon may run per page, and our own would count every visit twice. How to read the numbers: [ru/launch.md](ru/launch.md) step 6.
 - [x] **Frames for mobile data** (15 Nov 2026): the page shows WebP (60 MB instead of 103 MB of JPEG for 406 frames), `/places` uses one 30–40 KB thumbnail per place (about 1 MB for the page instead of 10–15 MB, lazy-loaded), and Animate preloads the next winter. JPEG stays for downloads, link previews and search engines.
 
 - [x] **Worker deployed** (16 Nov 2026) on https://sandtocity.ae. Redeploy: `rm -rf apps/web/.open-next && pnpm --filter web run deploy`.

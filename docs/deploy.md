@@ -4,7 +4,7 @@ The site is a Next.js app on Cloudflare Workers via OpenNext. There is no databa
 
 Node **22 or newer**. Wrangler config is `apps/web/wrangler.jsonc` (name `sandtocity`). It deliberately has no account id and no secrets.
 
-> Step-by-step owner guide (Cloudflare account, domain, publish, frames to R2 with `NEXT_PUBLIC_MEDIA_URL`, analytics with `NEXT_PUBLIC_CF_BEACON_TOKEN`, how to read the numbers): [ru/launch.md](ru/launch.md), in Russian.
+> Step-by-step owner guide (Cloudflare account, domain, publish, frames to R2 with `NEXT_PUBLIC_MEDIA_URL`, analytics (Cloudflare automatic setup, no token), how to read the numbers): [ru/launch.md](ru/launch.md), in Russian.
 
 ## What you need before the first publish
 
