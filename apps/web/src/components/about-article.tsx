@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { myYearCopy } from "@/lib/my-year";
 import { useI18n } from "./language";
 import PageShell, { MapButton } from "./page-shell";
 
@@ -47,12 +49,29 @@ function Person({
 }
 
 export default function AboutArticle() {
-  const { t } = useI18n();
+  const { t, locale, href } = useI18n();
   const page = t.aboutPage;
+  const myYear = myYearCopy(locale);
   return (
     <PageShell current="about">
       <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{page.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
+
+      {/* The answer to "why not just Google Earth": a person's year, not an archive. */}
+      <section className="relative mt-10 overflow-hidden rounded-3xl border border-sand/30 bg-gradient-to-br from-sand/[0.12] via-white/[0.03] to-gulf/[0.08] p-6 sm:p-8">
+        <h2 className="relative font-display text-2xl tracking-tight text-sand sm:text-3xl">{myYear.aboutTitle}</h2>
+        {myYear.aboutBody.map((para) => (
+          <p key={para} className="relative mt-3 max-w-2xl text-white/85">
+            {para}
+          </p>
+        ))}
+        <Link
+          href={href("/?my=1")}
+          className="relative mt-5 inline-flex rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink shadow-[0_0_28px_rgba(228,196,138,0.3)] hover:brightness-105"
+        >
+          {myYear.aboutCta}
+        </Link>
+      </section>
 
       <section className="mt-10">
         <h2 className="font-display text-2xl tracking-tight">{page.ideaTitle}</h2>

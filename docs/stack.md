@@ -69,7 +69,7 @@ The tiles open without a key, but that is not a licence. Esri staff say the serv
 
 ### When to move to R2
 
-Now: `public/samples` is 194 MB in 888 files and the whole `public/` 299 MB in 1,332 files (65 MB of link-preview images in `og/`, 40 MB of archive photos), just under that line since the timelapses became MP4. Wrangler uploads only changed files, so a deploy after a text change does not resend the frames. After the move about 105 MB stays in the Worker.
+Now: `public/samples` is 194 MB in 888 files and the whole `public/` 400 MB in 2,210 files: 165 MB of link-preview images in `og/` (about 110 MB of them are the 873 “My year” cards, `og/<place>/me-<year>.jpg`) and 40 MB of archive photos. That is over the line: move the frames to R2 before adding places. Wrangler uploads only changed files, so a deploy after a text change does not resend the frames. After the move about 105 MB stays in the Worker.
 
 ## Mobile
 

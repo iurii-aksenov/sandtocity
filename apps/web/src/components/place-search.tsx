@@ -9,9 +9,11 @@ export type PlaceHit = { lat: number; lng: number; label: string };
 type Props = {
   onPick: (hit: PlaceHit) => void;
   autoFocus?: boolean;
+  /** Every edit of the text by the visitor (not when a pick fills it in). */
+  onQuery?: (text: string) => void;
 };
 
-export default function PlaceSearch({ onPick, autoFocus = false }: Props) {
+export default function PlaceSearch({ onPick, autoFocus = false, onQuery }: Props) {
   const { locale, t } = useI18n();
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<PlaceHit[]>([]);
@@ -83,6 +85,7 @@ export default function PlaceSearch({ onPick, autoFocus = false }: Props) {
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
+            onQuery?.(e.target.value);
             setEmpty(false);
             setNote(null);
           }}
