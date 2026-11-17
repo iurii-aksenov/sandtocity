@@ -4,7 +4,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sandtocity",
-  "main": ".open-next/worker.js",
+  // worker.mjs wraps .open-next/worker.js with the per-visitor page limit below.
+  "main": "worker.mjs",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -21,9 +22,14 @@
     { "pattern": "www.sandtocity.ae", "custom_domain": true }
   ],
   // /api/geocode: at most 20 address lookups per visitor IP per minute, across all isolates (free).
+  // PAGE_LIMITER (worker.mjs): at most 300 page renders, prefetches and API calls per visitor IP per minute.
   "ratelimits": [
-    { "name": "GEOCODE_LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+    { "name": "GEOCODE_LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
+    { "name": "PAGE_LIMITER", "namespace_id": "1002", "simple": { "limit": 300, "period": 60 } }
   ],
+  // Workers Paid: no request may burn more than 2 s of CPU (a page render is ~180 ms, the slowest
+  // seen 744 ms), so a pathological request cannot run up the bill. Free plan ignores this.
+  "limits": { "cpu_ms": 2000 },
   "services": [
     { "binding": "WORKER_SELF_REFERENCE", "service": "sandtocity" }
   ],
