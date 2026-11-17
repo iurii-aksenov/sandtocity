@@ -43,3 +43,6 @@ next-env.d.ts
 public/maplibre/*.mjs
 # link-preview JPEGs, drawn from public/samples by scripts/og-images.mjs
 public/og/
+
+# Last `scripts/media.sh r2` upload via Wrangler (only newer frames are sent next time).
+.r2-uploaded

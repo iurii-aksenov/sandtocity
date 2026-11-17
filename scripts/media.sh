@@ -8,7 +8,7 @@
 #   scripts/media.sh r2        public/samples → Cloudflare R2 (the site serves frames from there)
 #
 # Override the destination:  SANDTOCITY_MEDIA_DIR="/path/to/folder" scripts/media.sh backup
-# R2 needs an rclone remote named "r2" (rclone config, once) and a bucket: docs/ru/launch.md.
+# R2: uses an rclone remote named "r2" if configured, otherwise Wrangler (`wrangler login`, no key).
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -69,13 +69,41 @@ case "${1:-}" in
     # Copies new and changed frames, deletes nothing in the bucket. Frames keep their year
     # as the file name, so a re-export must not be cached forever: one day.
     bucket="${SANDTOCITY_R2_BUCKET:-sandtocity-media}"
-    command -v rclone >/dev/null || { echo "✖ rclone not found: brew install rclone" >&2; exit 1; }
-    rclone listremotes | grep -qx "r2:" || { echo "✖ no rclone remote \"r2\": see docs/ru/launch.md" >&2; exit 1; }
-    rclone copy "$root/apps/web/public/samples" "r2:$bucket/samples" \
-      --exclude '.DS_Store' --exclude 'catalog.json' \
-      --header-upload "Cache-Control: public, max-age=86400" \
-      --transfers 8 --progress
-    echo "✓ uploaded to r2:$bucket/samples"
+    if command -v rclone >/dev/null && rclone listremotes | grep -qx "r2:"; then
+      rclone copy "$root/apps/web/public/samples" "r2:$bucket/samples" \
+        --exclude '.DS_Store' --exclude 'catalog.json' \
+        --header-upload "Cache-Control: public, max-age=86400" \
+        --transfers 8 --progress
+      echo "✓ uploaded to r2:$bucket/samples (rclone)"
+      exit 0
+    fi
+    # No rclone remote: upload with Wrangler, which uses the `wrangler login` session, so no
+    # R2 access key is needed. Only files changed since the last successful run (the stamp).
+    web="$root/apps/web"
+    stamp="$web/.r2-uploaded"
+    list="$(mktemp)"
+    (cd "$web/public" && if [ -f "$stamp" ]; then find samples -type f -newer "$stamp"; else find samples -type f; fi) \
+      | grep -v -e '\.DS_Store$' -e '/catalog\.json$' > "$list" || true
+    total=$(wc -l < "$list" | tr -d ' ')
+    [ "$total" = 0 ] && { echo "✓ nothing new to upload"; rm -f "$list"; exit 0; }
+    echo "→ $total files to r2:$bucket via wrangler (8 at a time)"
+    export bucket web
+    failed=$(xargs -P 8 -I{} sh -c '
+      f="$1"
+      case "$f" in
+        *.webp) ct=image/webp ;; *.jpg|*.jpeg) ct=image/jpeg ;; *.png) ct=image/png ;;
+        *.mp4) ct=video/mp4 ;; *.gif) ct=image/gif ;; *) ct=application/octet-stream ;;
+      esac
+      for i in 1 2 3; do
+        "$web/node_modules/.bin/wrangler" r2 object put "$bucket/$f" --file "$web/public/$f" --remote \
+          --content-type "$ct" --cache-control "public, max-age=86400" >/dev/null 2>&1 && exit 0
+        sleep 2
+      done
+      echo "FAIL $f"' _ {} < "$list")
+    rm -f "$list"
+    if [ -n "$failed" ]; then echo "$failed" >&2; echo "✖ some uploads failed, run again" >&2; exit 1; fi
+    touch "$stamp"
+    echo "✓ uploaded $total files to r2:$bucket/samples (wrangler)"
     ;;
   *)
     sed -n '2,11p' "$0"
