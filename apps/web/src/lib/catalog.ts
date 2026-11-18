@@ -51,9 +51,12 @@ export const COUNTRY_THEN_URL = MEDIA_URL
     ? `pmtiles:///tiles/uae_${COUNTRY_THEN_YEAR}.pmtiles`
     : "";
 
-/** Frame, GIF or thumbnail path → the URL the browser loads. Other files stay on the site. */
+/**
+ * Frame, video, thumbnail or link-preview path → the URL the browser loads. `/samples/` and
+ * `/og/` live in R2 when MEDIA_URL is set; other files stay on the site.
+ */
 export function mediaUrl(path: string): string {
-  return MEDIA_URL && path.startsWith("/samples/") ? `${MEDIA_URL}${path}` : path;
+  return MEDIA_URL && /^\/(samples|og)\//.test(path) ? `${MEDIA_URL}${path}` : path;
 }
 
 /** Full URL for search engines and structured data, wherever the file is served from. */

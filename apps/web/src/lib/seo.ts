@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CATALOG, nearestFrame, withEmirate, type AreaSample } from "./catalog";
+import { CATALOG, mediaUrl, nearestFrame, withEmirate, type AreaSample } from "./catalog";
 import { languageAlternates, localePath, LOCALES, OG_LOCALE, type Locale } from "./locale";
 import { areaName, emirateName, MESSAGES, placeNote } from "./messages";
 import { SITE } from "./site";
@@ -89,7 +89,7 @@ export function placeInfo(area: AreaSample, locale: Locale = "en"): PlaceInfo {
 
 /** Archive photo preview, 1200×630, drawn by scripts/og-images.mjs. */
 export function ogPhoto(photoId: string): string {
-  return `/og/photos/${photoId}.jpg`;
+  return mediaUrl(`/og/photos/${photoId}.jpg`);
 }
 
 /**
@@ -106,11 +106,11 @@ export function ogPair(areaId: string = DEFAULT_OG_AREA, before?: number): { pat
   const last = years[years.length - 1];
   let year = before != null ? nearestFrame(area, before).year : years[0];
   if (year === last) year = years[0];
-  return { path: `/og/${area.id}/${year}-${last}.jpg`, before: year, last };
+  return { path: mediaUrl(`/og/${area.id}/${year}-${last}.jpg`), before: year, last };
 }
 
 /** Card for pages that are not one place (home, /places, /about, /how-it-works); drawn by scripts/og-images.mjs. */
-export const SITE_OG = "/og/site.jpg";
+export const SITE_OG = mediaUrl("/og/site.jpg");
 
 export function ogImage(areaId?: string, before?: number): string {
   return ogPair(areaId, before).path;

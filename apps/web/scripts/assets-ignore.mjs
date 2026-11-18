@@ -29,8 +29,9 @@ const url = mediaUrl();
 // public/tiles holds the country PMTiles (hundreds of MB, over the Worker's 25 MiB file limit):
 // it always lives in R2 only.
 if (url) {
-  writeFileSync(ignore, "samples/\ntiles/\n");
-  console.log(`assets-ignore: frames come from ${url}, public/samples is not uploaded to the Worker`);
+  // Link previews (public/og, one JPEG per year pair, hundreds of MB) live in R2 with the frames.
+  writeFileSync(ignore, "samples/\ntiles/\nog/\n");
+  console.log(`assets-ignore: frames and previews come from ${url}, public/samples and public/og are not uploaded to the Worker`);
 } else {
   writeFileSync(ignore, "tiles/\n");
   console.log("assets-ignore: no NEXT_PUBLIC_MEDIA_URL, the Worker serves /samples");

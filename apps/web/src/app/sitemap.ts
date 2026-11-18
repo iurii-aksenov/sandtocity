@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "yearly",
         priority: 0.8,
         // Image sitemap: the frames can show up in Google Images, linking back here.
-        images: [at(ogImage(area.id)), ...area.frames.map((f) => absoluteMedia(f.src))],
+        images: [absoluteMedia(ogImage(area.id)), ...area.frames.map((f) => absoluteMedia(f.src))],
       }),
     ),
     ...page("/how-it-works", { changeFrequency: "yearly", priority: 0.5 }),

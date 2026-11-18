@@ -5,7 +5,7 @@
 #   scripts/media.sh backup    laptop → Drive (adds and updates, never deletes in Drive)
 #   scripts/media.sh restore   Drive → laptop (fresh clone or new machine)
 #   scripts/media.sh status    sizes on both sides
-#   scripts/media.sh r2        public/samples and public/tiles → Cloudflare R2 (the site serves them from there)
+#   scripts/media.sh r2        public/samples, public/og and public/tiles → Cloudflare R2 (the site serves them from there)
 #
 # Override the destination:  SANDTOCITY_MEDIA_DIR="/path/to/folder" scripts/media.sh backup
 # R2: uses an rclone remote named "r2" if configured, otherwise Wrangler (`wrangler login`, no key).
@@ -74,6 +74,8 @@ case "${1:-}" in
         --exclude '.DS_Store' --exclude 'catalog.json' \
         --header-upload "Cache-Control: public, max-age=86400" \
         --transfers 8 --progress
+      rclone copy "$root/apps/web/public/og" "r2:$bucket/og" \
+        --exclude '.DS_Store' --header-upload "Cache-Control: public, max-age=86400" --transfers 8 --progress
       [ -d "$root/apps/web/public/tiles" ] && rclone copy "$root/apps/web/public/tiles" "r2:$bucket/tiles" \
         --header-upload "Cache-Control: public, max-age=86400" --progress
       echo "✓ uploaded to r2:$bucket/samples and tiles (rclone)"
@@ -84,7 +86,7 @@ case "${1:-}" in
     web="$root/apps/web"
     stamp="$web/.r2-uploaded"
     list="$(mktemp)"
-    (cd "$web/public" && dirs="samples"; [ -d tiles ] && dirs="samples tiles"; if [ -f "$stamp" ]; then find $dirs -type f -newer "$stamp"; else find $dirs -type f; fi) \
+    (cd "$web/public" && dirs="samples"; for d in og tiles; do [ -d "$d" ] && dirs="$dirs $d"; done; if [ -f "$stamp" ]; then find $dirs -type f -newer "$stamp"; else find $dirs -type f; fi) \
       | grep -v -e '\.DS_Store$' -e '/catalog\.json$' > "$list" || true
     total=$(wc -l < "$list" | tr -d ' ')
     [ "$total" = 0 ] && { echo "✓ nothing new to upload"; rm -f "$list"; exit 0; }
