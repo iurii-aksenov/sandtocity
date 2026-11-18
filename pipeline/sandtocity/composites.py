@@ -111,16 +111,56 @@ def s2_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) 
 SLC_OFF = date(2003, 5, 31)
 # The web export shows a Landsat 7-only frame from 8 scenes up (export_web_samples.L7_MIN_SCENES).
 L7_FILL_SCENES = 8
+# Below this share of the box covered, a winter composite is rebuilt from the whole year.
+MIN_COVERAGE = 0.95
 
 
-def select_landsat(items: list, min_good: int = 3) -> list:
-    """Prefer Landsat 4/5/8/9. Use SLC-off Landsat 7 only when there are too few other scenes."""
+def select_landsat(items: list, min_good: int = 5) -> list:
+    """Prefer Landsat 4/5/8/9. Use SLC-off Landsat 7 only when there are too few other scenes.
+
+    Five, not three: three Landsat 5 passes may all clip the box at the swath edge (Downtown
+    2010 came out 7 % covered), while a median that also has the striped scenes fills it.
+    """
     good = [
         it
         for it in items
         if it.properties.get("platform") != "landsat-7" or _item_day(it) < SLC_OFF
     ]
     return good if len(good) >= min_good else items
+
+
+def _landsat_composite(area: Area, year: int, items: list):
+    """Median of the clear pixels of ``items`` on the area's 30 m grid."""
+    items = select_landsat(items)
+    platforms = Counter(it.properties.get("platform") for it in items)
+    log.info("Landsat %s %s: %d scenes %s", area.name, year, len(items), dict(platforms))
+
+    gbox = src.geobox_for(area, 30)
+    by_platform: dict[str, list] = defaultdict(list)
+    for it in items:
+        by_platform[it.properties["platform"]].append(it)
+
+    stacks: dict[str, list[np.ndarray]] = {b: [] for b in LANDSAT_OUT_BANDS}
+    clears: list[np.ndarray] = []
+    for platform, its in by_platform.items():
+        thermal = "lwir11" if platform in ("landsat-8", "landsat-9") else "lwir"
+        ds = src.load(its, [*ro.LANDSAT_BANDS, thermal, "qa_pixel"], gbox)
+        clear = ro.landsat_clear_mask(ds["qa_pixel"].values)
+        clears.append(clear)
+        for b in ro.LANDSAT_BANDS:
+            refl = ro.landsat_sr(ds[b].values)
+            stacks[b].append(ro.harmonise_to_oli(b, refl, platform))
+        stacks["lwir_k"].append(ro.landsat_st_kelvin(ds[thermal].values))
+
+    clear_all = np.concatenate(clears)
+    comp = np.stack(
+        [
+            ro.masked_median(np.concatenate(stacks[b]), clear_all, min_obs=1)
+            for b in LANDSAT_OUT_BANDS
+        ]
+    )
+    frac = ro.valid_fraction(comp[2])
+    return comp, frac, items, platforms, gbox
 
 
 def landsat_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) -> Path:
@@ -153,35 +193,21 @@ def landsat_season(area: Area, year: int, settings: Settings, max_cloud: float =
                 len(wider),
             )
             items, window = wider, full
-    items = select_landsat(items)
-    platforms = Counter(it.properties.get("platform") for it in items)
-    log.info("Landsat %s %s: %d scenes %s", area.name, year, len(items), dict(platforms))
-
-    gbox = src.geobox_for(area, 30)
-    by_platform: dict[str, list] = defaultdict(list)
-    for it in items:
-        by_platform[it.properties["platform"]].append(it)
-
-    stacks: dict[str, list[np.ndarray]] = {b: [] for b in LANDSAT_OUT_BANDS}
-    clears: list[np.ndarray] = []
-    for platform, its in by_platform.items():
-        thermal = "lwir11" if platform in ("landsat-8", "landsat-9") else "lwir"
-        ds = src.load(its, [*ro.LANDSAT_BANDS, thermal, "qa_pixel"], gbox)
-        clear = ro.landsat_clear_mask(ds["qa_pixel"].values)
-        clears.append(clear)
-        for b in ro.LANDSAT_BANDS:
-            refl = ro.landsat_sr(ds[b].values)
-            stacks[b].append(ro.harmonise_to_oli(b, refl, platform))
-        stacks["lwir_k"].append(ro.landsat_st_kelvin(ds[thermal].values))
-
-    clear_all = np.concatenate(clears)
-    comp = np.stack(
-        [
-            ro.masked_median(np.concatenate(stacks[b]), clear_all, min_obs=1)
-            for b in LANDSAT_OUT_BANDS
-        ]
-    )
-    frac = ro.valid_fraction(comp[2])
+    comp, frac, items, platforms, gbox = _landsat_composite(area, year, items)
+    # Passes that all clip the box at a swath edge leave it part-empty (Downtown 2010: 62 %).
+    if frac < MIN_COVERAGE and "01-01" not in window:
+        full = f"{year}-01-01/{year}-12-31"
+        wider = src.search(
+            "planetary", src.LANDSAT_L2, area, full, max_cloud=max_cloud, query=ls_query
+        )
+        if len(wider) > len(items):
+            log.info(
+                "%s %s: winter covers %.0f%%, trying the full year", area.name, year, frac * 100
+            )
+            again = _landsat_composite(area, year, wider)
+            if again[1] > frac:
+                comp, frac, items, platforms, gbox = again
+                window = full
     path = settings.out(area.name, "landsat", f"landsat_{year}.tif")
     write_cog(
         path, comp, src.grid_of(gbox), list(LANDSAT_OUT_BANDS),
