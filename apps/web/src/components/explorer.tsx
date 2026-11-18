@@ -56,9 +56,12 @@ function yearsForArea(id: string, shared: ShareParams | null, since: number | nu
     return null;
   }
   const yearOk = (year?: number) => year != null && current.frames.some((frame) => frame.year === year);
-  const playYear = yearOk(shared?.year) ? shared!.year! : current.frames.at(-1)?.year;
+  // A shared year that is not (or no longer) a frame opens the nearest one, as the link preview
+  // does (seo.ogPair), not the first winter: rejected years leave gaps in the list.
+  const sharedYear = shared?.year != null && current.frames.length ? nearestFrame(current, shared.year).year : undefined;
+  const playYear = sharedYear ?? current.frames.at(-1)?.year;
   return {
-    before: since != null ? nearestFrame(current, since).year : yearOk(shared?.year) ? shared!.year! : current.defaultBefore,
+    before: since != null ? nearestFrame(current, since).year : (sharedYear ?? current.defaultBefore),
     after: yearOk(shared?.after) ? shared!.after! : current.defaultAfter,
     sharpNow: !(shared && yearOk(shared.after)),
     playIdx: Math.max(0, current.frames.findIndex((frame) => frame.year === playYear)),

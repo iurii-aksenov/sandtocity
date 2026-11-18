@@ -10,11 +10,67 @@
   ],
   "frames": [
     {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1986.jpg",
+      "webp": "/samples/jumeirah_world/1986.webp"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1987.jpg",
+      "webp": "/samples/jumeirah_world/1987.webp"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1988.jpg",
+      "webp": "/samples/jumeirah_world/1988.webp"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1989.jpg",
+      "webp": "/samples/jumeirah_world/1989.webp"
+    },
+    {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/jumeirah_world/1990.jpg",
       "webp": "/samples/jumeirah_world/1990.webp"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1991.jpg",
+      "webp": "/samples/jumeirah_world/1991.webp"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1992.jpg",
+      "webp": "/samples/jumeirah_world/1992.webp"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1993.jpg",
+      "webp": "/samples/jumeirah_world/1993.webp"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1994.jpg",
+      "webp": "/samples/jumeirah_world/1994.webp"
     },
     {
       "year": 1995,
@@ -24,6 +80,34 @@
       "webp": "/samples/jumeirah_world/1995.webp"
     },
     {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1996.jpg",
+      "webp": "/samples/jumeirah_world/1996.webp"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1997.jpg",
+      "webp": "/samples/jumeirah_world/1997.webp"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1998.jpg",
+      "webp": "/samples/jumeirah_world/1998.webp"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/1999.jpg",
+      "webp": "/samples/jumeirah_world/1999.webp"
+    },
+    {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
@@ -31,11 +115,67 @@
       "webp": "/samples/jumeirah_world/2000.webp"
     },
     {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2001.jpg",
+      "webp": "/samples/jumeirah_world/2001.webp"
+    },
+    {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/jumeirah_world/2002.jpg",
       "webp": "/samples/jumeirah_world/2002.webp"
+    },
+    {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2003.jpg",
+      "webp": "/samples/jumeirah_world/2003.webp"
+    },
+    {
+      "year": 2004,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2004.jpg",
+      "webp": "/samples/jumeirah_world/2004.webp"
+    },
+    {
+      "year": 2006,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2006.jpg",
+      "webp": "/samples/jumeirah_world/2006.webp"
+    },
+    {
+      "year": 2007,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2007.jpg",
+      "webp": "/samples/jumeirah_world/2007.webp"
+    },
+    {
+      "year": 2009,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2009.jpg",
+      "webp": "/samples/jumeirah_world/2009.webp"
+    },
+    {
+      "year": 2011,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2011.jpg",
+      "webp": "/samples/jumeirah_world/2011.webp"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jumeirah_world/2014.jpg",
+      "webp": "/samples/jumeirah_world/2014.webp"
     },
     {
       "year": 2015,
@@ -115,8 +255,8 @@
       "webp": "/samples/jumeirah_world/2026.webp"
     }
   ],
-  "video": "/samples/jumeirah_world/timelapse_1990_2026.mp4",
+  "video": "/samples/jumeirah_world/timelapse_1986_2026.mp4",
   "thumb": "/samples/jumeirah_world/thumb.webp",
-  "defaultBefore": 1990,
+  "defaultBefore": 1986,
   "defaultAfter": 2026
 }

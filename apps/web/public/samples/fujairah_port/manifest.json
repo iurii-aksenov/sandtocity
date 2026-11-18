@@ -10,11 +10,67 @@
   ],
   "frames": [
     {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1986.jpg",
+      "webp": "/samples/fujairah_port/1986.webp"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1987.jpg",
+      "webp": "/samples/fujairah_port/1987.webp"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1988.jpg",
+      "webp": "/samples/fujairah_port/1988.webp"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1989.jpg",
+      "webp": "/samples/fujairah_port/1989.webp"
+    },
+    {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/fujairah_port/1990.jpg",
       "webp": "/samples/fujairah_port/1990.webp"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1991.jpg",
+      "webp": "/samples/fujairah_port/1991.webp"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1992.jpg",
+      "webp": "/samples/fujairah_port/1992.webp"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1993.jpg",
+      "webp": "/samples/fujairah_port/1993.webp"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1994.jpg",
+      "webp": "/samples/fujairah_port/1994.webp"
     },
     {
       "year": 1995,
@@ -24,11 +80,74 @@
       "webp": "/samples/fujairah_port/1995.webp"
     },
     {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1996.jpg",
+      "webp": "/samples/fujairah_port/1996.webp"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1997.jpg",
+      "webp": "/samples/fujairah_port/1997.webp"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1998.jpg",
+      "webp": "/samples/fujairah_port/1998.webp"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/1999.jpg",
+      "webp": "/samples/fujairah_port/1999.webp"
+    },
+    {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/fujairah_port/2000.jpg",
       "webp": "/samples/fujairah_port/2000.webp"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/2001.jpg",
+      "webp": "/samples/fujairah_port/2001.webp"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/2002.jpg",
+      "webp": "/samples/fujairah_port/2002.webp"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/2008.jpg",
+      "webp": "/samples/fujairah_port/2008.webp"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/2013.jpg",
+      "webp": "/samples/fujairah_port/2013.webp"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/fujairah_port/2014.jpg",
+      "webp": "/samples/fujairah_port/2014.webp"
     },
     {
       "year": 2015,
@@ -108,8 +227,8 @@
       "webp": "/samples/fujairah_port/2026.webp"
     }
   ],
-  "video": "/samples/fujairah_port/timelapse_1990_2026.mp4",
+  "video": "/samples/fujairah_port/timelapse_1986_2026.mp4",
   "thumb": "/samples/fujairah_port/thumb.webp",
-  "defaultBefore": 1990,
+  "defaultBefore": 1986,
   "defaultAfter": 2026
 }

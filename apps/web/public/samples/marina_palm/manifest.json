@@ -10,6 +10,34 @@
   ],
   "frames": [
     {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1986.jpg",
+      "webp": "/samples/marina_palm/1986.webp"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1987.jpg",
+      "webp": "/samples/marina_palm/1987.webp"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1988.jpg",
+      "webp": "/samples/marina_palm/1988.webp"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1989.jpg",
+      "webp": "/samples/marina_palm/1989.webp"
+    },
+    {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
@@ -17,11 +45,67 @@
       "webp": "/samples/marina_palm/1990.webp"
     },
     {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1991.jpg",
+      "webp": "/samples/marina_palm/1991.webp"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1992.jpg",
+      "webp": "/samples/marina_palm/1992.webp"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1993.jpg",
+      "webp": "/samples/marina_palm/1993.webp"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1994.jpg",
+      "webp": "/samples/marina_palm/1994.webp"
+    },
+    {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1995.jpg",
       "webp": "/samples/marina_palm/1995.webp"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1996.jpg",
+      "webp": "/samples/marina_palm/1996.webp"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1997.jpg",
+      "webp": "/samples/marina_palm/1997.webp"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1998.jpg",
+      "webp": "/samples/marina_palm/1998.webp"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/1999.jpg",
+      "webp": "/samples/marina_palm/1999.webp"
     },
     {
       "year": 2000,
@@ -45,6 +129,13 @@
       "webp": "/samples/marina_palm/2002.webp"
     },
     {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/2003.jpg",
+      "webp": "/samples/marina_palm/2003.webp"
+    },
+    {
       "year": 2004,
       "label": "Landsat",
       "metres": 30,
@@ -66,6 +157,20 @@
       "webp": "/samples/marina_palm/2006.webp"
     },
     {
+      "year": 2007,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/2007.jpg",
+      "webp": "/samples/marina_palm/2007.webp"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/2008.jpg",
+      "webp": "/samples/marina_palm/2008.webp"
+    },
+    {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
@@ -85,6 +190,13 @@
       "metres": 30,
       "src": "/samples/marina_palm/2012.jpg",
       "webp": "/samples/marina_palm/2012.webp"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/marina_palm/2013.jpg",
+      "webp": "/samples/marina_palm/2013.webp"
     },
     {
       "year": 2014,
@@ -178,8 +290,8 @@
       "webp": "/samples/marina_palm/2026.webp"
     }
   ],
-  "video": "/samples/marina_palm/timelapse_1990_2026.mp4",
+  "video": "/samples/marina_palm/timelapse_1986_2026.mp4",
   "thumb": "/samples/marina_palm/thumb.webp",
-  "defaultBefore": 1990,
+  "defaultBefore": 1986,
   "defaultAfter": 2026
 }

@@ -13,6 +13,34 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1986.jpg",
+          "webp": "/samples/marina_palm/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1987.jpg",
+          "webp": "/samples/marina_palm/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1988.jpg",
+          "webp": "/samples/marina_palm/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1989.jpg",
+          "webp": "/samples/marina_palm/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
@@ -20,11 +48,67 @@
           "webp": "/samples/marina_palm/1990.webp"
         },
         {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1991.jpg",
+          "webp": "/samples/marina_palm/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1992.jpg",
+          "webp": "/samples/marina_palm/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1993.jpg",
+          "webp": "/samples/marina_palm/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1994.jpg",
+          "webp": "/samples/marina_palm/1994.webp"
+        },
+        {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/marina_palm/1995.jpg",
           "webp": "/samples/marina_palm/1995.webp"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1996.jpg",
+          "webp": "/samples/marina_palm/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1997.jpg",
+          "webp": "/samples/marina_palm/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1998.jpg",
+          "webp": "/samples/marina_palm/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/1999.jpg",
+          "webp": "/samples/marina_palm/1999.webp"
         },
         {
           "year": 2000,
@@ -48,6 +132,13 @@
           "webp": "/samples/marina_palm/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/2003.jpg",
+          "webp": "/samples/marina_palm/2003.webp"
+        },
+        {
           "year": 2004,
           "label": "Landsat",
           "metres": 30,
@@ -69,6 +160,20 @@
           "webp": "/samples/marina_palm/2006.webp"
         },
         {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/2007.jpg",
+          "webp": "/samples/marina_palm/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/2008.jpg",
+          "webp": "/samples/marina_palm/2008.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
@@ -88,6 +193,13 @@
           "metres": 30,
           "src": "/samples/marina_palm/2012.jpg",
           "webp": "/samples/marina_palm/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/marina_palm/2013.jpg",
+          "webp": "/samples/marina_palm/2013.webp"
         },
         {
           "year": 2014,
@@ -181,9 +293,9 @@
           "webp": "/samples/marina_palm/2026.webp"
         }
       ],
-      "video": "/samples/marina_palm/timelapse_1990_2026.mp4",
+      "video": "/samples/marina_palm/timelapse_1986_2026.mp4",
       "thumb": "/samples/marina_palm/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -198,11 +310,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1986.jpg",
+          "webp": "/samples/dubai_south/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1987.jpg",
+          "webp": "/samples/dubai_south/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1988.jpg",
+          "webp": "/samples/dubai_south/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1989.jpg",
+          "webp": "/samples/dubai_south/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_south/1990.jpg",
           "webp": "/samples/dubai_south/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1991.jpg",
+          "webp": "/samples/dubai_south/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1992.jpg",
+          "webp": "/samples/dubai_south/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1993.jpg",
+          "webp": "/samples/dubai_south/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1994.jpg",
+          "webp": "/samples/dubai_south/1994.webp"
         },
         {
           "year": 1995,
@@ -212,11 +380,67 @@
           "webp": "/samples/dubai_south/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1996.jpg",
+          "webp": "/samples/dubai_south/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1997.jpg",
+          "webp": "/samples/dubai_south/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1998.jpg",
+          "webp": "/samples/dubai_south/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/1999.jpg",
+          "webp": "/samples/dubai_south/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_south/2000.jpg",
           "webp": "/samples/dubai_south/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2001.jpg",
+          "webp": "/samples/dubai_south/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2002.jpg",
+          "webp": "/samples/dubai_south/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2003.jpg",
+          "webp": "/samples/dubai_south/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2004.jpg",
+          "webp": "/samples/dubai_south/2004.webp"
         },
         {
           "year": 2005,
@@ -226,11 +450,67 @@
           "webp": "/samples/dubai_south/2005.webp"
         },
         {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2006.jpg",
+          "webp": "/samples/dubai_south/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2007.jpg",
+          "webp": "/samples/dubai_south/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2008.jpg",
+          "webp": "/samples/dubai_south/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2009.jpg",
+          "webp": "/samples/dubai_south/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_south/2010.jpg",
           "webp": "/samples/dubai_south/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2011.jpg",
+          "webp": "/samples/dubai_south/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2012.jpg",
+          "webp": "/samples/dubai_south/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2013.jpg",
+          "webp": "/samples/dubai_south/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_south/2014.jpg",
+          "webp": "/samples/dubai_south/2014.webp"
         },
         {
           "year": 2015,
@@ -317,9 +597,9 @@
           "webp": "/samples/dubai_south/2026.webp"
         }
       ],
-      "video": "/samples/dubai_south/timelapse_1990_2026.mp4",
+      "video": "/samples/dubai_south/timelapse_1986_2026.mp4",
       "thumb": "/samples/dubai_south/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -334,11 +614,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1986.jpg",
+          "webp": "/samples/downtown/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1987.jpg",
+          "webp": "/samples/downtown/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1988.jpg",
+          "webp": "/samples/downtown/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1989.jpg",
+          "webp": "/samples/downtown/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/downtown/1990.jpg",
           "webp": "/samples/downtown/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1991.jpg",
+          "webp": "/samples/downtown/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1992.jpg",
+          "webp": "/samples/downtown/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1993.jpg",
+          "webp": "/samples/downtown/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1994.jpg",
+          "webp": "/samples/downtown/1994.webp"
         },
         {
           "year": 1995,
@@ -348,11 +684,130 @@
           "webp": "/samples/downtown/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1996.jpg",
+          "webp": "/samples/downtown/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1997.jpg",
+          "webp": "/samples/downtown/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1998.jpg",
+          "webp": "/samples/downtown/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/1999.jpg",
+          "webp": "/samples/downtown/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/downtown/2000.jpg",
           "webp": "/samples/downtown/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2001.jpg",
+          "webp": "/samples/downtown/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2002.jpg",
+          "webp": "/samples/downtown/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2003.jpg",
+          "webp": "/samples/downtown/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2004.jpg",
+          "webp": "/samples/downtown/2004.webp"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2005.jpg",
+          "webp": "/samples/downtown/2005.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2006.jpg",
+          "webp": "/samples/downtown/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2007.jpg",
+          "webp": "/samples/downtown/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2008.jpg",
+          "webp": "/samples/downtown/2008.webp"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2010.jpg",
+          "webp": "/samples/downtown/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2011.jpg",
+          "webp": "/samples/downtown/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2012.jpg",
+          "webp": "/samples/downtown/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2013.jpg",
+          "webp": "/samples/downtown/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/downtown/2014.jpg",
+          "webp": "/samples/downtown/2014.webp"
         },
         {
           "year": 2015,
@@ -439,9 +894,9 @@
           "webp": "/samples/downtown/2026.webp"
         }
       ],
-      "video": "/samples/downtown/timelapse_1990_2026.mp4",
+      "video": "/samples/downtown/timelapse_1986_2026.mp4",
       "thumb": "/samples/downtown/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -456,11 +911,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1986.jpg",
+          "webp": "/samples/dubai_hills/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1987.jpg",
+          "webp": "/samples/dubai_hills/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1988.jpg",
+          "webp": "/samples/dubai_hills/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1989.jpg",
+          "webp": "/samples/dubai_hills/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_hills/1990.jpg",
           "webp": "/samples/dubai_hills/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1991.jpg",
+          "webp": "/samples/dubai_hills/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1992.jpg",
+          "webp": "/samples/dubai_hills/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1993.jpg",
+          "webp": "/samples/dubai_hills/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1994.jpg",
+          "webp": "/samples/dubai_hills/1994.webp"
         },
         {
           "year": 1995,
@@ -470,11 +981,53 @@
           "webp": "/samples/dubai_hills/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1996.jpg",
+          "webp": "/samples/dubai_hills/1996.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/1999.jpg",
+          "webp": "/samples/dubai_hills/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_hills/2000.jpg",
           "webp": "/samples/dubai_hills/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2001.jpg",
+          "webp": "/samples/dubai_hills/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2002.jpg",
+          "webp": "/samples/dubai_hills/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2003.jpg",
+          "webp": "/samples/dubai_hills/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2004.jpg",
+          "webp": "/samples/dubai_hills/2004.webp"
         },
         {
           "year": 2005,
@@ -484,11 +1037,67 @@
           "webp": "/samples/dubai_hills/2005.webp"
         },
         {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2006.jpg",
+          "webp": "/samples/dubai_hills/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2007.jpg",
+          "webp": "/samples/dubai_hills/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2008.jpg",
+          "webp": "/samples/dubai_hills/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2009.jpg",
+          "webp": "/samples/dubai_hills/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_hills/2010.jpg",
           "webp": "/samples/dubai_hills/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2011.jpg",
+          "webp": "/samples/dubai_hills/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2012.jpg",
+          "webp": "/samples/dubai_hills/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2013.jpg",
+          "webp": "/samples/dubai_hills/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_hills/2014.jpg",
+          "webp": "/samples/dubai_hills/2014.webp"
         },
         {
           "year": 2015,
@@ -575,9 +1184,9 @@
           "webp": "/samples/dubai_hills/2026.webp"
         }
       ],
-      "video": "/samples/dubai_hills/timelapse_1990_2026.mp4",
+      "video": "/samples/dubai_hills/timelapse_1986_2026.mp4",
       "thumb": "/samples/dubai_hills/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -592,11 +1201,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1986.jpg",
+          "webp": "/samples/palm_jebel_ali/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1987.jpg",
+          "webp": "/samples/palm_jebel_ali/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1988.jpg",
+          "webp": "/samples/palm_jebel_ali/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1989.jpg",
+          "webp": "/samples/palm_jebel_ali/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/palm_jebel_ali/1990.jpg",
           "webp": "/samples/palm_jebel_ali/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1991.jpg",
+          "webp": "/samples/palm_jebel_ali/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1992.jpg",
+          "webp": "/samples/palm_jebel_ali/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1993.jpg",
+          "webp": "/samples/palm_jebel_ali/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1994.jpg",
+          "webp": "/samples/palm_jebel_ali/1994.webp"
         },
         {
           "year": 1995,
@@ -606,11 +1271,67 @@
           "webp": "/samples/palm_jebel_ali/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1996.jpg",
+          "webp": "/samples/palm_jebel_ali/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1997.jpg",
+          "webp": "/samples/palm_jebel_ali/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1998.jpg",
+          "webp": "/samples/palm_jebel_ali/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/1999.jpg",
+          "webp": "/samples/palm_jebel_ali/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/palm_jebel_ali/2000.jpg",
           "webp": "/samples/palm_jebel_ali/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2001.jpg",
+          "webp": "/samples/palm_jebel_ali/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2002.jpg",
+          "webp": "/samples/palm_jebel_ali/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2003.jpg",
+          "webp": "/samples/palm_jebel_ali/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2004.jpg",
+          "webp": "/samples/palm_jebel_ali/2004.webp"
         },
         {
           "year": 2005,
@@ -620,11 +1341,67 @@
           "webp": "/samples/palm_jebel_ali/2005.webp"
         },
         {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2006.jpg",
+          "webp": "/samples/palm_jebel_ali/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2007.jpg",
+          "webp": "/samples/palm_jebel_ali/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2008.jpg",
+          "webp": "/samples/palm_jebel_ali/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2009.jpg",
+          "webp": "/samples/palm_jebel_ali/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/palm_jebel_ali/2010.jpg",
           "webp": "/samples/palm_jebel_ali/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2011.jpg",
+          "webp": "/samples/palm_jebel_ali/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2012.jpg",
+          "webp": "/samples/palm_jebel_ali/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2013.jpg",
+          "webp": "/samples/palm_jebel_ali/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/palm_jebel_ali/2014.jpg",
+          "webp": "/samples/palm_jebel_ali/2014.webp"
         },
         {
           "year": 2015,
@@ -711,9 +1488,9 @@
           "webp": "/samples/palm_jebel_ali/2026.webp"
         }
       ],
-      "video": "/samples/palm_jebel_ali/timelapse_1990_2026.mp4",
+      "video": "/samples/palm_jebel_ali/timelapse_1986_2026.mp4",
       "thumb": "/samples/palm_jebel_ali/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -728,11 +1505,60 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1986.jpg",
+          "webp": "/samples/dubai_creek/1986.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1988.jpg",
+          "webp": "/samples/dubai_creek/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1989.jpg",
+          "webp": "/samples/dubai_creek/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_creek/1990.jpg",
           "webp": "/samples/dubai_creek/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1991.jpg",
+          "webp": "/samples/dubai_creek/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1992.jpg",
+          "webp": "/samples/dubai_creek/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1993.jpg",
+          "webp": "/samples/dubai_creek/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1994.jpg",
+          "webp": "/samples/dubai_creek/1994.webp"
         },
         {
           "year": 1995,
@@ -742,11 +1568,46 @@
           "webp": "/samples/dubai_creek/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1996.jpg",
+          "webp": "/samples/dubai_creek/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1997.jpg",
+          "webp": "/samples/dubai_creek/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1998.jpg",
+          "webp": "/samples/dubai_creek/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/1999.jpg",
+          "webp": "/samples/dubai_creek/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_creek/2000.jpg",
           "webp": "/samples/dubai_creek/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2001.jpg",
+          "webp": "/samples/dubai_creek/2001.webp"
         },
         {
           "year": 2002,
@@ -756,11 +1617,67 @@
           "webp": "/samples/dubai_creek/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2003.jpg",
+          "webp": "/samples/dubai_creek/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2004.jpg",
+          "webp": "/samples/dubai_creek/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2006.jpg",
+          "webp": "/samples/dubai_creek/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2007.jpg",
+          "webp": "/samples/dubai_creek/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2009.jpg",
+          "webp": "/samples/dubai_creek/2009.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2011.jpg",
+          "webp": "/samples/dubai_creek/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2012.jpg",
+          "webp": "/samples/dubai_creek/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/dubai_creek/2013.jpg",
           "webp": "/samples/dubai_creek/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/dubai_creek/2014.jpg",
+          "webp": "/samples/dubai_creek/2014.webp"
         },
         {
           "year": 2015,
@@ -840,9 +1757,9 @@
           "webp": "/samples/dubai_creek/2026.webp"
         }
       ],
-      "video": "/samples/dubai_creek/timelapse_1990_2026.mp4",
+      "video": "/samples/dubai_creek/timelapse_1986_2026.mp4",
       "thumb": "/samples/dubai_creek/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -857,11 +1774,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1986.jpg",
+          "webp": "/samples/sobha_hartland/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1987.jpg",
+          "webp": "/samples/sobha_hartland/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1988.jpg",
+          "webp": "/samples/sobha_hartland/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1989.jpg",
+          "webp": "/samples/sobha_hartland/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sobha_hartland/1990.jpg",
           "webp": "/samples/sobha_hartland/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1991.jpg",
+          "webp": "/samples/sobha_hartland/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1992.jpg",
+          "webp": "/samples/sobha_hartland/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1993.jpg",
+          "webp": "/samples/sobha_hartland/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1994.jpg",
+          "webp": "/samples/sobha_hartland/1994.webp"
         },
         {
           "year": 1995,
@@ -871,11 +1844,46 @@
           "webp": "/samples/sobha_hartland/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1996.jpg",
+          "webp": "/samples/sobha_hartland/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1997.jpg",
+          "webp": "/samples/sobha_hartland/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1998.jpg",
+          "webp": "/samples/sobha_hartland/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/1999.jpg",
+          "webp": "/samples/sobha_hartland/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sobha_hartland/2000.jpg",
           "webp": "/samples/sobha_hartland/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2001.jpg",
+          "webp": "/samples/sobha_hartland/2001.webp"
         },
         {
           "year": 2002,
@@ -885,11 +1893,46 @@
           "webp": "/samples/sobha_hartland/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2003.jpg",
+          "webp": "/samples/sobha_hartland/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2004.jpg",
+          "webp": "/samples/sobha_hartland/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2006.jpg",
+          "webp": "/samples/sobha_hartland/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2007.jpg",
+          "webp": "/samples/sobha_hartland/2007.webp"
+        },
+        {
           "year": 2008,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sobha_hartland/2008.jpg",
           "webp": "/samples/sobha_hartland/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2009.jpg",
+          "webp": "/samples/sobha_hartland/2009.webp"
         },
         {
           "year": 2010,
@@ -899,11 +1942,32 @@
           "webp": "/samples/sobha_hartland/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2011.jpg",
+          "webp": "/samples/sobha_hartland/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2012.jpg",
+          "webp": "/samples/sobha_hartland/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sobha_hartland/2013.jpg",
           "webp": "/samples/sobha_hartland/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sobha_hartland/2014.jpg",
+          "webp": "/samples/sobha_hartland/2014.webp"
         },
         {
           "year": 2015,
@@ -983,9 +2047,9 @@
           "webp": "/samples/sobha_hartland/2026.webp"
         }
       ],
-      "video": "/samples/sobha_hartland/timelapse_1990_2026.mp4",
+      "video": "/samples/sobha_hartland/timelapse_1986_2026.mp4",
       "thumb": "/samples/sobha_hartland/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -1000,11 +2064,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1986.jpg",
+          "webp": "/samples/jumeirah_world/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1987.jpg",
+          "webp": "/samples/jumeirah_world/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1988.jpg",
+          "webp": "/samples/jumeirah_world/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1989.jpg",
+          "webp": "/samples/jumeirah_world/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/jumeirah_world/1990.jpg",
           "webp": "/samples/jumeirah_world/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1991.jpg",
+          "webp": "/samples/jumeirah_world/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1992.jpg",
+          "webp": "/samples/jumeirah_world/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1993.jpg",
+          "webp": "/samples/jumeirah_world/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1994.jpg",
+          "webp": "/samples/jumeirah_world/1994.webp"
         },
         {
           "year": 1995,
@@ -1014,6 +2134,34 @@
           "webp": "/samples/jumeirah_world/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1996.jpg",
+          "webp": "/samples/jumeirah_world/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1997.jpg",
+          "webp": "/samples/jumeirah_world/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1998.jpg",
+          "webp": "/samples/jumeirah_world/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/1999.jpg",
+          "webp": "/samples/jumeirah_world/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
@@ -1021,11 +2169,67 @@
           "webp": "/samples/jumeirah_world/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2001.jpg",
+          "webp": "/samples/jumeirah_world/2001.webp"
+        },
+        {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/jumeirah_world/2002.jpg",
           "webp": "/samples/jumeirah_world/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2003.jpg",
+          "webp": "/samples/jumeirah_world/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2004.jpg",
+          "webp": "/samples/jumeirah_world/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2006.jpg",
+          "webp": "/samples/jumeirah_world/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2007.jpg",
+          "webp": "/samples/jumeirah_world/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2009.jpg",
+          "webp": "/samples/jumeirah_world/2009.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2011.jpg",
+          "webp": "/samples/jumeirah_world/2011.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jumeirah_world/2014.jpg",
+          "webp": "/samples/jumeirah_world/2014.webp"
         },
         {
           "year": 2015,
@@ -1105,9 +2309,9 @@
           "webp": "/samples/jumeirah_world/2026.webp"
         }
       ],
-      "video": "/samples/jumeirah_world/timelapse_1990_2026.mp4",
+      "video": "/samples/jumeirah_world/timelapse_1986_2026.mp4",
       "thumb": "/samples/jumeirah_world/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -1122,11 +2326,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1986.jpg",
+          "webp": "/samples/jvc/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1987.jpg",
+          "webp": "/samples/jvc/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1988.jpg",
+          "webp": "/samples/jvc/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1989.jpg",
+          "webp": "/samples/jvc/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/jvc/1990.jpg",
           "webp": "/samples/jvc/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1991.jpg",
+          "webp": "/samples/jvc/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1992.jpg",
+          "webp": "/samples/jvc/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1993.jpg",
+          "webp": "/samples/jvc/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1994.jpg",
+          "webp": "/samples/jvc/1994.webp"
         },
         {
           "year": 1995,
@@ -1136,11 +2396,46 @@
           "webp": "/samples/jvc/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1996.jpg",
+          "webp": "/samples/jvc/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1997.jpg",
+          "webp": "/samples/jvc/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1998.jpg",
+          "webp": "/samples/jvc/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/1999.jpg",
+          "webp": "/samples/jvc/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/jvc/2000.jpg",
           "webp": "/samples/jvc/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2001.jpg",
+          "webp": "/samples/jvc/2001.webp"
         },
         {
           "year": 2002,
@@ -1150,11 +2445,39 @@
           "webp": "/samples/jvc/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2003.jpg",
+          "webp": "/samples/jvc/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2004.jpg",
+          "webp": "/samples/jvc/2004.webp"
+        },
+        {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/jvc/2005.jpg",
           "webp": "/samples/jvc/2005.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2006.jpg",
+          "webp": "/samples/jvc/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2007.jpg",
+          "webp": "/samples/jvc/2007.webp"
         },
         {
           "year": 2008,
@@ -1164,6 +2487,13 @@
           "webp": "/samples/jvc/2008.webp"
         },
         {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2009.jpg",
+          "webp": "/samples/jvc/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
@@ -1171,11 +2501,32 @@
           "webp": "/samples/jvc/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2011.jpg",
+          "webp": "/samples/jvc/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2012.jpg",
+          "webp": "/samples/jvc/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/jvc/2013.jpg",
           "webp": "/samples/jvc/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jvc/2014.jpg",
+          "webp": "/samples/jvc/2014.webp"
         },
         {
           "year": 2015,
@@ -1255,9 +2606,9 @@
           "webp": "/samples/jvc/2026.webp"
         }
       ],
-      "video": "/samples/jvc/timelapse_1990_2026.mp4",
+      "video": "/samples/jvc/timelapse_1986_2026.mp4",
       "thumb": "/samples/jvc/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -1272,11 +2623,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1986.jpg",
+          "webp": "/samples/intl_city/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1987.jpg",
+          "webp": "/samples/intl_city/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1988.jpg",
+          "webp": "/samples/intl_city/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1989.jpg",
+          "webp": "/samples/intl_city/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/intl_city/1990.jpg",
           "webp": "/samples/intl_city/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1991.jpg",
+          "webp": "/samples/intl_city/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1992.jpg",
+          "webp": "/samples/intl_city/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1993.jpg",
+          "webp": "/samples/intl_city/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1994.jpg",
+          "webp": "/samples/intl_city/1994.webp"
         },
         {
           "year": 1995,
@@ -1286,6 +2693,34 @@
           "webp": "/samples/intl_city/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1996.jpg",
+          "webp": "/samples/intl_city/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1997.jpg",
+          "webp": "/samples/intl_city/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1998.jpg",
+          "webp": "/samples/intl_city/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/1999.jpg",
+          "webp": "/samples/intl_city/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
@@ -1293,11 +2728,74 @@
           "webp": "/samples/intl_city/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2001.jpg",
+          "webp": "/samples/intl_city/2001.webp"
+        },
+        {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/intl_city/2002.jpg",
           "webp": "/samples/intl_city/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2003.jpg",
+          "webp": "/samples/intl_city/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2004.jpg",
+          "webp": "/samples/intl_city/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2006.jpg",
+          "webp": "/samples/intl_city/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2007.jpg",
+          "webp": "/samples/intl_city/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2009.jpg",
+          "webp": "/samples/intl_city/2009.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2011.jpg",
+          "webp": "/samples/intl_city/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2012.jpg",
+          "webp": "/samples/intl_city/2012.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/intl_city/2014.jpg",
+          "webp": "/samples/intl_city/2014.webp"
         },
         {
           "year": 2015,
@@ -1377,9 +2875,9 @@
           "webp": "/samples/intl_city/2026.webp"
         }
       ],
-      "video": "/samples/intl_city/timelapse_1990_2026.mp4",
+      "video": "/samples/intl_city/timelapse_1986_2026.mp4",
       "thumb": "/samples/intl_city/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -1394,11 +2892,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1986.jpg",
+          "webp": "/samples/arabian_ranches/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1987.jpg",
+          "webp": "/samples/arabian_ranches/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1988.jpg",
+          "webp": "/samples/arabian_ranches/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1989.jpg",
+          "webp": "/samples/arabian_ranches/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/arabian_ranches/1990.jpg",
           "webp": "/samples/arabian_ranches/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1991.jpg",
+          "webp": "/samples/arabian_ranches/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1992.jpg",
+          "webp": "/samples/arabian_ranches/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1993.jpg",
+          "webp": "/samples/arabian_ranches/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1994.jpg",
+          "webp": "/samples/arabian_ranches/1994.webp"
         },
         {
           "year": 1995,
@@ -1408,11 +2962,46 @@
           "webp": "/samples/arabian_ranches/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1996.jpg",
+          "webp": "/samples/arabian_ranches/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1997.jpg",
+          "webp": "/samples/arabian_ranches/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1998.jpg",
+          "webp": "/samples/arabian_ranches/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/1999.jpg",
+          "webp": "/samples/arabian_ranches/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/arabian_ranches/2000.jpg",
           "webp": "/samples/arabian_ranches/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2001.jpg",
+          "webp": "/samples/arabian_ranches/2001.webp"
         },
         {
           "year": 2002,
@@ -1422,11 +3011,39 @@
           "webp": "/samples/arabian_ranches/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2003.jpg",
+          "webp": "/samples/arabian_ranches/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2004.jpg",
+          "webp": "/samples/arabian_ranches/2004.webp"
+        },
+        {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/arabian_ranches/2005.jpg",
           "webp": "/samples/arabian_ranches/2005.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2006.jpg",
+          "webp": "/samples/arabian_ranches/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2007.jpg",
+          "webp": "/samples/arabian_ranches/2007.webp"
         },
         {
           "year": 2008,
@@ -1436,6 +3053,13 @@
           "webp": "/samples/arabian_ranches/2008.webp"
         },
         {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2009.jpg",
+          "webp": "/samples/arabian_ranches/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
@@ -1443,11 +3067,32 @@
           "webp": "/samples/arabian_ranches/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2011.jpg",
+          "webp": "/samples/arabian_ranches/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2012.jpg",
+          "webp": "/samples/arabian_ranches/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/arabian_ranches/2013.jpg",
           "webp": "/samples/arabian_ranches/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/arabian_ranches/2014.jpg",
+          "webp": "/samples/arabian_ranches/2014.webp"
         },
         {
           "year": 2015,
@@ -1527,9 +3172,9 @@
           "webp": "/samples/arabian_ranches/2026.webp"
         }
       ],
-      "video": "/samples/arabian_ranches/timelapse_1990_2026.mp4",
+      "video": "/samples/arabian_ranches/timelapse_1986_2026.mp4",
       "thumb": "/samples/arabian_ranches/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -1544,11 +3189,60 @@
       ],
       "frames": [
         {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1987.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1988.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1989.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/abu_dhabi_corniche/1990.jpg",
           "webp": "/samples/abu_dhabi_corniche/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1991.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1992.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1993.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1994.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1994.webp"
         },
         {
           "year": 1995,
@@ -1558,11 +3252,137 @@
           "webp": "/samples/abu_dhabi_corniche/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1996.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1997.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1998.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/1999.jpg",
+          "webp": "/samples/abu_dhabi_corniche/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/abu_dhabi_corniche/2000.jpg",
           "webp": "/samples/abu_dhabi_corniche/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2001.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2002.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2003.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2004.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2004.webp"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2005.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2005.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2006.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2007.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2008.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2009.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2009.webp"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2010.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2011.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2012.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2013.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/abu_dhabi_corniche/2014.jpg",
+          "webp": "/samples/abu_dhabi_corniche/2014.webp"
         },
         {
           "year": 2015,
@@ -1649,9 +3469,9 @@
           "webp": "/samples/abu_dhabi_corniche/2026.webp"
         }
       ],
-      "video": "/samples/abu_dhabi_corniche/timelapse_1990_2026.mp4",
+      "video": "/samples/abu_dhabi_corniche/timelapse_1987_2026.mp4",
       "thumb": "/samples/abu_dhabi_corniche/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1987,
       "defaultAfter": 2026
     },
     {
@@ -1666,11 +3486,144 @@
       ],
       "frames": [
         {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1987.jpg",
+          "webp": "/samples/saadiyat/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1988.jpg",
+          "webp": "/samples/saadiyat/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1989.jpg",
+          "webp": "/samples/saadiyat/1989.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1991.jpg",
+          "webp": "/samples/saadiyat/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1992.jpg",
+          "webp": "/samples/saadiyat/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1993.jpg",
+          "webp": "/samples/saadiyat/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1994.jpg",
+          "webp": "/samples/saadiyat/1994.webp"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1996.jpg",
+          "webp": "/samples/saadiyat/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1997.jpg",
+          "webp": "/samples/saadiyat/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/1998.jpg",
+          "webp": "/samples/saadiyat/1998.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2001.jpg",
+          "webp": "/samples/saadiyat/2001.webp"
+        },
+        {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/saadiyat/2002.jpg",
           "webp": "/samples/saadiyat/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2003.jpg",
+          "webp": "/samples/saadiyat/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2004.jpg",
+          "webp": "/samples/saadiyat/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2006.jpg",
+          "webp": "/samples/saadiyat/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2007.jpg",
+          "webp": "/samples/saadiyat/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2009.jpg",
+          "webp": "/samples/saadiyat/2009.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2011.jpg",
+          "webp": "/samples/saadiyat/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2012.jpg",
+          "webp": "/samples/saadiyat/2012.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/saadiyat/2014.jpg",
+          "webp": "/samples/saadiyat/2014.webp"
         },
         {
           "year": 2015,
@@ -1750,9 +3703,9 @@
           "webp": "/samples/saadiyat/2026.webp"
         }
       ],
-      "video": "/samples/saadiyat/timelapse_2002_2026.mp4",
+      "video": "/samples/saadiyat/timelapse_1987_2026.mp4",
       "thumb": "/samples/saadiyat/thumb.webp",
-      "defaultBefore": 2002,
+      "defaultBefore": 1987,
       "defaultAfter": 2026
     },
     {
@@ -1767,11 +3720,116 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1986.jpg",
+          "webp": "/samples/yas_island/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1987.jpg",
+          "webp": "/samples/yas_island/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1988.jpg",
+          "webp": "/samples/yas_island/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1989.jpg",
+          "webp": "/samples/yas_island/1989.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1991.jpg",
+          "webp": "/samples/yas_island/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1992.jpg",
+          "webp": "/samples/yas_island/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1993.jpg",
+          "webp": "/samples/yas_island/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1994.jpg",
+          "webp": "/samples/yas_island/1994.webp"
+        },
+        {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/yas_island/1995.jpg",
           "webp": "/samples/yas_island/1995.webp"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1996.jpg",
+          "webp": "/samples/yas_island/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1997.jpg",
+          "webp": "/samples/yas_island/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1998.jpg",
+          "webp": "/samples/yas_island/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/1999.jpg",
+          "webp": "/samples/yas_island/1999.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2001.jpg",
+          "webp": "/samples/yas_island/2001.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2003.jpg",
+          "webp": "/samples/yas_island/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2004.jpg",
+          "webp": "/samples/yas_island/2004.webp"
         },
         {
           "year": 2005,
@@ -1781,6 +3839,20 @@
           "webp": "/samples/yas_island/2005.webp"
         },
         {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2006.jpg",
+          "webp": "/samples/yas_island/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2007.jpg",
+          "webp": "/samples/yas_island/2007.webp"
+        },
+        {
           "year": 2008,
           "label": "Landsat",
           "metres": 30,
@@ -1788,11 +3860,39 @@
           "webp": "/samples/yas_island/2008.webp"
         },
         {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2009.jpg",
+          "webp": "/samples/yas_island/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/yas_island/2010.jpg",
           "webp": "/samples/yas_island/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2011.jpg",
+          "webp": "/samples/yas_island/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2012.jpg",
+          "webp": "/samples/yas_island/2012.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/yas_island/2014.jpg",
+          "webp": "/samples/yas_island/2014.webp"
         },
         {
           "year": 2015,
@@ -1872,9 +3972,9 @@
           "webp": "/samples/yas_island/2026.webp"
         }
       ],
-      "video": "/samples/yas_island/timelapse_1995_2026.mp4",
+      "video": "/samples/yas_island/timelapse_1986_2026.mp4",
       "thumb": "/samples/yas_island/thumb.webp",
-      "defaultBefore": 1995,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -1889,11 +3989,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1986.jpg",
+          "webp": "/samples/al_ain/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1987.jpg",
+          "webp": "/samples/al_ain/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1988.jpg",
+          "webp": "/samples/al_ain/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1989.jpg",
+          "webp": "/samples/al_ain/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/al_ain/1990.jpg",
           "webp": "/samples/al_ain/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1991.jpg",
+          "webp": "/samples/al_ain/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1992.jpg",
+          "webp": "/samples/al_ain/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1993.jpg",
+          "webp": "/samples/al_ain/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1994.jpg",
+          "webp": "/samples/al_ain/1994.webp"
         },
         {
           "year": 1995,
@@ -1903,11 +4059,46 @@
           "webp": "/samples/al_ain/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1996.jpg",
+          "webp": "/samples/al_ain/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1997.jpg",
+          "webp": "/samples/al_ain/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1998.jpg",
+          "webp": "/samples/al_ain/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/1999.jpg",
+          "webp": "/samples/al_ain/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/al_ain/2000.jpg",
           "webp": "/samples/al_ain/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2001.jpg",
+          "webp": "/samples/al_ain/2001.webp"
         },
         {
           "year": 2002,
@@ -1917,6 +4108,41 @@
           "webp": "/samples/al_ain/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2003.jpg",
+          "webp": "/samples/al_ain/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2004.jpg",
+          "webp": "/samples/al_ain/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2006.jpg",
+          "webp": "/samples/al_ain/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2007.jpg",
+          "webp": "/samples/al_ain/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2009.jpg",
+          "webp": "/samples/al_ain/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
@@ -1924,11 +4150,32 @@
           "webp": "/samples/al_ain/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2011.jpg",
+          "webp": "/samples/al_ain/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2012.jpg",
+          "webp": "/samples/al_ain/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/al_ain/2013.jpg",
           "webp": "/samples/al_ain/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_ain/2014.jpg",
+          "webp": "/samples/al_ain/2014.webp"
         },
         {
           "year": 2015,
@@ -2008,9 +4255,9 @@
           "webp": "/samples/al_ain/2026.webp"
         }
       ],
-      "video": "/samples/al_ain/timelapse_1990_2026.mp4",
+      "video": "/samples/al_ain/timelapse_1986_2026.mp4",
       "thumb": "/samples/al_ain/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2025,11 +4272,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1986.jpg",
+          "webp": "/samples/masdar_city/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1987.jpg",
+          "webp": "/samples/masdar_city/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1988.jpg",
+          "webp": "/samples/masdar_city/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1989.jpg",
+          "webp": "/samples/masdar_city/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/masdar_city/1990.jpg",
           "webp": "/samples/masdar_city/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1991.jpg",
+          "webp": "/samples/masdar_city/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1992.jpg",
+          "webp": "/samples/masdar_city/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1993.jpg",
+          "webp": "/samples/masdar_city/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1994.jpg",
+          "webp": "/samples/masdar_city/1994.webp"
         },
         {
           "year": 1995,
@@ -2039,11 +4342,46 @@
           "webp": "/samples/masdar_city/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1996.jpg",
+          "webp": "/samples/masdar_city/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1997.jpg",
+          "webp": "/samples/masdar_city/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1998.jpg",
+          "webp": "/samples/masdar_city/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/1999.jpg",
+          "webp": "/samples/masdar_city/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/masdar_city/2000.jpg",
           "webp": "/samples/masdar_city/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2001.jpg",
+          "webp": "/samples/masdar_city/2001.webp"
         },
         {
           "year": 2002,
@@ -2053,11 +4391,39 @@
           "webp": "/samples/masdar_city/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2003.jpg",
+          "webp": "/samples/masdar_city/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2004.jpg",
+          "webp": "/samples/masdar_city/2004.webp"
+        },
+        {
           "year": 2005,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/masdar_city/2005.jpg",
           "webp": "/samples/masdar_city/2005.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2006.jpg",
+          "webp": "/samples/masdar_city/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2007.jpg",
+          "webp": "/samples/masdar_city/2007.webp"
         },
         {
           "year": 2008,
@@ -2067,11 +4433,39 @@
           "webp": "/samples/masdar_city/2008.webp"
         },
         {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2009.jpg",
+          "webp": "/samples/masdar_city/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/masdar_city/2010.jpg",
           "webp": "/samples/masdar_city/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2011.jpg",
+          "webp": "/samples/masdar_city/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2012.jpg",
+          "webp": "/samples/masdar_city/2012.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/masdar_city/2014.jpg",
+          "webp": "/samples/masdar_city/2014.webp"
         },
         {
           "year": 2015,
@@ -2144,9 +4538,9 @@
           "webp": "/samples/masdar_city/2026.webp"
         }
       ],
-      "video": "/samples/masdar_city/timelapse_1990_2026.mp4",
+      "video": "/samples/masdar_city/timelapse_1986_2026.mp4",
       "thumb": "/samples/masdar_city/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2161,11 +4555,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1986.jpg",
+          "webp": "/samples/sharjah_creek/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1987.jpg",
+          "webp": "/samples/sharjah_creek/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1988.jpg",
+          "webp": "/samples/sharjah_creek/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1989.jpg",
+          "webp": "/samples/sharjah_creek/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sharjah_creek/1990.jpg",
           "webp": "/samples/sharjah_creek/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1991.jpg",
+          "webp": "/samples/sharjah_creek/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1992.jpg",
+          "webp": "/samples/sharjah_creek/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1993.jpg",
+          "webp": "/samples/sharjah_creek/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1994.jpg",
+          "webp": "/samples/sharjah_creek/1994.webp"
         },
         {
           "year": 1995,
@@ -2175,6 +4625,34 @@
           "webp": "/samples/sharjah_creek/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1996.jpg",
+          "webp": "/samples/sharjah_creek/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1997.jpg",
+          "webp": "/samples/sharjah_creek/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1998.jpg",
+          "webp": "/samples/sharjah_creek/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/1999.jpg",
+          "webp": "/samples/sharjah_creek/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
@@ -2182,11 +4660,102 @@
           "webp": "/samples/sharjah_creek/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2001.jpg",
+          "webp": "/samples/sharjah_creek/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2002.jpg",
+          "webp": "/samples/sharjah_creek/2002.webp"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2003.jpg",
+          "webp": "/samples/sharjah_creek/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2004.jpg",
+          "webp": "/samples/sharjah_creek/2004.webp"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2005.jpg",
+          "webp": "/samples/sharjah_creek/2005.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2006.jpg",
+          "webp": "/samples/sharjah_creek/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2007.jpg",
+          "webp": "/samples/sharjah_creek/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2008.jpg",
+          "webp": "/samples/sharjah_creek/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2009.jpg",
+          "webp": "/samples/sharjah_creek/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sharjah_creek/2010.jpg",
           "webp": "/samples/sharjah_creek/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2011.jpg",
+          "webp": "/samples/sharjah_creek/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2012.jpg",
+          "webp": "/samples/sharjah_creek/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2013.jpg",
+          "webp": "/samples/sharjah_creek/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_creek/2014.jpg",
+          "webp": "/samples/sharjah_creek/2014.webp"
         },
         {
           "year": 2015,
@@ -2266,9 +4835,9 @@
           "webp": "/samples/sharjah_creek/2026.webp"
         }
       ],
-      "video": "/samples/sharjah_creek/timelapse_1990_2026.mp4",
+      "video": "/samples/sharjah_creek/timelapse_1986_2026.mp4",
       "thumb": "/samples/sharjah_creek/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2283,11 +4852,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1986.jpg",
+          "webp": "/samples/sharjah_aljada/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1987.jpg",
+          "webp": "/samples/sharjah_aljada/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1988.jpg",
+          "webp": "/samples/sharjah_aljada/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1989.jpg",
+          "webp": "/samples/sharjah_aljada/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sharjah_aljada/1990.jpg",
           "webp": "/samples/sharjah_aljada/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1991.jpg",
+          "webp": "/samples/sharjah_aljada/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1992.jpg",
+          "webp": "/samples/sharjah_aljada/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1993.jpg",
+          "webp": "/samples/sharjah_aljada/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1994.jpg",
+          "webp": "/samples/sharjah_aljada/1994.webp"
         },
         {
           "year": 1995,
@@ -2297,11 +4922,46 @@
           "webp": "/samples/sharjah_aljada/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1996.jpg",
+          "webp": "/samples/sharjah_aljada/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1997.jpg",
+          "webp": "/samples/sharjah_aljada/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1998.jpg",
+          "webp": "/samples/sharjah_aljada/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/1999.jpg",
+          "webp": "/samples/sharjah_aljada/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sharjah_aljada/2000.jpg",
           "webp": "/samples/sharjah_aljada/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2001.jpg",
+          "webp": "/samples/sharjah_aljada/2001.webp"
         },
         {
           "year": 2002,
@@ -2311,6 +4971,41 @@
           "webp": "/samples/sharjah_aljada/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2003.jpg",
+          "webp": "/samples/sharjah_aljada/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2004.jpg",
+          "webp": "/samples/sharjah_aljada/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2006.jpg",
+          "webp": "/samples/sharjah_aljada/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2007.jpg",
+          "webp": "/samples/sharjah_aljada/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2009.jpg",
+          "webp": "/samples/sharjah_aljada/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
@@ -2318,11 +5013,32 @@
           "webp": "/samples/sharjah_aljada/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2011.jpg",
+          "webp": "/samples/sharjah_aljada/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2012.jpg",
+          "webp": "/samples/sharjah_aljada/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/sharjah_aljada/2013.jpg",
           "webp": "/samples/sharjah_aljada/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sharjah_aljada/2014.jpg",
+          "webp": "/samples/sharjah_aljada/2014.webp"
         },
         {
           "year": 2015,
@@ -2402,9 +5118,9 @@
           "webp": "/samples/sharjah_aljada/2026.webp"
         }
       ],
-      "video": "/samples/sharjah_aljada/timelapse_1990_2026.mp4",
+      "video": "/samples/sharjah_aljada/timelapse_1986_2026.mp4",
       "thumb": "/samples/sharjah_aljada/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2419,11 +5135,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1986.jpg",
+          "webp": "/samples/ajman_corniche/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1987.jpg",
+          "webp": "/samples/ajman_corniche/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1988.jpg",
+          "webp": "/samples/ajman_corniche/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1989.jpg",
+          "webp": "/samples/ajman_corniche/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/ajman_corniche/1990.jpg",
           "webp": "/samples/ajman_corniche/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1991.jpg",
+          "webp": "/samples/ajman_corniche/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1992.jpg",
+          "webp": "/samples/ajman_corniche/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1993.jpg",
+          "webp": "/samples/ajman_corniche/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1994.jpg",
+          "webp": "/samples/ajman_corniche/1994.webp"
         },
         {
           "year": 1995,
@@ -2433,6 +5205,34 @@
           "webp": "/samples/ajman_corniche/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1996.jpg",
+          "webp": "/samples/ajman_corniche/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1997.jpg",
+          "webp": "/samples/ajman_corniche/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1998.jpg",
+          "webp": "/samples/ajman_corniche/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/1999.jpg",
+          "webp": "/samples/ajman_corniche/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
@@ -2440,11 +5240,88 @@
           "webp": "/samples/ajman_corniche/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2001.jpg",
+          "webp": "/samples/ajman_corniche/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2002.jpg",
+          "webp": "/samples/ajman_corniche/2002.webp"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2005.jpg",
+          "webp": "/samples/ajman_corniche/2005.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2006.jpg",
+          "webp": "/samples/ajman_corniche/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2007.jpg",
+          "webp": "/samples/ajman_corniche/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2008.jpg",
+          "webp": "/samples/ajman_corniche/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2009.jpg",
+          "webp": "/samples/ajman_corniche/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/ajman_corniche/2010.jpg",
           "webp": "/samples/ajman_corniche/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2011.jpg",
+          "webp": "/samples/ajman_corniche/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2012.jpg",
+          "webp": "/samples/ajman_corniche/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2013.jpg",
+          "webp": "/samples/ajman_corniche/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/ajman_corniche/2014.jpg",
+          "webp": "/samples/ajman_corniche/2014.webp"
         },
         {
           "year": 2015,
@@ -2524,9 +5401,9 @@
           "webp": "/samples/ajman_corniche/2026.webp"
         }
       ],
-      "video": "/samples/ajman_corniche/timelapse_1990_2026.mp4",
+      "video": "/samples/ajman_corniche/timelapse_1986_2026.mp4",
       "thumb": "/samples/ajman_corniche/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2541,11 +5418,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1986.jpg",
+          "webp": "/samples/al_zorah/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1987.jpg",
+          "webp": "/samples/al_zorah/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1988.jpg",
+          "webp": "/samples/al_zorah/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1989.jpg",
+          "webp": "/samples/al_zorah/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/al_zorah/1990.jpg",
           "webp": "/samples/al_zorah/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1991.jpg",
+          "webp": "/samples/al_zorah/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1992.jpg",
+          "webp": "/samples/al_zorah/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1993.jpg",
+          "webp": "/samples/al_zorah/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1994.jpg",
+          "webp": "/samples/al_zorah/1994.webp"
         },
         {
           "year": 1995,
@@ -2555,11 +5488,39 @@
           "webp": "/samples/al_zorah/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1996.jpg",
+          "webp": "/samples/al_zorah/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1997.jpg",
+          "webp": "/samples/al_zorah/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/1998.jpg",
+          "webp": "/samples/al_zorah/1998.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/al_zorah/2000.jpg",
           "webp": "/samples/al_zorah/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2001.jpg",
+          "webp": "/samples/al_zorah/2001.webp"
         },
         {
           "year": 2002,
@@ -2569,6 +5530,41 @@
           "webp": "/samples/al_zorah/2002.webp"
         },
         {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2003.jpg",
+          "webp": "/samples/al_zorah/2003.webp"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2004.jpg",
+          "webp": "/samples/al_zorah/2004.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2006.jpg",
+          "webp": "/samples/al_zorah/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2007.jpg",
+          "webp": "/samples/al_zorah/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2009.jpg",
+          "webp": "/samples/al_zorah/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
@@ -2576,11 +5572,32 @@
           "webp": "/samples/al_zorah/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2011.jpg",
+          "webp": "/samples/al_zorah/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2012.jpg",
+          "webp": "/samples/al_zorah/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/al_zorah/2013.jpg",
           "webp": "/samples/al_zorah/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_zorah/2014.jpg",
+          "webp": "/samples/al_zorah/2014.webp"
         },
         {
           "year": 2015,
@@ -2660,9 +5677,9 @@
           "webp": "/samples/al_zorah/2026.webp"
         }
       ],
-      "video": "/samples/al_zorah/timelapse_1990_2026.mp4",
+      "video": "/samples/al_zorah/timelapse_1986_2026.mp4",
       "thumb": "/samples/al_zorah/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2677,11 +5694,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1986.jpg",
+          "webp": "/samples/uaq_creek/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1987.jpg",
+          "webp": "/samples/uaq_creek/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1988.jpg",
+          "webp": "/samples/uaq_creek/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1989.jpg",
+          "webp": "/samples/uaq_creek/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/uaq_creek/1990.jpg",
           "webp": "/samples/uaq_creek/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1991.jpg",
+          "webp": "/samples/uaq_creek/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1992.jpg",
+          "webp": "/samples/uaq_creek/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1993.jpg",
+          "webp": "/samples/uaq_creek/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1994.jpg",
+          "webp": "/samples/uaq_creek/1994.webp"
         },
         {
           "year": 1995,
@@ -2691,6 +5764,34 @@
           "webp": "/samples/uaq_creek/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1996.jpg",
+          "webp": "/samples/uaq_creek/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1997.jpg",
+          "webp": "/samples/uaq_creek/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1998.jpg",
+          "webp": "/samples/uaq_creek/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/1999.jpg",
+          "webp": "/samples/uaq_creek/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
@@ -2698,11 +5799,81 @@
           "webp": "/samples/uaq_creek/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2001.jpg",
+          "webp": "/samples/uaq_creek/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2002.jpg",
+          "webp": "/samples/uaq_creek/2002.webp"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2006.jpg",
+          "webp": "/samples/uaq_creek/2006.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2007.jpg",
+          "webp": "/samples/uaq_creek/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2008.jpg",
+          "webp": "/samples/uaq_creek/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2009.jpg",
+          "webp": "/samples/uaq_creek/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/uaq_creek/2010.jpg",
           "webp": "/samples/uaq_creek/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2011.jpg",
+          "webp": "/samples/uaq_creek/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2012.jpg",
+          "webp": "/samples/uaq_creek/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2013.jpg",
+          "webp": "/samples/uaq_creek/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/uaq_creek/2014.jpg",
+          "webp": "/samples/uaq_creek/2014.webp"
         },
         {
           "year": 2015,
@@ -2782,9 +5953,9 @@
           "webp": "/samples/uaq_creek/2026.webp"
         }
       ],
-      "video": "/samples/uaq_creek/timelapse_1990_2026.mp4",
+      "video": "/samples/uaq_creek/timelapse_1986_2026.mp4",
       "thumb": "/samples/uaq_creek/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2799,11 +5970,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1986.jpg",
+          "webp": "/samples/rak_old_town/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1987.jpg",
+          "webp": "/samples/rak_old_town/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1988.jpg",
+          "webp": "/samples/rak_old_town/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1989.jpg",
+          "webp": "/samples/rak_old_town/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/rak_old_town/1990.jpg",
           "webp": "/samples/rak_old_town/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1991.jpg",
+          "webp": "/samples/rak_old_town/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1992.jpg",
+          "webp": "/samples/rak_old_town/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1993.jpg",
+          "webp": "/samples/rak_old_town/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1994.jpg",
+          "webp": "/samples/rak_old_town/1994.webp"
         },
         {
           "year": 1995,
@@ -2813,6 +6040,34 @@
           "webp": "/samples/rak_old_town/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1996.jpg",
+          "webp": "/samples/rak_old_town/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1997.jpg",
+          "webp": "/samples/rak_old_town/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1998.jpg",
+          "webp": "/samples/rak_old_town/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/1999.jpg",
+          "webp": "/samples/rak_old_town/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
@@ -2820,11 +6075,81 @@
           "webp": "/samples/rak_old_town/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2001.jpg",
+          "webp": "/samples/rak_old_town/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2002.jpg",
+          "webp": "/samples/rak_old_town/2002.webp"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2005.jpg",
+          "webp": "/samples/rak_old_town/2005.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2007.jpg",
+          "webp": "/samples/rak_old_town/2007.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2008.jpg",
+          "webp": "/samples/rak_old_town/2008.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2009.jpg",
+          "webp": "/samples/rak_old_town/2009.webp"
+        },
+        {
           "year": 2010,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/rak_old_town/2010.jpg",
           "webp": "/samples/rak_old_town/2010.webp"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2011.jpg",
+          "webp": "/samples/rak_old_town/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2012.jpg",
+          "webp": "/samples/rak_old_town/2012.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2013.jpg",
+          "webp": "/samples/rak_old_town/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_old_town/2014.jpg",
+          "webp": "/samples/rak_old_town/2014.webp"
         },
         {
           "year": 2015,
@@ -2904,9 +6229,9 @@
           "webp": "/samples/rak_old_town/2026.webp"
         }
       ],
-      "video": "/samples/rak_old_town/timelapse_1990_2026.mp4",
+      "video": "/samples/rak_old_town/timelapse_1986_2026.mp4",
       "thumb": "/samples/rak_old_town/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -2921,11 +6246,95 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1986.jpg",
+          "webp": "/samples/rak_marjan/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1987.jpg",
+          "webp": "/samples/rak_marjan/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1988.jpg",
+          "webp": "/samples/rak_marjan/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1989.jpg",
+          "webp": "/samples/rak_marjan/1989.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1991.jpg",
+          "webp": "/samples/rak_marjan/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1992.jpg",
+          "webp": "/samples/rak_marjan/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1993.jpg",
+          "webp": "/samples/rak_marjan/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1994.jpg",
+          "webp": "/samples/rak_marjan/1994.webp"
+        },
+        {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/rak_marjan/1995.jpg",
           "webp": "/samples/rak_marjan/1995.webp"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1996.jpg",
+          "webp": "/samples/rak_marjan/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1997.jpg",
+          "webp": "/samples/rak_marjan/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1998.jpg",
+          "webp": "/samples/rak_marjan/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/1999.jpg",
+          "webp": "/samples/rak_marjan/1999.webp"
         },
         {
           "year": 2000,
@@ -2935,11 +6344,32 @@
           "webp": "/samples/rak_marjan/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2001.jpg",
+          "webp": "/samples/rak_marjan/2001.webp"
+        },
+        {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/rak_marjan/2002.jpg",
           "webp": "/samples/rak_marjan/2002.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2007.jpg",
+          "webp": "/samples/rak_marjan/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2009.jpg",
+          "webp": "/samples/rak_marjan/2009.webp"
         },
         {
           "year": 2010,
@@ -2949,11 +6379,32 @@
           "webp": "/samples/rak_marjan/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2011.jpg",
+          "webp": "/samples/rak_marjan/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2012.jpg",
+          "webp": "/samples/rak_marjan/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/rak_marjan/2013.jpg",
           "webp": "/samples/rak_marjan/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_marjan/2014.jpg",
+          "webp": "/samples/rak_marjan/2014.webp"
         },
         {
           "year": 2015,
@@ -3026,9 +6477,9 @@
           "webp": "/samples/rak_marjan/2026.webp"
         }
       ],
-      "video": "/samples/rak_marjan/timelapse_1995_2026.mp4",
+      "video": "/samples/rak_marjan/timelapse_1986_2026.mp4",
       "thumb": "/samples/rak_marjan/thumb.webp",
-      "defaultBefore": 1995,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -3043,11 +6494,95 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1986.jpg",
+          "webp": "/samples/mina_al_arab/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1987.jpg",
+          "webp": "/samples/mina_al_arab/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1988.jpg",
+          "webp": "/samples/mina_al_arab/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1989.jpg",
+          "webp": "/samples/mina_al_arab/1989.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1991.jpg",
+          "webp": "/samples/mina_al_arab/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1992.jpg",
+          "webp": "/samples/mina_al_arab/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1993.jpg",
+          "webp": "/samples/mina_al_arab/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1994.jpg",
+          "webp": "/samples/mina_al_arab/1994.webp"
+        },
+        {
           "year": 1995,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/mina_al_arab/1995.jpg",
           "webp": "/samples/mina_al_arab/1995.webp"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1996.jpg",
+          "webp": "/samples/mina_al_arab/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1997.jpg",
+          "webp": "/samples/mina_al_arab/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1998.jpg",
+          "webp": "/samples/mina_al_arab/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/1999.jpg",
+          "webp": "/samples/mina_al_arab/1999.webp"
         },
         {
           "year": 2000,
@@ -3057,11 +6592,32 @@
           "webp": "/samples/mina_al_arab/2000.webp"
         },
         {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2001.jpg",
+          "webp": "/samples/mina_al_arab/2001.webp"
+        },
+        {
           "year": 2002,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/mina_al_arab/2002.jpg",
           "webp": "/samples/mina_al_arab/2002.webp"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2007.jpg",
+          "webp": "/samples/mina_al_arab/2007.webp"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2009.jpg",
+          "webp": "/samples/mina_al_arab/2009.webp"
         },
         {
           "year": 2010,
@@ -3071,11 +6627,32 @@
           "webp": "/samples/mina_al_arab/2010.webp"
         },
         {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2011.jpg",
+          "webp": "/samples/mina_al_arab/2011.webp"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2012.jpg",
+          "webp": "/samples/mina_al_arab/2012.webp"
+        },
+        {
           "year": 2013,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/mina_al_arab/2013.jpg",
           "webp": "/samples/mina_al_arab/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mina_al_arab/2014.jpg",
+          "webp": "/samples/mina_al_arab/2014.webp"
         },
         {
           "year": 2015,
@@ -3148,9 +6725,9 @@
           "webp": "/samples/mina_al_arab/2026.webp"
         }
       ],
-      "video": "/samples/mina_al_arab/timelapse_1995_2026.mp4",
+      "video": "/samples/mina_al_arab/timelapse_1986_2026.mp4",
       "thumb": "/samples/mina_al_arab/thumb.webp",
-      "defaultBefore": 1995,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     },
     {
@@ -3165,11 +6742,67 @@
       ],
       "frames": [
         {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1986.jpg",
+          "webp": "/samples/fujairah_port/1986.webp"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1987.jpg",
+          "webp": "/samples/fujairah_port/1987.webp"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1988.jpg",
+          "webp": "/samples/fujairah_port/1988.webp"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1989.jpg",
+          "webp": "/samples/fujairah_port/1989.webp"
+        },
+        {
           "year": 1990,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/fujairah_port/1990.jpg",
           "webp": "/samples/fujairah_port/1990.webp"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1991.jpg",
+          "webp": "/samples/fujairah_port/1991.webp"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1992.jpg",
+          "webp": "/samples/fujairah_port/1992.webp"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1993.jpg",
+          "webp": "/samples/fujairah_port/1993.webp"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1994.jpg",
+          "webp": "/samples/fujairah_port/1994.webp"
         },
         {
           "year": 1995,
@@ -3179,11 +6812,74 @@
           "webp": "/samples/fujairah_port/1995.webp"
         },
         {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1996.jpg",
+          "webp": "/samples/fujairah_port/1996.webp"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1997.jpg",
+          "webp": "/samples/fujairah_port/1997.webp"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1998.jpg",
+          "webp": "/samples/fujairah_port/1998.webp"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/1999.jpg",
+          "webp": "/samples/fujairah_port/1999.webp"
+        },
+        {
           "year": 2000,
           "label": "Landsat",
           "metres": 30,
           "src": "/samples/fujairah_port/2000.jpg",
           "webp": "/samples/fujairah_port/2000.webp"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/2001.jpg",
+          "webp": "/samples/fujairah_port/2001.webp"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/2002.jpg",
+          "webp": "/samples/fujairah_port/2002.webp"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/2008.jpg",
+          "webp": "/samples/fujairah_port/2008.webp"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/2013.jpg",
+          "webp": "/samples/fujairah_port/2013.webp"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/fujairah_port/2014.jpg",
+          "webp": "/samples/fujairah_port/2014.webp"
         },
         {
           "year": 2015,
@@ -3263,9 +6959,9 @@
           "webp": "/samples/fujairah_port/2026.webp"
         }
       ],
-      "video": "/samples/fujairah_port/timelapse_1990_2026.mp4",
+      "video": "/samples/fujairah_port/timelapse_1986_2026.mp4",
       "thumb": "/samples/fujairah_port/thumb.webp",
-      "defaultBefore": 1990,
+      "defaultBefore": 1986,
       "defaultAfter": 2026
     }
   ]
