@@ -46,12 +46,55 @@ const ARCGIS_KEY = process.env.NEXT_PUBLIC_ARCGIS_KEY ?? "";
  * restricted to the site's addresses in the ArcGIS dashboard) the same World Imagery comes
  * from the licensed basemap endpoint. Without one, the open URL, fine for local work only.
  */
-export const SATELLITE_TILES = ARCGIS_KEY
+const ESRI_TILES = ARCGIS_KEY
   ? `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(ARCGIS_KEY)}`
   : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 
-export const SATELLITE_ATTRIBUTION =
-  "Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community";
+/**
+ * Fallback for when the Esri free quota runs out: Mapbox Satellite. The switch is the whole
+ * picture at once (`NEXT_PUBLIC_SATELLITE_PROVIDER=mapbox`, then redeploy), never a mix of the
+ * two: the quotas do not add up and the pictures are from different days. The token is public
+ * by design and restricted to the site's addresses in the Mapbox dashboard. Without a token the
+ * switch is ignored and Esri stays.
+ */
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
+export const SATELLITE_PROVIDER: "esri" | "mapbox" =
+  process.env.NEXT_PUBLIC_SATELLITE_PROVIDER === "mapbox" && MAPBOX_TOKEN ? "mapbox" : "esri";
+const MAPBOX = SATELLITE_PROVIDER === "mapbox";
+
+/** Provider name for the explainer texts, which say "Esri" in every language. */
+export const SATELLITE_NAME = MAPBOX ? "Mapbox Satellite" : "Esri World Imagery";
+export function withSatelliteName(text: string): string {
+  return MAPBOX ? text.replaceAll("Esri World Imagery", SATELLITE_NAME).replaceAll("Esri", "Mapbox") : text;
+}
+
+/**
+ * 512 px tiles (@2x) for Mapbox: Raster Tiles API bills per tile request, and one 512 px tile
+ * covers what four 256 px ones would. WebP, not jpg90: Mapbox answers 403 to `@2x.jpg90` above
+ * zoom 9 (checked 18 Nov 2026), while `@2x.webp` works at every zoom.
+ */
+export const SATELLITE_TILES = MAPBOX
+  ? `https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.webp?access_token=${encodeURIComponent(MAPBOX_TOKEN)}`
+  : ESRI_TILES;
+
+/** Plain-text credit for the footer and share captions. */
+export const SATELLITE_ATTRIBUTION = MAPBOX
+  ? "Imagery © Mapbox © Maxar"
+  : "Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community";
+
+/**
+ * Mapbox terms for other map libraries: the Mapbox wordmark plus linked "© Mapbox", "© Maxar"
+ * and "Improve this map" (https://docs.mapbox.com/help/dive-deeper/attribution/).
+ */
+export const MAPBOX_LINKS = [
+  { label: "© Mapbox", href: "https://www.mapbox.com/about/maps/" },
+  { label: "© Maxar", href: "https://www.maxar.com/" },
+  { label: "Improve this map", href: "https://apps.mapbox.com/feedback/" },
+] as const;
+
+const SOURCE_ATTRIBUTION = MAPBOX
+  ? MAPBOX_LINKS.map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join(" ")
+  : SATELLITE_ATTRIBUTION;
 
 export const SATELLITE_STYLE = {
   version: 8,
@@ -59,8 +102,8 @@ export const SATELLITE_STYLE = {
     satellite: {
       type: "raster",
       tiles: [SATELLITE_TILES],
-      tileSize: 256,
-      attribution: SATELLITE_ATTRIBUTION,
+      tileSize: MAPBOX ? 512 : 256,
+      attribution: SOURCE_ATTRIBUTION,
       maxzoom: 19,
     },
   },

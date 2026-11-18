@@ -5,7 +5,7 @@ import { COVERAGE } from "@/lib/catalog";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { pageMeta, SITE_OG } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { SITE, withSatelliteName } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/how-it-works">): Promise<Metadata> {
   const locale = toLocale((await params).lang);
@@ -31,11 +31,11 @@ function structured(locale: Locale) {
     inLanguage: locale,
     isPartOf: { "@id": `${SITE.url}/#website` },
     mainEntity: [
-      [sources, [page.srcLandsat, page.srcSentinel, page.srcNow, page.srcPhotos].join(" ")],
+      [sources, [page.srcLandsat, page.srcSentinel, withSatelliteName(page.srcNow), page.srcPhotos].join(" ")],
       [year, page.yearBody],
       [sharp, page.sharpBody],
       [coverage, page.coverageBody(COVERAGE.places, COVERAGE.dubai)],
-      [reuse, page.reuseBody],
+      [reuse, withSatelliteName(page.reuseBody)],
     ].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
 }

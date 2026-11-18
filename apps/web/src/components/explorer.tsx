@@ -13,7 +13,7 @@ import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
 import { areaName, emirateName } from "@/lib/messages";
 import { buildShareUrl, readShareParams, type ShareParams } from "@/lib/share-link";
-import { ATTRIBUTION, SATELLITE_ATTRIBUTION, SITE, type ViewMode } from "@/lib/site";
+import { ATTRIBUTION, MAPBOX_LINKS, SATELLITE_ATTRIBUTION, SATELLITE_PROVIDER, SITE, type ViewMode } from "@/lib/site";
 import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
 import { LanguageSwitch, useI18n } from "./language";
 import MyYearSheet from "./my-year-sheet";
@@ -844,7 +844,21 @@ export default function Explorer() {
           <p className="mt-2 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px]">
             {ATTRIBUTION}
             {mode === "photos" ? ` · ${t.photoCredit}` : ""}
-            {showsEsri ? ` · ${SATELLITE_ATTRIBUTION}` : ""}
+            {showsEsri && SATELLITE_PROVIDER === "esri" ? ` · ${SATELLITE_ATTRIBUTION}` : ""}
+            {showsEsri && SATELLITE_PROVIDER === "mapbox" ? (
+              <>
+                {" · "}
+                {MAPBOX_LINKS.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener" className="mr-1.5 underline-offset-2 hover:underline">
+                    {l.label}
+                  </a>
+                ))}
+                <a href="https://www.mapbox.com/" target="_blank" rel="noopener" aria-label="Mapbox" className="inline-block align-middle">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- Mapbox requires its wordmark unaltered */}
+                  <img src="/mapbox-logo.svg" alt="Mapbox" width={66} height={17} />
+                </a>
+              </>
+            ) : null}
           </p>
         </div>
       </footer>

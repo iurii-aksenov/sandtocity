@@ -56,7 +56,7 @@ Media stays out of git because git keeps every version of every picture forever.
 |---|---|---|
 | Site | Next.js 16 on Cloudflare Workers (OpenNext) | **Keep.** Free tier, own domain, one deploy. |
 | Map | MapLibre | **Keep.** Open, no key. |
-| “Now” picture | Esri World Imagery, no key | **Before launch:** an ArcGIS Location Platform key, plus one fallback (Mapbox or MapTiler). Below. |
+| “Now” picture | Esri World Imagery via an ArcGIS Location Platform key | Fallback Mapbox Satellite wired, off by default: `NEXT_PUBLIC_SATELLITE_PROVIDER=mapbox` and redeploy ([TODO](TODO.md)). Below. |
 | Frames | JPEG in Worker assets | Move to **WebP**: Sentinel-2 frames are 1.3–1.6 MB, WebP is about a third smaller. |
 | Timelapse | MP4, 0.6–2.1 MB (was GIF, 8–13 MB) | **Done** 16 Nov 2026. |
 | Picture hosting | inside the Worker | Move to **Cloudflare R2** past ~300 MB, for the country mosaic, or to update frames without a deploy. |

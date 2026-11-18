@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { COVERAGE } from "@/lib/catalog";
-import { ATTRIBUTION } from "@/lib/site";
+import { ATTRIBUTION, withSatelliteName } from "@/lib/site";
 import { useI18n } from "./language";
 import PageShell, { MapButton } from "./page-shell";
 
@@ -52,7 +52,7 @@ export default function HowArticle() {
         <ul className="space-y-2 ps-5 [list-style:disc]">
           <li>{page.srcLandsat}</li>
           <li>{page.srcSentinel}</li>
-          <li>{page.srcNow}</li>
+          <li>{withSatelliteName(page.srcNow)}</li>
           <li>{page.srcPhotos}</li>
         </ul>
       </Section>
@@ -70,7 +70,7 @@ export default function HowArticle() {
       </Section>
 
       <Section title={page.reuseTitle}>
-        <p>{page.reuseBody}</p>
+        <p>{withSatelliteName(page.reuseBody)}</p>
       </Section>
 
       <p className="mt-12 border-t border-white/8 pt-6 text-sm text-mist">
