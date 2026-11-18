@@ -9,7 +9,7 @@ export type ShareParams = {
   lat?: number;
   lng?: number;
   label?: string;
-  /** "My year": the year the visitor arrived in the UAE. */
+  /** "My year": the year the visitor arrived in the UAE or was born there. */
   since?: number;
 };
 
