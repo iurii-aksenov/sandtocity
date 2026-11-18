@@ -13,7 +13,7 @@ type Props = {
   onShow: (year: number, place: PlaceHit | null) => void;
 };
 
-/** Asks two things: the year the visitor arrived, and (optionally) where they live or work. */
+/** Asks two things: the year the visitor arrived or was born here, and (optionally) where they live or work. */
 export default function MyYearSheet({ open, initialYear, onClose, onShow }: Props) {
   const { locale } = useI18n();
   const copy = myYearCopy(locale);

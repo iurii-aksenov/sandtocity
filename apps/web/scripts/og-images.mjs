@@ -90,7 +90,7 @@ function mineOverlay({ name, since, before, after }) {
   <circle cx="${HALF}" cy="${H / 2 - 60}" r="40" fill="#ffffff"/>
   <path d="M${HALF - 23} ${H / 2 - 60} l14 -10 v20 z M${HALF + 23} ${H / 2 - 60} l-14 -10 v20 z" fill="#0b1215"/>
   <rect x="0" y="${H - 290}" width="${W}" height="290" fill="url(#fade)"/>
-  <text x="36" y="${H - 168}" font-size="28" font-weight="700" fill="#e4c48a" letter-spacing="3">MY FIRST YEAR IN THE UAE</text>
+  <text x="36" y="${H - 168}" font-size="28" font-weight="700" fill="#e4c48a" letter-spacing="3">IN THE UAE SINCE</text>
   <text x="36" y="${H - 92}" font-size="76" font-weight="800" fill="#ffffff" letter-spacing="-1">${since} <tspan fill="#e4c48a">→</tspan> today</text>
   <text x="36" y="${H - 36}" font-size="28" fill="#ffffff" fill-opacity="0.85">${esc(clip(name, 40))} · What’s your year?</text>
   <text x="${W - 36}" y="${H - 36}" font-size="28" font-weight="700" fill="#e4c48a" text-anchor="end">${DOMAIN}</text>
