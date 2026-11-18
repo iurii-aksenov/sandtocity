@@ -43,20 +43,24 @@ STORY = [
 
 # Years checked by eye and rejected.
 SKIP_YEARS = {
-    "abu_dhabi_corniche": {2010},  # L7 stripes dominate the JPEG
+    "marina_palm": {2009},  # 18 Nov 2026: Landsat 7 stripes and cloud-mask patches on the sea
+    "downtown": {2009},  # 18 Nov 2026: black cloud-mask blob
+    "dubai_hills": {1997, 1998},  # 18 Nov 2026: dark haze bands and a scene seam
+    # 18 Nov 2026: 2010 rebuilt from 15 Landsat 7 scenes of the full year, stripes gone.
+    "abu_dhabi_corniche": {1986},  # 1986: black cloud-mask blobs over the sea
     # Rechecked by eye on 16 Nov 2026: Sentinel-2 2016 is dark and blotchy on the northern tiles.
     "sharjah_creek": {2016},
     "ajman_corniche": {2016},
-    "uaq_creek": {2016},
+    "uaq_creek": {2005, 2016},  # 2005: faint Landsat 7 stripes over the sea
     "rak_old_town": {2016},
-    "fujairah_port": {2010, 2016},  # 2010: black cloud-mask blobs over land and sea
+    "fujairah_port": {2005, 2010, 2016},  # 2005: L7 stripes on the sea; 2010: cloud-mask blobs
     # Landmark tiles, checked on 15 Nov 2026. Sentinel-2 2016 comes from a handful of
     # Planetary Computer scenes: brown-black or holed on these boxes, so it is left out.
-    "dubai_creek": {2010, 2016},  # 2010: torn bottom edge
+    "dubai_creek": {1987, 2010, 2016},  # 1987: blue blob at the creek mouth; 2010: torn edge
     "sobha_hartland": {2016},
     "jumeirah_world": {2016},
     "jvc": {2016},
-    "saadiyat": {1990, 1995, 2000, 2016},  # cloud-mask blocks; 2000 is empty
+    "saadiyat": {1986, 1990, 1995, 2000, 2016},  # cloud-mask blocks; 2000 is empty
     "yas_island": {1990, 2000, 2002, 2016},  # cloud-mask holes in the lagoon
     "al_ain": {2016},
     "sharjah_aljada": {2016},
