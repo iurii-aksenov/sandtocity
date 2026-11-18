@@ -1,6 +1,18 @@
 # TODO
 
-Checked against the repo on 16 Nov 2026. **(you)** marks a step only the owner can do (an account, a payment, a key); the step-by-step guide for all of them, in Russian, is [ru/launch.md](ru/launch.md). Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
+Checked against the repo on 18 Nov 2026. **(you)** marks a step only the owner can do (an account, a payment, a key); the step-by-step guide for all of them, in Russian, is [ru/launch.md](ru/launch.md). Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
+
+## Status on 18 Nov 2026
+
+Everything that can be done without an owner decision is done and live.
+
+- **(you)** Native-speaker check of the Arabic, Hindi, Urdu, Chinese, Spanish and French texts, including the six new places.
+- **(you)** Check Share on Android Chrome and Samsung Internet.
+- **(you)** Renew the Esri key before 15 Nov 2027.
+- **Not needed now:** the CDSE and Flickr keys.
+- **Waiting on something outside:** winter 2027 (after 31 Mar 2027), FGIC 30 cm (service not started), Dubai Pulse (no licence), own geocoder (when traffic grows).
+- **Not doing, reasons in the items:** 1970s and 1980 MSS frames, MBRSC, built-year and its radar layers.
+- **Optional ideas:** night-lights timelapse, a 2000 country layer, CORONA photos (needs a USGS account).
 
 ## Keys to get
 
@@ -65,7 +77,9 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 - [x] **Colour jumps between years** (18 Nov 2026): `gif.render` anchors each frame to the pixels that did not change over the years (`rasterops.stable_gains`, clipped to ±20 %), per sensor family. Landsat 7 2004–2006 no longer flash.
 
-- [ ] Country mosaic as PMTiles. Do not `make all AREA=uae` on a laptop.
+- [x] **Whole-UAE 1990 layer** (18 Nov 2026): Landsat 4/5 winter 1990 median over the whole country, holes filled from the 1989 and 1991 winters, 4108 WebP tiles at zoom 6–12 in one 20 MB PMTiles file in R2 (`media.sandtocity.ae/tiles/uae_1990.pmtiles`). The swipe map shows it on the old side around the place's frame, captioned with the year. Build: `uv run python pipeline/scripts/country_layer.py 1990` (48 chunks of about 70 km, roughly 25 minutes, cached in `data/uae/then_1990/`), then `scripts/media.sh r2`. The Worker never ships `public/tiles` (`scripts/assets-ignore.mjs`). A 2000 layer is the same command with another year.
+- [x] **Frames sit exactly on the map** (18 Nov 2026): `gif.to_map_grid` warps each UTM composite onto Web Mercator inside the place's lon/lat box before export. Before, the UTM envelope was pinned to the box corners and landed a few pixels off, which showed against the country layer.
+- [x] **Six new places** (18 Nov 2026): Al Barsha + Barsha Heights, Al Furjan + Discovery Gardens, Mussafah + Mohammed Bin Zayed City, Ruwais, Khor Fakkan, Dibba. Every Landsat winter 1986–2015 and Sentinel-2 2017–2026, reviewed by eye; rejected years in `SKIP_YEARS`. Names and notes in all 8 languages were written without native speakers.
 - [ ] Built-year “click your villa” stays off until `sand_fp` is actually under 5 %.
 - [ ] Animate plays our own frames (WebP), not the live Esri picture. That is intentional.
 - [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.

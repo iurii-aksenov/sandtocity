@@ -19,6 +19,7 @@ dependencies = [
   "requests>=2.32",
   "python-dotenv>=1.0",
   "imageio-ffmpeg>=0.8.1",
+  "pmtiles>=3.8.1",
 ]
 
 [project.scripts]

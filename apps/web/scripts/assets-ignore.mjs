@@ -3,7 +3,7 @@
 // When the frames are served from R2 (NEXT_PUBLIC_MEDIA_URL is set), keep public/samples out of
 // the Worker upload: Wrangler skips whatever .assetsignore in the assets directory lists.
 // Without the variable nothing changes and the Worker serves /samples itself.
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 /** Same sources Next.js reads for a production build, in its order of precedence. */
 function mediaUrl() {
@@ -26,10 +26,12 @@ if (!existsSync(assets)) {
 }
 
 const url = mediaUrl();
+// public/tiles holds the country PMTiles (hundreds of MB, over the Worker's 25 MiB file limit):
+// it always lives in R2 only.
 if (url) {
-  writeFileSync(ignore, "samples/\n");
+  writeFileSync(ignore, "samples/\ntiles/\n");
   console.log(`assets-ignore: frames come from ${url}, public/samples is not uploaded to the Worker`);
 } else {
-  rmSync(ignore, { force: true });
+  writeFileSync(ignore, "tiles/\n");
   console.log("assets-ignore: no NEXT_PUBLIC_MEDIA_URL, the Worker serves /samples");
 }

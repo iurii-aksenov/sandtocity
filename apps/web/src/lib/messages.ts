@@ -80,6 +80,8 @@ export type Messages = {
   leftSide: string;
   rightSide: string;
   dragHint: string;
+  /** Caption for the whole-country Landsat layer around the place's frame. */
+  countryThen: (year: number) => string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -229,6 +231,7 @@ const en: Messages = {
   leftSide: "Left side",
   rightSide: "Right side",
   dragHint: "drag the line",
+  countryThen: (y) => `Around the frame: whole UAE in ${y}`,
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -390,6 +393,7 @@ const ru: Messages = {
   leftSide: "Слева",
   rightSide: "Справа",
   dragHint: "тяните линию",
+  countryThen: (y) => `Вокруг рамки: вся страна в ${y} году`,
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -552,6 +556,7 @@ const ar: Messages = {
   leftSide: "اليسار",
   rightSide: "اليمين",
   dragHint: "اسحب الخط",
+  countryThen: (y) => `حول الإطار: الإمارات كلها في ${y}`,
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -717,6 +722,7 @@ const es: Messages = {
   leftSide: "Lado izquierdo",
   rightSide: "Lado derecho",
   dragHint: "arrastra la línea",
+  countryThen: (y) => `Fuera del recuadro: los EAU enteros en ${y}`,
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -882,6 +888,7 @@ const fr: Messages = {
   leftSide: "Côté gauche",
   rightSide: "Côté droit",
   dragHint: "faites glisser la ligne",
+  countryThen: (y) => `Autour du cadre : tous les EAU en ${y}`,
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1050,6 +1057,7 @@ const hi: Messages = {
   leftSide: "बायाँ हिस्सा",
   rightSide: "दायाँ हिस्सा",
   dragHint: "रेखा खींचें",
+  countryThen: (y) => `फ़्रेम के बाहर: पूरा यूएई ${y} में`,
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1212,6 +1220,7 @@ const ur: Messages = {
   leftSide: "بائیں طرف",
   rightSide: "دائیں طرف",
   dragHint: "لکیر کھینچیں",
+  countryThen: (y) => `فریم کے باہر: پورا یو اے ای ${y} میں`,
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1374,6 +1383,7 @@ const zh: Messages = {
   leftSide: "左侧",
   rightSide: "右侧",
   dragHint: "拖动分割线",
+  countryThen: (y) => `框外：${y} 年的阿联酋全境`,
   metreUnit: "米",
   howPage: {
     title: "工作原理",
@@ -1572,6 +1582,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "Umm Al Quwain Creek",
     rak_old_town: "Ras Al Khaimah Old Town",
     fujairah_port: "Fujairah Port",
+    al_barsha: "Al Barsha + Barsha Heights",
+    al_furjan: "Al Furjan + Discovery Gardens",
+    mussafah: "Mussafah + Mohammed Bin Zayed City",
+    ruwais: "Ruwais",
+    khor_fakkan: "Khor Fakkan",
+    dibba: "Dibba",
   },
   ru: {
     marina_palm: "Дубай Марина и Палм-Джумейра",
@@ -1599,6 +1615,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "Бухта Умм-эль-Кайвайна",
     rak_old_town: "Старый город Рас-эль-Хаймы",
     fujairah_port: "Порт Фуджейры",
+    al_barsha: "Аль-Барша и Барша-Хайтс",
+    al_furjan: "Аль-Фурджан и Дискавери-Гарденс",
+    mussafah: "Мусаффа и город Мохаммед-бин-Зайед",
+    ruwais: "Рувайс",
+    khor_fakkan: "Хор-Факкан",
+    dibba: "Дибба",
   },
   ar: {
     marina_palm: "دبي مارينا ونخلة جميرا",
@@ -1626,6 +1648,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "خور أم القيوين",
     rak_old_town: "رأس الخيمة القديمة",
     fujairah_port: "ميناء الفجيرة",
+    al_barsha: "البرشاء وبرشاء هايتس",
+    al_furjan: "الفرجان وديسكفري جاردنز",
+    mussafah: "مصفح ومدينة محمد بن زايد",
+    ruwais: "الرويس",
+    khor_fakkan: "خورفكان",
+    dibba: "دبا",
   },
   es: {
     marina_palm: "Dubai Marina y Palm Jumeirah",
@@ -1653,6 +1681,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "Ría de Umm al Qaywayn",
     rak_old_town: "Casco antiguo de Ras al Jaima",
     fujairah_port: "Puerto de Fuyaira",
+    al_barsha: "Al Barsha y Barsha Heights",
+    al_furjan: "Al Furjan y Discovery Gardens",
+    mussafah: "Mussafah y Ciudad Mohammed bin Zayed",
+    ruwais: "Ruwais",
+    khor_fakkan: "Jor Fakkan",
+    dibba: "Dibba",
   },
   fr: {
     marina_palm: "Dubai Marina et Palm Jumeirah",
@@ -1680,6 +1714,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "Crique d’Oumm al Qaïwaïn",
     rak_old_town: "Vieille ville de Ras el Khaïmah",
     fujairah_port: "Port de Foujaïrah",
+    al_barsha: "Al Barsha et Barsha Heights",
+    al_furjan: "Al Furjan et Discovery Gardens",
+    mussafah: "Moussafah et Mohammed Bin Zayed City",
+    ruwais: "Ruwais",
+    khor_fakkan: "Khor Fakkan",
+    dibba: "Dibba",
   },
   hi: {
     marina_palm: "दुबई मरीना और पाम जुमेराह",
@@ -1707,6 +1747,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "उम्म अल क़ुवैन क्रीक",
     rak_old_town: "रास अल ख़ैमा का पुराना शहर",
     fujairah_port: "फ़ुजैरा बंदरगाह",
+    al_barsha: "अल बरशा और बरशा हाइट्स",
+    al_furjan: "अल फ़ुरजान और डिस्कवरी गार्डन्स",
+    mussafah: "मुसफ़्फ़ा और मोहम्मद बिन ज़ायद सिटी",
+    ruwais: "रुवैस",
+    khor_fakkan: "ख़ोर फ़क्कान",
+    dibba: "दिब्बा",
   },
   ur: {
     marina_palm: "دبئی مرینا اور پام جمیرا",
@@ -1734,6 +1780,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "ام القوین کریک",
     rak_old_town: "راس الخیمہ کا پرانا شہر",
     fujairah_port: "فجیرہ بندرگاہ",
+    al_barsha: "البرشاء اور برشا ہائٹس",
+    al_furjan: "الفرجان اور ڈسکوری گارڈنز",
+    mussafah: "مصفح اور محمد بن زاید سٹی",
+    ruwais: "الرویس",
+    khor_fakkan: "خورفکان",
+    dibba: "دبا",
   },
   zh: {
     marina_palm: "迪拜码头和朱美拉棕榈岛",
@@ -1761,6 +1813,12 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     uaq_creek: "乌姆盖万海湾",
     rak_old_town: "哈伊马角老城",
     fujairah_port: "富查伊拉港",
+    al_barsha: "巴沙区和巴沙高地",
+    al_furjan: "弗詹社区和探索花园",
+    mussafah: "穆萨法和穆罕默德·本·扎耶德城",
+    ruwais: "鲁韦斯",
+    khor_fakkan: "豪尔费卡恩",
+    dibba: "迪巴",
   },
 };
 
@@ -1804,6 +1862,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "The lagoon and creek of Umm Al Quwain, one of the least built-up coasts in the UAE.",
     rak_old_town: "The old town and creek of Ras Al Khaimah, and the city spreading along the water.",
     fujairah_port: "Fujairah on the Gulf of Oman: the port and the oil terminals north of the city.",
+    al_barsha: "Al Barsha, a villa suburb laid out on open desert in the late 1990s around what became Mall of the Emirates (opened 2005), and the towers of Barsha Heights beside Sheikh Zayed Road.",
+    al_furjan: "Discovery Gardens, blocks of flats built from the mid-2000s beside Ibn Battuta Mall, and Al Furjan, villas and apartments that filled the desert to the south through the 2010s.",
+    mussafah: "Mussafah, Abu Dhabi’s industrial area on the mainland opposite the island, with its canal and harbour, and Mohammed Bin Zayed City, the residential grid that grew beside it from the 2000s.",
+    ruwais: "An oil refinery and company town in the far west of Abu Dhabi, built on an empty coast from the early 1980s, and the plants added around it since.",
+    khor_fakkan: "Sharjah’s town on the Gulf of Oman: the container port in the bay, the corniche, and the town squeezed between the Hajar mountains and the sea.",
+    dibba: "Dibba at the north end of the east coast, where Fujairah, Sharjah and Oman meet: date gardens, the harbour and the town spreading between the mountains and the bay.",
   },
   ru: {
     marina_palm:
@@ -1834,6 +1898,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "Лагуна и бухта Умм-эль-Кайвайна, одного из наименее застроенных побережий ОАЭ.",
     rak_old_town: "Старый город и бухта Рас-эль-Хаймы и город, растущий вдоль воды.",
     fujairah_port: "Фуджейра на берегу Оманского залива: порт и нефтяные терминалы к северу от города.",
+    al_barsha: "Аль-Барша — пригород с виллами, размеченный в пустыне в конце 1990-х вокруг будущего торгового центра Mall of the Emirates (открыт в 2005 году), и башни Барша-Хайтс у шоссе Шейха Зайеда.",
+    al_furjan: "Дискавери-Гарденс — жилые дома, построенные с середины 2000-х рядом с торговым центром Ibn Battuta, и Аль-Фурджан, виллы и дома, которые в 2010-х заняли пустыню южнее.",
+    mussafah: "Мусаффа — промышленный район Абу-Даби на материке напротив острова, с каналом и гаванью, и город Мохаммед-бин-Зайед, жилые кварталы, выросшие рядом с 2000-х.",
+    ruwais: "Нефтеперерабатывающий завод и город при нём на крайнем западе Абу-Даби, построенные на пустом берегу с начала 1980-х, и заводы, добавленные вокруг с тех пор.",
+    khor_fakkan: "Город Шарджи на берегу Оманского залива: контейнерный порт в бухте, набережная и город, зажатый между горами Хаджар и морем.",
+    dibba: "Дибба на севере восточного побережья, где сходятся Фуджейра, Шарджа и Оман: финиковые сады, гавань и город между горами и бухтой.",
   },
   ar: {
     marina_palm:
@@ -1862,6 +1932,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "بحيرة وخور أم القيوين، من أقل سواحل الإمارات عمرانًا.",
     rak_old_town: "البلدة القديمة وخور رأس الخيمة، والمدينة تتمدد على طول الماء.",
     fujairah_port: "الفجيرة على خليج عُمان: الميناء ومحطات النفط شمال المدينة.",
+    al_barsha: "البرشاء، ضاحية فلل خُطّطت على أرض صحراوية في أواخر التسعينيات حول ما أصبح مول الإمارات (افتُتح عام 2005)، وأبراج برشاء هايتس بجانب شارع الشيخ زايد.",
+    al_furjan: "ديسكفري جاردنز، مجمعات شقق بُنيت منذ منتصف العقد الأول من الألفية بجانب مول ابن بطوطة، والفرجان، فلل وشقق ملأت الصحراء جنوبًا خلال العقد الثاني.",
+    mussafah: "مصفح، المنطقة الصناعية لأبوظبي على البر المقابل للجزيرة بقناتها وميناها، ومدينة محمد بن زايد، الأحياء السكنية التي نمت بجانبها منذ العقد الأول من الألفية.",
+    ruwais: "مصفاة نفط ومدينة لعمالها في أقصى غرب أبوظبي، بُنيت على ساحل خالٍ منذ أوائل الثمانينيات، والمصانع التي أُضيفت حولها منذ ذلك الحين.",
+    khor_fakkan: "مدينة الشارقة على خليج عُمان: ميناء الحاويات في الخليج الصغير، والكورنيش، والمدينة المحصورة بين جبال الحجر والبحر.",
+    dibba: "دبا في شمال الساحل الشرقي، حيث تلتقي الفجيرة والشارقة وعُمان: مزارع النخيل والميناء والمدينة الممتدة بين الجبال والخليج.",
   },
   es: {
     marina_palm: "Palm Jumeirah se ganó al mar entre 2001 y 2006, y el canal de Dubai Marina se excavó en la costa del desierto a principios de los años 2000.",
@@ -1889,6 +1965,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "La laguna y la ría de Umm al Qaywayn, una de las costas menos urbanizadas de los EAU.",
     rak_old_town: "El casco antiguo y la ría de Ras al Jaima, y la ciudad que se extiende junto al agua.",
     fujairah_port: "Fuyaira, en el golfo de Omán: el puerto y las terminales petroleras al norte de la ciudad.",
+    al_barsha: "Al Barsha, un barrio de villas trazado en el desierto a finales de los noventa alrededor del futuro Mall of the Emirates (abierto en 2005), y las torres de Barsha Heights junto a la avenida Sheikh Zayed.",
+    al_furjan: "Discovery Gardens, bloques de pisos construidos desde mediados de los 2000 junto al centro comercial Ibn Battuta, y Al Furjan, villas y apartamentos que llenaron el desierto al sur durante los 2010.",
+    mussafah: "Mussafah, la zona industrial de Abu Dabi en tierra firme frente a la isla, con su canal y su puerto, y la Ciudad Mohammed bin Zayed, la cuadrícula residencial que creció a su lado desde los 2000.",
+    ruwais: "Una refinería y su ciudad obrera en el extremo oeste de Abu Dabi, construidas en una costa vacía desde principios de los ochenta, y las plantas añadidas alrededor desde entonces.",
+    khor_fakkan: "La ciudad de Sharjah en el golfo de Omán: el puerto de contenedores en la bahía, el paseo marítimo y la ciudad encajada entre los montes Hajar y el mar.",
+    dibba: "Dibba, en el extremo norte de la costa este, donde se encuentran Fuyaira, Sharjah y Omán: palmerales, el puerto y la ciudad entre las montañas y la bahía.",
   },
   fr: {
     marina_palm: "Palm Jumeirah a été gagnée sur la mer entre 2001 et 2006, et le canal de Dubai Marina a été creusé dans la côte désertique au début des années 2000.",
@@ -1916,6 +1998,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "La lagune et la crique d’Oumm al Qaïwaïn, l’une des côtes les moins bâties des EAU.",
     rak_old_town: "La vieille ville et la crique de Ras el Khaïmah, et la ville qui s’étend le long de l’eau.",
     fujairah_port: "Foujaïrah, sur le golfe d’Oman\u00a0: le port et les terminaux pétroliers au nord de la ville.",
+    al_barsha: "Al Barsha, un quartier de villas tracé dans le désert à la fin des années 1990 autour du futur Mall of the Emirates (ouvert en 2005), et les tours de Barsha Heights le long de Sheikh Zayed Road.",
+    al_furjan: "Discovery Gardens, des immeubles construits à partir du milieu des années 2000 près du centre commercial Ibn Battuta, et Al Furjan, des villas et appartements qui ont rempli le désert au sud dans les années 2010.",
+    mussafah: "Moussafah, la zone industrielle d’Abou Dabi sur le continent face à l’île, avec son canal et son port, et Mohammed Bin Zayed City, le quadrillage résidentiel né à côté dans les années 2000.",
+    ruwais: "Une raffinerie et sa ville ouvrière à l’extrême ouest d’Abou Dabi, bâties sur une côte vide à partir du début des années 1980, et les usines ajoutées autour depuis.",
+    khor_fakkan: "La ville de Charjah sur le golfe d’Oman : le port à conteneurs dans la baie, la corniche et la ville serrée entre les monts Hajar et la mer.",
+    dibba: "Dibba, au nord de la côte est, où se rejoignent Foujaïrah, Charjah et Oman : palmeraies, port et ville entre les montagnes et la baie.",
   },
   hi: {
     marina_palm: "पाम जुमेराह 2001 से 2006 के बीच समुद्र में भराई करके बनाया गया, और दुबई मरीना की नहर 2000 के दशक की शुरुआत में रेगिस्तानी तट में खोदी गई।",
@@ -1943,6 +2031,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "उम्म अल क़ुवैन का लैगून और क्रीक, यूएई के सबसे कम बसे तटों में से एक।",
     rak_old_town: "रास अल ख़ैमा का पुराना शहर और क्रीक, और पानी के किनारे फैलता शहर।",
     fujairah_port: "ओमान की खाड़ी पर फ़ुजैरा: बंदरगाह और शहर के उत्तर में तेल टर्मिनल।",
+    al_barsha: "अल बरशा, 1990 के दशक के अंत में रेगिस्तान पर बसाया गया विला इलाका, जिसके बीच बाद में मॉल ऑफ़ द एमिरेट्स (2005) खुला, और शेख़ ज़ायद रोड के किनारे बरशा हाइट्स के टावर।",
+    al_furjan: "डिस्कवरी गार्डन्स, 2000 के दशक के मध्य से इब्न बतूता मॉल के पास बने अपार्टमेंट ब्लॉक, और अल फ़ुरजान, विला और अपार्टमेंट जिन्होंने 2010 के दशक में दक्षिण का रेगिस्तान भर दिया।",
+    mussafah: "मुसफ़्फ़ा, द्वीप के सामने मुख्य भूमि पर अबू धाबी का औद्योगिक इलाका, अपनी नहर और बंदरगाह के साथ, और मोहम्मद बिन ज़ायद सिटी, जो 2000 के दशक से इसके बगल में बसी।",
+    ruwais: "अबू धाबी के सुदूर पश्चिम में एक तेल रिफ़ाइनरी और उसका शहर, जो 1980 के दशक की शुरुआत से खाली तट पर बना, और तब से आसपास जुड़े संयंत्र।",
+    khor_fakkan: "ओमान की खाड़ी पर शारजाह का शहर: खाड़ी में कंटेनर बंदरगाह, कॉर्निश, और हजर पहाड़ों और समुद्र के बीच सिमटा शहर।",
+    dibba: "पूर्वी तट के उत्तरी छोर पर दिब्बा, जहाँ फ़ुजैरा, शारजाह और ओमान मिलते हैं: खजूर के बाग़, बंदरगाह और पहाड़ों व खाड़ी के बीच फैलता शहर।",
   },
   ur: {
     marina_palm: "پام جمیرا 2001 سے 2006 کے درمیان سمندر میں بھرائی کر کے بنایا گیا، اور دبئی مرینا کی نہر 2000 کی دہائی کے آغاز میں صحرائی ساحل میں کھودی گئی۔",
@@ -1970,6 +2064,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "ام القوین کا لیگون اور کریک، یو اے ای کے سب سے کم آباد ساحلوں میں سے ایک۔",
     rak_old_town: "راس الخیمہ کا پرانا شہر اور کریک، اور پانی کے کنارے پھیلتا شہر۔",
     fujairah_port: "خلیج عمان پر فجیرہ: بندرگاہ اور شہر کے شمال میں تیل کے ٹرمینل۔",
+    al_barsha: "البرشاء، 1990 کی دہائی کے آخر میں صحرا پر بسایا گیا ولا علاقہ، جس کے بیچ بعد میں مال آف دی امارات (2005) کھلا، اور شیخ زاید روڈ کے کنارے برشا ہائٹس کے ٹاور۔",
+    al_furjan: "ڈسکوری گارڈنز، 2000 کی دہائی کے وسط سے ابن بطوطہ مال کے پاس بنے اپارٹمنٹ بلاک، اور الفرجان، ولا اور اپارٹمنٹ جنہوں نے 2010 کی دہائی میں جنوب کا صحرا بھر دیا۔",
+    mussafah: "مصفح، جزیرے کے سامنے خشکی پر ابوظبی کا صنعتی علاقہ، اپنی نہر اور بندرگاہ کے ساتھ، اور محمد بن زاید سٹی، جو 2000 کی دہائی سے اس کے ساتھ بسا۔",
+    ruwais: "ابوظبی کے انتہائی مغرب میں ایک تیل ریفائنری اور اس کا شہر، جو 1980 کی دہائی کے آغاز سے خالی ساحل پر بنا، اور تب سے آس پاس شامل ہونے والے کارخانے۔",
+    khor_fakkan: "خلیج عمان پر شارجہ کا شہر: خلیج میں کنٹینر بندرگاہ، کورنیش، اور حجر پہاڑوں اور سمندر کے بیچ سمٹا شہر۔",
+    dibba: "مشرقی ساحل کے شمالی سرے پر دبا، جہاں فجیرہ، شارجہ اور عمان ملتے ہیں: کھجور کے باغ، بندرگاہ اور پہاڑوں اور خلیج کے بیچ پھیلتا شہر۔",
   },
   zh: {
     marina_palm: "朱美拉棕榈岛于 2001–2006 年在海上填筑而成，迪拜码头的运河于 2000 年代初在沙漠海岸开挖。",
@@ -1997,6 +2097,12 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     uaq_creek: "乌姆盖万的泻湖和海湾，是阿联酋开发最少的海岸之一。",
     rak_old_town: "哈伊马角的老城和海湾，以及沿水岸扩展的城市。",
     fujairah_port: "阿曼湾畔的富查伊拉：港口和城北的石油码头。",
+    al_barsha: "巴沙区是上世纪90年代末在沙漠上规划的别墅区，后来阿联酋购物中心（2005年开业）建在其中；谢赫扎耶德路旁是巴沙高地的高楼。",
+    al_furjan: "探索花园是2000年代中期起在伊本·白图泰购物中心旁建成的公寓楼群；弗詹社区的别墅和公寓在2010年代填满了南面的沙漠。",
+    mussafah: "穆萨法是阿布扎比本岛对面大陆上的工业区，有运河和港口；穆罕默德·本·扎耶德城是2000年代起在其旁边发展起来的住宅区。",
+    ruwais: "阿布扎比最西部的炼油厂和配套小城，1980年代初起建在空旷的海岸上，此后周边又不断增建工厂。",
+    khor_fakkan: "沙迦在阿曼湾畔的城镇：海湾里的集装箱港、滨海大道，以及夹在哈杰尔山脉和大海之间的城区。",
+    dibba: "迪巴位于东海岸北端，富查伊拉、沙迦和阿曼在此交汇：椰枣园、港口和山海之间延伸的城镇。",
   },
 };
 

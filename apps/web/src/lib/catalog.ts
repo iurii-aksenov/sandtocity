@@ -39,6 +39,18 @@ export const CATALOG = catalogJson as SampleCatalog;
  */
 const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL ?? "").replace(/\/+$/, "");
 
+/**
+ * Whole-country Landsat winter (pipeline/scripts/country_layer.py), raster PMTiles in R2. Shown
+ * around a place's frame on the old side of the swipe. Too big for the Worker, so without R2 it
+ * exists only on `next dev` from public/tiles.
+ */
+export const COUNTRY_THEN_YEAR = 1990;
+export const COUNTRY_THEN_URL = MEDIA_URL
+  ? `pmtiles://${MEDIA_URL}/tiles/uae_${COUNTRY_THEN_YEAR}.pmtiles`
+  : process.env.NODE_ENV === "development"
+    ? `pmtiles:///tiles/uae_${COUNTRY_THEN_YEAR}.pmtiles`
+    : "";
+
 /** Frame, GIF or thumbnail path → the URL the browser loads. Other files stay on the site. */
 export function mediaUrl(path: string): string {
   return MEDIA_URL && path.startsWith("/samples/") ? `${MEDIA_URL}${path}` : path;

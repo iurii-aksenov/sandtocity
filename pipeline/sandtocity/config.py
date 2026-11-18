@@ -73,6 +73,16 @@ AREAS: dict[str, Area] = {
         Area("rak_old_town", "Ras Al Khaimah Old Town", (55.93, 25.77, 55.98, 25.82)),
         # The port basins run north to about 25.21; 25.16 stopped at the city.
         Area("fujairah_port", "Fujairah Port", (56.32, 25.10, 56.39, 25.22)),
+        # Added 18 Nov 2026, boxes from OSM extents (Nominatim) with a margin.
+        Area("al_barsha", "Al Barsha + Barsha Heights", (55.16, 25.075, 55.23, 25.125)),
+        Area("al_furjan", "Al Furjan + Discovery Gardens", (55.115, 25.01, 55.17, 25.055)),
+        Area("mussafah", "Mussafah + Mohammed Bin Zayed City", (54.46, 24.29, 54.60, 24.41)),
+        # Oil and gas town in the far west: the refinery and the housing beside it.
+        Area("ruwais", "Ruwais", (52.58, 24.06, 52.78, 24.18)),
+        # Sharjah's east-coast exclave on the Gulf of Oman.
+        Area("khor_fakkan", "Khor Fakkan", (56.32, 25.30, 56.38, 25.37)),
+        # Dibba Al Fujairah and Dibba Al Hisn (Sharjah); the box also reaches Oman's Daba.
+        Area("dibba", "Dibba", (56.24, 25.57, 56.31, 25.64)),
         # --- Emirate-scale (mosaic targets) ---
         Area(
             "dubai",
@@ -122,6 +132,12 @@ AREA_EMIRATE: dict[str, str] = {
     "uaq_creek": "umm_al_quwain",
     "rak_old_town": "ras_al_khaimah",
     "fujairah_port": "fujairah",
+    "al_barsha": "dubai",
+    "al_furjan": "dubai",
+    "mussafah": "abu_dhabi",
+    "ruwais": "abu_dhabi",
+    "khor_fakkan": "sharjah",
+    "dibba": "fujairah",
 }
 
 

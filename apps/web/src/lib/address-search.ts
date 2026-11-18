@@ -45,6 +45,7 @@ const ABBREV: Record<string, string> = {
   dmc: "Dubai Media City",
   impz: "Dubai Production City",
   dafza: "Dubai Airport Freezone",
+  mbz: "Mohammed Bin Zayed City",
   rak: "Ras Al Khaimah",
   uaq: "Umm Al Quwain",
   szr: "Sheikh Zayed Road",

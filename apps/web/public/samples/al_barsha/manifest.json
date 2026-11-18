@@ -1,0 +1,276 @@
+{
+  "id": "al_barsha",
+  "title": "Al Barsha + Barsha Heights",
+  "emirate": "dubai",
+  "bbox": [
+    55.16,
+    25.075,
+    55.23,
+    25.125
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1986.jpg",
+      "webp": "/samples/al_barsha/1986.webp"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1987.jpg",
+      "webp": "/samples/al_barsha/1987.webp"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1988.jpg",
+      "webp": "/samples/al_barsha/1988.webp"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1989.jpg",
+      "webp": "/samples/al_barsha/1989.webp"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1990.jpg",
+      "webp": "/samples/al_barsha/1990.webp"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1991.jpg",
+      "webp": "/samples/al_barsha/1991.webp"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1992.jpg",
+      "webp": "/samples/al_barsha/1992.webp"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1993.jpg",
+      "webp": "/samples/al_barsha/1993.webp"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1994.jpg",
+      "webp": "/samples/al_barsha/1994.webp"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1995.jpg",
+      "webp": "/samples/al_barsha/1995.webp"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/1996.jpg",
+      "webp": "/samples/al_barsha/1996.webp"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2000.jpg",
+      "webp": "/samples/al_barsha/2000.webp"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2001.jpg",
+      "webp": "/samples/al_barsha/2001.webp"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2002.jpg",
+      "webp": "/samples/al_barsha/2002.webp"
+    },
+    {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2003.jpg",
+      "webp": "/samples/al_barsha/2003.webp"
+    },
+    {
+      "year": 2004,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2004.jpg",
+      "webp": "/samples/al_barsha/2004.webp"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2005.jpg",
+      "webp": "/samples/al_barsha/2005.webp"
+    },
+    {
+      "year": 2006,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2006.jpg",
+      "webp": "/samples/al_barsha/2006.webp"
+    },
+    {
+      "year": 2007,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2007.jpg",
+      "webp": "/samples/al_barsha/2007.webp"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2008.jpg",
+      "webp": "/samples/al_barsha/2008.webp"
+    },
+    {
+      "year": 2009,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2009.jpg",
+      "webp": "/samples/al_barsha/2009.webp"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2010.jpg",
+      "webp": "/samples/al_barsha/2010.webp"
+    },
+    {
+      "year": 2011,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2011.jpg",
+      "webp": "/samples/al_barsha/2011.webp"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2012.jpg",
+      "webp": "/samples/al_barsha/2012.webp"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2013.jpg",
+      "webp": "/samples/al_barsha/2013.webp"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2014.jpg",
+      "webp": "/samples/al_barsha/2014.webp"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_barsha/2015.jpg",
+      "webp": "/samples/al_barsha/2015.webp"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2017.jpg",
+      "webp": "/samples/al_barsha/2017.webp"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2018.jpg",
+      "webp": "/samples/al_barsha/2018.webp"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2019.jpg",
+      "webp": "/samples/al_barsha/2019.webp"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2020.jpg",
+      "webp": "/samples/al_barsha/2020.webp"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2021.jpg",
+      "webp": "/samples/al_barsha/2021.webp"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2022.jpg",
+      "webp": "/samples/al_barsha/2022.webp"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2023.jpg",
+      "webp": "/samples/al_barsha/2023.webp"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2024.jpg",
+      "webp": "/samples/al_barsha/2024.webp"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2025.jpg",
+      "webp": "/samples/al_barsha/2025.webp"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_barsha/2026.jpg",
+      "webp": "/samples/al_barsha/2026.webp"
+    }
+  ],
+  "video": "/samples/al_barsha/timelapse_1986_2026.mp4",
+  "thumb": "/samples/al_barsha/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

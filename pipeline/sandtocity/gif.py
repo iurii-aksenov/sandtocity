@@ -85,6 +85,40 @@ def _stretch_group(frame: dict) -> str:
     return frame["sensor"]
 
 
+def to_map_grid(
+    rgb: np.ndarray, grid, bbox: tuple[float, float, float, float], metres: int
+) -> np.ndarray:
+    """Warp a UTM frame onto Web Mercator, exactly inside the lon/lat ``bbox``.
+
+    The site pins each frame to the four lon/lat corners of its box, and MapLibre stretches an
+    image linearly in Web Mercator. A UTM raster is a slightly bigger, slightly rotated
+    rectangle (the envelope of the box), so pinned as-is it lands up to a few pixels off the
+    map and off the whole-country layer. Pixel size stays about ``metres`` on the ground.
+    """
+    import math
+
+    from rasterio.transform import from_bounds
+    from rasterio.warp import Resampling, reproject, transform_bounds
+
+    x0, y0, x1, y1 = transform_bounds("EPSG:4326", "EPSG:3857", *bbox)
+    scale = 1 / math.cos(math.radians((bbox[1] + bbox[3]) / 2))  # ground metres → map metres
+    width = max(1, round((x1 - x0) / (metres * scale)))
+    height = max(1, round((y1 - y0) / (metres * scale)))
+    dst = np.full((rgb.shape[0], height, width), np.nan, dtype="float32")
+    reproject(
+        rgb.astype("float32"),
+        dst,
+        src_transform=grid.transform,
+        src_crs=grid.crs,
+        src_nodata=np.nan,
+        dst_transform=from_bounds(x0, y0, x1, y1, width, height),
+        dst_crs="EPSG:3857",
+        dst_nodata=np.nan,
+        resampling=Resampling.bilinear,
+    )
+    return dst
+
+
 def render(
     frames: list[dict],
     width: int | None = 720,
@@ -92,12 +126,15 @@ def render(
     labels: bool = True,
     sharpen: bool = False,
     gamma: float = 1.2,
+    bbox: tuple[float, float, float, float] | None = None,
 ) -> list[Image.Image]:
     # load + shared limits per sensor
     loaded = []
     for f in frames:
-        data, _, names, tags = read_raster(f["path"])
+        data, grid, names, tags = read_raster(f["path"])
         rgb = np.stack([band(data, names, n) for n in f["rgb"]])
+        if bbox is not None:
+            rgb = to_map_grid(rgb, grid, bbox, f["res"])
         loaded.append([f, rgb, tags])
     # One frame brighter than its neighbours (Landsat 7 2004-2006) flashes in the timelapse.
     # Anchor each frame to the pixels that did not change over the years (ro.stable_gains).

@@ -20,6 +20,8 @@ STORY = [
     "dubai_hills",
     "palm_jebel_ali",
     "dubai_creek",
+    "al_barsha",
+    "al_furjan",
     "sobha_hartland",
     "jumeirah_world",
     "jvc",
@@ -30,8 +32,11 @@ STORY = [
     "yas_island",
     "al_ain",
     "masdar_city",
+    "mussafah",
+    "ruwais",
     "sharjah_creek",
     "sharjah_aljada",
+    "khor_fakkan",
     "ajman_corniche",
     "al_zorah",
     "uaq_creek",
@@ -39,6 +44,7 @@ STORY = [
     "rak_marjan",
     "mina_al_arab",
     "fujairah_port",
+    "dibba",
 ]
 
 # Years checked by eye and rejected.
@@ -116,6 +122,12 @@ SKIP_YEARS = {
         2016,
         2017,
     },  # black cloud-mask patches over the sea; 18 Nov 2026 full-year review: Landsat 7 stripes on the sea
+    # New places, reviewed by eye on 18 Nov 2026.
+    "al_barsha": {1997, 1998, 1999},  # black cloud-mask patches
+    "mussafah": {1986, 1996, 2009, 2012, 2017},  # cloud-mask holes; 2009: Landsat 7 stripes
+    "ruwais": {2003, 2006, 2008, 2009, 2010, 2011, 2012, 2013},  # Landsat 7 stripes, black coast
+    "khor_fakkan": {2004, 2006, 2008, 2011},  # Landsat 7 stripes on the sea
+    "dibba": {2003, 2004, 2005, 2006, 2007, 2008, 2011, 2012, 2013},  # Landsat 7 stripes on the sea
 }
 
 MIN_VALID = 0.7
@@ -226,8 +238,8 @@ def main() -> None:
         # Native pixels, no burned-in caption. The page already labels the year,
         # and stretching a 960px upsample of a 137px Landsat frame is what made
         # the swipe look soft. The timelapse video is 720 px wide and captioned.
-        images = render(frames, width=None, labels=False, sharpen=True, gamma=1.06)
-        video_images = render(frames, width=720)
+        images = render(frames, width=None, labels=False, sharpen=True, gamma=1.06, bbox=area.bbox)
+        video_images = render(frames, width=720, bbox=area.bbox)
         dest = out_root / name
         dest.mkdir(parents=True, exist_ok=True)
         # A rerun with a different year range leaves the old video and frames behind.

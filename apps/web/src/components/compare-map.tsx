@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
+import { Protocol } from "pmtiles";
+import { COUNTRY_THEN_URL, COUNTRY_THEN_YEAR } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { useI18n } from "./language";
@@ -11,6 +13,7 @@ let workerUrlSet = false;
 function ensureMapLibreWorker() {
   if (workerUrlSet) return;
   maplibregl.setWorkerUrl(`/maplibre/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
+  if (COUNTRY_THEN_URL) maplibregl.addProtocol("pmtiles", new Protocol().tile);
   workerUrlSet = true;
 }
 
@@ -53,13 +56,24 @@ type RasterPaint = { "raster-saturation": number; "raster-opacity": number; "ras
 const CONTEXT_PAINT: RasterPaint = { "raster-saturation": -1, "raster-opacity": 0.35, "raster-brightness-max": 0.7 };
 const LIVE_PAINT: RasterPaint = { "raster-saturation": 0, "raster-opacity": 1, "raster-brightness-max": 1 };
 
-function styleWith(paint: RasterPaint): maplibregl.StyleSpecification {
+/**
+ * The old side gets the whole-country Landsat winter over the greyed context, so outside the
+ * place's frame it still shows the past (a different year, said in a caption), not today.
+ */
+function styleWith(paint: RasterPaint, countryThen = false): maplibregl.StyleSpecification {
+  const base = SATELLITE_STYLE as maplibregl.StyleSpecification;
+  const layers: maplibregl.LayerSpecification[] = [
+    { id: "bg", type: "background", paint: { "background-color": "#0b1215" } },
+    { id: "satellite", type: "raster", source: "satellite", paint },
+  ];
+  if (!countryThen || !COUNTRY_THEN_URL) return { ...base, layers };
   return {
-    ...(SATELLITE_STYLE as maplibregl.StyleSpecification),
-    layers: [
-      { id: "bg", type: "background", paint: { "background-color": "#0b1215" } },
-      { id: "satellite", type: "raster", source: "satellite", paint },
-    ],
+    ...base,
+    sources: {
+      ...base.sources,
+      country: { type: "raster", url: COUNTRY_THEN_URL, tileSize: 256 },
+    },
+    layers: [...layers, { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } }],
   };
 }
 
@@ -130,7 +144,7 @@ export default function CompareMap({
     const frontMap = new maplibregl.Map({
       ...shared,
       container: frontEl,
-      style: styleWith(CONTEXT_PAINT),
+      style: styleWith(CONTEXT_PAINT, true),
     });
     back.current = backMap;
     front.current = frontMap;
@@ -343,6 +357,14 @@ export default function CompareMap({
             {sharpNow ? t.now : afterLabel}
           </span>
         </div>
+        {COUNTRY_THEN_URL && (
+          <span
+            className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"
+            style={{ bottom: `calc(${inset.bottom}px + 12px)` }}
+          >
+            {t.countryThen(COUNTRY_THEN_YEAR)}
+          </span>
+        )}
         {!touched && (
           <span
             className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md motion-safe:animate-pulse"
