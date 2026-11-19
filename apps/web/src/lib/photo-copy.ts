@@ -245,6 +245,30 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "С МКС (в центре кадра остров Яс)",
       at: "Остров Яс",
     },
+    creek_works_1959: {
+      title: "Расчистка устья Дубай-Крика, 1959",
+      note: "Работы в гавани, фото хода работ № 5, начало октября 1959: песчаная коса и канал, вырытый под первую направляющую дамбу. Снято с таможни; место приблизительное. Фотографии Колониального ведомства, Национальный архив Великобритании.",
+      from: "Таможня, Дейра (прибл.)",
+      at: "Устье Дубай-Крика",
+    },
+    creek_walls_1960: {
+      title: "Стальные стены для устья Крика, январь 1960",
+      note: "Фото хода работ № 10: на второй направляющей дамбе ставят стяжки — эта дамба закрепила вход в Крик. Снято с причала нефтяной компании (PDTC); место приблизительное.",
+      from: "Причал PDTC (прибл.)",
+      at: "Направляющая дамба № 2",
+    },
+    creek_wall_1960: {
+      title: "Новый вход в Крик, март 1960",
+      note: "Фото хода работ № 11: первая направляющая дамба и отсечная стенка, за ними набережная города. Снято с таможни; место приблизительное.",
+      from: "Таможня, Дейра (прибл.)",
+      at: "Направляющая дамба № 1",
+    },
+    creek_spit_1960: {
+      title: "Песок, намытый на косу, апрель 1960",
+      note: "Фото хода работ № 14: пруды намытого песка на косе в устье Крика — новая земля, поднятая со дна моря. Снято с таможни; место приблизительное.",
+      from: "Таможня, Дейра (прибл.)",
+      at: "Коса в устье Крика",
+    },
   },
   ar: {
     palm_iss_2005: {
@@ -486,6 +510,30 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "ناسا ISS065-E-74285، 26 مايو 2021. حلبة مرسى ياس وسقف عالم فيراري الأحمر وساحل الراحة؛ جميعها شُيّدت على أرض كانت سبخة ملحية.",
       from: "من محطة الفضاء الدولية (مركز المشهد: جزيرة ياس)",
       at: "جزيرة ياس",
+    },
+    creek_works_1959: {
+      title: "تجريف مصبّ خور دبي، 1959",
+      note: "أعمال تحسين الميناء، صورة سير العمل رقم 5، أوائل أكتوبر 1959: اللسان الرملي والقناة المحفورة للجدار التوجيهي الأول. التُقطت من مبنى الجمارك؛ الموقع تقريبي. صور وزارة المستعمرات في الأرشيف الوطني البريطاني.",
+      from: "مبنى الجمارك، ديرة (موقع تقريبي)",
+      at: "مصبّ خور دبي",
+    },
+    creek_walls_1960: {
+      title: "جدران فولاذية لمصبّ الخور، يناير 1960",
+      note: "صورة سير العمل رقم 10: تركيب قضبان الربط على الجدار التوجيهي الثاني الذي ثبّت مدخل الخور. التُقطت من رصيف شركة النفط (PDTC)؛ الموقع تقريبي.",
+      from: "رصيف PDTC (موقع تقريبي)",
+      at: "الجدار التوجيهي رقم 2",
+    },
+    creek_wall_1960: {
+      title: "المدخل الجديد للخور، مارس 1960",
+      note: "صورة سير العمل رقم 11: الجدار التوجيهي الأول والجدار الفاصل، وخلفهما واجهة البلدة على الماء. التُقطت من مبنى الجمارك؛ الموقع تقريبي.",
+      from: "مبنى الجمارك، ديرة (موقع تقريبي)",
+      at: "الجدار التوجيهي رقم 1",
+    },
+    creek_spit_1960: {
+      title: "رمال مضخوخة على اللسان الرملي، أبريل 1960",
+      note: "صورة سير العمل رقم 14: أحواض من الرمال المجروفة على اللسان الرملي عند مصبّ الخور، أرض جديدة من قاع البحر. التُقطت من مبنى الجمارك؛ الموقع تقريبي.",
+      from: "مبنى الجمارك، ديرة (موقع تقريبي)",
+      at: "اللسان الرملي عند مصبّ الخور",
     },
   },
   es: {
@@ -729,6 +777,30 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Desde la ISS (centro de la escena: isla de Yas)",
       at: "Isla de Yas",
     },
+    creek_works_1959: {
+      title: "Dragado de la boca del Creek de Dubái, 1959",
+      note: "Obras del puerto, foto de avance n.º 5, principios de octubre de 1959: la flecha de arena y el canal abierto para el primer muro de encauzamiento. Tomada desde la aduana; ubicación aproximada. Fotografías de la Oficina Colonial, Archivo Nacional del Reino Unido.",
+      from: "Aduana, Deira (aprox.)",
+      at: "Boca del Creek de Dubái",
+    },
+    creek_walls_1960: {
+      title: "Muros de acero para la boca del Creek, enero de 1960",
+      note: "Foto de avance n.º 10: colocación de los tirantes en el segundo muro de encauzamiento, que fijó la entrada del Creek. Tomada desde el muelle de la petrolera (PDTC); ubicación aproximada.",
+      from: "Muelle de la PDTC (aprox.)",
+      at: "Muro de encauzamiento n.º 2",
+    },
+    creek_wall_1960: {
+      title: "La nueva entrada del Creek, marzo de 1960",
+      note: "Foto de avance n.º 11: el primer muro de encauzamiento y el muro de corte, con el frente del pueblo detrás. Tomada desde la aduana; ubicación aproximada.",
+      from: "Aduana, Deira (aprox.)",
+      at: "Muro de encauzamiento n.º 1",
+    },
+    creek_spit_1960: {
+      title: "Arena bombeada sobre la flecha, abril de 1960",
+      note: "Foto de avance n.º 14: balsas de arena dragada sobre la flecha en la boca del Creek, tierra nueva sacada del fondo del mar. Tomada desde la aduana; ubicación aproximada.",
+      from: "Aduana, Deira (aprox.)",
+      at: "Flecha de arena en la boca del Creek",
+    },
   },
   fr: {
     palm_iss_2005: {
@@ -970,6 +1042,30 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "NASA ISS065-E-74285, 26 mai 2021. Le circuit de Yas Marina, le toit rouge de Ferrari World et la côte d’Al Raha, tous bâtis sur une ancienne sebkha.",
       from: "Depuis l’ISS (centre de la scène : île de Yas)",
       at: "Île de Yas",
+    },
+    creek_works_1959: {
+      title: "Dragage de l’embouchure de la Creek de Dubaï, 1959",
+      note: "Travaux du port, photo d’avancement n° 5, début octobre 1959 : la flèche de sable et le chenal creusé pour la première digue de guidage. Prise depuis la douane ; emplacement approximatif. Photographies du Colonial Office, Archives nationales du Royaume-Uni.",
+      from: "Douane, Deira (approx.)",
+      at: "Embouchure de la Creek de Dubaï",
+    },
+    creek_walls_1960: {
+      title: "Des murs d’acier pour l’embouchure, janvier 1960",
+      note: "Photo d’avancement n° 10 : pose des tirants sur la deuxième digue de guidage, qui a fixé l’entrée de la Creek. Prise depuis la jetée de la compagnie pétrolière (PDTC) ; emplacement approximatif.",
+      from: "Jetée de la PDTC (approx.)",
+      at: "Digue de guidage n° 2",
+    },
+    creek_wall_1960: {
+      title: "La nouvelle entrée de la Creek, mars 1960",
+      note: "Photo d’avancement n° 11 : la première digue de guidage et le mur de coupure, avec le front de mer de la ville derrière. Prise depuis la douane ; emplacement approximatif.",
+      from: "Douane, Deira (approx.)",
+      at: "Digue de guidage n° 1",
+    },
+    creek_spit_1960: {
+      title: "Du sable refoulé sur la flèche, avril 1960",
+      note: "Photo d’avancement n° 14 : des bassins de sable dragué sur la flèche à l’embouchure de la Creek, une terre nouvelle tirée du fond de la mer. Prise depuis la douane ; emplacement approximatif.",
+      from: "Douane, Deira (approx.)",
+      at: "Flèche de sable à l’embouchure",
     },
   },
   hi: {
@@ -1213,6 +1309,30 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "ISS से (दृश्य का केंद्र: यास द्वीप)",
       at: "यास द्वीप",
     },
+    creek_works_1959: {
+      title: "दुबई क्रीक के मुहाने की खुदाई, 1959",
+      note: "बंदरगाह सुधार का काम, प्रगति फ़ोटो नं. 5, अक्टूबर 1959 की शुरुआत: रेत की पट्टी और पहली दिशा-दीवार के लिए खोदी गई नहर। कस्टम हाउस से ली गई; जगह अनुमानित। ब्रिटेन के राष्ट्रीय अभिलेखागार में औपनिवेशिक कार्यालय की तस्वीरें।",
+      from: "कस्टम हाउस, देरा (अनुमानित)",
+      at: "दुबई क्रीक का मुहाना",
+    },
+    creek_walls_1960: {
+      title: "क्रीक के मुहाने के लिए स्टील की दीवारें, जनवरी 1960",
+      note: "प्रगति फ़ोटो नं. 10: दूसरी दिशा-दीवार पर टाई रॉड लगाए जा रहे हैं, इसी दीवार ने क्रीक का प्रवेश तय किया। तेल कंपनी (PDTC) की जेटी से ली गई; जगह अनुमानित।",
+      from: "PDTC जेटी (अनुमानित)",
+      at: "दिशा-दीवार नं. 2",
+    },
+    creek_wall_1960: {
+      title: "क्रीक का नया प्रवेश, मार्च 1960",
+      note: "प्रगति फ़ोटो नं. 11: पहली दिशा-दीवार और कट-ऑफ़ दीवार, पीछे शहर का तट। कस्टम हाउस से ली गई; जगह अनुमानित।",
+      from: "कस्टम हाउस, देरा (अनुमानित)",
+      at: "दिशा-दीवार नं. 1",
+    },
+    creek_spit_1960: {
+      title: "पट्टी पर पंप की गई रेत, अप्रैल 1960",
+      note: "प्रगति फ़ोटो नं. 14: क्रीक के मुहाने की रेत की पट्टी पर खोदी गई रेत के तालाब, समुद्र तल से बनी नई ज़मीन। कस्टम हाउस से ली गई; जगह अनुमानित।",
+      from: "कस्टम हाउस, देरा (अनुमानित)",
+      at: "क्रीक के मुहाने की रेत की पट्टी",
+    },
   },
   ur: {
     palm_iss_2005: {
@@ -1455,6 +1575,30 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "ISS سے (منظر کا مرکز: جزیرۂ یاس)",
       at: "جزیرۂ یاس",
     },
+    creek_works_1959: {
+      title: "دبئی کریک کے دہانے کی کھدائی، 1959",
+      note: "بندرگاہ کی بہتری کا کام، پیش رفت کی تصویر نمبر 5، اکتوبر 1959 کا آغاز: ریت کی پٹی اور پہلی رہنما دیوار کے لیے کھودی گئی نہر۔ کسٹمز ہاؤس سے لی گئی؛ مقام تخمینی۔ برطانیہ کے قومی آرکائیو میں نوآبادیاتی دفتر کی تصاویر۔",
+      from: "کسٹمز ہاؤس، دیرہ (تخمینی)",
+      at: "دبئی کریک کا دہانہ",
+    },
+    creek_walls_1960: {
+      title: "کریک کے دہانے کے لیے فولادی دیواریں، جنوری 1960",
+      note: "پیش رفت کی تصویر نمبر 10: دوسری رہنما دیوار پر ٹائی راڈ لگائے جا رہے ہیں، اسی دیوار نے کریک کا داخلہ مقرر کیا۔ تیل کمپنی (PDTC) کی جیٹی سے لی گئی؛ مقام تخمینی۔",
+      from: "PDTC جیٹی (تخمینی)",
+      at: "رہنما دیوار نمبر 2",
+    },
+    creek_wall_1960: {
+      title: "کریک کا نیا داخلہ، مارچ 1960",
+      note: "پیش رفت کی تصویر نمبر 11: پہلی رہنما دیوار اور کٹ آف دیوار، پیچھے شہر کا ساحل۔ کسٹمز ہاؤس سے لی گئی؛ مقام تخمینی۔",
+      from: "کسٹمز ہاؤس، دیرہ (تخمینی)",
+      at: "رہنما دیوار نمبر 1",
+    },
+    creek_spit_1960: {
+      title: "پٹی پر پمپ کی گئی ریت، اپریل 1960",
+      note: "پیش رفت کی تصویر نمبر 14: کریک کے دہانے پر ریت کی پٹی پر کھودی گئی ریت کے تالاب، سمندر کی تہہ سے بنی نئی زمین۔ کسٹمز ہاؤس سے لی گئی؛ مقام تخمینی۔",
+      from: "کسٹمز ہاؤس، دیرہ (تخمینی)",
+      at: "کریک کے دہانے کی ریتلی پٹی",
+    },
   },
   zh: {
     palm_iss_2005: {
@@ -1696,6 +1840,30 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "NASA ISS065-E-74285，2021 年 5 月 26 日。亚斯码头赛道、法拉利世界的红色屋顶和拉哈海岸，都建在昔日的盐碱滩涂上。",
       from: "从国际空间站拍摄（画面中心：亚斯岛）",
       at: "亚斯岛",
+    },
+    creek_works_1959: {
+      title: "疏浚迪拜河入海口，1959 年",
+      note: "港口改善工程第 5 号进度照片，1959 年 10 月初：沙嘴和为第一道导流堤开挖的水道。从海关大楼拍摄；位置为大致位置。英国国家档案馆藏殖民地部照片。",
+      from: "德拉海关大楼（大致）",
+      at: "迪拜河入海口",
+    },
+    creek_walls_1960: {
+      title: "为河口建造钢墙，1960 年 1 月",
+      note: "第 10 号进度照片：在第二道导流堤上安装拉杆，正是这道堤固定了迪拜河的入口。从石油公司（PDTC）码头拍摄；位置为大致位置。",
+      from: "PDTC 码头（大致）",
+      at: "第 2 号导流堤",
+    },
+    creek_wall_1960: {
+      title: "迪拜河的新入口，1960 年 3 月",
+      note: "第 11 号进度照片：第一道导流堤和截流墙，后面是小镇的水岸。从海关大楼拍摄；位置为大致位置。",
+      from: "德拉海关大楼（大致）",
+      at: "第 1 号导流堤",
+    },
+    creek_spit_1960: {
+      title: "吹填到沙嘴上的沙子，1960 年 4 月",
+      note: "第 14 号进度照片：河口沙嘴上一片片疏浚沙池，是从海底造出的新土地。从海关大楼拍摄；位置为大致位置。",
+      from: "德拉海关大楼（大致）",
+      at: "河口沙嘴",
     },
   },
 };

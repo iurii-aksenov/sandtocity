@@ -95,6 +95,8 @@ export type Messages = {
   allPhotos: (n: number) => string;
   /** Back from the photo map to the place screen. */
   toSatellite: string;
+  /** Opens the full photo card from the small one on the Swipe screen. */
+  openPhoto: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -256,6 +258,7 @@ const en: Messages = {
   yourYear: "your year",
   allPhotos: (n) => `All photos · ${n}`,
   toSatellite: "Satellite",
+  openPhoto: "Open photo",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -429,6 +432,7 @@ const ru: Messages = {
   yourYear: "ваш год",
   allPhotos: (n) => `Все фото · ${n}`,
   toSatellite: "Спутник",
+  openPhoto: "Открыть фото",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -603,6 +607,7 @@ const ar: Messages = {
   yourYear: "سنتك",
   allPhotos: (n) => `كل الصور · ${n}`,
   toSatellite: "القمر الصناعي",
+  openPhoto: "افتح الصورة",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -780,6 +785,7 @@ const es: Messages = {
   yourYear: "tu año",
   allPhotos: (n) => `Todas las fotos · ${n}`,
   toSatellite: "Satélite",
+  openPhoto: "Abrir foto",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -957,6 +963,7 @@ const fr: Messages = {
   yourYear: "votre année",
   allPhotos: (n) => `Toutes les photos · ${n}`,
   toSatellite: "Satellite",
+  openPhoto: "Ouvrir la photo",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1137,6 +1144,7 @@ const hi: Messages = {
   yourYear: "आपका वर्ष",
   allPhotos: (n) => `सभी तस्वीरें · ${n}`,
   toSatellite: "उपग्रह",
+  openPhoto: "फ़ोटो खोलें",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1311,6 +1319,7 @@ const ur: Messages = {
   yourYear: "آپ کا سال",
   allPhotos: (n) => `تمام تصاویر · ${n}`,
   toSatellite: "سیٹلائٹ",
+  openPhoto: "تصویر کھولیں",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1485,6 +1494,7 @@ const zh: Messages = {
   yourYear: "你的年份",
   allPhotos: (n) => `全部照片 · ${n}`,
   toSatellite: "卫星",
+  openPhoto: "打开照片",
   metreUnit: "米",
   howPage: {
     title: "工作原理",

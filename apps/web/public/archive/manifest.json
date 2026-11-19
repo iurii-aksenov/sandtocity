@@ -923,6 +923,98 @@
       "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS065-E-74285_-_View_of_Earth.jpg",
       "src": "/archive/yas_iss_2021.jpg",
       "emirate": "abu_dhabi"
+    },
+    {
+      "id": "creek_works_1959",
+      "year": 1959,
+      "kind": "historical",
+      "title": "Dredging the mouth of Dubai Creek, 1959",
+      "note": "Harbour works, progress photograph No. 5, early October 1959: the beach spit and the channel dug for the first training wall. Taken from the Customs House; place approximate. Colonial Office photographs at The National Archives UK.",
+      "shotFrom": {
+        "lat": 25.269,
+        "lng": 55.296,
+        "label": "Customs House, Deira (approx.)"
+      },
+      "subject": {
+        "lat": 25.2725,
+        "lng": 55.2905,
+        "label": "Mouth of Dubai Creek"
+      },
+      "bearing": 305,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8508949059/",
+      "src": "/archive/creek_works_1959.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_walls_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "Steel walls for the Creek mouth, January 1960",
+      "note": "Progress photograph No. 10: tie rods being fitted on the second training wall, which fixed the Creek's entrance in place. Taken from the oil company (PDTC) jetty; place approximate.",
+      "shotFrom": {
+        "lat": 25.268,
+        "lng": 55.289,
+        "label": "PDTC jetty (approx.)"
+      },
+      "subject": {
+        "lat": 25.2718,
+        "lng": 55.2885,
+        "label": "Training Wall No. 2"
+      },
+      "bearing": null,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8508948763/",
+      "src": "/archive/creek_walls_1960.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_wall_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "The new Creek entrance, March 1960",
+      "note": "Progress photograph No. 11: the first training wall and the cut-off wall, with the town's waterfront behind. Taken from the Customs House; place approximate.",
+      "shotFrom": {
+        "lat": 25.269,
+        "lng": 55.296,
+        "label": "Customs House, Deira (approx.)"
+      },
+      "subject": {
+        "lat": 25.272,
+        "lng": 55.2915,
+        "label": "Training Wall No. 1"
+      },
+      "bearing": 310,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8510057790/",
+      "src": "/archive/creek_wall_1960.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_spit_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "Sand pumped onto the spit, April 1960",
+      "note": "Progress photograph No. 14: ponds of dredged sand on the beach spit at the Creek mouth, new land made from the seabed. Taken from the Customs House; place approximate.",
+      "shotFrom": {
+        "lat": 25.269,
+        "lng": 55.296,
+        "label": "Customs House, Deira (approx.)"
+      },
+      "subject": {
+        "lat": 25.2735,
+        "lng": 55.292,
+        "label": "Beach spit at the Creek mouth"
+      },
+      "bearing": 320,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8508948591/",
+      "src": "/archive/creek_spit_1960.jpg",
+      "emirate": "dubai"
     }
   ]
 }

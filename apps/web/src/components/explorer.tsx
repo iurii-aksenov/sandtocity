@@ -150,6 +150,7 @@ export default function Explorer() {
   const [playing, setPlaying] = useState(false);
   /** A photo opened from its pin or timeline dot on the Swipe screen. */
   const [swipePhotoId, setSwipePhotoId] = useState<string | null>(null);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   /** An old `mode=animate` link to another place: start playing once that place has loaded. */
   const [queuedPlay, setQueuedPlay] = useState(false);
   /** The visitor's "My year", kept as a mark on the timeline after they move the slider. */
@@ -606,6 +607,28 @@ export default function Explorer() {
         : "border-white/12 bg-ink/55 text-white/75 hover:border-white/35 hover:text-white"
     }`;
 
+  const rightSelect = (
+    <YearSelect
+      dir={dirFor(locale)}
+      label={t.rightSide}
+      tone="gulf"
+      value={sharpNow || !afterFrame ? "now" : String(afterFrame.year)}
+      options={[
+        { value: "now", label: narrow ? t.now : t.nowOption },
+        ...frames
+          .slice()
+          .reverse()
+          .map((f) => ({ value: String(f.year), label: yearLabel(f) })),
+      ]}
+      onChange={(v) => {
+        if (v === "now") setSharpNow(true);
+        else {
+          setSharpNow(false);
+          setAfter(Number(v));
+        }
+      }}
+    />
+  );
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-ink text-white">
       <ShareSheet
@@ -671,6 +694,7 @@ export default function Explorer() {
           top={inset.top + 8}
           nearby={nearbyPhotos(swipePhoto)}
           onPick={openSwipePhoto}
+          compact
         />
       )}
 
@@ -843,12 +867,12 @@ export default function Explorer() {
       </header>
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
-        {booted && mode === "swipe" && since == null && (
+        {booted && mode === "swipe" && since == null && !swipePhoto && (
           <div className="mb-2 flex justify-center short:hidden lg:hidden">
             <button
               type="button"
               onClick={() => setMyYearOpen(true)}
-              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-4 py-2 text-sm text-sand shadow-[0_0_28px_rgba(228,196,138,0.18)] backdrop-blur-md transition hover:bg-sand/15"
+              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-3.5 py-1.5 text-xs text-sand shadow-[0_0_28px_rgba(228,196,138,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2 sm:text-sm"
             >
               {myYear.cta}
             </button>
@@ -879,19 +903,22 @@ export default function Explorer() {
                 {t.allPhotos(ARCHIVE.photos.length)}
               </button>
             )}
+            {/* Phones: the timeline sets the old side, so only the right side needs a picker here. */}
+            {mode === "swipe" && area && beforeFrame && <div className="min-w-0 max-w-[9rem] flex-1 sm:hidden">{rightSelect}</div>}
             <button
               type="button"
               onClick={openShare}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white hover:bg-white/15 sm:py-1.5"
             >
               <ShareIcon size={14} />
-              <span className="max-[359px]:sr-only">{t.share}</span>
+              <span className="max-sm:sr-only">{t.share}</span>
             </button>
           </div>
 
           {mode === "swipe" && area && beforeFrame && (
             // One timeline for the place: winters, its photos and "My year"; play steps the old side.
-            <div dir="ltr" className="mt-2.5 flex items-center gap-2.5 short:hidden">
+            // Also in landscape on phones: it holds the only play button.
+            <div dir="ltr" className="mt-2.5 flex items-center gap-2.5 short:order-2 short:mt-1 short:w-full">
               <button
                 type="button"
                 onClick={togglePlay}
@@ -925,7 +952,7 @@ export default function Explorer() {
           )}
 
           {mode === "swipe" && area && beforeFrame && (
-            <div dir="ltr" className="mt-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[359px]:grid-cols-2 short:mt-0 short:min-w-0 short:flex-1">
+            <div dir="ltr" className="mt-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-sm:hidden short:mt-0 short:min-w-0 short:flex-1">
               <YearSelect
                 dir={dirFor(locale)}
                 label={t.leftSide}
@@ -948,26 +975,7 @@ export default function Explorer() {
                   <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
                 </svg>
               </button>
-              <YearSelect
-                dir={dirFor(locale)}
-                label={t.rightSide}
-                tone="gulf"
-                value={sharpNow || !afterFrame ? "now" : String(afterFrame.year)}
-                options={[
-                  { value: "now", label: narrow ? t.now : t.nowOption },
-                  ...frames
-                    .slice()
-                    .reverse()
-                    .map((f) => ({ value: String(f.year), label: yearLabel(f) })),
-                ]}
-                onChange={(v) => {
-                  if (v === "now") setSharpNow(true);
-                  else {
-                    setSharpNow(false);
-                    setAfter(Number(v));
-                  }
-                }}
-              />
+              {rightSelect}
             </div>
           )}
 
@@ -1034,11 +1042,17 @@ export default function Explorer() {
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-white/45 short:hidden">{t.dashed}</p>
+              <p className="mt-1.5 text-[11px] text-white/45 max-sm:hidden short:hidden">{t.dashed}</p>
             </div>
           )}
 
-          <p className="mt-2 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px]">
+          {/* Phones: one line that opens on tap; the full credit line is always in the share sheet too. */}
+          <p
+            onClick={() => setCreditsOpen((v) => !v)}
+            className={`mt-2 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:order-3 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px] max-sm:cursor-pointer ${
+              creditsOpen ? "" : "max-sm:truncate"
+            }`}
+          >
             {ATTRIBUTION}
             {mode === "photos" ? ` · ${t.photoCredit}` : ""}
             {showsEsri && SATELLITE_PROVIDER === "esri" ? ` · ${SATELLITE_ATTRIBUTION}` : ""}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
 import { CloseIcon } from "./icons";
@@ -17,17 +18,89 @@ type Props = {
   /** Other photos of the same spot, nearest first (PastVu's "nearby images"). */
   nearby?: ArchivePhoto[];
   onPick?: (id: string) => void;
+  /**
+   * On the Swipe screen: a small card on the "now" side that leaves the old winter visible.
+   * Tapping the thumbnail opens the full card.
+   */
+  compact?: boolean;
 };
 
-export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick }: Props) {
+export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick, compact = false }: Props) {
   const { locale, t } = useI18n();
   const copy = photoCopy(locale, photo.id);
   const title = copy?.title ?? photo.title;
   const note = copy?.note ?? photo.note;
+  // Expanded per photo: a new photo opens small again.
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const small = compact && expandedId !== photo.id;
+  const place = compact
+    ? // Physically right in every language: the Swipe map always has the old winter on the left.
+      "left-3 right-3 mx-auto max-w-md sm:left-auto sm:right-6 sm:mx-0 sm:w-[22rem]"
+    : "start-3 end-3 mx-auto max-w-md sm:start-6 sm:end-auto";
+  const room = { bottom, ["--card-room" as string]: `calc(100dvh - ${bottom + top}px)` };
+
+  if (small) {
+    return (
+      <aside
+        className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] overflow-auto rounded-2xl border border-white/15 bg-ink/92 p-2.5 shadow-2xl backdrop-blur-xl ${place}`}
+        style={room}
+      >
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={() => setExpandedId(photo.id)}
+            aria-label={t.openPhoto}
+            className="relative h-[4.5rem] w-24 shrink-0 overflow-hidden rounded-xl bg-black"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo.src} alt={title} className="h-full w-full object-cover" />
+            <span dir="ltr" className="absolute bottom-1 start-1 rounded-full bg-sand px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink">
+              {photoYears(photo)}
+            </span>
+          </button>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start gap-2">
+              <h2 className="line-clamp-2 min-w-0 flex-1 font-display text-[15px] leading-snug text-sand">{title}</h2>
+              <button
+                type="button"
+                onClick={onClose}
+                className="-me-1 -mt-1 grid size-7 shrink-0 place-items-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
+                aria-label={t.close}
+              >
+                <CloseIcon size={14} />
+              </button>
+            </div>
+            <p className="mt-0.5 line-clamp-2 text-xs text-white/60">{note}</p>
+            <button type="button" onClick={() => setExpandedId(photo.id)} className="mt-1 text-[11px] text-gulf underline underline-offset-2 hover:text-sand">
+              {t.openPhoto}
+            </button>
+          </div>
+        </div>
+        {nearby.length > 0 && onPick && (
+          <div className="mt-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {nearby.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onPick(p.id)}
+                aria-label={titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", true)}
+                className="relative shrink-0 overflow-hidden rounded-md border-2 hover:opacity-90"
+                style={{ borderColor: yearColor(p.year) }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.src} alt="" className="h-8 w-11 object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
+      </aside>
+    );
+  }
+
   return (
     <aside
-      className="pointer-events-auto absolute start-3 end-3 z-30 mx-auto max-h-[min(42dvh,var(--card-room))] sm:max-h-[min(52dvh,var(--card-room))] max-w-md overflow-auto rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:start-6 sm:end-auto"
-      style={{ bottom, ["--card-room" as string]: `calc(100dvh - ${bottom + top}px)` }}
+      className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] sm:max-h-[min(52dvh,var(--card-room))] overflow-auto rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl ${place}`}
+      style={room}
     >
       <div className="relative aspect-[2/1] bg-black sm:aspect-[16/10]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
