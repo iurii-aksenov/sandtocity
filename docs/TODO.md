@@ -6,7 +6,6 @@ Checked against the repo on 18 Nov 2026. **(you)** marks a step only the owner c
 
 Everything that can be done without an owner decision is done and live.
 
-- **(you)** Native-speaker check of the Arabic, Hindi, Urdu, Chinese, Spanish and French texts, including the six new places.
 - **(you)** Check Share on Android Chrome and Samsung Internet.
 - **(you)** Renew the Esri key before 15 Nov 2027.
 - **Not needed now:** the CDSE and Flickr keys.
@@ -85,4 +84,4 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] Animate plays our own frames (WebP), not the live Esri picture. That is intentional.
 - [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.
 - [x] Per-place share picture: `apps/web/scripts/og-images.mjs` draws one per place and year pair before every build (about 400 for 25 places; previews of years taken off the site are deleted), so a shared link previews the frame itself.
-- [ ] **(you)** Native speakers check the Arabic, Hindi, Urdu, Chinese, Spanish and French texts (`messages.ts`, `photo-copy.ts`). They were written and proof-read without one.
+- [x] **Translations reviewed** (19 Nov 2026): all 342 texts in Arabic, Hindi, Urdu, Chinese, Spanish and French went through a review spreadsheet; 195 fixes applied (`messages.ts`, `my-year.ts`, `photo-copy.ts`), and Arabic now counts winters and years with correct agreement. Re-export the spreadsheet the same way when texts change.
