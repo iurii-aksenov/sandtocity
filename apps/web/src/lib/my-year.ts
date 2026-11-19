@@ -2,6 +2,9 @@ import { CATALOG, mediaUrl, nearestFrame } from "./catalog";
 import type { Locale } from "./locale";
 import { LAST_YEAR } from "./site";
 
+/** Arabic counted noun: 3-10 take the plural, 11 and up the singular. */
+const arYears = (n: number) => (n === 1 ? "سنة واحدة" : n === 2 ? "سنتان" : n <= 10 ? `${n} سنوات` : `${n} سنة`);
+
 /**
  * "My year": the visitor enters the year they arrived in the UAE (or were born here) and,
  * optionally, their home or office. The swipe then shows that winter against today, and the
@@ -111,12 +114,12 @@ const COPY: Record<Locale, MyYearCopy> = {
     close: "إغلاق",
     clear: "مسح",
     headline: (since) => `هنا منذ ${since}`,
-    body: (n) => (n <= 0 ? "يسارًا: هذا المكان هذا الشتاء. يمينًا: اليوم." : `يسارًا: هذا المكان آنذاك. يمينًا: اليوم. بينهما ${n} سنة.`),
+    body: (n) => (n <= 0 ? "يسارًا: هذا المكان هذا الشتاء. يمينًا: اليوم." : `يسارًا: هذا المكان كما كان آنذاك. يمينًا: اليوم. الفارق بينهما ${arYears(n)}.`),
     nearest: (y) => `لا توجد صورة واضحة لتلك السنة، لذا هذا شتاء ${y}.`,
     shareTitle: (place, since) => `في الإمارات منذ ${since}. ${place} آنذاك واليوم`,
-    shareDescription: (place, since) => `${place} في ${since} مقارنة باليوم، من الفضاء. أدخل سنتك على «من الرمل إلى المدينة».`,
+    shareDescription: (place, since) => `${place} من الفضاء في عام ${since} مقارنةً بالحاضر. أدخل سنتك، سواء كانت سنة وصولك أو ميلادك هنا، على Sand to City.`,
     theirHeadline: (since) => `في الإمارات منذ ${since}`,
-    theirBody: "شاركك أحدهم المكان كما كان في سنته الأولى هنا. يسارًا: آنذاك. يمينًا: اليوم.",
+    theirBody: "شارك أحدهم صورة هذا المكان كما كان في سنته الأولى هنا. يسارًا: الماضي. يمينًا: اليوم.",
     invite: "وأنت، منذ متى هنا؟",
     shareMine: "شارك سنتي",
     cardLabel: "بطاقة سنتي · JPG",
@@ -143,7 +146,7 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareTitle: (place, since) => `En los EAU desde ${since}. ${place}, antes y ahora`,
     shareDescription: (place, since) => `${place} en ${since} junto a hoy, desde el espacio. Pon tu propio año en Sand to City.`,
     theirHeadline: (since) => `En los EAU desde ${since}`,
-    theirBody: "Alguien compartió este lugar tal como era en su primer año aquí. Izquierda: entonces. Derecha: hoy.",
+    theirBody: "Alguien compartió cómo era este lugar durante su primer año en los Emiratos. Izquierda: antes. Derecha: hoy.",
     invite: "¿Y tú, desde qué año?",
     shareMine: "Compartir mi año",
     cardLabel: "Tarjeta de mi año · JPG",
@@ -172,7 +175,7 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareTitle: (place, since) => `Aux Émirats depuis ${since}. ${place}, avant et aujourd’hui`,
     shareDescription: (place, since) => `${place} en ${since} face à aujourd’hui, vu de l’espace. Entrez votre année sur Sand to City.`,
     theirHeadline: (since) => `Aux Émirats depuis ${since}`,
-    theirBody: "On vous a partagé ce lieu tel qu’il était lors de sa première année ici. À gauche\u00a0: alors. À droite\u00a0: aujourd’hui.",
+    theirBody: "Une personne a partagé l’aspect de ce lieu lors de sa première année aux Émirats. À gauche\u00a0: à l’époque. À droite\u00a0: aujourd’hui.",
     invite: "Et vous, depuis quelle année\u00a0?",
     shareMine: "Partager mon année",
     cardLabel: "Carte de mon année · JPG",
@@ -198,7 +201,7 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareTitle: (place, since) => `${since} से यूएई में। ${place}, तब और अब`,
     shareDescription: (place, since) => `${place}, ${since} और आज, अंतरिक्ष से। Sand to City पर अपना साल डालें।`,
     theirHeadline: (since) => `${since} से यूएई में`,
-    theirBody: "किसी ने यह जगह वैसी साझा की जैसी यहाँ उनके पहले साल में थी। बाएँ: तब। दाएँ: आज।",
+    theirBody: "किसी ने अपने यहाँ आने या यहीं पैदा होने के पहले साल में इस जगह की जैसी तस्वीर थी, उसे शेयर किया है। बाएँ: तब। दाएँ: अब।",
     invite: "और आप किस साल से यहाँ हैं?",
     shareMine: "मेरा साल शेयर करें",
     cardLabel: "मेरे साल का कार्ड · JPG",
@@ -224,7 +227,7 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareTitle: (place, since) => `${since} سے امارات میں۔ ${place}، تب اور اب`,
     shareDescription: (place, since) => `${place}، ${since} اور آج، خلا سے۔ Sand to City پر اپنا سال درج کریں۔`,
     theirHeadline: (since) => `${since} سے امارات میں`,
-    theirBody: "کسی نے یہ جگہ ویسی شیئر کی جیسی یہاں ان کے پہلے سال میں تھی۔ بائیں: تب۔ دائیں: آج۔",
+    theirBody: "کسی نے اس جگہ کی تصویر شیئر کی ہے جیسی یہ امارات آنے یا یہیں پیدا ہونے کے پہلے سال میں تھی۔ بائیں: اُس وقت۔ دائیں: اب۔",
     invite: "اور آپ کس سال سے یہاں ہیں؟",
     shareMine: "میرا سال شیئر کریں",
     cardLabel: "میرے سال کا کارڈ · JPG",
@@ -250,7 +253,7 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareTitle: (place, since) => `${since} 年起在阿联酋。${place}，当年与现在`,
     shareDescription: (place, since) => `从太空看 ${place}：${since} 年与今天。在 Sand to City 输入你自己的年份。`,
     theirHeadline: (since) => `${since} 年起在阿联酋`,
-    theirBody: "有人分享了他们在这里第一年时的样子。左边：当年。右边：今天。",
+    theirBody: "有人分享了自己来到阿联酋或在这里出生的第一年，这个地点当时的样子。左边是当年，右边是现在。",
     invite: "那你是从哪一年起在这里的？",
     shareMine: "分享我的年份",
     cardLabel: "我的年份卡片 · JPG",

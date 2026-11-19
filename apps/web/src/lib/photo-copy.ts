@@ -8,7 +8,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     palm_iss_2005: {
       title: "Палм-Джумейра на стройке — с МКС",
       note: "NASA ISS010-E-22273 (1 апр 2005). Снято с орбиты: пин отмечает, что на фото, а не станцию.",
-      from: "Палм-Джумейра (центр кадра)",
+      from: "С МКС (в центре кадра Палм-Джумейра)",
       at: "Палм-Джумейра",
     },
     palm_aerial_2007a: {
@@ -184,7 +184,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     palm_iss_2005: {
       title: "نخلة جميرا قيد الإنشاء — من المحطة الفضائية",
       note: "ناسا ISS010-E-22273 (1 أبريل 2005). التصوير من المدار؛ الدبوس يعلّم ما في الصورة لا المحطة.",
-      from: "نخلة جميرا (وسط المشهد)",
+      from: "من محطة الفضاء الدولية (مركز المشهد: نخلة جميرا)",
       at: "نخلة جميرا",
     },
     palm_aerial_2007a: {
@@ -208,7 +208,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     marina_night_2018: {
       title: "دبي مارينا ليلًا",
       note: "منظر ليلي من الأرض لأفق المارينا المكتمل.",
-      from: "واجهة دبي مارينا",
+      from: "الواجهة المائية لدبي مارينا",
       at: "أبراج المارينا",
     },
     creek_1964: {
@@ -327,7 +327,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     },
     saadiyat_model: {
       title: "مجسّم جزيرة السعديات",
-      note: "مخطّط السعديات قبل المتاحف والمساكن. ليست صورة ميدانية.",
+      note: "مجسّم تخطيطي لجزيرة السعديات قبل بناء المتاحف والمساكن. ليست صورة ملتقطة في الموقع.",
       from: "السعديات (الموقع المخطّط)",
       at: "جزيرة السعديات",
     },
@@ -338,7 +338,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       at: "اللوفر أبوظبي",
     },
     burj_evolution: {
-      title: "صعود برج دبي، 2004–2009",
+      title: "مراحل بناء برج دبي، 2004–2009",
       note: "فيلم قصير للإنشاء (Theora .ogv، CC BY-SA). هنا ملصق فقط؛ المقطع يبقى على ويكيميديا لأن Ogg لا يعمل في كل المتصفحات والملف نحو 8 ميغابايت.",
       from: "منطقة إنشاء وسط المدينة",
       at: "برج خليفة",
@@ -360,20 +360,20 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     palm_iss_2005: {
       title: "Palm Jumeirah en obras, desde la EEI",
       note: "NASA ISS010-E-22273 (1 de abril de 2005). Tomada desde la órbita: el marcador señala lo que muestra la foto, no la estación.",
-      from: "Palm Jumeirah (centro de la escena)",
+      from: "Desde la EEI (centro de la escena: Palm Jumeirah)",
       at: "Palm Jumeirah",
     },
     palm_aerial_2007a: {
       title: "Palm Jumeirah desde el aire, mayo de 2007",
       note: "Foto aérea de Imre Solt durante la construcción.",
       from: "Helicóptero sobre el tronco de Palm Jumeirah",
-      at: "Ramas de Palm Jumeirah",
+      at: "Brazos de Palm Jumeirah",
     },
     palm_fronds_2007: {
-      title: "Ramas de Palm Jumeirah en obras, 2007",
+      title: "Brazos de Palm Jumeirah en construcción, 2007",
       note: "Foto aérea de Imre Solt.",
-      from: "Helicóptero sobre las ramas del norte",
-      at: "Ramas",
+      from: "Helicóptero sobre los brazos del norte de Palm Jumeirah",
+      at: "Brazos de la palmera",
     },
     palm_tiara_2007: {
       title: "Tiara Residence en el tronco de Palm Jumeirah, octubre de 2007",
@@ -433,10 +433,10 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       title: "Corniche de Abu Dabi",
       note: "El paseo marítimo de Abu Dabi.",
       from: "Corniche Road",
-      at: "Rascacielos de Abu Dabi",
+      at: "Panorama urbano de Abu Dabi",
     },
     abudhabi_skyline: {
-      title: "Rascacielos de Abu Dabi",
+      title: "Panorama urbano de Abu Dabi",
       note: "El perfil moderno de Abu Dabi.",
       from: "Abu Dabi",
       at: "Centro de Abu Dabi",
@@ -536,24 +536,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     palm_iss_2005: {
       title: "Palm Jumeirah en chantier, vue de l’ISS",
       note: "NASA ISS010-E-22273 (1er avril 2005). Prise depuis l’orbite\u00a0: le repère indique ce que montre la photo, pas la station.",
-      from: "Palm Jumeirah (centre de la scène)",
+      from: "Depuis l’ISS (centre de l’image\u00a0: Palm Jumeirah)",
       at: "Palm Jumeirah",
     },
     palm_aerial_2007a: {
       title: "Palm Jumeirah vue du ciel, mai 2007",
       note: "Photo aérienne d’Imre Solt pendant le chantier.",
       from: "Hélicoptère au-dessus du tronc de Palm Jumeirah",
-      at: "Branches de Palm Jumeirah",
+      at: "Frondes de Palm Jumeirah",
     },
     palm_fronds_2007: {
-      title: "Branches de Palm Jumeirah en chantier, 2007",
+      title: "Frondes de Palm Jumeirah en construction, 2007",
       note: "Photo aérienne d’Imre Solt.",
-      from: "Hélicoptère au-dessus des branches nord",
-      at: "Branches",
+      from: "Hélicoptère au-dessus des frondes nord de Palm Jumeirah",
+      at: "Frondes de Palm Jumeirah",
     },
     palm_tiara_2007: {
       title: "Tiara Residence sur le tronc de Palm Jumeirah, octobre 2007",
-      note: "Depuis un hélicoptère, lors d’un vol Nakheel\u202f; Imre Solt.",
+      note: "Photo prise en hélicoptère lors d’un vol organisé par Nakheel\u202f; Imre Solt.",
       from: "Hélicoptère près du tronc de Palm Jumeirah",
       at: "Chantier de Tiara Residence",
     },
@@ -609,10 +609,10 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       title: "Corniche d’Abou Dabi",
       note: "Le front de mer d’Abou Dabi.",
       from: "Corniche Road",
-      at: "Tours d’Abou Dabi",
+      at: "Panorama urbain d’Abou Dabi",
     },
     abudhabi_skyline: {
-      title: "Les tours d’Abou Dabi",
+      title: "Panorama urbain d’Abou Dabi",
       note: "La silhouette moderne d’Abou Dabi.",
       from: "Abou Dabi",
       at: "Centre d’Abou Dabi",
@@ -712,7 +712,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     palm_iss_2005: {
       title: "निर्माणाधीन पाम जुमेराह, ISS से",
       note: "NASA ISS010-E-22273 (1 अप्रैल 2005)। कक्षा से ली गई: पिन बताता है कि तस्वीर में क्या है, स्टेशन कहाँ था यह नहीं।",
-      from: "पाम जुमेराह (दृश्य का केंद्र)",
+      from: "अंतरराष्ट्रीय अंतरिक्ष स्टेशन से (दृश्य का केंद्र: पाम जुमेराह)",
       at: "पाम जुमेराह",
     },
     palm_aerial_2007a: {
@@ -722,7 +722,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       at: "पाम की शाखाएँ",
     },
     palm_fronds_2007: {
-      title: "निर्माणाधीन पाम की शाखाएँ, 2007",
+      title: "पाम जुमेराह की निर्माणाधीन शाखाएँ, 2007",
       note: "इमरे शोल्ट की हवाई तस्वीर।",
       from: "उत्तरी शाखाओं के ऊपर हेलिकॉप्टर",
       at: "शाखाएँ",
@@ -736,7 +736,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     marina_night_2018: {
       title: "रात में दुबई मरीना",
       note: "ज़मीन से पूरी बन चुकी मरीना के टावरों का रात का दृश्य।",
-      from: "दुबई मरीना वॉक",
+      from: "दुबई मरीना का समुद्री किनारा",
       at: "मरीना के टावर",
     },
     creek_1964: {
@@ -785,7 +785,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       title: "अबू धाबी कॉर्निश",
       note: "अबू धाबी का समुद्री किनारा।",
       from: "कॉर्निश रोड",
-      at: "अबू धाबी की इमारतें",
+      at: "अबू धाबी का शहरी क्षितिज",
     },
     abudhabi_skyline: {
       title: "अबू धाबी की स्काईलाइन",
@@ -855,7 +855,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     },
     saadiyat_model: {
       title: "सादियात द्वीप का मॉडल",
-      note: "संग्रहालयों और घरों से पहले सादियात का योजना मॉडल। यह मौके पर ली गई तस्वीर नहीं है।",
+      note: "संग्रहालयों और घरों के बनने से पहले सादियात द्वीप का वास्तुशिल्प मॉडल। यह जगह पर ली गई असली तस्वीर नहीं है।",
       from: "सादियात (योजनाबद्ध साइट)",
       at: "सादियात द्वीप",
     },
@@ -866,7 +866,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       at: "लूव्र अबू धाबी",
     },
     burj_evolution: {
-      title: "बुर्ज दुबई का उठना, 2004–2009",
+      title: "बुर्ज दुबई का निर्माण, 2004–2009",
       note: "निर्माण की छोटी फ़िल्म (Theora .ogv, CC BY-SA)। यहाँ सिर्फ़ एक स्थिर फ़्रेम है; वीडियो Wikimedia पर ही है, क्योंकि हर ब्राउज़र Ogg नहीं चलाता और फ़ाइल 8 MB की है।",
       from: "डाउनटाउन निर्माण क्षेत्र",
       at: "बुर्ज ख़लीफ़ा",
@@ -888,7 +888,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     palm_iss_2005: {
       title: "زیرِ تعمیر پام جمیرا، خلائی اسٹیشن سے",
       note: "NASA ISS010-E-22273 (1 اپریل 2005)۔ مدار سے لی گئی: پن بتاتا ہے کہ تصویر میں کیا ہے، اسٹیشن کا مقام نہیں۔",
-      from: "پام جمیرا (منظر کا مرکز)",
+      from: "بین الاقوامی خلائی اسٹیشن سے (منظر کا مرکز: پام جمیرا)",
       at: "پام جمیرا",
     },
     palm_aerial_2007a: {
@@ -912,7 +912,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     marina_night_2018: {
       title: "رات میں دبئی مرینا",
       note: "زمین سے مکمل مرینا کے ٹاورز کا رات کا منظر۔",
-      from: "دبئی مرینا واک",
+      from: "دبئی مرینا کا ساحلی کنارہ",
       at: "مرینا کے ٹاور",
     },
     creek_1964: {
@@ -961,7 +961,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       title: "ابوظہبی کورنیش",
       note: "ابوظہبی کا سمندری کنارہ۔",
       from: "کورنیش روڈ",
-      at: "ابوظہبی کی عمارتیں",
+      at: "ابوظہبی کا شہری منظرنامہ",
     },
     abudhabi_skyline: {
       title: "ابوظہبی کی اسکائی لائن",
@@ -1031,7 +1031,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     },
     saadiyat_model: {
       title: "سعدیات جزیرے کا ماڈل",
-      note: "عجائب گھروں اور مکانات سے پہلے سعدیات کا منصوبہ بندی ماڈل۔ یہ موقع کی تصویر نہیں ہے۔",
+      note: "عجائب گھروں اور رہائش گاہوں کی تعمیر سے پہلے سعدیات جزیرے کا منصوبہ جاتی ماڈل۔ یہ اصل مقام کی کھینچی گئی تصویر نہیں۔",
       from: "سعدیات (منصوبہ بند سائٹ)",
       at: "سعدیات جزیرہ",
     },
@@ -1064,24 +1064,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     palm_iss_2005: {
       title: "施工中的朱美拉棕榈岛，摄于国际空间站",
       note: "NASA ISS010-E-22273（2005 年 4 月 1 日）。从轨道上拍摄：图钉标的是照片里的地点，不是空间站的位置。",
-      from: "朱美拉棕榈岛（画面中心）",
+      from: "从国际空间站拍摄（画面中心：朱美拉棕榈岛）",
       at: "朱美拉棕榈岛",
     },
     palm_aerial_2007a: {
       title: "航拍朱美拉棕榈岛，2007 年 5 月",
       note: "伊姆雷·绍尔特在施工期间的航拍。",
       from: "棕榈岛主干上空的直升机",
-      at: "棕榈岛枝叶",
+      at: "棕榈岛的叶状分支",
     },
     palm_fronds_2007: {
-      title: "施工中的棕榈岛枝叶，2007 年",
+      title: "施工中的棕榈岛叶状分支，2007 年",
       note: "伊姆雷·绍尔特航拍。",
-      from: "北侧枝叶上空的直升机",
-      at: "枝叶",
+      from: "棕榈岛北侧分支上空的直升机",
+      at: "棕榈岛叶状分支",
     },
     palm_tiara_2007: {
       title: "棕榈岛主干上的 Tiara Residence，2007 年 10 月",
-      note: "乘 Nakheel 航班的直升机拍摄；伊姆雷·绍尔特。",
+      note: "在 Nakheel 安排的直升机航拍活动中拍摄；摄影：伊姆雷·绍尔特。",
       from: "棕榈岛主干附近的直升机",
       at: "Tiara Residence 工地",
     },
@@ -1128,7 +1128,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       at: "阿勒马克图姆国际机场",
     },
     dwc_2: {
-      title: "迪拜世界中心机场场区",
+      title: "迪拜世界中心机场",
       note: "伊姆雷·绍尔特航拍。",
       from: "迪拜南城上空的飞机",
       at: "阿勒马克图姆国际机场",
