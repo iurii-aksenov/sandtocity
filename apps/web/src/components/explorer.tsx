@@ -351,6 +351,26 @@ export default function Explorer() {
     else if (area) setBefore(nearestFrame(area, year).year);
   };
 
+  /** The place in the photo on the Swipe map: its nearest winter on the left, today on the right. */
+  const spaceArea = selectedPhoto ? areaAt(selectedPhoto.subject.lng, selectedPhoto.subject.lat) : undefined;
+  const spaceYear = spaceArea && selectedPhoto ? nearestFrame(spaceArea, selectedPhoto.year).year : null;
+  const showFromSpace = () => {
+    if (!selectedPhoto || !spaceArea || spaceYear == null) return;
+    setMode("swipe");
+    setPlaying(false);
+    setSince(null);
+    setSinceOwn(false);
+    setSharpNow(true);
+    // Orbital shots show the whole frame; a street photo zooms to what it shows.
+    setLookAt(selectedPhoto.kind === "orbital" ? null : { lng: selectedPhoto.subject.lng, lat: selectedPhoto.subject.lat });
+    if (spaceArea.id !== areaId) {
+      setQueuedShare({ year: spaceYear });
+      setAreaId(spaceArea.id);
+    } else {
+      setBefore(spaceYear);
+    }
+  };
+
   const shareYear = mode === "animate" ? playFrame?.year : beforeFrame?.year;
   const shareUrl =
     typeof window === "undefined"
@@ -542,7 +562,12 @@ export default function Explorer() {
       </div>
 
       {mode === "photos" && selectedPhoto && (
-        <PhotoCard photo={selectedPhoto} onClose={() => setPhotoId(null)} bottom={inset.bottom} />
+        <PhotoCard
+          photo={selectedPhoto}
+          onClose={() => setPhotoId(null)}
+          bottom={inset.bottom}
+          space={spaceYear != null ? { year: spaceYear, onShow: showFromSpace } : null}
+        />
       )}
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">

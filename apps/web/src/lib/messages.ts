@@ -82,6 +82,7 @@ export type Messages = {
   dragHint: string;
   /** Caption for the whole-country Landsat layer around the place's frame. */
   countryThen: (year: number) => string;
+  fromSpace: (year: number) => string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -232,6 +233,7 @@ const en: Messages = {
   rightSide: "Right side",
   dragHint: "drag the line",
   countryThen: (y) => `Around the frame: whole UAE in ${y}`,
+  fromSpace: (y) => `This place from space, winter ${y}`,
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -394,6 +396,7 @@ const ru: Messages = {
   rightSide: "Справа",
   dragHint: "тяните линию",
   countryThen: (y) => `Вокруг рамки: вся страна в ${y} году`,
+  fromSpace: (y) => `Это место из космоса, зима ${y}`,
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -557,6 +560,7 @@ const ar: Messages = {
   rightSide: "اليمين",
   dragHint: "اسحب الخط",
   countryThen: (y) => `محيط الإطار: الإمارات كلها عام ${y}`,
+  fromSpace: (y) => `هذا المكان من الفضاء، شتاء ${y}`,
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -723,6 +727,7 @@ const es: Messages = {
   rightSide: "Lado derecho",
   dragHint: "arrastra la línea",
   countryThen: (y) => `Alrededor del recuadro: los EAU completos en ${y}`,
+  fromSpace: (y) => `Este lugar desde el espacio, invierno de ${y}`,
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -889,6 +894,7 @@ const fr: Messages = {
   rightSide: "Côté droit",
   dragHint: "faites glisser la ligne",
   countryThen: (y) => `Autour de la zone affichée\u00a0: l’ensemble des EAU en ${y}`,
+  fromSpace: (y) => `Ce lieu vu de l’espace, hiver ${y}`,
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1058,6 +1064,7 @@ const hi: Messages = {
   rightSide: "दायाँ हिस्सा",
   dragHint: "विभाजक रेखा को खिसकाएँ",
   countryThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में पूरा यूएई`,
+  fromSpace: (y) => `यह जगह अंतरिक्ष से, सर्दी ${y}`,
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1221,6 +1228,7 @@ const ur: Messages = {
   rightSide: "دائیں طرف",
   dragHint: "تقسیمی لکیر کو گھسیٹیں",
   countryThen: (y) => `منتخب فریم کے اردگرد: ${y} میں پورا متحدہ عرب امارات`,
+  fromSpace: (y) => `یہ جگہ خلا سے، سردی ${y}`,
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1384,6 +1392,7 @@ const zh: Messages = {
   rightSide: "右侧",
   dragHint: "拖动分割线",
   countryThen: (y) => `所选画面周边：${y} 年的阿联酋全境`,
+  fromSpace: (y) => `从太空看这里：${y} 年冬季`,
   metreUnit: "米",
   howPage: {
     title: "工作原理",

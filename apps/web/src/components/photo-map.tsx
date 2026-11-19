@@ -17,6 +17,32 @@ function ensureMapLibreWorker() {
   workerUrlSet = true;
 }
 
+const M_PER_DEG = 111_320;
+type GeoJSONFeature = { type: "Feature"; properties: Record<string, never>; geometry: { type: "Polygon"; coordinates: [number, number][][] } };
+
+/**
+ * Where the camera looked, as a 50° wedge from the shot point (PastVu-style). Uses the stored
+ * bearing, else the direction to the subject. Orbital shots and photos with no direction get none.
+ */
+function viewCone(photo: ArchivePhoto): GeoJSONFeature | null {
+  if (photo.kind === "orbital") return null;
+  const { lat, lng } = photo.shotFrom;
+  const kx = M_PER_DEG * Math.cos((lat * Math.PI) / 180);
+  const dx = (photo.subject.lng - lng) * kx;
+  const dy = (photo.subject.lat - lat) * M_PER_DEG;
+  const dist = Math.hypot(dx, dy);
+  const bearing = photo.bearing ?? (dist > 30 ? (Math.atan2(dx, dy) * 180) / Math.PI : null);
+  if (bearing == null) return null;
+  const radius = Math.min(3000, Math.max(250, dist || 400));
+  const ring: [number, number][] = [[lng, lat]];
+  for (let a = bearing - 25; a <= bearing + 25; a += 5) {
+    const r = (a * Math.PI) / 180;
+    ring.push([lng + (Math.sin(r) * radius) / kx, lat + (Math.cos(r) * radius) / M_PER_DEG]);
+  }
+  ring.push([lng, lat]);
+  return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
+}
+
 type Props = {
   photos: ArchivePhoto[];
   selectedId: string | null;
@@ -78,6 +104,16 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       m.addSource("look-line", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
+      });
+      m.addSource("look-cone", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      });
+      m.addLayer({
+        id: "look-cone",
+        type: "fill",
+        source: "look-cone",
+        paint: { "fill-color": "#e4c48a", "fill-opacity": 0.22, "fill-outline-color": "#e4c48a" },
       });
       m.addLayer({
         id: "look-line",
@@ -164,6 +200,11 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     const applyLine = () => {
       const src = m.getSource("look-line") as maplibregl.GeoJSONSource | undefined;
       if (!src) return;
+      const cone = photo ? viewCone(photo) : null;
+      (m.getSource("look-cone") as maplibregl.GeoJSONSource | undefined)?.setData({
+        type: "FeatureCollection",
+        features: cone ? [cone] : [],
+      });
       if (!photo) {
         src.setData({ type: "FeatureCollection", features: [] });
         return;

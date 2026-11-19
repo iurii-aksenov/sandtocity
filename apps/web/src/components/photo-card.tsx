@@ -10,9 +10,11 @@ type Props = {
   onClose: () => void;
   /** Pixels the bottom panel covers, so the card sits above it. */
   bottom: number;
+  /** The nearest satellite winter of the place in the photo; opens Swipe there. */
+  space?: { year: number; onShow: () => void } | null;
 };
 
-export default function PhotoCard({ photo, onClose, bottom }: Props) {
+export default function PhotoCard({ photo, onClose, bottom, space }: Props) {
   const { locale, t } = useI18n();
   const copy = photoCopy(locale, photo.id);
   const title = copy?.title ?? photo.title;
@@ -63,6 +65,15 @@ export default function PhotoCard({ photo, onClose, bottom }: Props) {
             </dd>
           </div>
         </dl>
+        {space && (
+          <button
+            type="button"
+            onClick={space.onShow}
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-gulf/40 bg-gulf/10 px-3 py-2 text-sm font-medium text-gulf hover:bg-gulf/20"
+          >
+            {t.fromSpace(space.year)}
+          </button>
+        )}
         <a
           href={photo.sourcePage}
           target="_blank"
