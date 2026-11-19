@@ -15,7 +15,7 @@ import { LanguageProvider } from "@/components/language";
 import { dirFor, isLocale, LOCALES } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { KEYWORDS, pageMeta, SITE_OG } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { SATELLITE_TILES, SITE } from "@/lib/site";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -115,6 +115,17 @@ export const viewport: Viewport = {
  * rewritten to /en, /ru or /ar by the language cookie (next.config.ts), so this layout never
  * reads cookies and every language prerenders.
  */
+/** Hosts the map pulls from on the first screen: open their connections while the page loads. */
+const PRECONNECT = [process.env.NEXT_PUBLIC_MEDIA_URL, SATELLITE_TILES]
+  .map((u) => {
+    try {
+      return u ? new URL(u.replace(/\{[^}]+\}/g, "0")).origin : null;
+    } catch {
+      return null;
+    }
+  })
+  .filter((o): o is string => Boolean(o));
+
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -126,6 +137,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       className={`h-full antialiased ${display.variable} ${body.variable} ${mono.variable} ${cyr.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
     >
       <body className="flex min-h-full flex-col font-sans">
+        {/* React hoists these into <head>. */}
+        {PRECONNECT.map((origin) => (
+          <link key={origin} rel="preconnect" href={origin} crossOrigin="anonymous" />
+        ))}
         <LanguageProvider initial={locale}>{children}</LanguageProvider>
         {BEACON_TOKEN && (
           // Cloudflare Web Analytics: no cookies, no personal data; pages, countries, devices.

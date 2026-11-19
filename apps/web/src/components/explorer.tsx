@@ -11,6 +11,7 @@ import {
   nearbyPhotos,
   photoById,
   photoMidYear,
+  photoThumb,
   photoYears,
   titleWithYears,
   photosForEmirate,
@@ -23,10 +24,20 @@ import { EMIRATES, emirateById } from "@/lib/emirates";
 import { dirFor } from "@/lib/locale";
 import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
+import { ogPair } from "@/lib/seo";
 import { areaName, emirateName } from "@/lib/messages";
 import { buildShareUrl, readShareParams, type ShareParams } from "@/lib/share-link";
-import { ATTRIBUTION, MAPBOX_LINKS, SATELLITE_ATTRIBUTION, SATELLITE_PROVIDER, SITE, type ViewMode } from "@/lib/site";
-import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
+import {
+  ATTRIBUTION,
+  ATTRIBUTION_SHORT,
+  MAPBOX_LINKS,
+  SATELLITE_ATTRIBUTION,
+  SATELLITE_ATTRIBUTION_SHORT,
+  SATELLITE_PROVIDER,
+  SITE,
+  type ViewMode,
+} from "@/lib/site";
+import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
 import { LanguageSwitch, useI18n } from "./language";
 import MyYearSheet from "./my-year-sheet";
 import PhotoCard from "./photo-card";
@@ -151,6 +162,24 @@ export default function Explorer() {
   /** A photo opened from its pin or timeline dot on the Swipe screen. */
   const [swipePhotoId, setSwipePhotoId] = useState<string | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
+  // Photo pins can cover the place on a phone: one tap hides them (remembered on this device).
+  const [pinsHidden, setPinsHidden] = useState(() => {
+    try {
+      return typeof window !== "undefined" && window.localStorage.getItem("stc.photoPins") === "off";
+    } catch {
+      return false;
+    }
+  });
+  const togglePins = () => {
+    setPinsHidden((hidden) => {
+      try {
+        window.localStorage.setItem("stc.photoPins", hidden ? "on" : "off");
+      } catch {
+        /* private mode: the choice lasts for this visit only */
+      }
+      return !hidden;
+    });
+  };
   /** An old `mode=animate` link to another place: start playing once that place has loaded. */
   const [queuedPlay, setQueuedPlay] = useState(false);
   /** The visitor's "My year", kept as a mark on the timeline after they move the slider. */
@@ -573,15 +602,21 @@ export default function Explorer() {
     .join("\n");
   const shareBlurb = [shareTitleText, mine != null ? myYear.invite : coords].filter(Boolean).join("\n");
   const shareCaption = [shareBlurb, shareUrl, notice].filter(Boolean).join("\n\n");
-  const stillFrame = beforeFrame;
   const mineCard = mine != null && area ? ogMine(area.id, mine) : null;
+  // The point of the site is the comparison, so a shared place is the before | after card
+  // (old winter next to the newest one, drawn at build time like the link preview), not one frame.
+  const pairCard = area && beforeFrame && frames.length > 1 ? ogPair(area.id, beforeFrame.year) : null;
   const shareStill =
     mineCard && area && mine != null
       ? { href: mineCard, filename: `sandtocity-${area.id}-${mine}.jpg`, label: myYear.cardLabel }
       : mode === "photos" && selectedPhoto
       ? { href: selectedPhoto.src, filename: `${selectedPhoto.id}.jpg`, label: t.downloadPhoto }
-      : stillFrame && area
-        ? { href: mediaUrl(stillFrame.src), filename: `${area.id}-${stillFrame.year}.jpg`, label: t.downloadImage(stillFrame.year) }
+      : pairCard && area
+        ? {
+            href: pairCard.path,
+            filename: `sandtocity-${area.id}-${pairCard.before}-${pairCard.last}.jpg`,
+            label: t.downloadPair(pairCard.before, pairCard.last),
+          }
         : null;
   const shareVideo =
     mode !== "photos" && area ? { href: mediaUrl(area.video), filename: `${area.id}-timelapse.mp4`, label: t.downloadVideo } : null;
@@ -661,11 +696,11 @@ export default function Explorer() {
             afterLabel={`${afterFrame.year}`}
             lookAt={lookAt}
             pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
-            photos={placePhotos.map((p) => ({
+            photos={(pinsHidden ? [] : placePhotos).map((p) => ({
               id: p.id,
               lng: p.shotFrom.lng,
               lat: p.shotFrom.lat,
-              src: p.src,
+              src: photoThumb(p),
               years: photoYears(p),
               label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", "),
               color: yearColor(p.year),
@@ -673,6 +708,20 @@ export default function Explorer() {
             activePhoto={swipePhotoId}
             onPhoto={openSwipePhoto}
           />
+        )}
+        {booted && mode === "swipe" && area && placePhotos.length > 0 && (
+          <button
+            type="button"
+            onClick={togglePins}
+            aria-pressed={!pinsHidden}
+            aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
+            title={pinsHidden ? t.showPhotos : t.hidePhotos}
+            // Under the zoom buttons, which sit at 46% of the height on the right.
+            style={{ top: "calc(46% + 2.9rem)" }}
+            className="absolute right-3 z-10 grid size-9 place-items-center rounded-full border border-white/20 bg-ink/75 text-white/85 shadow-lg backdrop-blur-md transition hover:bg-ink"
+          >
+            {pinsHidden ? <PhotoOffIcon size={17} /> : <PhotoIcon size={17} />}
+          </button>
         )}
         {mode === "photos" && (
           <PhotoMap
@@ -1033,7 +1082,7 @@ export default function Explorer() {
                     title={photoCopy(locale, p.id)?.title ?? p.title}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt="" className="size-7 rounded-full object-cover" />
+                    <img src={photoThumb(p)} alt="" className="size-7 rounded-full object-cover" />
                     <span className="max-w-[10rem] truncate">
                       <span dir="ltr" className="font-mono tabular-nums" style={{ color: yearColor(p.year) }}>
                         {photoYears(p)}
@@ -1047,31 +1096,39 @@ export default function Explorer() {
             </div>
           )}
 
-          {/* Phones: one line that opens on tap; the full credit line is always in the share sheet too. */}
-          <p
-            onClick={() => setCreditsOpen((v) => !v)}
-            className={`mt-2 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:order-3 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px] max-sm:cursor-pointer ${
-              creditsOpen ? "" : "max-sm:truncate"
-            }`}
-          >
-            {ATTRIBUTION}
-            {mode === "photos" ? ` · ${t.photoCredit}` : ""}
-            {showsEsri && SATELLITE_PROVIDER === "esri" ? ` · ${SATELLITE_ATTRIBUTION}` : ""}
-            {showsEsri && SATELLITE_PROVIDER === "mapbox" ? (
-              <>
-                {" · "}
-                {MAPBOX_LINKS.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener" className="mr-1.5 underline-offset-2 hover:underline">
-                    {l.label}
+          {/* One short credit line that names the visible imagery (Esri / Mapbox must stay on the map);
+              the info button opens the full list. The full line also goes with every shared picture. */}
+          <div className="mt-2 flex items-start gap-1.5 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:order-3 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px]">
+            <p className={`min-w-0 flex-1 ${creditsOpen ? "" : "truncate"}`}>
+              {showsEsri && SATELLITE_PROVIDER === "mapbox" ? (
+                <>
+                  {MAPBOX_LINKS.map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener" className="mr-1.5 underline-offset-2 hover:underline">
+                      {l.label}
+                    </a>
+                  ))}
+                  <a href="https://www.mapbox.com/" target="_blank" rel="noopener" aria-label="Mapbox" className="mr-1.5 inline-block align-middle">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- Mapbox requires its wordmark unaltered */}
+                    <img src="/mapbox-logo.svg" alt="Mapbox" width={66} height={17} />
                   </a>
-                ))}
-                <a href="https://www.mapbox.com/" target="_blank" rel="noopener" aria-label="Mapbox" className="inline-block align-middle">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- Mapbox requires its wordmark unaltered */}
-                  <img src="/mapbox-logo.svg" alt="Mapbox" width={66} height={17} />
-                </a>
-              </>
-            ) : null}
-          </p>
+                  {" · "}
+                </>
+              ) : null}
+              {showsEsri && SATELLITE_PROVIDER === "esri" ? `${creditsOpen ? SATELLITE_ATTRIBUTION : SATELLITE_ATTRIBUTION_SHORT} · ` : ""}
+              {creditsOpen ? ATTRIBUTION : ATTRIBUTION_SHORT}
+              {mode === "photos" ? ` · ${t.photoCredit}` : ""}
+            </p>
+            <button
+              type="button"
+              onClick={() => setCreditsOpen((v) => !v)}
+              aria-expanded={creditsOpen}
+              aria-label={t.credit}
+              title={t.credit}
+              className="-my-0.5 grid size-5 shrink-0 place-items-center rounded-full text-white/45 hover:bg-white/10 hover:text-white"
+            >
+              {creditsOpen ? <CloseIcon size={11} /> : <InfoIcon size={12} />}
+            </button>
+          </div>
         </div>
       </footer>
     </div>

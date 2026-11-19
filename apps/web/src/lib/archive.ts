@@ -42,6 +42,11 @@ export function photosForEmirate(emirateId: string | "all"): ArchivePhoto[] {
   return ARCHIVE.photos.filter((p) => (p.emirate ?? "dubai") === emirateId);
 }
 
+/** 240×180 WebP for pins, chips and "Nearby" (scripts/archive-thumbs.mjs); the card shows `src`. */
+export function photoThumb(photo: Pick<ArchivePhoto, "id">): string {
+  return `/archive/thumb/${photo.id}.webp`;
+}
+
 /** "1964", or a range like "1991–96" (PastVu style) when the exact year is unknown. */
 export function photoYears(photo: Pick<ArchivePhoto, "year" | "yearTo">): string {
   const { year, yearTo } = photo;

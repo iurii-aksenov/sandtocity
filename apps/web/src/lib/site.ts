@@ -10,6 +10,9 @@ export const SITE = {
 export const ATTRIBUTION =
   "Contains modified Copernicus Sentinel data 2015–2026 · Landsat imagery courtesy of NASA / USGS · © OpenStreetMap contributors";
 
+/** One line under the map; the full ATTRIBUTION opens from the info button next to it. */
+export const ATTRIBUTION_SHORT = "NASA / USGS · Copernicus · © OpenStreetMap";
+
 export const FIRST_YEAR = 1985;
 export const LAST_YEAR = 2026;
 
@@ -81,6 +84,9 @@ export const SATELLITE_TILES = MAPBOX
 export const SATELLITE_ATTRIBUTION = MAPBOX
   ? "Imagery © Mapbox © Maxar"
   : "Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community";
+
+/** The provider of the visible imagery stays named on the map, also when the full credit is folded. */
+export const SATELLITE_ATTRIBUTION_SHORT = MAPBOX ? "© Mapbox © Maxar" : "© Esri, Maxar, Earthstar Geographics";
 
 /**
  * Mapbox terms for other map libraries: the Mapbox wordmark plus linked "© Mapbox", "© Maxar"

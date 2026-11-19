@@ -22,6 +22,8 @@ export type Messages = {
   photosHint: string;
   downloadVideo: string;
   downloadImage: (year: number) => string;
+  /** The before | after card: the shared picture of a place. */
+  downloadPair: (before: number, last: number) => string;
   downloadPhoto: string;
   play: string;
   pause: string;
@@ -98,6 +100,8 @@ export type Messages = {
   toSatellite: string;
   /** Opens the full photo card from the small one on the Swipe screen. */
   openPhoto: string;
+  hidePhotos: string;
+  showPhotos: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -189,6 +193,7 @@ const en: Messages = {
   photosHint: "All 7 Emirates · tap a pin for camera → subject",
   downloadVideo: "Timelapse · MP4",
   downloadImage: (year) => `Frame ${year} · JPG`,
+  downloadPair: (b, l) => `Comparison ${b}–${l} · JPG`,
   downloadPhoto: "Photo · JPG",
   play: "Play",
   pause: "Pause",
@@ -260,6 +265,8 @@ const en: Messages = {
   allPhotos: (n) => `All photos · ${n}`,
   toSatellite: "Satellite",
   openPhoto: "Open photo",
+  hidePhotos: "Hide photos",
+  showPhotos: "Show photos",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -363,6 +370,7 @@ const ru: Messages = {
   photosHint: "Все 7 эмиратов · нажмите пин: камера → объект",
   downloadVideo: "Ролик · MP4",
   downloadImage: (year) => `Кадр ${year} · JPG`,
+  downloadPair: (b, l) => `Сравнение ${b}–${l} · JPG`,
   downloadPhoto: "Фото · JPG",
   play: "Пуск",
   pause: "Пауза",
@@ -434,6 +442,8 @@ const ru: Messages = {
   allPhotos: (n) => `Все фото · ${n}`,
   toSatellite: "Спутник",
   openPhoto: "Открыть фото",
+  hidePhotos: "Скрыть фото",
+  showPhotos: "Показать фото",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -538,6 +548,7 @@ const ar: Messages = {
   photosHint: "الإمارات السبع · اضغط على دبوس لمعرفة موقع الكاميرا والموقع المصوَّر",
   downloadVideo: "فيديو زمني متسارع · MP4",
   downloadImage: (year) => `صورة عام ${year} · JPG`,
+  downloadPair: (b, l) => `مقارنة \u2066${b}–${l}\u2069 · JPG`,
   downloadPhoto: "الصورة · JPG",
   play: "تشغيل",
   pause: "إيقاف مؤقت",
@@ -609,6 +620,8 @@ const ar: Messages = {
   allPhotos: (n) => `كل الصور · ${n}`,
   toSatellite: "عرض الأقمار الصناعية",
   openPhoto: "افتح الصورة",
+  hidePhotos: "إخفاء الصور",
+  showPhotos: "إظهار الصور",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -716,6 +729,7 @@ const es: Messages = {
   photosHint: "Los 7 emiratos · toca un marcador: cámara → lugar",
   downloadVideo: "Timelapse · MP4",
   downloadImage: (year) => `Imagen ${year} · JPG`,
+  downloadPair: (b, l) => `Comparación ${b}–${l} · JPG`,
   downloadPhoto: "Foto · JPG",
   play: "Reproducir",
   pause: "Pausar",
@@ -787,6 +801,8 @@ const es: Messages = {
   allPhotos: (n) => `Todas las fotos · ${n}`,
   toSatellite: "Satélite",
   openPhoto: "Abrir foto",
+  hidePhotos: "Ocultar fotos",
+  showPhotos: "Mostrar fotos",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -893,6 +909,7 @@ const fr: Messages = {
   photosHint: "Les 7 émirats · touchez un repère\u00a0: appareil → sujet",
   downloadVideo: "Timelapse · MP4",
   downloadImage: (year) => `Image ${year} · JPG`,
+  downloadPair: (b, l) => `Comparaison ${b}–${l} · JPG`,
   downloadPhoto: "Photo · JPG",
   play: "Lecture",
   pause: "Pause",
@@ -965,6 +982,8 @@ const fr: Messages = {
   allPhotos: (n) => `Toutes les photos · ${n}`,
   toSatellite: "Satellite",
   openPhoto: "Ouvrir la photo",
+  hidePhotos: "Masquer les photos",
+  showPhotos: "Afficher les photos",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1075,6 +1094,7 @@ const hi: Messages = {
   photosHint: "सभी 7 अमीरात · पिन दबाएँ: कैमरा → दृश्य",
   downloadVideo: "टाइमलैप्स · MP4",
   downloadImage: (year) => `फ़्रेम ${year} · JPG`,
+  downloadPair: (b, l) => `तुलना ${b}–${l} · JPG`,
   downloadPhoto: "तस्वीर · JPG",
   play: "चलाएँ",
   pause: "पॉज़ करें",
@@ -1146,6 +1166,8 @@ const hi: Messages = {
   allPhotos: (n) => `सभी तस्वीरें · ${n}`,
   toSatellite: "उपग्रह दृश्य",
   openPhoto: "फ़ोटो खोलें",
+  hidePhotos: "तस्वीरें छिपाएँ",
+  showPhotos: "तस्वीरें दिखाएँ",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1250,6 +1272,7 @@ const ur: Messages = {
   photosHint: "تمام 7 امارات · پن دبائیں: کیمرا ← منظر",
   downloadVideo: "ٹائم لیپس · MP4",
   downloadImage: (year) => `فریم ${year} · JPG`,
+  downloadPair: (b, l) => `موازنہ \u2066${b}–${l}\u2069 · JPG`,
   downloadPhoto: "تصویر · JPG",
   play: "چلائیں",
   pause: "پاز کریں",
@@ -1321,6 +1344,8 @@ const ur: Messages = {
   allPhotos: (n) => `تمام تصاویر · ${n}`,
   toSatellite: "سیٹلائٹ منظر",
   openPhoto: "تصویر کھولیں",
+  hidePhotos: "تصاویر چھپائیں",
+  showPhotos: "تصاویر دکھائیں",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1425,6 +1450,7 @@ const zh: Messages = {
   photosHint: "涵盖全部七个酋长国 · 点击图钉查看拍摄位置 → 拍摄对象",
   downloadVideo: "延时动画 · MP4",
   downloadImage: (year) => `${year} 年画面 · JPG`,
+  downloadPair: (b, l) => `对比 ${b}–${l} · JPG`,
   downloadPhoto: "照片 · JPG",
   play: "播放",
   pause: "暂停",
@@ -1496,6 +1522,8 @@ const zh: Messages = {
   allPhotos: (n) => `全部照片 · ${n}`,
   toSatellite: "卫星图",
   openPhoto: "打开照片",
+  hidePhotos: "隐藏照片",
+  showPhotos: "显示照片",
   metreUnit: "米",
   howPage: {
     title: "工作原理",

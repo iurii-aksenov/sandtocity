@@ -12,6 +12,8 @@ let workerUrlSet = false;
 
 function ensureMapLibreWorker() {
   if (workerUrlSet) return;
+  // Two maps share the queue (old side and new side): the default 16 left tiles waiting.
+  maplibregl.setMaxParallelImageRequests(32);
   maplibregl.setWorkerUrl(`/maplibre/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
   if (HAS_COUNTRY_THEN) maplibregl.addProtocol("pmtiles", new Protocol().tile);
   workerUrlSet = true;
@@ -64,25 +66,32 @@ type RasterPaint = { "raster-saturation": number; "raster-opacity": number; "ras
 const CONTEXT_PAINT: RasterPaint = { "raster-saturation": -1, "raster-opacity": 0.35, "raster-brightness-max": 0.7 };
 const LIVE_PAINT: RasterPaint = { "raster-saturation": 0, "raster-opacity": 1, "raster-brightness-max": 1 };
 
+/** The live picture over a dark background; the country layer is added later by `putCountry`. */
+function styleWith(paint: RasterPaint): maplibregl.StyleSpecification {
+  const base = SATELLITE_STYLE as maplibregl.StyleSpecification;
+  return {
+    ...base,
+    layers: [
+      { id: "bg", type: "background", paint: { "background-color": "#0b1215" } },
+      { id: "satellite", type: "raster", source: "satellite", paint },
+    ],
+  };
+}
+
 /**
  * The old side gets the whole-country Landsat winter over the greyed context, so outside the
  * place's frame it still shows the past (a different year, said in a caption), not today.
+ * It replaces any older one and sits under the place's frame.
  */
-function styleWith(paint: RasterPaint, countryYear?: number): maplibregl.StyleSpecification {
-  const base = SATELLITE_STYLE as maplibregl.StyleSpecification;
-  const layers: maplibregl.LayerSpecification[] = [
-    { id: "bg", type: "background", paint: { "background-color": "#0b1215" } },
-    { id: "satellite", type: "raster", source: "satellite", paint },
-  ];
-  if (!countryYear || !HAS_COUNTRY_THEN) return { ...base, layers };
-  return {
-    ...base,
-    sources: {
-      ...base.sources,
-      country: { type: "raster", url: countryThenUrl(countryYear), tileSize: 256 },
-    },
-    layers: [...layers, { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } }],
-  };
+function putCountry(map: maplibregl.Map, year: number) {
+  if (!HAS_COUNTRY_THEN) return;
+  if (map.getLayer("country")) map.removeLayer("country");
+  if (map.getSource("country")) map.removeSource("country");
+  map.addSource("country", { type: "raster", url: countryThenUrl(year), tileSize: 256 });
+  map.addLayer(
+    { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } },
+    map.getLayer("before") ? "before" : undefined,
+  );
 }
 
 /** Winter frame on the left, live satellite (or another winter) on the right. Both zoom together. */
@@ -122,6 +131,18 @@ export default function CompareMap({
   const dragging = useRef(false);
   const holdView = useRef(false);
 
+  // The frames are the point of the screen. MapLibre queues image sources behind the tiles
+  // (16 requests at a time), so on a phone the old winter appeared last: start them right away.
+  useEffect(() => {
+    for (const src of [beforeSrc, sharpNow ? "" : afterSrc]) {
+      if (!src) continue;
+      // Same CORS mode as MapLibre's own request, so it is served from this download.
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.src = src;
+    }
+  }, [beforeSrc, afterSrc, sharpNow]);
+
   useEffect(() => {
     beforeUrl.current = beforeSrc;
     afterUrl.current = afterSrc;
@@ -158,7 +179,9 @@ export default function CompareMap({
     const frontMap = new maplibregl.Map({
       ...shared,
       container: frontEl,
-      style: styleWith(CONTEXT_PAINT, countryYearRef.current),
+      // The country layer comes once the map has drawn: its first PMTiles reads are slow on a cold
+      // edge and should not hold back the place's own frame.
+      style: styleWith(CONTEXT_PAINT),
     });
     back.current = backMap;
     front.current = frontMap;
@@ -182,6 +205,7 @@ export default function CompareMap({
     };
 
     placeImage(frontMap, "before", beforeUrl.current);
+    frontMap.once("idle", () => putCountry(frontMap, countryYearRef.current));
     if (!sharpRef.current) placeImage(backMap, "after", afterUrl.current);
 
     const sync = () => {
@@ -258,16 +282,7 @@ export default function CompareMap({
     const map = front.current;
     if (!map || !HAS_COUNTRY_THEN || countryYearRef.current === countryYear) return;
     countryYearRef.current = countryYear;
-    const apply = () => {
-      if (map.getLayer("country")) map.removeLayer("country");
-      if (map.getSource("country")) map.removeSource("country");
-      map.addSource("country", { type: "raster", url: countryThenUrl(countryYear), tileSize: 256 });
-      // Under the place's frame, over the greyed live context.
-      map.addLayer(
-        { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } },
-        map.getLayer("before") ? "before" : undefined,
-      );
-    };
+    const apply = () => putCountry(map, countryYear);
     if (map.isStyleLoaded()) apply();
     else map.once("load", apply);
   }, [countryYear]);

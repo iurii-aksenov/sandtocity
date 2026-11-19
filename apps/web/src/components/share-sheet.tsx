@@ -241,8 +241,9 @@ export default function ShareSheet({
 
         <div className="mt-4 flex items-center gap-3 rounded-2xl bg-white/[0.05] p-2.5">
           {still && (
+            // The shared picture is usually the wide before | after card: show it whole, not a square crop.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={still.href} alt="" className="size-16 shrink-0 rounded-xl bg-ink object-cover" />
+            <img src={still.href} alt="" className="h-16 w-[7.6rem] shrink-0 rounded-xl bg-ink object-cover" />
           )}
           <div className="min-w-0">
             <p className="text-sm font-medium leading-snug text-sand">{title}</p>

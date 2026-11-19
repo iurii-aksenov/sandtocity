@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
+import { photoThumb, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
 import { CloseIcon } from "./icons";
 import { useI18n } from "./language";
@@ -53,7 +53,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             className="relative h-[4.5rem] w-24 shrink-0 overflow-hidden rounded-xl bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo.src} alt={title} className="h-full w-full object-cover" />
+            <img src={photoThumb(photo)} alt={title} className="h-full w-full object-cover" />
             <span dir="ltr" className="absolute bottom-1 start-1 rounded-full bg-sand px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink">
               {photoYears(photo)}
             </span>
@@ -88,7 +88,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                 style={{ borderColor: yearColor(p.year) }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt="" className="h-8 w-11 object-cover" />
+                <img src={photoThumb(p)} alt="" className="h-8 w-11 object-cover" />
               </button>
             ))}
           </div>
@@ -179,7 +179,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                     style={{ borderColor: yearColor(p.year) }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt="" className="h-11 w-[3.75rem] object-cover" />
+                    <img src={photoThumb(p)} alt="" className="h-11 w-[3.75rem] object-cover" />
                     <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-mono text-[9px] text-sand">
                       {photoYears(p)}
                     </span>

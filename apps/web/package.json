@@ -5,8 +5,9 @@
   "scripts": {
     "sync-maplibre-worker": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/",
     "og-images": "node scripts/og-images.mjs",
-    "predev": "pnpm sync-maplibre-worker && pnpm og-images",
-    "prebuild": "pnpm sync-maplibre-worker && pnpm og-images",
+    "archive-thumbs": "node scripts/archive-thumbs.mjs",
+    "predev": "pnpm sync-maplibre-worker && pnpm og-images && pnpm archive-thumbs",
+    "prebuild": "pnpm sync-maplibre-worker && pnpm og-images && pnpm archive-thumbs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

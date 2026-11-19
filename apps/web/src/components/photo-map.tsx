@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { photoMidYear, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
+import { photoMidYear, photoThumb, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { HAS_COUNTRY_THEN, countryThenUrl, countryThenYear } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
 import { photoCopy } from "@/lib/photo-copy";
@@ -188,7 +188,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       el.setAttribute("aria-label", titleWithYears(label, photo, ", ", true));
       el.style.setProperty("--pin", yearColor(photo.year));
       el.dataset.id = photo.id;
-      el.innerHTML = `<img src="${photo.src}" alt="" draggable="false" /><span dir="ltr">${photoYears(photo)}</span>`;
+      el.innerHTML = `<img src="${photoThumb(photo)}" alt="" draggable="false" /><span dir="ltr">${photoYears(photo)}</span>`;
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         onSelectRef.current(photo.id);

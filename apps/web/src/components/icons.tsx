@@ -75,6 +75,22 @@ export const ChevronIcon = (p: IconProps) => (
   </Stroke>
 );
 
+export const PhotoIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+    <circle cx="9" cy="10" r="1.6" />
+    <path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" />
+  </Stroke>
+);
+
+export const PhotoOffIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+    <path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" />
+    <path d="M3 3l18 18" />
+  </Stroke>
+);
+
 export const PinIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
