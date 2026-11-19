@@ -141,7 +141,7 @@ function photoOverlay(photo) {
     </linearGradient>
   </defs>
   <rect x="28" y="28" width="170" height="76" rx="38" fill="#0b1215" fill-opacity="0.8"/>
-  <text x="113" y="${photo.yearTo ? 80 : 86}" font-size="${photo.yearTo ? 38 : 54}" font-weight="700" fill="#f3e3c3" text-anchor="middle">${photo.yearTo ? `${photo.year}–${String(photo.yearTo).slice(2)}` : photo.year}</text>
+  <text x="113" y="${photo.yearTo ? 80 : 86}" font-size="${photo.yearTo ? 38 : 54}" font-weight="700" fill="#f3e3c3" text-anchor="middle">${photo.yearTo ? `${photo.year}–${Math.floor(photo.year / 100) === Math.floor(photo.yearTo / 100) ? String(photo.yearTo).slice(2) : photo.yearTo}` : photo.year}</text>
   <rect x="0" y="${H - 210}" width="${W}" height="210" fill="url(#fade)"/>
   <text x="36" y="${H - 78}" font-size="44" font-weight="700" fill="#ffffff">${esc(clip(photo.title, 50))}</text>
   <text x="36" y="${H - 36}" font-size="22" fill="#ffffff" fill-opacity="0.75">${esc(clip(`Photo: ${photo.credit} · ${photo.license}`, 64))}</text>

@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { photoMidYear, photoYears, yearColor, type ArchivePhoto } from "@/lib/archive";
+import { photoMidYear, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { HAS_COUNTRY_THEN, countryThenUrl, countryThenYear } from "@/lib/catalog";
+import { useChromeInset } from "@/lib/chrome";
 import { photoCopy } from "@/lib/photo-copy";
 import { SATELLITE_STYLE, UAE_BOUNDS, UAE_CENTER } from "@/lib/site";
 import { useI18n } from "./language";
@@ -65,6 +66,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   const userMarker = useRef<maplibregl.Marker | null>(null);
   const lineReady = useRef(false);
   const [todayFor, setTodayFor] = useState<string | null>(null);
+  const inset = useChromeInset();
   const selected = photos.find((p) => p.id === selectedId) ?? null;
   const thenYear =
     HAS_COUNTRY_THEN && selected && photoMidYear(selected) <= THEN_UNTIL ? countryThenYear(photoMidYear(selected)) : null;
@@ -181,10 +183,10 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       el.type = "button";
       el.className = "photo-pin";
       const label = photoCopy(locale, photo.id)?.title ?? photo.title;
-      el.setAttribute("aria-label", `${label}, ${photoYears(photo)}`);
+      el.setAttribute("aria-label", titleWithYears(label, photo, ", ", true));
       el.style.setProperty("--pin", yearColor(photo.year));
       el.dataset.id = photo.id;
-      el.innerHTML = `<img src="${photo.src}" alt="" draggable="false" /><span>${photoYears(photo)}</span>`;
+      el.innerHTML = `<img src="${photo.src}" alt="" draggable="false" /><span dir="ltr">${photoYears(photo)}</span>`;
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         onSelectRef.current(photo.id);
@@ -275,7 +277,9 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
           type="button"
           onClick={() => setTodayFor(showThen ? selectedId : null)}
           aria-pressed={showThen}
-          className="absolute end-3 top-[calc(46%+4.5rem)] z-10 rounded-full border border-white/20 bg-ink/75 px-3 py-1 text-[11px] text-white/85 shadow-lg backdrop-blur-md hover:bg-ink"
+          // Just under the header, on the side away from the photo card (which sits at the start).
+          style={{ top: inset.top - 4 }}
+          className="absolute end-3 z-10 rounded-full border border-white/20 bg-ink/75 px-3 py-1 text-[11px] text-white/85 shadow-lg backdrop-blur-md hover:bg-ink"
         >
           {showThen ? t.photoMapThen(thenYear) : t.photoMapToday}
         </button>

@@ -12,6 +12,7 @@ import {
   photoById,
   photoMidYear,
   photoYears,
+  titleWithYears,
   photosForEmirate,
   yearColor,
   type ArchivePhoto,
@@ -149,8 +150,16 @@ export default function Explorer() {
   const [playing, setPlaying] = useState(false);
 
   // PastVu-style period filter on the photo map: photos whose date (or date range) overlaps it.
-  const [yearFrom, setYearFrom] = useState(ARCHIVE_FIRST_YEAR);
-  const [yearTo, setYearTo] = useState(ARCHIVE_LAST_YEAR);
+  // The two thumbs are unordered so they can pass each other; the period is their min and max.
+  const [thumbA, setThumbA] = useState(ARCHIVE_FIRST_YEAR);
+  const [thumbB, setThumbB] = useState(ARCHIVE_LAST_YEAR);
+  const yearFrom = Math.min(thumbA, thumbB);
+  const yearTo = Math.max(thumbA, thumbB);
+  const resetPeriod = () => {
+    setThumbA(ARCHIVE_FIRST_YEAR);
+    setThumbB(ARCHIVE_LAST_YEAR);
+  };
+  const periodPct = (y: number) => `${((y - ARCHIVE_FIRST_YEAR) / Math.max(1, ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR)) * 100}%`;
   const inRange = (p: ArchivePhoto) => p.year <= yearTo && (p.yearTo ?? p.year) >= yearFrom;
   const archivePhotos = useMemo(
     () =>
@@ -382,8 +391,7 @@ export default function Explorer() {
     setPhotoId(id);
     if (!archivePhotos.some((p) => p.id === id)) {
       setPhotoFilter("all");
-      setYearFrom(ARCHIVE_FIRST_YEAR);
-      setYearTo(ARCHIVE_LAST_YEAR);
+      resetPeriod();
     }
   };
   const showFromSpace = () => {
@@ -445,7 +453,7 @@ export default function Explorer() {
     mine != null
       ? myYear.shareTitle(placeTitle, mine)
       : mode === "photos" && selectedPhoto
-      ? `${photoTitle} · ${photoYears(selectedPhoto)}`
+      ? titleWithYears(photoTitle, selectedPhoto, " · ", dirFor(locale) === "rtl")
       : mode === "swipe" && beforeFrame
         ? `${placeTitle} · ${beforeFrame.year} → ${sharpNow ? t.now : (afterFrame?.year ?? "")}`
         : mode === "animate" && playFrame
@@ -473,7 +481,10 @@ export default function Explorer() {
     mine != null
       ? shareTitleText
       : mode === "photos" && selectedPhoto
-      ? `${photoTitle} · ${photoYears(selectedPhoto)}`
+      ? titleWithYears(photoTitle, selectedPhoto, " · ", dirFor(locale) === "rtl")
+      : mode === "photos"
+      ? // No photo picked (card closed, or none in the chosen years): not the Swipe place title.
+        t.seo.siteTitle
       : area && beforeFrame && frames.length && mode === "swipe"
         ? // Against "Now" the pair is the chosen year and the newest winter, as in the server title.
           t.seo.placeTitle(placeTitle, beforeFrame.year, (sharpNow ? undefined : afterFrame?.year) ?? frames.at(-1)!.year)
@@ -877,37 +888,44 @@ export default function Explorer() {
 
           {mode === "photos" && (
             <div className="mt-2.5 short:mt-0 short:min-w-0 short:flex-1">
-              <div className="mb-2 flex items-center gap-2.5 short:hidden">
+              {/* Years run left to right in every language, like the winter timeline. */}
+              <div dir="ltr" className="mb-2 flex items-center gap-2.5 short:hidden">
                 <span className="font-mono text-[11px] tabular-nums text-white/70">{yearFrom}</span>
                 <div
                   className="dual-range relative h-5 flex-1"
                   style={{
-                    ["--from" as string]: `${((yearFrom - ARCHIVE_FIRST_YEAR) / Math.max(1, ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR)) * 100}%`,
-                    ["--to" as string]: `${((yearTo - ARCHIVE_FIRST_YEAR) / Math.max(1, ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR)) * 100}%`,
-                    ["--scale" as string]: `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1]
-                      .map((k) => yearColor(ARCHIVE_FIRST_YEAR + k * (ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR)))
-                      .join(", ")})`,
+                    ["--from" as string]: periodPct(yearFrom),
+                    ["--to" as string]: periodPct(yearTo),
+                    ["--scale" as string]: `linear-gradient(to right, ${yearColor(ARCHIVE_FIRST_YEAR)}, ${yearColor(ARCHIVE_LAST_YEAR)})`,
                   }}
                 >
                   <input
                     type="range"
                     min={ARCHIVE_FIRST_YEAR}
                     max={ARCHIVE_LAST_YEAR}
-                    value={yearFrom}
-                    aria-label={t.photoYearFrom}
-                    onChange={(e) => setYearFrom(Math.min(Number(e.target.value), yearTo))}
+                    value={thumbA}
+                    aria-label={thumbA <= thumbB ? t.photoYearFrom : t.photoYearTo}
+                    onChange={(e) => setThumbA(Number(e.target.value))}
                   />
                   <input
                     type="range"
                     min={ARCHIVE_FIRST_YEAR}
                     max={ARCHIVE_LAST_YEAR}
-                    value={yearTo}
-                    aria-label={t.photoYearTo}
-                    onChange={(e) => setYearTo(Math.max(Number(e.target.value), yearFrom))}
+                    value={thumbB}
+                    aria-label={thumbA <= thumbB ? t.photoYearTo : t.photoYearFrom}
+                    onChange={(e) => setThumbB(Number(e.target.value))}
                   />
                 </div>
                 <span className="font-mono text-[11px] tabular-nums text-white/70">{yearTo}</span>
               </div>
+              {archivePhotos.length === 0 && (
+                <p className="py-1 text-[11px] text-white/60">
+                  {t.photosNone}{" "}
+                  <button type="button" onClick={resetPeriod} className="text-gulf underline underline-offset-2 hover:text-sand">
+                    {t.photosAllYears}
+                  </button>
+                </p>
+              )}
               <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {archivePhotos.map((p) => (
                   <button
@@ -923,7 +941,7 @@ export default function Explorer() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.src} alt="" className="size-7 rounded-full object-cover" />
                     <span className="max-w-[10rem] truncate">
-                      <span className="font-mono tabular-nums" style={{ color: yearColor(p.year) }}>
+                      <span dir="ltr" className="font-mono tabular-nums" style={{ color: yearColor(p.year) }}>
                         {photoYears(p)}
                       </span>{" "}
                       · {photoCopy(locale, p.id)?.title ?? p.title}

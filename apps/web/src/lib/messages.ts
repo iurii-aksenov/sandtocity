@@ -88,6 +88,8 @@ export type Messages = {
   nearby: string;
   photoYearFrom: string;
   photoYearTo: string;
+  photosNone: string;
+  photosAllYears: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -244,6 +246,8 @@ const en: Messages = {
   nearby: "Nearby",
   photoYearFrom: "Photos from year",
   photoYearTo: "Photos up to year",
+  photosNone: "No photos from these years here.",
+  photosAllYears: "Show all years",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -412,6 +416,8 @@ const ru: Messages = {
   nearby: "Рядом",
   photoYearFrom: "Фото с года",
   photoYearTo: "Фото до года",
+  photosNone: "Здесь нет фото за эти годы.",
+  photosAllYears: "Показать все годы",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -581,6 +587,8 @@ const ar: Messages = {
   nearby: "بالقرب من هنا",
   photoYearFrom: "الصور من عام",
   photoYearTo: "الصور حتى عام",
+  photosNone: "لا توجد صور من هذه السنوات هنا.",
+  photosAllYears: "اعرض كل السنوات",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -753,6 +761,8 @@ const es: Messages = {
   nearby: "Cerca",
   photoYearFrom: "Fotos desde el año",
   photoYearTo: "Fotos hasta el año",
+  photosNone: "No hay fotos de esos años aquí.",
+  photosAllYears: "Ver todos los años",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -925,6 +935,8 @@ const fr: Messages = {
   nearby: "À proximité",
   photoYearFrom: "Photos à partir de",
   photoYearTo: "Photos jusqu’à",
+  photosNone: "Aucune photo de ces années ici.",
+  photosAllYears: "Voir toutes les années",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1100,6 +1112,8 @@ const hi: Messages = {
   nearby: "आसपास",
   photoYearFrom: "इस वर्ष से तस्वीरें",
   photoYearTo: "इस वर्ष तक तस्वीरें",
+  photosNone: "यहाँ इन वर्षों की कोई तस्वीर नहीं है।",
+  photosAllYears: "सभी वर्ष दिखाएँ",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1269,6 +1283,8 @@ const ur: Messages = {
   nearby: "قریب",
   photoYearFrom: "اس سال سے تصاویر",
   photoYearTo: "اس سال تک تصاویر",
+  photosNone: "یہاں ان برسوں کی کوئی تصویر نہیں۔",
+  photosAllYears: "تمام سال دکھائیں",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1438,6 +1454,8 @@ const zh: Messages = {
   nearby: "附近",
   photoYearFrom: "照片起始年份",
   photoYearTo: "照片截止年份",
+  photosNone: "这里没有这些年份的照片。",
+  photosAllYears: "显示所有年份",
   metreUnit: "米",
   howPage: {
     title: "工作原理",

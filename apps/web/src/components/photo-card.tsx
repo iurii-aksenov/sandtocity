@@ -1,6 +1,6 @@
 "use client";
 
-import { photoYears, yearColor, type ArchivePhoto } from "@/lib/archive";
+import { photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
 import { CloseIcon } from "./icons";
 import { useI18n } from "./language";
@@ -39,7 +39,7 @@ export default function PhotoCard({ photo, onClose, bottom, space, nearby = [], 
           <CloseIcon size={15} />
         </button>
         <div className="absolute bottom-2 start-2 flex gap-1.5">
-          <span className="rounded-full bg-sand px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
+          <span dir="ltr" className="rounded-full bg-sand px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
             {photoYears(photo)}
           </span>
           {photo.kind === "video" && (
@@ -89,13 +89,13 @@ export default function PhotoCard({ photo, onClose, bottom, space, nearby = [], 
                     type="button"
                     onClick={() => onPick(p.id)}
                     title={name}
-                    aria-label={`${name}, ${photoYears(p)}`}
+                    aria-label={titleWithYears(name, p, ", ", true)}
                     className="relative shrink-0 overflow-hidden rounded-lg border-2 hover:opacity-90"
                     style={{ borderColor: yearColor(p.year) }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.src} alt="" className="h-12 w-16 object-cover" />
-                    <span className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-mono text-[9px] text-sand">
+                    <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-mono text-[9px] text-sand">
                       {photoYears(p)}
                     </span>
                   </button>

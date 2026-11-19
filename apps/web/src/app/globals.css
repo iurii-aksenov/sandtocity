@@ -233,6 +233,20 @@ select option {
   background: none;
 }
 
+.dual-range input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #3ecfbf;
+  outline-offset: 2px;
+}
+
+.dual-range input:focus-visible::-moz-range-thumb {
+  outline: 2px solid #3ecfbf;
+  outline-offset: 2px;
+}
+
+.dual-range input:focus {
+  outline: none;
+}
+
 .user-pin {
   width: 16px;
   height: 16px;

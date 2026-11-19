@@ -50,22 +50,39 @@ export function photoYears(photo: Pick<ArchivePhoto, "year" | "yearTo">): string
   return `${year}–${short}`;
 }
 
+/**
+ * The same, safe inside running text (titles, screen-reader labels): a range is wrapped in a
+ * left-to-right isolate so Arabic or Urdu around it cannot flip it into "96–1991".
+ */
+export function photoYearsText(photo: Pick<ArchivePhoto, "year" | "yearTo">): string {
+  const years = photoYears(photo);
+  return photo.yearTo && photo.yearTo !== photo.year ? `\u2066${years}\u2069` : years;
+}
+
+/** "Title · 1991–96", unless the title already names the year (most do, e.g. "Dubai Creek, 1964"). */
+export function titleWithYears(title: string, photo: Pick<ArchivePhoto, "year" | "yearTo">, sep = " · ", rtl = false): string {
+  if (title.includes(photoYears(photo)) || title.includes(String(photo.year))) return title;
+  return `${title}${sep}${rtl ? photoYearsText(photo) : photoYears(photo)}`;
+}
+
 /** Middle of the date range: picks the satellite winter or country layer closest to the photo. */
 export function photoMidYear(photo: Pick<ArchivePhoto, "year" | "yearTo">): number {
   return photo.yearTo ? Math.round((photo.year + photo.yearTo) / 2) : photo.year;
 }
 
-/**
- * Pin colour by year, like PastVu's rainbow scale: violet for the 1960s through blue, green and
- * yellow to red for today. `t` runs 0..1 over [ARCHIVE_FIRST_YEAR, ARCHIVE_LAST_YEAR].
- */
 export const ARCHIVE_FIRST_YEAR = Math.min(...ARCHIVE.photos.map((p) => p.year));
 export const ARCHIVE_LAST_YEAR = Math.max(...ARCHIVE.photos.map((p) => p.yearTo ?? p.year));
 
+/** The site's own "then" and "now" colours (Swipe labels): sand for the oldest photo, gulf teal for today. */
+const THEN_RGB = [228, 196, 138];
+const NOW_RGB = [62, 207, 191];
+
+/** Pin colour by year: a straight blend from sand (oldest) to teal (newest), no rainbow. */
 export function yearColor(year: number): string {
   const span = Math.max(1, ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR);
   const t = Math.min(1, Math.max(0, (year - ARCHIVE_FIRST_YEAR) / span));
-  return `hsl(${Math.round(270 - 270 * t)} 85% 62%)`;
+  const [r, g, b] = THEN_RGB.map((c, i) => Math.round(c + (NOW_RGB[i] - c) * t));
+  return `rgb(${r} ${g} ${b})`;
 }
 
 /** Up to `count` other photos whose subject is closest to this one's, within `maxKm`. */
