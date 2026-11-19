@@ -131,10 +131,11 @@ select option {
 }
 
 .photo-pin {
+  /* --pin: the photo's year on a violet (1960s) → red (today) scale, set per pin. */
   display: grid;
   width: 52px;
   padding: 0;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  border: 2px solid var(--pin, rgba(255, 255, 255, 0.85));
   border-radius: 14px;
   overflow: hidden;
   background: #0b1215;
@@ -156,8 +157,9 @@ select option {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 9px;
   letter-spacing: 0.08em;
-  color: #e4c48a;
-  background: #0b1215;
+  color: #0b1215;
+  font-weight: 600;
+  background: var(--pin, #e4c48a);
 }
 
 .photo-pin:hover,
@@ -168,7 +170,67 @@ select option {
 }
 
 .photo-pin.is-active {
-  border-color: #e4c48a;
+  border-color: #ffffff;
+}
+
+/* Two range inputs on one track: the period filter on the photo map, over the year colour scale. */
+.dual-range::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--scale);
+  opacity: 0.3;
+}
+
+.dual-range::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--scale);
+  clip-path: inset(0 calc(100% - var(--to)) 0 var(--from));
+}
+
+.dual-range input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.dual-range input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #0b1215;
+  border-radius: 999px;
+  background: #f3e3c3;
+  pointer-events: auto;
+  cursor: grab;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.dual-range input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #0b1215;
+  border-radius: 999px;
+  background: #f3e3c3;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.dual-range input::-moz-range-track {
+  background: none;
 }
 
 .user-pin {

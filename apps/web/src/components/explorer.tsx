@@ -4,7 +4,18 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ARCHIVE, photoById, photosForEmirate } from "@/lib/archive";
+import {
+  ARCHIVE,
+  ARCHIVE_FIRST_YEAR,
+  ARCHIVE_LAST_YEAR,
+  nearbyPhotos,
+  photoById,
+  photoMidYear,
+  photoYears,
+  photosForEmirate,
+  yearColor,
+  type ArchivePhoto,
+} from "@/lib/archive";
 import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
 import { EMIRATES, emirateById } from "@/lib/emirates";
@@ -137,9 +148,16 @@ export default function Explorer() {
   const [playIdx, setPlayIdx] = useState(Math.max(0, frames.length - 1));
   const [playing, setPlaying] = useState(false);
 
+  // PastVu-style period filter on the photo map: photos whose date (or date range) overlaps it.
+  const [yearFrom, setYearFrom] = useState(ARCHIVE_FIRST_YEAR);
+  const [yearTo, setYearTo] = useState(ARCHIVE_LAST_YEAR);
+  const inRange = (p: ArchivePhoto) => p.year <= yearTo && (p.yearTo ?? p.year) >= yearFrom;
   const archivePhotos = useMemo(
-    () => photosForEmirate(photoFilter).slice().sort((a, b) => a.year - b.year),
-    [photoFilter],
+    () =>
+      photosForEmirate(photoFilter)
+        .filter((p) => p.year <= yearTo && (p.yearTo ?? p.year) >= yearFrom)
+        .sort((a, b) => a.year - b.year),
+    [photoFilter, yearFrom, yearTo],
   );
   const [photoId, setPhotoId] = useState<string | null>(ARCHIVE.photos[0]?.id ?? null);
   const [place, setPlace] = useState<PlaceHit | null>(null);
@@ -174,9 +192,12 @@ export default function Explorer() {
     }
   }
 
-  if (seenFilter !== photoFilter) {
+  const rangeKey = `${yearFrom}-${yearTo}`;
+  const [seenRange, setSeenRange] = useState(rangeKey);
+  if (seenFilter !== photoFilter || seenRange !== rangeKey) {
     setSeenFilter(photoFilter);
-    const list = photosForEmirate(photoFilter).slice().sort((a, b) => a.year - b.year);
+    setSeenRange(rangeKey);
+    const list = photosForEmirate(photoFilter).filter(inRange).sort((a, b) => a.year - b.year);
     setPhotoId((current) => {
       if (list.length === 0) return null;
       return current && list.some((p) => p.id === current) ? current : list[0].id;
@@ -353,7 +374,18 @@ export default function Explorer() {
 
   /** The place in the photo on the Swipe map: its nearest winter on the left, today on the right. */
   const spaceArea = selectedPhoto ? areaAt(selectedPhoto.subject.lng, selectedPhoto.subject.lat) : undefined;
-  const spaceYear = spaceArea && selectedPhoto ? nearestFrame(spaceArea, selectedPhoto.year).year : null;
+  const spaceYear = spaceArea && selectedPhoto ? nearestFrame(spaceArea, photoMidYear(selectedPhoto)).year : null;
+  /** A nearby photo may be outside the emirate or period filter: widen both so its pin shows. */
+  const pickPhoto = (id: string) => {
+    const next = photoById(id);
+    if (!next) return;
+    setPhotoId(id);
+    if (!archivePhotos.some((p) => p.id === id)) {
+      setPhotoFilter("all");
+      setYearFrom(ARCHIVE_FIRST_YEAR);
+      setYearTo(ARCHIVE_LAST_YEAR);
+    }
+  };
   const showFromSpace = () => {
     if (!selectedPhoto || !spaceArea || spaceYear == null) return;
     setMode("swipe");
@@ -413,7 +445,7 @@ export default function Explorer() {
     mine != null
       ? myYear.shareTitle(placeTitle, mine)
       : mode === "photos" && selectedPhoto
-      ? `${photoTitle} · ${selectedPhoto.year}`
+      ? `${photoTitle} · ${photoYears(selectedPhoto)}`
       : mode === "swipe" && beforeFrame
         ? `${placeTitle} · ${beforeFrame.year} → ${sharpNow ? t.now : (afterFrame?.year ?? "")}`
         : mode === "animate" && playFrame
@@ -441,7 +473,7 @@ export default function Explorer() {
     mine != null
       ? shareTitleText
       : mode === "photos" && selectedPhoto
-      ? `${photoTitle} · ${selectedPhoto.year}`
+      ? `${photoTitle} · ${photoYears(selectedPhoto)}`
       : area && beforeFrame && frames.length && mode === "swipe"
         ? // Against "Now" the pair is the chosen year and the newest winter, as in the server title.
           t.seo.placeTitle(placeTitle, beforeFrame.year, (sharpNow ? undefined : afterFrame?.year) ?? frames.at(-1)!.year)
@@ -567,6 +599,8 @@ export default function Explorer() {
           onClose={() => setPhotoId(null)}
           bottom={inset.bottom}
           space={spaceYear != null ? { year: spaceYear, onShow: showFromSpace } : null}
+          nearby={nearbyPhotos(selectedPhoto)}
+          onPick={pickPhoto}
         />
       )}
 
@@ -843,6 +877,37 @@ export default function Explorer() {
 
           {mode === "photos" && (
             <div className="mt-2.5 short:mt-0 short:min-w-0 short:flex-1">
+              <div className="mb-2 flex items-center gap-2.5 short:hidden">
+                <span className="font-mono text-[11px] tabular-nums text-white/70">{yearFrom}</span>
+                <div
+                  className="dual-range relative h-5 flex-1"
+                  style={{
+                    ["--from" as string]: `${((yearFrom - ARCHIVE_FIRST_YEAR) / Math.max(1, ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR)) * 100}%`,
+                    ["--to" as string]: `${((yearTo - ARCHIVE_FIRST_YEAR) / Math.max(1, ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR)) * 100}%`,
+                    ["--scale" as string]: `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1]
+                      .map((k) => yearColor(ARCHIVE_FIRST_YEAR + k * (ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR)))
+                      .join(", ")})`,
+                  }}
+                >
+                  <input
+                    type="range"
+                    min={ARCHIVE_FIRST_YEAR}
+                    max={ARCHIVE_LAST_YEAR}
+                    value={yearFrom}
+                    aria-label={t.photoYearFrom}
+                    onChange={(e) => setYearFrom(Math.min(Number(e.target.value), yearTo))}
+                  />
+                  <input
+                    type="range"
+                    min={ARCHIVE_FIRST_YEAR}
+                    max={ARCHIVE_LAST_YEAR}
+                    value={yearTo}
+                    aria-label={t.photoYearTo}
+                    onChange={(e) => setYearTo(Math.max(Number(e.target.value), yearFrom))}
+                  />
+                </div>
+                <span className="font-mono text-[11px] tabular-nums text-white/70">{yearTo}</span>
+              </div>
               <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {archivePhotos.map((p) => (
                   <button
@@ -858,7 +923,10 @@ export default function Explorer() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.src} alt="" className="size-7 rounded-full object-cover" />
                     <span className="max-w-[10rem] truncate">
-                      <span className="font-mono tabular-nums">{p.year}</span> · {photoCopy(locale, p.id)?.title ?? p.title}
+                      <span className="font-mono tabular-nums" style={{ color: yearColor(p.year) }}>
+                        {photoYears(p)}
+                      </span>{" "}
+                      · {photoCopy(locale, p.id)?.title ?? p.title}
                     </span>
                   </button>
                 ))}

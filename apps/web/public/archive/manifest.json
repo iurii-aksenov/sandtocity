@@ -740,7 +740,8 @@
     },
     {
       "id": "deira_creek_1992",
-      "year": 1992,
+      "year": 1991,
+      "yearTo": 1996,
       "kind": "historical",
       "title": "Deira skyline from the Creek, early 1990s",
       "note": "Office towers along the Creek before Sheikh Zayed Road took over as the skyline. Taken between 1991 and 1996; place approximate.",
@@ -764,6 +765,7 @@
     {
       "id": "trade_centre_1995",
       "year": 1995,
+      "yearTo": 1996,
       "kind": "historical",
       "title": "Roadworks by the Trade Centre, 1995–96",
       "note": "Earthworks near the original World Trade Centre, towards Karama. The photographer's note dates it to 1995 or 1996. Location approximate.",

@@ -83,6 +83,11 @@ export type Messages = {
   /** Caption for the whole-country Landsat layer around the place's frame. */
   countryThen: (year: number) => string;
   fromSpace: (year: number) => string;
+  photoMapThen: (year: number) => string;
+  photoMapToday: string;
+  nearby: string;
+  photoYearFrom: string;
+  photoYearTo: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -234,6 +239,11 @@ const en: Messages = {
   dragHint: "drag the line",
   countryThen: (y) => `Around the frame: whole UAE in ${y}`,
   fromSpace: (y) => `This place from space, winter ${y}`,
+  photoMapThen: (y) => `Map: whole UAE in ${y} · show today`,
+  photoMapToday: "Today's map · show the old one",
+  nearby: "Nearby",
+  photoYearFrom: "Photos from year",
+  photoYearTo: "Photos up to year",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -397,6 +407,11 @@ const ru: Messages = {
   dragHint: "тяните линию",
   countryThen: (y) => `Вокруг рамки: вся страна в ${y} году`,
   fromSpace: (y) => `Это место из космоса, зима ${y}`,
+  photoMapThen: (y) => `Карта: вся страна в ${y} году · показать сегодня`,
+  photoMapToday: "Карта сегодня · показать старую",
+  nearby: "Рядом",
+  photoYearFrom: "Фото с года",
+  photoYearTo: "Фото до года",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -561,6 +576,11 @@ const ar: Messages = {
   dragHint: "اسحب الخط",
   countryThen: (y) => `محيط الإطار: الإمارات كلها عام ${y}`,
   fromSpace: (y) => `هذا المكان من الفضاء، شتاء ${y}`,
+  photoMapThen: (y) => `الخريطة: الإمارات كلها عام ${y} · اعرض اليوم`,
+  photoMapToday: "خريطة اليوم · اعرض القديمة",
+  nearby: "بالقرب من هنا",
+  photoYearFrom: "الصور من عام",
+  photoYearTo: "الصور حتى عام",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -728,6 +748,11 @@ const es: Messages = {
   dragHint: "arrastra la línea",
   countryThen: (y) => `Alrededor del recuadro: los EAU completos en ${y}`,
   fromSpace: (y) => `Este lugar visto desde el espacio en el invierno de ${y}`,
+  photoMapThen: (y) => `Mapa: los EAU completos en ${y} · ver el actual`,
+  photoMapToday: "Mapa actual · ver el antiguo",
+  nearby: "Cerca",
+  photoYearFrom: "Fotos desde el año",
+  photoYearTo: "Fotos hasta el año",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -895,6 +920,11 @@ const fr: Messages = {
   dragHint: "faites glisser la ligne",
   countryThen: (y) => `Autour de la zone affichée\u00a0: l’ensemble des EAU en ${y}`,
   fromSpace: (y) => `Ce lieu vu de l’espace durant l’hiver ${y}`,
+  photoMapThen: (y) => `Carte : l’ensemble des EAU en ${y} · voir aujourd’hui`,
+  photoMapToday: "Carte actuelle · voir l’ancienne",
+  nearby: "À proximité",
+  photoYearFrom: "Photos à partir de",
+  photoYearTo: "Photos jusqu’à",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1065,6 +1095,11 @@ const hi: Messages = {
   dragHint: "विभाजक रेखा को खिसकाएँ",
   countryThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में पूरा यूएई`,
   fromSpace: (y) => `अंतरिक्ष से यह जगह — ${y} की सर्दियाँ`,
+  photoMapThen: (y) => `नक्शा: ${y} में पूरा यूएई · आज का दिखाएँ`,
+  photoMapToday: "आज का नक्शा · पुराना दिखाएँ",
+  nearby: "आसपास",
+  photoYearFrom: "इस वर्ष से तस्वीरें",
+  photoYearTo: "इस वर्ष तक तस्वीरें",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1229,6 +1264,11 @@ const ur: Messages = {
   dragHint: "تقسیمی لکیر کو گھسیٹیں",
   countryThen: (y) => `منتخب فریم کے اردگرد: ${y} میں پورا متحدہ عرب امارات`,
   fromSpace: (y) => `خلا سے یہ مقام — ${y} کی سردیوں میں`,
+  photoMapThen: (y) => `نقشہ: ${y} میں پورا متحدہ عرب امارات · آج کا دکھائیں`,
+  photoMapToday: "آج کا نقشہ · پرانا دکھائیں",
+  nearby: "قریب",
+  photoYearFrom: "اس سال سے تصاویر",
+  photoYearTo: "اس سال تک تصاویر",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1393,6 +1433,11 @@ const zh: Messages = {
   dragHint: "拖动分割线",
   countryThen: (y) => `所选画面周边：${y} 年的阿联酋全境`,
   fromSpace: (y) => `从太空看这里：${y} 年冬季`,
+  photoMapThen: (y) => `地图：${y} 年的阿联酋全境 · 查看今天`,
+  photoMapToday: "今天的地图 · 查看旧图",
+  nearby: "附近",
+  photoYearFrom: "照片起始年份",
+  photoYearTo: "照片截止年份",
   metreUnit: "米",
   howPage: {
     title: "工作原理",

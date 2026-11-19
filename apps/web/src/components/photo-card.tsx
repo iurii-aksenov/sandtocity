@@ -1,6 +1,6 @@
 "use client";
 
-import type { ArchivePhoto } from "@/lib/archive";
+import { photoYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
 import { CloseIcon } from "./icons";
 import { useI18n } from "./language";
@@ -12,9 +12,12 @@ type Props = {
   bottom: number;
   /** The nearest satellite winter of the place in the photo; opens Swipe there. */
   space?: { year: number; onShow: () => void } | null;
+  /** Other photos of the same spot, nearest first (PastVu's "nearby images"). */
+  nearby?: ArchivePhoto[];
+  onPick?: (id: string) => void;
 };
 
-export default function PhotoCard({ photo, onClose, bottom, space }: Props) {
+export default function PhotoCard({ photo, onClose, bottom, space, nearby = [], onPick }: Props) {
   const { locale, t } = useI18n();
   const copy = photoCopy(locale, photo.id);
   const title = copy?.title ?? photo.title;
@@ -37,7 +40,7 @@ export default function PhotoCard({ photo, onClose, bottom, space }: Props) {
         </button>
         <div className="absolute bottom-2 start-2 flex gap-1.5">
           <span className="rounded-full bg-sand px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
-            {photo.year}
+            {photoYears(photo)}
           </span>
           {photo.kind === "video" && (
             <span className="rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[11px] text-sand">
@@ -73,6 +76,33 @@ export default function PhotoCard({ photo, onClose, bottom, space }: Props) {
           >
             {t.fromSpace(space.year)}
           </button>
+        )}
+        {nearby.length > 0 && onPick && (
+          <div>
+            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">{t.nearby}</p>
+            <div className="flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {nearby.map((p) => {
+                const name = photoCopy(locale, p.id)?.title ?? p.title;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => onPick(p.id)}
+                    title={name}
+                    aria-label={`${name}, ${photoYears(p)}`}
+                    className="relative shrink-0 overflow-hidden rounded-lg border-2 hover:opacity-90"
+                    style={{ borderColor: yearColor(p.year) }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt="" className="h-12 w-16 object-cover" />
+                    <span className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-mono text-[9px] text-sand">
+                      {photoYears(p)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
         <a
           href={photo.sourcePage}

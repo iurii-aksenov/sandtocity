@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import Explorer from "@/components/explorer";
 import JsonLd from "@/components/json-ld";
-import { photoById } from "@/lib/archive";
+import { photoById, photoYears } from "@/lib/archive";
 import { CATALOG, withEmirate } from "@/lib/catalog";
 import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
       // Photo titles and notes are English catalogue data.
       return pageMeta({
         locale,
-        title: `${photo.title}, ${photo.year}`,
+        title: `${photo.title}, ${photoYears(photo)}`,
         description: `${photo.note} Pinned on the map where it was taken. Credit: ${photo.credit}, ${photo.license}.`,
         path: "/",
         image: ogPhoto(photo.id),
