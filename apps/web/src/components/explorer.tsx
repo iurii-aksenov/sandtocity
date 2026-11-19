@@ -30,9 +30,8 @@ import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PlayIcon, SearchIcon, Shar
 import { LanguageSwitch, useI18n } from "./language";
 import MyYearSheet from "./my-year-sheet";
 import PhotoCard from "./photo-card";
-import PlaceSearch, { type PlaceHit } from "./place-search";
+import type { PlaceHit } from "./place-search";
 import ShareSheet from "./share-sheet";
-import SatelliteStage from "./satellite-stage";
 import YearTrack from "./year-track";
 
 const PhotoMap = dynamic(() => import("./photo-map"), {
@@ -45,7 +44,6 @@ const CompareMap = dynamic(() => import("./compare-map"), {
   loading: () => <div className="absolute inset-0 bg-ink" />,
 });
 
-const MODE_IDS: ViewMode[] = ["swipe", "animate", "photos"];
 const PLAY_MS = 650;
 
 // Narrow window (small phone, resizable scene on a foldable) or a phone in landscape,
@@ -71,12 +69,10 @@ function yearsForArea(id: string, shared: ShareParams | null, since: number | nu
   // A shared year that is not (or no longer) a frame opens the nearest one, as the link preview
   // does (seo.ogPair), not the first winter: rejected years leave gaps in the list.
   const sharedYear = shared?.year != null && current.frames.length ? nearestFrame(current, shared.year).year : undefined;
-  const playYear = sharedYear ?? current.frames.at(-1)?.year;
   return {
     before: since != null ? nearestFrame(current, since).year : (sharedYear ?? current.defaultBefore),
     after: yearOk(shared?.after) ? shared!.after! : current.defaultAfter,
     sharpNow: !(shared && yearOk(shared.after)),
-    playIdx: Math.max(0, current.frames.findIndex((frame) => frame.year === playYear)),
   };
 }
 
@@ -135,7 +131,6 @@ export default function Explorer() {
   const [sharpNow, setSharpNow] = useState(true);
   const [lookAt, setLookAt] = useState<{ lng: number; lat: number } | null>(null);
   const [photoFilter, setPhotoFilter] = useState<string | "all">("all");
-  const [searchOpen, setSearchOpen] = useState(false);
   const [since, setSince] = useState<number | null>(null);
   // false: the year came with someone else's link, so the card speaks about them, not the viewer.
   const [sinceOwn, setSinceOwn] = useState(false);
@@ -152,10 +147,11 @@ export default function Explorer() {
   const frames = useMemo(() => area?.frames ?? [], [area]);
   const [before, setBefore] = useState(area?.defaultBefore ?? 1990);
   const [after, setAfter] = useState(area?.defaultAfter ?? 2026);
-  const [playIdx, setPlayIdx] = useState(Math.max(0, frames.length - 1));
   const [playing, setPlaying] = useState(false);
   /** A photo opened from its pin or timeline dot on the Swipe screen. */
   const [swipePhotoId, setSwipePhotoId] = useState<string | null>(null);
+  /** An old `mode=animate` link to another place: start playing once that place has loaded. */
+  const [queuedPlay, setQueuedPlay] = useState(false);
   /** The visitor's "My year", kept as a mark on the timeline after they move the slider. */
   const [markYear, setMarkYear] = useState<number | null>(null);
 
@@ -212,8 +208,8 @@ export default function Explorer() {
       setBefore(next.before);
       setAfter(next.after);
       setSharpNow(next.sharpNow);
-      setPlayIdx(next.playIdx);
-      setPlaying(false);
+      setPlaying(queuedPlay);
+      setQueuedPlay(false);
     }
   }
 
@@ -260,11 +256,15 @@ export default function Explorer() {
             setBefore(next.before);
             setAfter(next.after);
             setSharpNow(next.sharpNow);
-            setPlayIdx(next.playIdx);
           }
         }
       }
-      if (shared.mode) setMode(shared.mode);
+      // The timelapse is now the play button on the Swipe screen: old `mode=animate` links play there.
+      if (shared.mode === "animate") {
+        setMode("swipe");
+        if (tile && tile.id !== areaId) setQueuedPlay(true);
+        else setPlaying(true);
+      } else if (shared.mode) setMode(shared.mode);
       if (shared.photo) {
         const photo = photoById(shared.photo);
         if (photo) {
@@ -309,14 +309,6 @@ export default function Explorer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- on mount and on every reveal, not on state changes
   }, []);
 
-  useEffect(() => {
-    if (mode !== "animate" || !playing || frames.length === 0) return;
-    const timer = setInterval(() => {
-      setPlayIdx((i) => (i + 1) % frames.length);
-    }, PLAY_MS);
-    return () => clearInterval(timer);
-  }, [mode, playing, frames.length]);
-
   // Play on the Swipe screen: the old side steps through every winter and stops at the last.
   useEffect(() => {
     if (mode !== "swipe" || !playing || frames.length === 0) return;
@@ -336,16 +328,13 @@ export default function Explorer() {
 
   const beforeFrame = area ? (frameFor(area, before) ?? nearestFrame(area, before)) : null;
   const afterFrame = area ? (frameFor(area, after) ?? nearestFrame(area, after)) : null;
-  const playFrame = frames[playIdx] ?? afterFrame;
   const selectedPhoto = photoId ? photoById(photoId) : undefined;
 
-  // On mobile data a frame starts loading only when it is due, and the timelapse blinks.
-  // Fetch the next one while the current one is on screen.
-  const nextFrame = frames.length > 1 ? frames[(playIdx + 1) % frames.length] : undefined;
+  // On mobile data a frame starts loading only when it is due, and play blinks.
+  // Fetch the next winter while the current one is on screen.
   const beforeIdx = beforeFrame ? frames.findIndex((f) => f.year === beforeFrame.year) : -1;
   const nextBefore = beforeIdx >= 0 ? frames[beforeIdx + 1] : undefined;
-  const nextSrc =
-    mode === "animate" && nextFrame ? viewSrc(nextFrame) : mode === "swipe" && playing && nextBefore ? viewSrc(nextBefore) : "";
+  const nextSrc = mode === "swipe" && playing && nextBefore ? viewSrc(nextBefore) : "";
   useEffect(() => {
     if (nextSrc) new Image().src = nextSrc;
   }, [nextSrc]);
@@ -377,7 +366,6 @@ export default function Explorer() {
     const tile = areaAt(hit.lng, hit.lat);
     if (tile) setAreaId(tile.id);
     setMode("swipe");
-    setSearchOpen(false);
   };
 
   // Swap the two sides. "Now" is the live picture, not a frame, so it cannot go left:
@@ -397,6 +385,13 @@ export default function Explorer() {
     setAreaId(nearestArea(place.lng, place.lat).id);
     setLookAt(null);
     setMode("swipe");
+  };
+
+  /** The one entry question: a place alone opens it as a search does, a year (with or without a place) is "My year". */
+  const showEntry = (year: number | null, hit: PlaceHit | null) => {
+    setMyYearOpen(false);
+    if (year != null) showMyYear(year, hit);
+    else if (hit) goToPlace(hit);
   };
 
   /** "My year": the visitor's year on the left, today on the right, their pin if they gave one. */
@@ -482,7 +477,7 @@ export default function Explorer() {
     setPlaying(true);
   };
 
-  const shareYear = mode === "animate" ? playFrame?.year : beforeFrame?.year;
+  const shareYear = beforeFrame?.year;
   const shareUrl =
     typeof window === "undefined"
       ? SITE.url
@@ -509,11 +504,6 @@ export default function Explorer() {
   };
 
   const located = place ? areaAt(place.lng, place.lat) : undefined;
-  const pinImg = mode === "animate" && playFrame ? viewSrc(playFrame) : afterFrame ? viewSrc(afterFrame) : undefined;
-  const pinOnFrame =
-    place && area && located?.id === area.id && pinImg
-      ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace, bbox: area.bbox, imgSrc: pinImg }
-      : null;
   const nearest = place && !located ? nearestArea(place.lng, place.lat) : null;
 
   const placeTitle = area ? areaName(locale, area.id, area.title) : t.uae;
@@ -527,9 +517,7 @@ export default function Explorer() {
       ? titleWithYears(photoTitle, selectedPhoto, " · ", dirFor(locale) === "rtl")
       : mode === "swipe" && beforeFrame
         ? `${placeTitle} · ${beforeFrame.year} → ${sharpNow ? t.now : (afterFrame?.year ?? "")}`
-        : mode === "animate" && playFrame
-          ? `${placeTitle} · ${playFrame.year}`
-          : placeTitle;
+        : placeTitle;
   // A link can open any of the 25 places; the chip row starts at the first one. Bring the
   // selected chip into view (scrollIntoView also handles right-to-left rows).
   const chipRow = useRef<HTMLDivElement>(null);
@@ -584,7 +572,7 @@ export default function Explorer() {
     .join("\n");
   const shareBlurb = [shareTitleText, mine != null ? myYear.invite : coords].filter(Boolean).join("\n");
   const shareCaption = [shareBlurb, shareUrl, notice].filter(Boolean).join("\n\n");
-  const stillFrame = mode === "animate" ? playFrame : beforeFrame;
+  const stillFrame = beforeFrame;
   const mineCard = mine != null && area ? ogMine(area.id, mine) : null;
   const shareStill =
     mineCard && area && mine != null
@@ -634,7 +622,7 @@ export default function Explorer() {
         still={shareStill}
         video={shareVideo}
       />
-      <MyYearSheet key={myYearOpen ? "open" : "closed"} open={myYearOpen} initialYear={since} onClose={() => setMyYearOpen(false)} onShow={showMyYear} />
+      <MyYearSheet key={myYearOpen ? "open" : "closed"} open={myYearOpen} initialYear={since} onClose={() => setMyYearOpen(false)} onShow={showEntry} />
       <h1 className="sr-only">{t.srTitle}</h1>
       <div className="atmosphere" aria-hidden />
 
@@ -662,17 +650,6 @@ export default function Explorer() {
             activePhoto={swipePhotoId}
             onPhoto={openSwipePhoto}
           />
-        )}
-        {booted && mode === "animate" && area && playFrame && (
-          <SatelliteStage resetKey={area.id} pin={pinOnFrame}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={playFrame.year}
-              src={viewSrc(playFrame)}
-              alt={`${placeTitle} ${playFrame.year}`}
-              className="absolute inset-0 h-full w-full object-contain animate-fade"
-            />
-          </SatelliteStage>
         )}
         {mode === "photos" && (
           <PhotoMap
@@ -715,9 +692,14 @@ export default function Explorer() {
             <p className="font-brand truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
             <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
           </Link>
-          <div className="hidden min-w-0 flex-1 lg:block lg:max-w-md">
-            <PlaceSearch onPick={goToPlace} />
-          </div>
+          <button
+            type="button"
+            onClick={() => setMyYearOpen(true)}
+            className="hidden min-w-0 flex-1 items-center gap-2 rounded-full border border-white/15 bg-ink/60 px-4 py-2 text-start text-sm text-white/60 backdrop-blur-md transition hover:border-sand/50 hover:text-white lg:flex lg:max-w-md"
+          >
+            <SearchIcon size={15} className="shrink-0" />
+            <span className="truncate">{myYear.cta}</span>
+          </button>
           <nav className="hidden shrink-0 items-center gap-1 sm:flex lg:ms-auto">
             <Link href={href("/places")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.places}
@@ -731,12 +713,11 @@ export default function Explorer() {
           </nav>
           <button
             type="button"
-            onClick={() => setSearchOpen((v) => !v)}
-            aria-label={t.searchOpen}
-            aria-expanded={searchOpen}
+            onClick={() => setMyYearOpen(true)}
+            aria-label={myYear.cta}
             className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md lg:hidden"
           >
-            {searchOpen ? <CloseIcon size={16} /> : <SearchIcon size={16} />}
+            <SearchIcon size={16} />
           </button>
           <Link
             href={href("/how-it-works")}
@@ -748,11 +729,6 @@ export default function Explorer() {
           <LanguageSwitch />
         </div>
 
-        {searchOpen && (
-          <div className="pointer-events-auto relative z-30 mt-2 lg:hidden">
-            <PlaceSearch onPick={goToPlace} autoFocus />
-          </div>
-        )}
 
         {/* One emirate at a time: 25 places in one row read as noise. The emirate picker stays put
             (a native select, so phones show their own list); only that emirate's places scroll. */}
@@ -868,7 +844,7 @@ export default function Explorer() {
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
         {booted && mode === "swipe" && since == null && (
-          <div className="mb-2 flex justify-center short:hidden">
+          <div className="mb-2 flex justify-center short:hidden lg:hidden">
             <button
               type="button"
               onClick={() => setMyYearOpen(true)}
@@ -880,25 +856,29 @@ export default function Explorer() {
         )}
         <div className="pointer-events-auto mx-auto max-w-2xl rounded-[26px] border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
           <div className="flex items-center justify-between gap-2 short:order-first">
-            <div role="tablist" aria-label="Mode" className="flex rounded-full bg-white/[0.07] p-0.5">
-              {MODE_IDS.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === id}
-                  onClick={() => {
-                    setMode(id);
-                    setPlaying(id === "animate");
-                  }}
-                  className={`rounded-full px-3.5 py-2 text-xs font-medium transition sm:px-4 sm:py-1.5 ${
-                    mode === id ? "bg-sand text-ink shadow" : "text-white/70 hover:text-white"
-                  }`}
-                >
-                  {t.modes[id]}
-                </button>
-              ))}
-            </div>
+            {/* One place screen; the country-wide photo map is a catalogue you step into and back out of. */}
+            {mode === "photos" ? (
+              <button
+                type="button"
+                onClick={() => setMode("swipe")}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white/85 transition hover:bg-white/15 sm:py-1.5"
+              >
+                <ChevronIcon size={13} className="rotate-90 rtl:-rotate-90" />
+                {t.toSatellite}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setPlaying(false);
+                  if (swipePhotoId) setPhotoId(swipePhotoId);
+                  setMode("photos");
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white/85 transition hover:bg-white/15 sm:py-1.5"
+              >
+                {t.allPhotos(ARCHIVE.photos.length)}
+              </button>
+            )}
             <button
               type="button"
               onClick={openShare}
@@ -988,36 +968,6 @@ export default function Explorer() {
                   }
                 }}
               />
-            </div>
-          )}
-
-          {mode === "animate" && area && playFrame && (
-            <div dir="ltr" className="mt-2.5 flex items-center gap-3 short:mt-0 short:min-w-0 short:flex-1">
-              <button
-                type="button"
-                onClick={() => setPlaying((p) => !p)}
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-sand text-ink shadow-[0_0_28px_rgba(228,196,138,0.3)] hover:brightness-105"
-                aria-label={playing ? t.pause : t.play}
-              >
-                {playing ? <PauseIcon size={18} /> : <PlayIcon size={18} />}
-              </button>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-display text-2xl leading-none tabular-nums text-sand">{playFrame.year}</span>
-                  <span className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                    {playFrame.label} · {playFrame.metres} {unit}
-                  </span>
-                </div>
-                <YearTrack
-                  frames={frames}
-                  index={playIdx}
-                  label={t.scrub}
-                  onPick={(i) => {
-                    setPlaying(false);
-                    setPlayIdx(i);
-                  }}
-                />
-              </div>
             </div>
           )}
 

@@ -10,14 +10,19 @@ type Props = {
   open: boolean;
   initialYear: number | null;
   onClose: () => void;
-  onShow: (year: number, place: PlaceHit | null) => void;
+  /** At least one of the two is set: a year alone, a place alone, or both. */
+  onShow: (year: number | null, place: PlaceHit | null) => void;
 };
 
-/** Asks two things: the year the visitor arrived or was born here, and (optionally) where they live or work. */
+/**
+ * The one entry question, "Where and since when?": the year the visitor arrived or was born here,
+ * and a place (home, office, any address). Either is optional. Picking a place shows it at once.
+ */
 export default function MyYearSheet({ open, initialYear, onClose, onShow }: Props) {
   const { locale } = useI18n();
   const copy = myYearCopy(locale);
-  const [year, setYear] = useState<number>(initialYear ?? 2010);
+  const [year, setYear] = useState<number | null>(initialYear);
+  const [needOne, setNeedOne] = useState(false);
   const [place, setPlace] = useState<PlaceHit | null>(null);
   // Text typed but not searched yet: "Show" looks it up instead of dropping it.
   const [query, setQuery] = useState("");
@@ -26,6 +31,10 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
   const show = async () => {
     const text = query.trim();
     if (place || text.length < 2) {
+      if (!place && year == null) {
+        setNeedOne(true);
+        return;
+      }
       onShow(year, place);
       return;
     }
@@ -39,6 +48,10 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
       hit = null;
     }
     setBusy(false);
+    if (!hit && year == null) {
+      setNeedOne(true);
+      return;
+    }
     onShow(year, hit);
   };
 
@@ -64,10 +77,14 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
           <span className="text-xs text-white/60">{copy.yearLabel}</span>
           <span className="relative mt-1.5 block">
             <select
-              value={year}
-              onChange={(e) => setYear(Number(e.target.value))}
+              value={year ?? ""}
+              onChange={(e) => {
+                setNeedOne(false);
+                setYear(e.target.value ? Number(e.target.value) : null);
+              }}
               className="w-full cursor-pointer appearance-none rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 font-display text-3xl tabular-nums text-sand outline-none focus-visible:border-sand/60"
             >
+              <option value="">{copy.anyYear}</option>
               {MY_YEAR_OPTIONS.map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -82,8 +99,14 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
           <span className="text-xs text-white/60">{copy.placeLabel}</span>
           <div className="mt-1.5">
             <PlaceSearch
-              onPick={setPlace}
+              autoFocus
+              onPick={(hit) => {
+                // Picking a place is the answer: show it, with the year if one is set.
+                setPlace(hit);
+                onShow(year, hit);
+              }}
               onQuery={(text) => {
+                setNeedOne(false);
                 setQuery(text);
                 setPlace(null);
               }}
@@ -92,6 +115,11 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
           {place && <p className="mt-1.5 truncate text-[11px] text-white/45">✓ {place.label}</p>}
         </div>
 
+        {needOne && (
+          <p role="alert" className="mt-3 text-xs text-sand">
+            {copy.needOne}
+          </p>
+        )}
         {/* Not a form: the address search inside is its own form. */}
         <button type="button" disabled={busy} onClick={() => void show()} className="mt-5 w-full rounded-full bg-sand py-3 text-sm font-medium text-ink shadow-[0_0_28px_rgba(228,196,138,0.3)] hover:brightness-105">
           {busy ? copy.searching : copy.show}

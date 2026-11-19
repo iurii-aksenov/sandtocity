@@ -27,7 +27,8 @@ ${places
 ## Deep links
 
 - Compare two winters: ${SITE.url}/?area=marina_palm&mode=swipe&year=1990&after=2026
-- Timelapse: ${SITE.url}/?area=marina_palm&mode=animate
+- Play every winter on the compare screen: ${SITE.url}/?area=marina_palm&mode=animate
+- Photo map of all seven emirates: ${SITE.url}/?mode=photos
 - Area ids: ${places.map((p) => p.area.id).join(", ")}
 
 ## Pages

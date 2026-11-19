@@ -13,7 +13,7 @@ const arYears = (n: number) => (n === 1 ? "سنة واحدة" : n === 2 ? "سن�
  * Texts other than en and ru were written without a native speaker (see docs/TODO.md).
  */
 export type MyYearCopy = {
-  /** Floating invitation above the panel. */
+  /** The one entry question: on the floating button, the header and the sheet title. */
   cta: string;
   title: string;
   yearLabel: string;
@@ -21,6 +21,10 @@ export type MyYearCopy = {
   show: string;
   close: string;
   clear: string;
+  /** Year left empty: only the place is wanted. */
+  anyYear: string;
+  /** Show pressed with neither a place nor a year. */
+  needOne: string;
   headline: (since: number) => string;
   body: (years: number) => string;
   /** No frame for that winter: the nearest one is shown instead. */
@@ -52,13 +56,15 @@ const ruYears = (n: number) => {
 
 const COPY: Record<Locale, MyYearCopy> = {
   en: {
-    cta: "When did your UAE story begin?",
-    title: "Your year in the Emirates",
-    yearLabel: "The year you arrived, or were born here",
-    placeLabel: "Your home or work (optional)",
+    cta: "Where and since when?",
+    title: "Where and since when?",
+    yearLabel: "Since when: the year you arrived or were born here (optional)",
+    placeLabel: "Where: a tower, community, Makani or coordinates (optional)",
     show: "Show me",
     close: "Close",
     clear: "Clear",
+    anyYear: "Any year",
+    needOne: "Pick a place, a year, or both.",
     headline: (since) => `Here since ${since}`,
     body: (n) =>
       n <= 0 ? "Left: this place this winter. Right: today." : `Left: this place back then. Right: today. ${n} ${n === 1 ? "year" : "years"} in between.`,
@@ -79,13 +85,15 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "Find my year",
   },
   ru: {
-    cta: "С какого года вы в ОАЭ?",
-    title: "Ваш год в Эмиратах",
-    yearLabel: "Год, когда вы приехали или родились здесь",
-    placeLabel: "Ваш дом или работа (можно пропустить)",
+    cta: "Где и с какого года?",
+    title: "Где и с какого года?",
+    yearLabel: "С какого года: год приезда или рождения здесь (необязательно)",
+    placeLabel: "Где: башня, район, номер Makani или координаты (необязательно)",
     show: "Показать",
     close: "Закрыть",
     clear: "Сбросить",
+    anyYear: "Любой год",
+    needOne: "Выберите место, год или и то и другое.",
     headline: (since) => `Вы здесь с ${since} года`,
     body: (n) =>
       n <= 0 ? "Слева — это место этой зимой. Справа — сегодня." : `Слева — это место тогда. Справа — сегодня. Между ними ${ruYears(n)}.`,
@@ -106,13 +114,15 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "Найти мой год",
   },
   ar: {
-    cta: "منذ متى وأنت في الإمارات؟",
-    title: "سنتك في الإمارات",
-    yearLabel: "سنة وصولك أو سنة ولادتك هنا",
-    placeLabel: "منزلك أو عملك (اختياري)",
+    cta: "أين ومنذ متى؟",
+    title: "أين ومنذ متى؟",
+    yearLabel: "منذ متى: سنة وصولك أو ولادتك هنا (اختياري)",
+    placeLabel: "أين: برج أو منطقة أو رقم مكاني أو إحداثيات (اختياري)",
     show: "اعرض",
     close: "إغلاق",
     clear: "مسح",
+    anyYear: "أي سنة",
+    needOne: "اختر مكانًا أو سنة أو كليهما.",
     headline: (since) => `هنا منذ ${since}`,
     body: (n) => (n <= 0 ? "يسارًا: هذا المكان هذا الشتاء. يمينًا: اليوم." : `يسارًا: هذا المكان كما كان آنذاك. يمينًا: اليوم. الفارق بينهما ${arYears(n)}.`),
     nearest: (y) => `لا توجد صورة واضحة لتلك السنة، لذا هذا شتاء ${y}.`,
@@ -132,13 +142,15 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "اعثر على سنتي",
   },
   es: {
-    cta: "¿Desde qué año estás en los EAU?",
-    title: "Tu año en los Emiratos",
-    yearLabel: "El año en que llegaste o naciste aquí",
-    placeLabel: "Tu casa o trabajo (opcional)",
+    cta: "¿Dónde y desde cuándo?",
+    title: "¿Dónde y desde cuándo?",
+    yearLabel: "Desde cuándo: el año en que llegaste o naciste aquí (opcional)",
+    placeLabel: "Dónde: una torre, un barrio, un número Makani o coordenadas (opcional)",
     show: "Ver",
     close: "Cerrar",
     clear: "Borrar",
+    anyYear: "Cualquier año",
+    needOne: "Elige un lugar, un año o ambos.",
     headline: (since) => `Aquí desde ${since}`,
     body: (n) =>
       n <= 0 ? "Izquierda: este lugar este invierno. Derecha: hoy." : `Izquierda: este lugar entonces. Derecha: hoy. ${n} ${n === 1 ? "año" : "años"} entre ambos.`,
@@ -159,13 +171,15 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "Buscar mi año",
   },
   fr: {
-    cta: "Aux Émirats depuis quelle année\u00a0?",
-    title: "Votre année aux Émirats",
-    yearLabel: "L’année de votre arrivée, ou de votre naissance ici",
-    placeLabel: "Votre domicile ou travail (facultatif)",
+    cta: "Où et depuis quand ?",
+    title: "Où et depuis quand ?",
+    yearLabel: "Depuis quand : l’année de votre arrivée ou de votre naissance ici (facultatif)",
+    placeLabel: "Où : une tour, un quartier, un numéro Makani ou des coordonnées (facultatif)",
     show: "Voir",
     close: "Fermer",
     clear: "Effacer",
+    anyYear: "N’importe quelle année",
+    needOne: "Choisissez un lieu, une année ou les deux.",
     headline: (since) => `Ici depuis ${since}`,
     body: (n) =>
       n <= 0
@@ -188,13 +202,15 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "Trouver mon année",
   },
   hi: {
-    cta: "आप किस साल से यूएई में हैं?",
-    title: "अमीरात में आपका साल",
-    yearLabel: "जिस साल आप आए या यहाँ पैदा हुए",
-    placeLabel: "आपका घर या काम (वैकल्पिक)",
+    cta: "कहाँ और कब से?",
+    title: "कहाँ और कब से?",
+    yearLabel: "कब से: जिस साल आप यहाँ आए या पैदा हुए (वैकल्पिक)",
+    placeLabel: "कहाँ: टावर, इलाका, मकानी नंबर या निर्देशांक (वैकल्पिक)",
     show: "दिखाएँ",
     close: "बंद करें",
     clear: "हटाएँ",
+    anyYear: "कोई भी वर्ष",
+    needOne: "कोई जगह, वर्ष या दोनों चुनें।",
     headline: (since) => `${since} से यहाँ`,
     body: (n) => (n <= 0 ? "बाएँ: इस सर्दी यह जगह। दाएँ: आज।" : `बाएँ: तब यह जगह। दाएँ: आज। बीच में ${n} साल।`),
     nearest: (y) => `उस साल की साफ़ तस्वीर नहीं है, इसलिए यह ${y} की सर्दी है।`,
@@ -214,13 +230,15 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "मेरा साल खोजें",
   },
   ur: {
-    cta: "آپ کس سال سے امارات میں ہیں؟",
-    title: "امارات میں آپ کا سال",
-    yearLabel: "جس سال آپ آئے یا یہاں پیدا ہوئے",
-    placeLabel: "آپ کا گھر یا کام (اختیاری)",
+    cta: "کہاں اور کب سے؟",
+    title: "کہاں اور کب سے؟",
+    yearLabel: "کب سے: جس سال آپ یہاں آئے یا پیدا ہوئے (اختیاری)",
+    placeLabel: "کہاں: ٹاور، علاقہ، مکانی نمبر یا کوآرڈینیٹس (اختیاری)",
     show: "دکھائیں",
     close: "بند کریں",
     clear: "صاف کریں",
+    anyYear: "کوئی بھی سال",
+    needOne: "کوئی جگہ، سال یا دونوں چنیں۔",
     headline: (since) => `${since} سے یہاں`,
     body: (n) => (n <= 0 ? "بائیں: اس سردی یہ جگہ۔ دائیں: آج۔" : `بائیں: تب یہ جگہ۔ دائیں: آج۔ درمیان میں ${n} سال۔`),
     nearest: (y) => `اس سال کی صاف تصویر نہیں، اس لیے یہ ${y} کی سردی ہے۔`,
@@ -240,13 +258,15 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "میرا سال تلاش کریں",
   },
   zh: {
-    cta: "你从哪一年起在阿联酋？",
-    title: "你在阿联酋的那一年",
-    yearLabel: "你来到这里或在这里出生的年份",
-    placeLabel: "你的家或工作地点（可不填）",
+    cta: "在哪里，从哪一年起？",
+    title: "在哪里，从哪一年起？",
+    yearLabel: "从哪一年起：你来到这里或在这里出生的年份（可选）",
+    placeLabel: "在哪里：楼宇、社区、Makani 编号或坐标（可选）",
     show: "查看",
     close: "关闭",
     clear: "清除",
+    anyYear: "任意年份",
+    needOne: "请选择地点、年份，或两者都选。",
     headline: (since) => `${since} 年起在这里`,
     body: (n) => (n <= 0 ? "左边：今年冬天的这里。右边：今天。" : `左边：当年的这里。右边：今天。相隔 ${n} 年。`),
     nearest: (y) => `那一年没有清晰的影像，这里是 ${y} 年冬季。`,
