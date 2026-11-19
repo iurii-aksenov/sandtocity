@@ -90,6 +90,7 @@ export type Messages = {
   photoYearTo: string;
   photosNone: string;
   photosAllYears: string;
+  yourYear: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -248,6 +249,7 @@ const en: Messages = {
   photoYearTo: "Photos up to year",
   photosNone: "No photos from these years here.",
   photosAllYears: "Show all years",
+  yourYear: "your year",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -418,6 +420,7 @@ const ru: Messages = {
   photoYearTo: "Фото до года",
   photosNone: "Здесь нет фото за эти годы.",
   photosAllYears: "Показать все годы",
+  yourYear: "ваш год",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -589,6 +592,7 @@ const ar: Messages = {
   photoYearTo: "الصور حتى عام",
   photosNone: "لا توجد صور من هذه السنوات هنا.",
   photosAllYears: "اعرض كل السنوات",
+  yourYear: "سنتك",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -763,6 +767,7 @@ const es: Messages = {
   photoYearTo: "Fotos hasta el año",
   photosNone: "No hay fotos de esos años aquí.",
   photosAllYears: "Ver todos los años",
+  yourYear: "tu año",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -937,6 +942,7 @@ const fr: Messages = {
   photoYearTo: "Photos jusqu’à",
   photosNone: "Aucune photo de ces années ici.",
   photosAllYears: "Voir toutes les années",
+  yourYear: "votre année",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1114,6 +1120,7 @@ const hi: Messages = {
   photoYearTo: "इस वर्ष तक तस्वीरें",
   photosNone: "यहाँ इन वर्षों की कोई तस्वीर नहीं है।",
   photosAllYears: "सभी वर्ष दिखाएँ",
+  yourYear: "आपका वर्ष",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1285,6 +1292,7 @@ const ur: Messages = {
   photoYearTo: "اس سال تک تصاویر",
   photosNone: "یہاں ان برسوں کی کوئی تصویر نہیں۔",
   photosAllYears: "تمام سال دکھائیں",
+  yourYear: "آپ کا سال",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1456,6 +1464,7 @@ const zh: Messages = {
   photoYearTo: "照片截止年份",
   photosNone: "这里没有这些年份的照片。",
   photosAllYears: "显示所有年份",
+  yourYear: "你的年份",
   metreUnit: "米",
   howPage: {
     title: "工作原理",

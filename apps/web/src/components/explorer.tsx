@@ -80,6 +80,12 @@ function yearsForArea(id: string, shared: ShareParams | null, since: number | nu
   };
 }
 
+/** The photo's subject lies inside a place's lon/lat frame. */
+function inBox(photo: ArchivePhoto, bbox: number[]) {
+  const [x0, y0, x1, y1] = bbox;
+  return photo.subject.lng >= x0 && photo.subject.lng <= x1 && photo.subject.lat >= y0 && photo.subject.lat <= y1;
+}
+
 type Option = { value: string; label: string };
 
 /** Native select (good on phones), styled as a pill with the side's colour. */
@@ -143,11 +149,15 @@ export default function Explorer() {
     }
   }, [areaId, firstArea]);
 
-  const frames = area?.frames ?? [];
+  const frames = useMemo(() => area?.frames ?? [], [area]);
   const [before, setBefore] = useState(area?.defaultBefore ?? 1990);
   const [after, setAfter] = useState(area?.defaultAfter ?? 2026);
   const [playIdx, setPlayIdx] = useState(Math.max(0, frames.length - 1));
   const [playing, setPlaying] = useState(false);
+  /** A photo opened from its pin or timeline dot on the Swipe screen. */
+  const [swipePhotoId, setSwipePhotoId] = useState<string | null>(null);
+  /** The visitor's "My year", kept as a mark on the timeline after they move the slider. */
+  const [markYear, setMarkYear] = useState<number | null>(null);
 
   // PastVu-style period filter on the photo map: photos whose date (or date range) overlaps it.
   // The two thumbs are unordered so they can pass each other; the period is their min and max.
@@ -191,6 +201,12 @@ export default function Explorer() {
     const shared = queuedShare;
     const next = yearsForArea(areaId, shared, since);
     setYearArea(areaId);
+    // A photo opened from another place's card stays open if it shows this place.
+    setSwipePhotoId((cur) => {
+      const p = cur ? photoById(cur) : undefined;
+      const next = CATALOG.areas.find((a) => a.id === areaId);
+      return p && next && inBox(p, next.bbox) ? cur : null;
+    });
     if (shared) setQueuedShare(null);
     if (next) {
       setBefore(next.before);
@@ -230,6 +246,7 @@ export default function Explorer() {
         return shared.lat != null && shared.lng != null ? areaAt(shared.lng, shared.lat) : undefined;
       })();
       setSince(shared.since ?? null);
+      setMarkYear(shared.since ?? null);
       setSinceOwn(false);
       // "/?my=1" (the About page button) opens the question straight away.
       if (new URLSearchParams(search).get("my") === "1") setMyYearOpen(true);
@@ -300,6 +317,23 @@ export default function Explorer() {
     return () => clearInterval(timer);
   }, [mode, playing, frames.length]);
 
+  // Play on the Swipe screen: the old side steps through every winter and stops at the last.
+  useEffect(() => {
+    if (mode !== "swipe" || !playing || frames.length === 0) return;
+    const timer = setInterval(() => {
+      setBefore((year) => {
+        const i = frames.findIndex((f) => f.year >= year);
+        const next = frames[i + 1];
+        if (!next) {
+          setPlaying(false);
+          return year;
+        }
+        return next.year;
+      });
+    }, PLAY_MS);
+    return () => clearInterval(timer);
+  }, [mode, playing, frames]);
+
   const beforeFrame = area ? (frameFor(area, before) ?? nearestFrame(area, before)) : null;
   const afterFrame = area ? (frameFor(area, after) ?? nearestFrame(area, after)) : null;
   const playFrame = frames[playIdx] ?? afterFrame;
@@ -308,7 +342,10 @@ export default function Explorer() {
   // On mobile data a frame starts loading only when it is due, and the timelapse blinks.
   // Fetch the next one while the current one is on screen.
   const nextFrame = frames.length > 1 ? frames[(playIdx + 1) % frames.length] : undefined;
-  const nextSrc = mode === "animate" && nextFrame ? viewSrc(nextFrame) : "";
+  const beforeIdx = beforeFrame ? frames.findIndex((f) => f.year === beforeFrame.year) : -1;
+  const nextBefore = beforeIdx >= 0 ? frames[beforeIdx + 1] : undefined;
+  const nextSrc =
+    mode === "animate" && nextFrame ? viewSrc(nextFrame) : mode === "swipe" && playing && nextBefore ? viewSrc(nextBefore) : "";
   useEffect(() => {
     if (nextSrc) new Image().src = nextSrc;
   }, [nextSrc]);
@@ -366,6 +403,7 @@ export default function Explorer() {
   const showMyYear = (year: number, hit: PlaceHit | null) => {
     setMyYearOpen(false);
     setSince(year);
+    setMarkYear(year);
     setSinceOwn(true);
     setMode("swipe");
     setPlaying(false);
@@ -409,6 +447,39 @@ export default function Explorer() {
     } else {
       setBefore(spaceYear);
     }
+  };
+
+  /** Archive photos whose subject lies inside this place's frame, oldest first. */
+  const placePhotos = useMemo(
+    () => (area ? ARCHIVE.photos.filter((p) => inBox(p, area.bbox)).sort((a, b) => a.year - b.year) : []),
+    [area],
+  );
+  const swipePhoto = mode === "swipe" && swipePhotoId ? photoById(swipePhotoId) : undefined;
+  /** Open a photo on the Swipe screen: its place, and the winter nearest to when it was taken. */
+  const openSwipePhoto = (id: string) => {
+    const photo = photoById(id);
+    if (!photo) return;
+    setPlaying(false);
+    setSince(null);
+    setSwipePhotoId(id);
+    const tile = areaAt(photo.subject.lng, photo.subject.lat);
+    if (tile && tile.id !== areaId) {
+      setQueuedShare({ year: photoMidYear(photo) });
+      setAreaId(tile.id);
+    } else if (area) {
+      setBefore(nearestFrame(area, photoMidYear(photo)).year);
+    }
+  };
+  const togglePlay = () => {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    // From the last winter, start again at the first.
+    if (beforeIdx >= frames.length - 1 && frames[0]) setBefore(frames[0].year);
+    setSince(null);
+    setSwipePhotoId(null);
+    setPlaying(true);
   };
 
   const shareYear = mode === "animate" ? playFrame?.year : beforeFrame?.year;
@@ -579,6 +650,17 @@ export default function Explorer() {
             afterLabel={`${afterFrame.year}`}
             lookAt={lookAt}
             pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
+            photos={placePhotos.map((p) => ({
+              id: p.id,
+              lng: p.shotFrom.lng,
+              lat: p.shotFrom.lat,
+              src: p.src,
+              years: photoYears(p),
+              label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", "),
+              color: yearColor(p.year),
+            }))}
+            activePhoto={swipePhotoId}
+            onPhoto={openSwipePhoto}
           />
         )}
         {booted && mode === "animate" && area && playFrame && (
@@ -604,11 +686,23 @@ export default function Explorer() {
         )}
       </div>
 
+      {swipePhoto && (
+        <PhotoCard
+          photo={swipePhoto}
+          onClose={() => setSwipePhotoId(null)}
+          bottom={inset.bottom}
+          top={inset.top + 8}
+          nearby={nearbyPhotos(swipePhoto)}
+          onPick={openSwipePhoto}
+        />
+      )}
+
       {mode === "photos" && selectedPhoto && (
         <PhotoCard
           photo={selectedPhoto}
           onClose={() => setPhotoId(null)}
           bottom={inset.bottom}
+          top={inset.top + 32}
           space={spaceYear != null ? { year: spaceYear, onShow: showFromSpace } : null}
           nearby={nearbyPhotos(selectedPhoto)}
           onPick={pickPhoto}
@@ -742,7 +836,13 @@ export default function Explorer() {
                 {sinceOwn ? myYear.shareMine : myYear.invite}
               </button>
             </div>
-            <button type="button" onClick={() => setSince(null)} aria-label={myYear.clear} className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white">
+            <button
+              type="button"
+              onClick={() => {
+                setSince(null);
+                setMarkYear(null);
+              }}
+              aria-label={myYear.clear} className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white">
               <CloseIcon size={14} />
             </button>
           </div>
@@ -810,7 +910,42 @@ export default function Explorer() {
           </div>
 
           {mode === "swipe" && area && beforeFrame && (
-            <div dir="ltr" className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[359px]:grid-cols-2 short:mt-0 short:min-w-0 short:flex-1">
+            // One timeline for the place: winters, its photos and "My year"; play steps the old side.
+            <div dir="ltr" className="mt-2.5 flex items-center gap-2.5 short:hidden">
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={playing ? t.pause : t.play}
+                className="grid size-9 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 active:scale-95"
+              >
+                {playing ? <PauseIcon size={16} /> : <PlayIcon size={16} />}
+              </button>
+              <div className="min-w-0 flex-1">
+                <YearTrack
+                  frames={frames}
+                  index={Math.max(0, beforeIdx)}
+                  label={t.leftSide}
+                  min={placePhotos[0]?.year}
+                  dots={placePhotos.map((p) => ({
+                    key: p.id,
+                    year: p.year,
+                    label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", "),
+                    color: yearColor(p.year),
+                    onPick: () => openSwipePhoto(p.id),
+                  }))}
+                  marker={markYear != null ? { year: markYear, label: t.yourYear } : null}
+                  onPick={(i) => {
+                    setPlaying(false);
+                    setSince(null);
+                    setBefore(frames[i].year);
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+          {mode === "swipe" && area && beforeFrame && (
+            <div dir="ltr" className="mt-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[359px]:grid-cols-2 short:mt-0 short:min-w-0 short:flex-1">
               <YearSelect
                 dir={dirFor(locale)}
                 label={t.leftSide}

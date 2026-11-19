@@ -177,6 +177,7 @@ select option {
 .dual-range::before {
   content: "";
   position: absolute;
+  z-index: 0;
   inset: 50% 0 auto;
   height: 4px;
   transform: translateY(-50%);
@@ -188,6 +189,7 @@ select option {
 .dual-range::after {
   content: "";
   position: absolute;
+  z-index: 0;
   inset: 50% 0 auto;
   height: 4px;
   transform: translateY(-50%);
@@ -198,6 +200,8 @@ select option {
 
 .dual-range input {
   position: absolute;
+  /* Above the ::before/::after track lines, so the thumbs are never covered. */
+  z-index: 1;
   inset: 0;
   width: 100%;
   margin: 0;

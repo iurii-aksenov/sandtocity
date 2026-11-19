@@ -10,6 +10,8 @@ type Props = {
   onClose: () => void;
   /** Pixels the bottom panel covers, so the card sits above it. */
   bottom: number;
+  /** Pixels at the top the card must leave free (header and the map's old-layer button). */
+  top?: number;
   /** The nearest satellite winter of the place in the photo; opens Swipe there. */
   space?: { year: number; onShow: () => void } | null;
   /** Other photos of the same spot, nearest first (PastVu's "nearby images"). */
@@ -17,15 +19,15 @@ type Props = {
   onPick?: (id: string) => void;
 };
 
-export default function PhotoCard({ photo, onClose, bottom, space, nearby = [], onPick }: Props) {
+export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick }: Props) {
   const { locale, t } = useI18n();
   const copy = photoCopy(locale, photo.id);
   const title = copy?.title ?? photo.title;
   const note = copy?.note ?? photo.note;
   return (
     <aside
-      className="pointer-events-auto absolute start-3 end-3 z-30 mx-auto max-h-[42dvh] sm:max-h-[52dvh] max-w-md overflow-auto rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:start-6 sm:end-auto"
-      style={{ bottom }}
+      className="pointer-events-auto absolute start-3 end-3 z-30 mx-auto max-h-[min(42dvh,var(--card-room))] sm:max-h-[min(52dvh,var(--card-room))] max-w-md overflow-auto rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:start-6 sm:end-auto"
+      style={{ bottom, ["--card-room" as string]: `calc(100dvh - ${bottom + top}px)` }}
     >
       <div className="relative aspect-[2/1] bg-black sm:aspect-[16/10]">
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -32,7 +32,13 @@ type Props = {
   pin?: { lng: number; lat: number; label: string } | null;
   /** Fly here on the live layer, including addresses with no winter frame. */
   lookAt?: { lng: number; lat: number } | null;
+  /** Archive photos of this place, pinned where they were taken. */
+  photos?: SwipePhoto[];
+  activePhoto?: string | null;
+  onPhoto?: (id: string) => void;
 };
+
+export type SwipePhoto = { id: string; lng: number; lat: number; src: string; years: string; label: string; color: string };
 
 function corners(bbox: Corner): [[number, number], [number, number], [number, number], [number, number]] {
   const [minLng, minLat, maxLng, maxLat] = bbox;
@@ -90,6 +96,9 @@ export default function CompareMap({
   afterLabel,
   pin,
   lookAt,
+  photos = [],
+  activePhoto = null,
+  onPhoto,
 }: Props) {
   const countryYear = countryThenYear(beforeYear);
   const { t } = useI18n();
@@ -308,6 +317,54 @@ export default function CompareMap({
       for (const marker of markers) marker.remove();
     };
   }, [pin]);
+
+  const onPhotoRef = useRef(onPhoto);
+  useEffect(() => {
+    onPhotoRef.current = onPhoto;
+  }, [onPhoto]);
+  const photosKey = photos.map((p) => p.id).join(",");
+
+  // Same pins as on the Photos map, one set per map for the same reason as the place pin.
+  useEffect(() => {
+    if (photos.length === 0) return;
+    const markers = [back.current, front.current].flatMap((map) => {
+      if (!map) return [];
+      return photos.map((p) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "photo-pin";
+        el.dataset.id = p.id;
+        el.setAttribute("aria-label", p.label);
+        el.style.setProperty("--pin", p.color);
+        const img = document.createElement("img");
+        img.src = p.src;
+        img.alt = "";
+        img.draggable = false;
+        const span = document.createElement("span");
+        span.dir = "ltr";
+        span.textContent = p.years;
+        el.append(img, span);
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          onPhotoRef.current?.(p.id);
+        });
+        return new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([p.lng, p.lat]).addTo(map);
+      });
+    });
+    return () => {
+      for (const marker of markers) marker.remove();
+    };
+    // photosKey stands for the list; the objects are rebuilt on every render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [photosKey, bboxKey]);
+
+  useEffect(() => {
+    for (const map of [back.current, front.current]) {
+      map?.getContainer().querySelectorAll<HTMLElement>(".photo-pin").forEach((el) => {
+        el.classList.toggle("is-active", el.dataset.id === activePhoto);
+      });
+    }
+  }, [activePhoto, photosKey, bboxKey]);
 
   const setFromClientX = (clientX: number) => {
     const el = backRef.current?.parentElement;
