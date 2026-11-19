@@ -727,7 +727,7 @@ const es: Messages = {
   rightSide: "Lado derecho",
   dragHint: "arrastra la línea",
   countryThen: (y) => `Alrededor del recuadro: los EAU completos en ${y}`,
-  fromSpace: (y) => `Este lugar desde el espacio, invierno de ${y}`,
+  fromSpace: (y) => `Este lugar visto desde el espacio en el invierno de ${y}`,
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -894,7 +894,7 @@ const fr: Messages = {
   rightSide: "Côté droit",
   dragHint: "faites glisser la ligne",
   countryThen: (y) => `Autour de la zone affichée\u00a0: l’ensemble des EAU en ${y}`,
-  fromSpace: (y) => `Ce lieu vu de l’espace, hiver ${y}`,
+  fromSpace: (y) => `Ce lieu vu de l’espace durant l’hiver ${y}`,
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1064,7 +1064,7 @@ const hi: Messages = {
   rightSide: "दायाँ हिस्सा",
   dragHint: "विभाजक रेखा को खिसकाएँ",
   countryThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में पूरा यूएई`,
-  fromSpace: (y) => `यह जगह अंतरिक्ष से, सर्दी ${y}`,
+  fromSpace: (y) => `अंतरिक्ष से यह जगह — ${y} की सर्दियाँ`,
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1228,7 +1228,7 @@ const ur: Messages = {
   rightSide: "دائیں طرف",
   dragHint: "تقسیمی لکیر کو گھسیٹیں",
   countryThen: (y) => `منتخب فریم کے اردگرد: ${y} میں پورا متحدہ عرب امارات`,
-  fromSpace: (y) => `یہ جگہ خلا سے، سردی ${y}`,
+  fromSpace: (y) => `خلا سے یہ مقام — ${y} کی سردیوں میں`,
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
