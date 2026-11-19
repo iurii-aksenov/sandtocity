@@ -11,7 +11,7 @@ Everything that can be done without an owner decision is done and live.
 - **Not needed now:** the CDSE and Flickr keys.
 - **Waiting on something outside:** winter 2027 (after 31 Mar 2027), FGIC 30 cm (service not started), Dubai Pulse (no licence), own geocoder (when traffic grows).
 - **Not doing, reasons in the items:** 1970s and 1980 MSS frames, MBRSC, built-year and its radar layers.
-- **Optional ideas:** night-lights timelapse, a 2000 country layer, CORONA photos (needs a USGS account).
+- **Optional ideas:** night-lights timelapse, a 2000 country layer, more archive photos from Commons, NASA and Flickr (Flickr needs your key), CORONA photos (needs a USGS account).
 
 ## Keys to get
 
@@ -74,6 +74,8 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 ## Product
 
+- [ ] **2000 country layer.** The swipe always shows 1990 around the place's frame, even next to a 2004 frame. With a 2000 layer the map picks the nearest one (up to 1995: 1990, from 1996: 2000). Steps: `uv run python pipeline/scripts/country_layer.py 2000` (about 25 min, 20 MB in R2), `scripts/media.sh r2`, pick the layer by the left year in `compare-map.tsx` and caption it with that year. No mosaic after 2003: Landsat 7 is striped.
+- [ ] **More archive photos** (29 now) from all three sources: Wikimedia Commons and the NASA astronaut photo archive (no key), and Flickr (needs the owner's free key; open licences only: CC BY, CC BY-SA, public domain). Each photo: licence, shot point and subject on the map, captions in 8 languages (`public/archive/manifest.json`, `src/lib/photo-copy.ts`), then a review spreadsheet as with the translations. Not newspapers, private collections or the UAE National Archives: closed rights.
 - [x] **Colour jumps between years** (18 Nov 2026): `gif.render` anchors each frame to the pixels that did not change over the years (`rasterops.stable_gains`, clipped to ±20 %), per sensor family. Landsat 7 2004–2006 no longer flash.
 
 - [x] **Whole-UAE 1990 layer** (18 Nov 2026): Landsat 4/5 winter 1990 median over the whole country, holes filled from the 1989 and 1991 winters, 4108 WebP tiles at zoom 6–12 in one 20 MB PMTiles file in R2 (`media.sandtocity.ae/tiles/uae_1990.pmtiles`). The swipe map shows it on the old side around the place's frame, captioned with the year. Build: `uv run python pipeline/scripts/country_layer.py 1990` (48 chunks of about 70 km, roughly 25 minutes, cached in `data/uae/then_1990/`), then `scripts/media.sh r2`. The Worker never ships `public/tiles` (`scripts/assets-ignore.mjs`). A 2000 layer is the same command with another year.
