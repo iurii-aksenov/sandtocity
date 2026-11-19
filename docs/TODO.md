@@ -1,17 +1,17 @@
 # TODO
 
-Checked against the repo on 18 Nov 2026. **(you)** marks a step only the owner can do (an account, a payment, a key); the step-by-step guide for all of them, in Russian, is [ru/launch.md](ru/launch.md). Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
+Checked against the repo on 19 Nov 2026. **(you)** marks a step only the owner can do (an account, a payment, a key); the step-by-step guide for all of them, in Russian, is [ru/launch.md](ru/launch.md). Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
 
-## Status on 18 Nov 2026
+## Status on 19 Nov 2026
 
 Everything that can be done without an owner decision is done and live.
 
 - **(you)** Check Share on Android Chrome and Samsung Internet.
 - **(you)** Renew the Esri key before 15 Nov 2027.
-- **Not needed now:** the CDSE and Flickr keys.
+- **Not needed now:** the CDSE keys.
 - **Waiting on something outside:** winter 2027 (after 31 Mar 2027), FGIC 30 cm (service not started), Dubai Pulse (no licence), own geocoder (when traffic grows).
 - **Not doing, reasons in the items:** 1970s and 1980 MSS frames, MBRSC, built-year and its radar layers.
-- **Optional ideas:** night-lights timelapse, a 2000 country layer, more archive photos from Commons, NASA and Flickr (Flickr needs your key), CORONA photos (needs a USGS account).
+- **Optional ideas:** night-lights timelapse, more archive photos, CORONA photos (needs a USGS account).
 
 ## Keys to get
 
@@ -21,7 +21,7 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [x] **(you) Domain** `sandtocity.ae` (16 Nov 2026): bought at aeserver, nameservers `margo.ns.cloudflare.com` and `margot.ns.cloudflare.com`, zone active on Cloudflare. The Worker answers on `sandtocity.ae` and `www.sandtocity.ae` (`routes` in `apps/web/wrangler.jsonc`).
 - [ ] **Copernicus Data Space S3 keys** (`CDSE_S3_ACCESS_KEY`, `CDSE_S3_SECRET_KEY` in `pipeline/.env`) only as a fallback. Get them at https://eodata-s3keysmanager.dataspace.copernicus.eu after a CDSE account. Use with `SANDTOCITY_BACKEND=cdse` if Earth Search and Planetary Computer are both down. The frames already on disk did not need this.
 - [x] **Cloudflare R2 bucket `sandtocity-media`** (18 Nov 2026) at `media.sandtocity.ae`, CORS for the site's origins and localhost. Uploads go through `wrangler login` (no R2 access key); rclone is used only if a remote named `r2` exists.
-- [ ] **Flickr API key** only if we go hunting for more geotagged photos. It does not grant a download right; each file still needs an open licence. Not wired.
+- [x] **(you) Flickr API key** (19 Nov 2026): Flickr gives keys only to Pro accounts, so the owner bought Pro. Non-commercial key “Sand To City”, in `pipeline/.env` as `FLICKR_API_KEY` / `FLICKR_API_SECRET` (git-ignored). Used only to search for openly licensed photos by hand; the key gives no right to the photos, each still needs CC BY, CC BY-SA, CC0 or a public-domain mark. If Pro lapses, the key may stop working.
 - [x] **(you) ArcGIS Location Platform key** (16 Nov 2026): key “sandtocity.ae - World Imagery (Now picture)”, Basemap styles only, referrers `https://sandtocity.ae`, `https://www.sandtocity.ae`, `http://localhost:3000`, pay-as-you-go off. **It expires on 15 Nov 2027**: make a new one before that date and redeploy. It lives in `apps/web/.env.production.local` (git-ignored) as `NEXT_PUBLIC_ARCGIS_KEY`. Original note: — the primary “Now” picture. Free developer account at [location.arcgis.com](https://location.arcgis.com), same World Imagery. Set the spending cap to $0. Free tier is 2 million tiles a month or 1,000 sessions (one session is one visitor and unlimited tiles for 12 hours); sessions are the predictable choice for a public map. Restrict the key to the site domain and keep it out of git. The key lets the browser request live tiles legally. Downloading them into `public/` or R2 stays forbidden. The open `server.arcgisonline.com` URL without a key is not a licence.
 - [x] **(you) Fallback key: Mapbox** (18 Nov 2026). Account with a card on file and **no hard spending cap** (Mapbox has none; usage notifications never pause the service). Raster Tiles API is free to 750,000 tiles a month, then $0.25 per 1,000; email alerts at 500,000, 750,000 and 800,000 (about $12.50). Two tokens, public read scopes only, no secret scopes: “Sand To City Production” restricted to `https://sandtocity.ae` and `https://www.sandtocity.ae`, “Sand To City Development” restricted to `http://localhost:3000` and kept in `apps/web/.env.local`. The default public token has no URL restriction: never use it. Rules that still hold: when the Esri quota runs out, switch the whole basemap to Mapbox and change the on-map credit; never mix providers in one picture or store their tiles.
 
@@ -74,8 +74,10 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 
 ## Product
 
-- [ ] **2000 country layer.** The swipe always shows 1990 around the place's frame, even next to a 2004 frame. With a 2000 layer the map picks the nearest one (up to 1995: 1990, from 1996: 2000). Steps: `uv run python pipeline/scripts/country_layer.py 2000` (about 25 min, 20 MB in R2), `scripts/media.sh r2`, pick the layer by the left year in `compare-map.tsx` and caption it with that year. No mosaic after 2003: Landsat 7 is striped.
-- [ ] **More archive photos** (29 now) from all three sources: Wikimedia Commons and the NASA astronaut photo archive (no key), and Flickr (needs the owner's free key; open licences only: CC BY, CC BY-SA, public domain). Each photo: licence, shot point and subject on the map, captions in 8 languages (`public/archive/manifest.json`, `src/lib/photo-copy.ts`), then a review spreadsheet as with the translations. Not newspapers, private collections or the UAE National Archives: closed rights.
+- [x] **2000 country layer** (19 Nov 2026): `country_layer.py 2000`, 4108 tiles, 18 MB at `media.sandtocity.ae/tiles/uae_2000.pmtiles` (uploaded). `countryThenYear` in `catalog.ts` picks the layer by the left frame's year (up to 1995: 1990, from 1996: 2000); `compare-map.tsx` swaps the source when the year crosses and the “Around the frame” caption shows that year. Checked locally: 2004 vs 2026 on Marina loads `uae_2000` and says “whole UAE in 2000”. Live since 19 Nov 2026. No mosaic after 2003: Landsat 7 is striped.
+- [x] **11 more archive photos** (19 Nov 2026, 40 now): Dubai Airport in the sand and the first jet, 1965 (Commons, CC BY-SA 3.0); the Creek abras 1991, Deira skyline early 1990s and roadworks by the Trade Centre 1995–96 (Dennis S. Hurd on Flickr, CC0); NASA ISS views of the Palm as a sand outline and Abu Dhabi in 2003, The World in 2010, Abu Dhabi in 2016, the Creek and DXB and Yas in 2021 (public domain). Captions in 8 languages, written without native speakers. Sources in `originals/archive/` and its `index.json`. Live since 19 Nov 2026, each with its preview card.
+- [ ] **Review the new photo captions** with native speakers, the same spreadsheet as on 19 Nov 2026.
+- [ ] **More archive photos**, if wanted. What is left: Commons has little before 1990 with an open licence (searched “Dubai / Abu Dhabi / Sharjah 1950s–1980s”, “Trucial”); Flickr's open-licence results before 2000 are almost all personal snapshots; Gemini 12 (1966) shows Iran and Musandam, not the UAE coast. Not newspapers, private collections or the UAE National Archives: closed rights.
 - [x] **Colour jumps between years** (18 Nov 2026): `gif.render` anchors each frame to the pixels that did not change over the years (`rasterops.stable_gains`, clipped to ±20 %), per sensor family. Landsat 7 2004–2006 no longer flash.
 
 - [x] **Whole-UAE 1990 layer** (18 Nov 2026): Landsat 4/5 winter 1990 median over the whole country, holes filled from the 1989 and 1991 winters, 4108 WebP tiles at zoom 6–12 in one 20 MB PMTiles file in R2 (`media.sandtocity.ae/tiles/uae_1990.pmtiles`). The swipe map shows it on the old side around the place's frame, captioned with the year. Build: `uv run python pipeline/scripts/country_layer.py 1990` (48 chunks of about 70 km, roughly 25 minutes, cached in `data/uae/then_1990/`), then `scripts/media.sh r2`. The Worker never ships `public/tiles` (`scripts/assets-ignore.mjs`). A 2000 layer is the same command with another year.

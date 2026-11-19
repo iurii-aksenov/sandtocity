@@ -511,6 +511,7 @@ export default function Explorer() {
             afterSrc={viewSrc(afterFrame)}
             sharpNow={sharpNow}
             bbox={[area.bbox[0], area.bbox[1], area.bbox[2], area.bbox[3]]}
+            beforeYear={beforeFrame.year}
             beforeLabel={`${beforeFrame.year}`}
             afterLabel={`${afterFrame.year}`}
             lookAt={lookAt}

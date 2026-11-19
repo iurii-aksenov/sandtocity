@@ -668,6 +668,259 @@
       "license": "Public domain",
       "sourcePage": "https://www.nasa.gov/image-article/world-islands-palm-jumeirah-palm-jebel-ali-off-coast-of-dubai/",
       "src": "/archive/dubai_iss_2019.jpg"
+    },
+    {
+      "id": "dxb_airport_1965",
+      "year": 1965,
+      "kind": "historical",
+      "title": "Dubai Airport in the sand, 1965",
+      "note": "Fire station and the terminal with its control tower, seen from the landside in early 1965. Everything around it is open sand. Location approximate.",
+      "shotFrom": {
+        "lat": 25.2505,
+        "lng": 55.3505,
+        "label": "Landside of the old airport (approx.)"
+      },
+      "subject": {
+        "lat": 25.2525,
+        "lng": 55.3535,
+        "label": "First Dubai Airport terminal"
+      },
+      "bearing": 45,
+      "credit": "Patche99z",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:1965_Dubai_airport.jpg",
+      "src": "/archive/dxb_airport_1965.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "dxb_comet_1965",
+      "year": 1965,
+      "kind": "historical",
+      "title": "First jet on Dubai's new runway, May 1965",
+      "note": "A Middle East Airlines Comet, the first jet to land on the new paved runway. Location approximate.",
+      "shotFrom": {
+        "lat": 25.253,
+        "lng": 55.3545,
+        "label": "Airport apron (approx.)"
+      },
+      "subject": {
+        "lat": 25.2545,
+        "lng": 55.356,
+        "label": "Dubai Airport runway"
+      },
+      "bearing": null,
+      "credit": "Patche99z",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:1965_Dubai_Airport_first_Comet.jpg",
+      "src": "/archive/dxb_comet_1965.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_abra_1991",
+      "year": 1991,
+      "kind": "historical",
+      "title": "Abra station on Dubai Creek, 1991",
+      "note": "Water taxis loading at the Bur Dubai side in November 1991, Deira across the water. A scanned snapshot. Location approximate.",
+      "shotFrom": {
+        "lat": 25.2636,
+        "lng": 55.297,
+        "label": "Bur Dubai abra station (approx.)"
+      },
+      "subject": {
+        "lat": 25.2668,
+        "lng": 55.2998,
+        "label": "Deira waterfront"
+      },
+      "bearing": 35,
+      "credit": "Dennis S. Hurd (Flickr)",
+      "license": "CC0",
+      "sourcePage": "https://www.flickr.com/photos/dennissylvesterhurd/55343016/",
+      "src": "/archive/creek_abra_1991.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "deira_creek_1992",
+      "year": 1992,
+      "kind": "historical",
+      "title": "Deira skyline from the Creek, early 1990s",
+      "note": "Office towers along the Creek before Sheikh Zayed Road took over as the skyline. Taken between 1991 and 1996; place approximate.",
+      "shotFrom": {
+        "lat": 25.261,
+        "lng": 55.3045,
+        "label": "On the Creek (approx.)"
+      },
+      "subject": {
+        "lat": 25.266,
+        "lng": 55.311,
+        "label": "Deira Creek front"
+      },
+      "bearing": 50,
+      "credit": "Dennis S. Hurd (Flickr)",
+      "license": "CC0",
+      "sourcePage": "https://www.flickr.com/photos/dennissylvesterhurd/51175161516/",
+      "src": "/archive/deira_creek_1992.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "trade_centre_1995",
+      "year": 1995,
+      "kind": "historical",
+      "title": "Roadworks by the Trade Centre, 1995–96",
+      "note": "Earthworks near the original World Trade Centre, towards Karama. The photographer's note dates it to 1995 or 1996. Location approximate.",
+      "shotFrom": {
+        "lat": 25.23,
+        "lng": 55.2905,
+        "label": "Near the Trade Centre (approx.)"
+      },
+      "subject": {
+        "lat": 25.228,
+        "lng": 55.288,
+        "label": "Works by the Trade Centre"
+      },
+      "bearing": null,
+      "credit": "Dennis S. Hurd (Flickr)",
+      "license": "CC0",
+      "sourcePage": "https://www.flickr.com/photos/dennissylvesterhurd/51135048487/",
+      "src": "/archive/trade_centre_1995.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "palm_iss_2003",
+      "year": 2003,
+      "kind": "orbital",
+      "title": "Palm Jumeirah as a sand outline — from the ISS, 2003",
+      "note": "NASA ISS006-E-35516, 5 Mar 2003. Only the trunk, fronds and breakwater of sand exist; Jebel Ali port and its dredging plume are to the left. Pin marks the subject, not the station.",
+      "shotFrom": {
+        "lat": 25.112,
+        "lng": 55.139,
+        "label": "From the ISS (scene centre: Palm Jumeirah)"
+      },
+      "subject": {
+        "lat": 25.112,
+        "lng": 55.139,
+        "label": "Palm Jumeirah"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 6",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Palm_island_dubai_ISS006-E-35516.jpg",
+      "src": "/archive/palm_iss_2003.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "abudhabi_iss_2003",
+      "year": 2003,
+      "kind": "orbital",
+      "title": "Abu Dhabi island from the ISS, 2003",
+      "note": "NASA ISS006-E-32079, 2 Mar 2003. The city grid fills the island; Saadiyat, Reem and Yas are still bare. Compare with the 2016 view.",
+      "shotFrom": {
+        "lat": 24.47,
+        "lng": 54.37,
+        "label": "From the ISS (scene centre: Abu Dhabi)"
+      },
+      "subject": {
+        "lat": 24.47,
+        "lng": 54.37,
+        "label": "Abu Dhabi island"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 6",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_from_Space-ISS006-E-32079-March_2003.JPG",
+      "src": "/archive/abudhabi_iss_2003.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "abudhabi_iss_2016",
+      "year": 2016,
+      "kind": "orbital",
+      "title": "Abu Dhabi from the ISS, 2016",
+      "note": "Taken by NASA astronaut Tim Kopra on 7 Feb 2016. Reem and Saadiyat are now built up. Compare with the 2003 view.",
+      "shotFrom": {
+        "lat": 24.48,
+        "lng": 54.39,
+        "label": "From the ISS (scene centre: Abu Dhabi)"
+      },
+      "subject": {
+        "lat": 24.48,
+        "lng": 54.39,
+        "label": "Abu Dhabi and Reem Island"
+      },
+      "bearing": null,
+      "credit": "NASA / Tim Kopra",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS-46_Abu_Dhabi,_United_Arab_Emirates.jpg",
+      "src": "/archive/abudhabi_iss_2016.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "archipelagos_iss_2010",
+      "year": 2010,
+      "kind": "orbital",
+      "title": "Palm Jumeirah and The World from the ISS, 2010",
+      "note": "NASA ISS022-E-024940, 13 Jan 2010. The World's islands are finished sand, with almost nothing built on them.",
+      "shotFrom": {
+        "lat": 25.22,
+        "lng": 55.17,
+        "label": "From the ISS (scene centre: The World)"
+      },
+      "subject": {
+        "lat": 25.22,
+        "lng": 55.17,
+        "label": "The World islands"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 22",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Artificial_Archipelagos,_Dubai,_United_Arab_Emirates_ISS022-E-024940_lrg.jpg",
+      "src": "/archive/archipelagos_iss_2010.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "dxb_creek_iss_2021",
+      "year": 2021,
+      "kind": "orbital",
+      "title": "Dubai Creek and the airport from the ISS, 2021",
+      "note": "NASA, Expedition 65, 26 May 2021. The airport, the Creek with Creek Harbour at its head, and the new canal to the sea.",
+      "shotFrom": {
+        "lat": 25.23,
+        "lng": 55.34,
+        "label": "From the ISS (scene centre: Dubai Creek)"
+      },
+      "subject": {
+        "lat": 25.23,
+        "lng": 55.34,
+        "label": "Dubai Creek and DXB"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 65",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS-65_Dubai_International_Airport_and_Dubai_Creek.jpg",
+      "src": "/archive/dxb_creek_iss_2021.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "yas_iss_2021",
+      "year": 2021,
+      "kind": "orbital",
+      "title": "Yas Island and Al Raha from the ISS, 2021",
+      "note": "NASA ISS065-E-74285, 26 May 2021. Yas Marina Circuit, Ferrari World's red roof and the Al Raha shore, all built on what was sabkha.",
+      "shotFrom": {
+        "lat": 24.49,
+        "lng": 54.6,
+        "label": "From the ISS (scene centre: Yas Island)"
+      },
+      "subject": {
+        "lat": 24.49,
+        "lng": 54.6,
+        "label": "Yas Island"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 65",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS065-E-74285_-_View_of_Earth.jpg",
+      "src": "/archive/yas_iss_2021.jpg",
+      "emirate": "abu_dhabi"
     }
   ]
 }

@@ -44,12 +44,21 @@ const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL ?? "").replace(/\/+$/, "");
  * around a place's frame on the old side of the swipe. Too big for the Worker, so without R2 it
  * exists only on `next dev` from public/tiles.
  */
-export const COUNTRY_THEN_YEAR = 1990;
-export const COUNTRY_THEN_URL = MEDIA_URL
-  ? `pmtiles://${MEDIA_URL}/tiles/uae_${COUNTRY_THEN_YEAR}.pmtiles`
+const COUNTRY_THEN_BASE = MEDIA_URL
+  ? `pmtiles://${MEDIA_URL}/tiles`
   : process.env.NODE_ENV === "development"
-    ? `pmtiles:///tiles/uae_${COUNTRY_THEN_YEAR}.pmtiles`
+    ? "pmtiles:///tiles"
     : "";
+export const HAS_COUNTRY_THEN = COUNTRY_THEN_BASE !== "";
+
+/** The country layer nearest to a frame's year: up to 1995 the 1990 one, from 1996 the 2000 one. */
+export function countryThenYear(frameYear: number): number {
+  return frameYear <= 1995 ? 1990 : 2000;
+}
+
+export function countryThenUrl(layerYear: number): string {
+  return HAS_COUNTRY_THEN ? `${COUNTRY_THEN_BASE}/uae_${layerYear}.pmtiles` : "";
+}
 
 /**
  * Frame, video, thumbnail or link-preview path → the URL the browser loads. `/samples/` and

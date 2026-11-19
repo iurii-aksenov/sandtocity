@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { COUNTRY_THEN_URL, COUNTRY_THEN_YEAR } from "@/lib/catalog";
+import { HAS_COUNTRY_THEN, countryThenUrl, countryThenYear } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { useI18n } from "./language";
@@ -13,7 +13,7 @@ let workerUrlSet = false;
 function ensureMapLibreWorker() {
   if (workerUrlSet) return;
   maplibregl.setWorkerUrl(`/maplibre/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
-  if (COUNTRY_THEN_URL) maplibregl.addProtocol("pmtiles", new Protocol().tile);
+  if (HAS_COUNTRY_THEN) maplibregl.addProtocol("pmtiles", new Protocol().tile);
   workerUrlSet = true;
 }
 
@@ -25,6 +25,8 @@ type Props = {
   /** Right side is the live ~0.5 m satellite instead of a winter frame. */
   sharpNow: boolean;
   bbox: Corner;
+  /** Year of the left frame: picks the whole-country layer shown around it. */
+  beforeYear: number;
   beforeLabel: string;
   afterLabel: string;
   pin?: { lng: number; lat: number; label: string } | null;
@@ -60,18 +62,18 @@ const LIVE_PAINT: RasterPaint = { "raster-saturation": 0, "raster-opacity": 1, "
  * The old side gets the whole-country Landsat winter over the greyed context, so outside the
  * place's frame it still shows the past (a different year, said in a caption), not today.
  */
-function styleWith(paint: RasterPaint, countryThen = false): maplibregl.StyleSpecification {
+function styleWith(paint: RasterPaint, countryYear?: number): maplibregl.StyleSpecification {
   const base = SATELLITE_STYLE as maplibregl.StyleSpecification;
   const layers: maplibregl.LayerSpecification[] = [
     { id: "bg", type: "background", paint: { "background-color": "#0b1215" } },
     { id: "satellite", type: "raster", source: "satellite", paint },
   ];
-  if (!countryThen || !COUNTRY_THEN_URL) return { ...base, layers };
+  if (!countryYear || !HAS_COUNTRY_THEN) return { ...base, layers };
   return {
     ...base,
     sources: {
       ...base.sources,
-      country: { type: "raster", url: COUNTRY_THEN_URL, tileSize: 256 },
+      country: { type: "raster", url: countryThenUrl(countryYear), tileSize: 256 },
     },
     layers: [...layers, { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } }],
   };
@@ -83,11 +85,13 @@ export default function CompareMap({
   afterSrc,
   sharpNow,
   bbox,
+  beforeYear,
   beforeLabel,
   afterLabel,
   pin,
   lookAt,
 }: Props) {
+  const countryYear = countryThenYear(beforeYear);
   const { t } = useI18n();
   const inset = useChromeInset();
   const backRef = useRef<HTMLDivElement>(null);
@@ -97,6 +101,7 @@ export default function CompareMap({
   const beforeUrl = useRef(beforeSrc);
   const afterUrl = useRef(afterSrc);
   const sharpRef = useRef(sharpNow);
+  const countryYearRef = useRef(countryYear);
   const bboxKey = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
   const [pctKey, setPctKey] = useState(bboxKey);
   const [pct, setPct] = useState(50);
@@ -144,7 +149,7 @@ export default function CompareMap({
     const frontMap = new maplibregl.Map({
       ...shared,
       container: frontEl,
-      style: styleWith(CONTEXT_PAINT, true),
+      style: styleWith(CONTEXT_PAINT, countryYearRef.current),
     });
     back.current = backMap;
     front.current = frontMap;
@@ -239,6 +244,24 @@ export default function CompareMap({
     if (map.isStyleLoaded()) go();
     else map.once("load", go);
   }, [lookAt]);
+
+  useEffect(() => {
+    const map = front.current;
+    if (!map || !HAS_COUNTRY_THEN || countryYearRef.current === countryYear) return;
+    countryYearRef.current = countryYear;
+    const apply = () => {
+      if (map.getLayer("country")) map.removeLayer("country");
+      if (map.getSource("country")) map.removeSource("country");
+      map.addSource("country", { type: "raster", url: countryThenUrl(countryYear), tileSize: 256 });
+      // Under the place's frame, over the greyed live context.
+      map.addLayer(
+        { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } },
+        map.getLayer("before") ? "before" : undefined,
+      );
+    };
+    if (map.isStyleLoaded()) apply();
+    else map.once("load", apply);
+  }, [countryYear]);
 
   useEffect(() => {
     const map = front.current;
@@ -357,12 +380,12 @@ export default function CompareMap({
             {sharpNow ? t.now : afterLabel}
           </span>
         </div>
-        {COUNTRY_THEN_URL && (
+        {HAS_COUNTRY_THEN && (
           <span
             className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"
             style={{ bottom: `calc(${inset.bottom}px + 12px)` }}
           >
-            {t.countryThen(COUNTRY_THEN_YEAR)}
+            {t.countryThen(countryYear)}
           </span>
         )}
         {!touched && (

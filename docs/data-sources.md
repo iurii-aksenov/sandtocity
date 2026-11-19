@@ -17,7 +17,7 @@ All anonymous unless marked. "Verify" = check on first real run, the endpoint/as
 | Address search | — | — | Nominatim, proxied by `apps/web/src/app/api/geocode` (`countrycodes=ae`, 1 request/second) | no | ODbL. Public Nominatim is for light use; a busy site needs its own instance |
 | “Now” and the Photos basemap | current | ~0.5 m in UAE cities | Esri World Imagery, live tiles, not copied to disk. `server.arcgisonline.com/.../World_Imagery/MapServer/tile/{z}/{y}/{x}` | no | Esri / Maxar. Attribution must stay on screen. Do not download or rehost the tiles |
 | UAE 30 cm imagery | — | 0.3 m | FGIC NSDI `UAE_30cm_Imagery` | unknown | **Not usable.** The service answers “not started”. Do not claim national 30 cm |
-| Archive photos | 1960s–now | ground / aerial / ISS | Wikimedia Commons and NASA astronaut photos (29 curated files in `apps/web/public/archive`) | no | per file: PD, CC BY, CC BY-SA, GFDL |
+| Archive photos | 1960s–now | ground / aerial / ISS | Wikimedia Commons, NASA astronaut photos and Flickr (40 curated files in `apps/web/public/archive`) | Flickr search only (`FLICKR_API_KEY`, needs Flickr Pro) | per file: PD, CC0, CC BY, CC BY-SA, GFDL |
 | Archive video | sparse | ground | Wikimedia Commons (same licence filter) | no | per file |
 
 ## What a year means
