@@ -84,7 +84,8 @@ export type Messages = {
   countryThen: (year: number) => string;
   fromSpace: (year: number) => string;
   photoMapThen: (year: number) => string;
-  photoMapToday: string;
+  /** The photo map shows today; this offers the whole-UAE layer of the photo's time. */
+  photoMapToday: (year: number) => string;
   nearby: string;
   photoYearFrom: string;
   photoYearTo: string;
@@ -249,7 +250,7 @@ const en: Messages = {
   countryThen: (y) => `Around the frame: whole UAE in ${y}`,
   fromSpace: (y) => `This place from space, winter ${y}`,
   photoMapThen: (y) => `Map: whole UAE in ${y} · show today`,
-  photoMapToday: "Today's map · show the old one",
+  photoMapToday: (y) => `Show the map of ${y}`,
   nearby: "Nearby",
   photoYearFrom: "Photos from year",
   photoYearTo: "Photos up to year",
@@ -423,7 +424,7 @@ const ru: Messages = {
   countryThen: (y) => `Вокруг рамки: вся страна в ${y} году`,
   fromSpace: (y) => `Это место из космоса, зима ${y}`,
   photoMapThen: (y) => `Карта: вся страна в ${y} году · показать сегодня`,
-  photoMapToday: "Карта сегодня · показать старую",
+  photoMapToday: (y) => `Показать карту ${y} года`,
   nearby: "Рядом",
   photoYearFrom: "Фото с года",
   photoYearTo: "Фото до года",
@@ -598,7 +599,7 @@ const ar: Messages = {
   countryThen: (y) => `محيط الإطار: الإمارات كلها عام ${y}`,
   fromSpace: (y) => `هذا المكان من الفضاء، شتاء ${y}`,
   photoMapThen: (y) => `الخريطة: الإمارات كلها عام ${y} · اعرض اليوم`,
-  photoMapToday: "خريطة اليوم · اعرض القديمة",
+  photoMapToday: (y) => `اعرض خريطة عام ${y}`,
   nearby: "بالقرب من هنا",
   photoYearFrom: "الصور من عام",
   photoYearTo: "الصور حتى عام",
@@ -776,7 +777,7 @@ const es: Messages = {
   countryThen: (y) => `Alrededor del recuadro: los EAU completos en ${y}`,
   fromSpace: (y) => `Este lugar visto desde el espacio en el invierno de ${y}`,
   photoMapThen: (y) => `Mapa: los EAU completos en ${y} · ver el actual`,
-  photoMapToday: "Mapa actual · ver el antiguo",
+  photoMapToday: (y) => `Ver el mapa de ${y}`,
   nearby: "Cerca",
   photoYearFrom: "Fotos desde el año",
   photoYearTo: "Fotos hasta el año",
@@ -954,7 +955,7 @@ const fr: Messages = {
   countryThen: (y) => `Autour de la zone affichée\u00a0: l’ensemble des EAU en ${y}`,
   fromSpace: (y) => `Ce lieu vu de l’espace durant l’hiver ${y}`,
   photoMapThen: (y) => `Carte : l’ensemble des EAU en ${y} · voir aujourd’hui`,
-  photoMapToday: "Carte actuelle · voir l’ancienne",
+  photoMapToday: (y) => `Voir la carte de ${y}`,
   nearby: "À proximité",
   photoYearFrom: "Photos à partir de",
   photoYearTo: "Photos jusqu’à",
@@ -1135,7 +1136,7 @@ const hi: Messages = {
   countryThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में पूरा यूएई`,
   fromSpace: (y) => `अंतरिक्ष से यह जगह — ${y} की सर्दियाँ`,
   photoMapThen: (y) => `नक्शा: ${y} में पूरा यूएई · आज का दिखाएँ`,
-  photoMapToday: "आज का नक्शा · पुराना दिखाएँ",
+  photoMapToday: (y) => `${y} का नक्शा दिखाएँ`,
   nearby: "आसपास",
   photoYearFrom: "इस वर्ष से तस्वीरें",
   photoYearTo: "इस वर्ष तक तस्वीरें",
@@ -1310,7 +1311,7 @@ const ur: Messages = {
   countryThen: (y) => `منتخب فریم کے اردگرد: ${y} میں پورا متحدہ عرب امارات`,
   fromSpace: (y) => `خلا سے یہ مقام — ${y} کی سردیوں میں`,
   photoMapThen: (y) => `نقشہ: ${y} میں پورا متحدہ عرب امارات · آج کا دکھائیں`,
-  photoMapToday: "آج کا نقشہ · پرانا دکھائیں",
+  photoMapToday: (y) => `${y} کا نقشہ دکھائیں`,
   nearby: "قریب",
   photoYearFrom: "اس سال سے تصاویر",
   photoYearTo: "اس سال تک تصاویر",
@@ -1485,7 +1486,7 @@ const zh: Messages = {
   countryThen: (y) => `所选画面周边：${y} 年的阿联酋全境`,
   fromSpace: (y) => `从太空看这里：${y} 年冬季`,
   photoMapThen: (y) => `地图：${y} 年的阿联酋全境 · 查看今天`,
-  photoMapToday: "今天的地图 · 查看旧图",
+  photoMapToday: (y) => `查看 ${y} 年的地图`,
   nearby: "附近",
   photoYearFrom: "照片起始年份",
   photoYearTo: "照片截止年份",

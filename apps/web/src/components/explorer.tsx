@@ -703,7 +703,8 @@ export default function Explorer() {
           photo={selectedPhoto}
           onClose={() => setPhotoId(null)}
           bottom={inset.bottom}
-          top={inset.top + 32}
+          // On phones the card spans the width and must clear the old-map button under the header.
+          top={narrow ? inset.top + 32 : inset.top + 8}
           space={spaceYear != null ? { year: spaceYear, onShow: showFromSpace } : null}
           nearby={nearbyPhotos(selectedPhoto)}
           onPick={pickPhoto}

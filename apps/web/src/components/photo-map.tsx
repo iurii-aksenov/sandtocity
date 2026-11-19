@@ -20,7 +20,7 @@ function ensureMapLibreWorker() {
 }
 
 const M_PER_DEG = 111_320;
-/** Photos up to this year sit on the whole-UAE Landsat layer of their time instead of today's picture. */
+/** Photos up to this year can be shown on the whole-UAE Landsat layer of their time (on request). */
 const THEN_UNTIL = 2003;
 type GeoJSONFeature = { type: "Feature"; properties: Record<string, never>; geometry: { type: "Polygon"; coordinates: [number, number][][] } };
 
@@ -65,12 +65,13 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   const markers = useRef<maplibregl.Marker[]>([]);
   const userMarker = useRef<maplibregl.Marker | null>(null);
   const lineReady = useRef(false);
-  const [todayFor, setTodayFor] = useState<string | null>(null);
+  // Today's picture by default, so it is clear where a photo is; the old layer is one tap away.
+  const [thenFor, setThenFor] = useState<string | null>(null);
   const inset = useChromeInset();
   const selected = photos.find((p) => p.id === selectedId) ?? null;
   const thenYear =
     HAS_COUNTRY_THEN && selected && photoMidYear(selected) <= THEN_UNTIL ? countryThenYear(photoMidYear(selected)) : null;
-  const showThen = thenYear != null && todayFor !== selectedId;
+  const showThen = thenYear != null && thenFor === selectedId;
   const onSelectRef = useRef(onSelect);
 
   useEffect(() => {
@@ -99,7 +100,8 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
         [UAE_BOUNDS[0][0] - 0.3, UAE_BOUNDS[0][1] - 0.3],
         [UAE_BOUNDS[1][0] + 0.3, UAE_BOUNDS[1][1] + 0.3],
       ],
-      attributionControl: { compact: true },
+      // The panel at the bottom already carries the full credit line, Esri included.
+      attributionControl: false,
     });
     m.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
     const corner = m.getContainer().querySelector(".maplibregl-ctrl-top-right");
@@ -251,7 +253,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     }
   }, [selectedId, photos, frameUser]);
 
-  // Under a photo from before 2004: the whole-UAE winter of 1990 or 2000 instead of today.
+  // On request, under a photo from before 2004: the whole-UAE winter of 1990 or 2000 instead of today.
   useEffect(() => {
     const m = map.current;
     if (!m) return;
@@ -275,13 +277,13 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       {thenYear != null && selectedId && (
         <button
           type="button"
-          onClick={() => setTodayFor(showThen ? selectedId : null)}
+          onClick={() => setThenFor(showThen ? null : selectedId)}
           aria-pressed={showThen}
           // Just under the header, on the side away from the photo card (which sits at the start).
           style={{ top: inset.top - 4 }}
           className="absolute end-3 z-10 rounded-full border border-white/20 bg-ink/75 px-3 py-1 text-[11px] text-white/85 shadow-lg backdrop-blur-md hover:bg-ink"
         >
-          {showThen ? t.photoMapThen(thenYear) : t.photoMapToday}
+          {showThen ? t.photoMapThen(thenYear) : t.photoMapToday(thenYear)}
         </button>
       )}
     </div>

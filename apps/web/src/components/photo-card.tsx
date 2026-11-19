@@ -97,12 +97,18 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
     );
   }
 
+  const fromLabel = copy?.from ?? photo.shotFrom.label;
+  const atLabel = copy?.at ?? photo.subject.label;
+  const sourceLabel =
+    photo.kind === "video" ? t.watch : photo.sourcePage.includes("commons.wikimedia.org") ? t.source : t.openOriginal;
+
   return (
     <aside
-      className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] sm:max-h-[min(52dvh,var(--card-room))] overflow-auto rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl ${place}`}
+      className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:max-h-[min(70dvh,var(--card-room))] sm:w-[27rem] ${place}`}
       style={room}
     >
-      <div className="relative aspect-[2/1] bg-black sm:aspect-[16/10]">
+      {/* A short picture so the text, the actions and "Nearby" fit without scrolling. */}
+      <div className="relative h-[clamp(6.5rem,18dvh,12rem)] shrink-0 bg-black">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photo.src} alt={title} className="h-full w-full object-cover" />
         <button
@@ -124,38 +130,42 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           )}
         </div>
       </div>
-      <div className="space-y-2 p-4">
-        <h2 className="font-display text-lg leading-snug text-sand">{title}</h2>
-        <p className="text-sm text-white/70">{note}</p>
-        <dl className="grid gap-1.5 text-xs text-white/80">
-          <div className="flex gap-2">
-            <dt className="shrink-0 font-mono uppercase tracking-[0.16em] text-white/45">{t.shotFrom}</dt>
-            <dd>{copy?.from ?? photo.shotFrom.label}</dd>
-          </div>
-          <div className="flex gap-2">
-            <dt className="shrink-0 font-mono uppercase tracking-[0.16em] text-white/45">{t.lookingAt}</dt>
-            <dd>{copy?.at ?? photo.subject.label}</dd>
-          </div>
-          <div className="flex gap-2">
-            <dt className="shrink-0 font-mono uppercase tracking-[0.16em] text-white/45">{t.credit}</dt>
-            <dd>
-              {photo.credit} · {photo.license}
-            </dd>
-          </div>
-        </dl>
-        {space && (
-          <button
-            type="button"
-            onClick={space.onShow}
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-gulf/40 bg-gulf/10 px-3 py-2 text-sm font-medium text-gulf hover:bg-gulf/20"
+      <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3.5">
+        <h2 className="font-display text-[17px] leading-snug text-sand">{title}</h2>
+        <p className="text-[13px] leading-snug text-white/70">{note}</p>
+        {/* Camera → subject in one line, the same as the dashed line on the map. */}
+        <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-white/80">
+          <span className="sr-only">{t.shotFrom}</span>
+          <span>{fromLabel}</span>
+          <span aria-hidden className="text-white/40 rtl:rotate-180">
+            →
+          </span>
+          <span className="sr-only">{t.lookingAt}</span>
+          <span>{atLabel}</span>
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {space && (
+            <button
+              type="button"
+              onClick={space.onShow}
+              className="rounded-full border border-gulf/40 bg-gulf/10 px-3 py-1.5 text-xs font-medium text-gulf hover:bg-gulf/20"
+            >
+              {t.fromSpace(space.year)}
+            </button>
+          )}
+          <a
+            href={photo.sourcePage}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white"
           >
-            {t.fromSpace(space.year)}
-          </button>
-        )}
+            {sourceLabel} ↗
+          </a>
+        </div>
         {nearby.length > 0 && onPick && (
           <div>
-            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">{t.nearby}</p>
-            <div className="flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">{t.nearby}</p>
+            <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {nearby.map((p) => {
                 const name = photoCopy(locale, p.id)?.title ?? p.title;
                 return (
@@ -169,7 +179,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                     style={{ borderColor: yearColor(p.year) }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt="" className="h-12 w-16 object-cover" />
+                    <img src={p.src} alt="" className="h-11 w-[3.75rem] object-cover" />
                     <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-mono text-[9px] text-sand">
                       {photoYears(p)}
                     </span>
@@ -179,18 +189,9 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             </div>
           </div>
         )}
-        <a
-          href={photo.sourcePage}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-block text-xs text-gulf underline underline-offset-2 hover:text-sand"
-        >
-          {photo.kind === "video"
-            ? t.watch
-            : photo.sourcePage.includes("commons.wikimedia.org")
-              ? t.source
-              : t.openOriginal}
-        </a>
+        <p className="text-[11px] leading-snug text-white/45">
+          {t.credit}: {photo.credit} · {photo.license}
+        </p>
       </div>
     </aside>
   );
