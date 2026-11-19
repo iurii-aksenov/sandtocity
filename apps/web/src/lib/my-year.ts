@@ -184,7 +184,7 @@ const COPY: Record<Locale, MyYearCopy> = {
     body: (n) =>
       n <= 0
         ? "À gauche : ce lieu cet hiver. À droite : aujourd’hui."
-        : `À gauche : ce lieu à l’époque. À droite : aujourd’hui. ${n} ${n === 1 ? "an" : "ans"} d’écart.`,
+        : `À gauche : ce lieu à l’époque. À droite : aujourd’hui. ${n} ${n === 1 ? "an" : "ans"} d’écart.`,
     nearest: (y) => `Pas d’image claire cette année-là : voici l’hiver ${y}.`,
     shareTitle: (place, since) => `Aux Émirats depuis ${since}. ${place}, avant et aujourd’hui`,
     shareDescription: (place, since) => `${place} en ${since} face à aujourd’hui, vu de l’espace. Entrez votre année sur Sand to City.`,
@@ -204,7 +204,7 @@ const COPY: Record<Locale, MyYearCopy> = {
   hi: {
     cta: "कहाँ और कब से?",
     title: "कहाँ और कब से?",
-    yearLabel: "कब से: जिस साल आप यहाँ आए या पैदा हुए (वैकल्पिक)",
+    yearLabel: "कब से: जिस साल आप यहाँ आए या आपका जन्म यहीं हुआ (वैकल्पिक)",
     placeLabel: "कहाँ: टावर, इलाका, मकानी नंबर या निर्देशांक (वैकल्पिक)",
     show: "दिखाएँ",
     close: "बंद करें",
@@ -258,8 +258,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     aboutCta: "میرا سال تلاش کریں",
   },
   zh: {
-    cta: "在哪里，从哪一年起？",
-    title: "在哪里，从哪一年起？",
+    cta: "在哪里？从哪一年开始？",
+    title: "在哪里？从哪一年开始？",
     yearLabel: "从哪一年起：你来到这里或在这里出生的年份（可选）",
     placeLabel: "在哪里：楼宇、社区、Makani 编号或坐标（可选）",
     show: "查看",
