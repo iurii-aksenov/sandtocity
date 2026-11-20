@@ -127,7 +127,10 @@ def render(
     sharpen: bool = False,
     gamma: float = 1.2,
     bbox: tuple[float, float, float, float] | None = None,
+    fixed_limits: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> list[Image.Image]:
+    """``fixed_limits``: one stretch for every non-MSS frame instead of the place's own, so the
+    frames match a city layer drawn with the same limits around them."""
     # load + shared limits per sensor
     loaded = []
     for f in frames:
@@ -161,6 +164,8 @@ def render(
         if f["sensor"] == "mss":
             flat = np.where(np.isfinite(rgb), rgb, np.nan).reshape(3, -1)
             lo, hi = np.nanpercentile(flat, 2, axis=1), np.nanpercentile(flat, 98, axis=1)
+        elif fixed_limits is not None:
+            lo, hi = fixed_limits
         else:
             lo, hi = lims[_stretch_group(f)]
         valid = np.isfinite(rgb).all(axis=0) & (rgb > 0).all(axis=0)

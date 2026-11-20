@@ -61,6 +61,30 @@ export function countryThenUrl(layerYear: number): string {
 }
 
 /**
+ * Dubai has a layer for every winter (`country_layer.py <year> --region dubai`), so around a Dubai
+ * frame the old side shows the same year, not the nearest country layer.
+ */
+const CITY_THEN_BBOX = [54.85, 24.75, 55.65, 25.37] as const;
+const CITY_THEN_FIRST = 1986;
+const CITY_THEN_LAST = 2026;
+
+/** The Dubai layer's year for a frame year, or null when that winter is not built. */
+export function cityThenYear(frameYear: number): number | null {
+  if (!HAS_COUNTRY_THEN || frameYear < CITY_THEN_FIRST || frameYear > CITY_THEN_LAST) return null;
+  return frameYear;
+}
+
+/** Whether a place's box reaches into the Dubai layer (Dubai, Aljada, Sharjah Creek): the caption names it. */
+export function inCityThen(bbox: readonly number[]): boolean {
+  const [x0, y0, x1, y1] = CITY_THEN_BBOX;
+  return bbox[0] < x1 && bbox[2] > x0 && bbox[1] < y1 && bbox[3] > y0;
+}
+
+export function cityThenUrl(year: number): string {
+  return `${COUNTRY_THEN_BASE}/dubai_${year}.pmtiles`;
+}
+
+/**
  * Frame, video, thumbnail or link-preview path → the URL the browser loads. `/samples/` and
  * `/og/` live in R2 when MEDIA_URL is set; other files stay on the site.
  */

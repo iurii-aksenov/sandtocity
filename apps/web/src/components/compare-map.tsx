@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { HAS_COUNTRY_THEN, countryThenUrl, countryThenYear } from "@/lib/catalog";
+import { HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, inCityThen } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { useI18n } from "./language";
@@ -98,10 +98,49 @@ function putCountry(map: maplibregl.Map, year: number) {
   if (map.getSource("country")) map.removeSource("country");
   map.addSource("country", { type: "raster", url: countryThenUrl(year), tileSize: 256 });
   // Under the neighbours' frames, their outlines and the place's own frame.
-  const firstFrame = map
+  map.addLayer(
+    { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } },
+    firstAbove(map, "country"),
+  );
+}
+
+/** The first layer drawn over the given then-layer: the city layer over the country, frames over both. */
+function firstAbove(map: maplibregl.Map, kind: "country" | "city"): string | undefined {
+  return map
     .getStyle()
-    .layers.find((l) => l.id.startsWith("nbimg-") || l.id === "nb-fill" || l.id === "before")?.id;
-  map.addLayer({ id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } }, firstFrame);
+    .layers.find(
+      (l) =>
+        (kind === "country" && l.id.startsWith("city-")) ||
+        l.id.startsWith("nbimg-") ||
+        l.id === "nb-fill" ||
+        l.id === "before",
+    )?.id;
+}
+
+/**
+ * Dubai's layer of the frame's own year, over the country layer. A new year is added over the
+ * old one, which goes only once the new tiles are in, so playing the timeline does not flash.
+ */
+function putCity(map: maplibregl.Map, year: number | null) {
+  const old = map.getStyle().layers.filter((l) => l.id.startsWith("city-")).map((l) => l.id);
+  const drop = (keep?: string) => {
+    for (const id of old) {
+      if (id === keep) continue;
+      if (map.getLayer(id)) map.removeLayer(id);
+      if (map.getSource(id)) map.removeSource(id);
+    }
+  };
+  if (year == null) return drop();
+  const id = `city-${year}`;
+  if (map.getLayer(id)) return drop(id);
+  map.addSource(id, { type: "raster", url: cityThenUrl(year), tileSize: 256 });
+  map.addLayer({ id, type: "raster", source: id, paint: { "raster-resampling": "linear" } }, firstAbove(map, "city"));
+  const ready = (e: maplibregl.MapSourceDataEvent) => {
+    if (e.sourceId !== id || !map.getSource(id) || !map.isSourceLoaded(id)) return;
+    map.off("sourcedata", ready);
+    drop(id);
+  };
+  map.on("sourcedata", ready);
 }
 
 /** Neighbour frames load only when this close: at country zoom they would be dozens of images. */
@@ -138,6 +177,9 @@ export default function CompareMap({
   onCenterPlace,
 }: Props) {
   const countryYear = countryThenYear(beforeYear);
+  // Drawn wherever it has tiles, whatever the place; only the caption depends on the place.
+  const cityYear = cityThenYear(beforeYear);
+  const cityCaption = cityYear != null && inCityThen(bbox);
   const { t } = useI18n();
   const inset = useChromeInset();
   const backRef = useRef<HTMLDivElement>(null);
@@ -148,6 +190,7 @@ export default function CompareMap({
   const afterUrl = useRef(afterSrc);
   const sharpRef = useRef(sharpNow);
   const countryYearRef = useRef(countryYear);
+  const cityYearRef = useRef(cityYear);
   const bboxKey = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
   const [pctKey, setPctKey] = useState(bboxKey);
   const [pct, setPct] = useState(50);
@@ -235,7 +278,10 @@ export default function CompareMap({
     };
 
     placeImage(frontMap, "before", beforeUrl.current);
-    frontMap.once("idle", () => putCountry(frontMap, countryYearRef.current));
+    frontMap.once("idle", () => {
+      putCountry(frontMap, countryYearRef.current);
+      putCity(frontMap, cityYearRef.current);
+    });
     if (!sharpRef.current) placeImage(backMap, "after", afterUrl.current);
 
     const sync = () => {
@@ -312,10 +358,18 @@ export default function CompareMap({
     const map = front.current;
     if (!map || !HAS_COUNTRY_THEN || countryYearRef.current === countryYear) return;
     countryYearRef.current = countryYear;
-    const apply = () => putCountry(map, countryYear);
-    if (map.isStyleLoaded()) apply();
-    else map.once("load", apply);
+    whenLoaded(map, () => putCountry(map, countryYear));
   }, [countryYear]);
+
+  useEffect(() => {
+    const map = front.current;
+    if (!map || cityYearRef.current === cityYear) return;
+    cityYearRef.current = cityYear;
+    // Before the first idle the init effect puts it; after that, here.
+    whenLoaded(map, () => {
+      if (map.getLayer("country") || cityYear == null) putCity(map, cityYear);
+    });
+  }, [cityYear]);
 
   useEffect(() => {
     const map = front.current;
@@ -623,7 +677,7 @@ export default function CompareMap({
             className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"
             style={{ bottom: `calc(${inset.bottom}px + 12px)` }}
           >
-            {t.countryThen(countryYear)}
+            {cityCaption ? t.cityThen(beforeYear) : t.countryThen(countryYear)}
           </span>
         )}
         {!touched && (

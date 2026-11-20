@@ -86,6 +86,8 @@ export type Messages = {
   dragHint: string;
   /** Caption for the whole-country Landsat layer around the place's frame. */
   countryThen: (year: number) => string;
+  /** The same caption when Dubai's own layer of that year is shown. */
+  cityThen: (year: number) => string;
   fromSpace: (year: number) => string;
   photoMapThen: (year: number) => string;
   /** The photo map shows today; this offers the whole-UAE layer of the photo's time. */
@@ -256,6 +258,7 @@ const en: Messages = {
   rightSide: "Right side",
   dragHint: "drag the line",
   countryThen: (y) => `Around the frame: whole UAE in ${y}`,
+  cityThen: (y) => `Around the frame: Dubai in ${y}`,
   fromSpace: (y) => `This place from space, winter ${y}`,
   photoMapThen: (y) => `Map: whole UAE in ${y} · show today`,
   photoMapToday: (y) => `Show the map of ${y}`,
@@ -434,6 +437,7 @@ const ru: Messages = {
   rightSide: "Справа",
   dragHint: "тяните линию",
   countryThen: (y) => `Вокруг рамки: вся страна в ${y} году`,
+  cityThen: (y) => `Вокруг рамки: Дубай в ${y} году`,
   fromSpace: (y) => `Это место из космоса, зима ${y}`,
   photoMapThen: (y) => `Карта: вся страна в ${y} году · показать сегодня`,
   photoMapToday: (y) => `Показать карту ${y} года`,
@@ -613,6 +617,7 @@ const ar: Messages = {
   rightSide: "اليمين",
   dragHint: "اسحب الخط",
   countryThen: (y) => `محيط الإطار: الإمارات كلها عام ${y}`,
+  cityThen: (y) => `محيط الإطار: دبي عام ${y}`,
   fromSpace: (y) => `هذا المكان من الفضاء، شتاء ${y}`,
   photoMapThen: (y) => `الخريطة: الإمارات كلها في ${y} · اعرض خريطة اليوم`,
   photoMapToday: (y) => `اعرض خريطة عام ${y}`,
@@ -795,6 +800,7 @@ const es: Messages = {
   rightSide: "Lado derecho",
   dragHint: "arrastra la línea",
   countryThen: (y) => `Alrededor del recuadro: los EAU completos en ${y}`,
+  cityThen: (y) => `Alrededor del recuadro: Dubái en ${y}`,
   fromSpace: (y) => `Este lugar visto desde el espacio en el invierno de ${y}`,
   photoMapThen: (y) => `Mapa: todo el territorio de los EAU en ${y} · ver el mapa actual`,
   photoMapToday: (y) => `Ver el mapa de ${y}`,
@@ -977,6 +983,7 @@ const fr: Messages = {
   rightSide: "Côté droit",
   dragHint: "faites glisser la ligne",
   countryThen: (y) => `Autour de la zone affichée\u00a0: l’ensemble des EAU en ${y}`,
+  cityThen: (y) => `Autour de la zone affichée\u00a0: Dubaï en ${y}`,
   fromSpace: (y) => `Ce lieu vu de l’espace durant l’hiver ${y}`,
   photoMapThen: (y) => `Carte : l’ensemble des EAU en ${y} · voir la carte actuelle`,
   photoMapToday: (y) => `Voir la carte de ${y}`,
@@ -1162,6 +1169,7 @@ const hi: Messages = {
   rightSide: "दायाँ हिस्सा",
   dragHint: "विभाजक रेखा को खिसकाएँ",
   countryThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में पूरा यूएई`,
+  cityThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में दुबई`,
   fromSpace: (y) => `अंतरिक्ष से यह जगह — ${y} की सर्दियाँ`,
   photoMapThen: (y) => `नक्शा: ${y} में पूरा यूएई · आज का नक्शा दिखाएँ`,
   photoMapToday: (y) => `${y} का नक्शा दिखाएँ`,
@@ -1341,6 +1349,7 @@ const ur: Messages = {
   rightSide: "دائیں طرف",
   dragHint: "تقسیمی لکیر کو گھسیٹیں",
   countryThen: (y) => `منتخب فریم کے اردگرد: ${y} میں پورا متحدہ عرب امارات`,
+  cityThen: (y) => `منتخب فریم کے اردگرد: ${y} میں دبئی`,
   fromSpace: (y) => `خلا سے یہ مقام — ${y} کی سردیوں میں`,
   photoMapThen: (y) => `نقشہ: ${y} میں پورا متحدہ عرب امارات · آج کا نقشہ دکھائیں`,
   photoMapToday: (y) => `${y} کا نقشہ دکھائیں`,
@@ -1520,6 +1529,7 @@ const zh: Messages = {
   rightSide: "右侧",
   dragHint: "拖动分割线",
   countryThen: (y) => `所选画面周边：${y} 年的阿联酋全境`,
+  cityThen: (y) => `所选画面周边：${y} 年的迪拜`,
   fromSpace: (y) => `从太空看这里：${y} 年冬季`,
   photoMapThen: (y) => `地图：${y} 年的阿联酋全境 · 查看当前地图`,
   photoMapToday: (y) => `查看 ${y} 年的地图`,
