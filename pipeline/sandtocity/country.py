@@ -36,6 +36,17 @@ MIN_Z = 6
 CHUNK_PX = 256 * 2 ** (MAX_Z - CHUNK_Z)
 WORLD = 2 * 20037508.342789244
 RGB = ("red", "green", "blue")
+# "landsat" (30 m, every year) or "s2" (Sentinel-2, 10 m, from 2016): see use_s2().
+SENSOR = "landsat"
+S2_FIRST = 2016
+
+
+def use_s2() -> None:
+    """Sentinel-2 on a finer grid: one chunk is one zoom-11 tile, 2048 px at the zoom-14 pixel
+    size (9.6 m on the grid), tiles up to zoom 14, as sharp as the place frames of those years."""
+    global SENSOR, CHUNK_Z, MAX_Z, CHUNK_PX
+    SENSOR, CHUNK_Z, MAX_Z = "s2", 11, 14
+    CHUNK_PX = 256 * 2 ** (MAX_Z - CHUNK_Z)
 
 
 def _query(year: int) -> dict:
@@ -157,6 +168,47 @@ def _composite(area: Area, window: str, gbox, year: int) -> np.ndarray | None:
     return np.stack([ro.masked_median(stack[:, i], clear, min_obs=1) for i in range(3)])
 
 
+# Sentinel-2 passes every 5 days: a dozen of the clearest make a clean median, and more would not
+# fit in memory at 2048 px.
+S2_MAX_SCENES = 12
+# The scene classification misses the soft edges of clouds and their shadows: grow them by ~30 m.
+S2_CLOUD_GROW_PX = 3
+
+
+def _s2_composite(area: Area, window: str, gbox) -> np.ndarray | None:
+    from scipy import ndimage
+
+    from .composites import _item_day
+
+    items = src.search("planetary", src.S2_COLLECTION["planetary"], area, window, max_cloud=40)
+    if not items:
+        return None
+    items = sorted(items, key=lambda it: it.properties.get("eo:cloud_cover", 100))[:S2_MAX_SCENES]
+    assets = src.S2_ASSETS["planetary"]
+    ds = src.load(
+        items,
+        [assets[b] for b in (*RGB, "scl")],
+        gbox,
+        resampling={"*": "bilinear", assets["scl"]: "nearest"},
+    )
+    baseline = {
+        _item_day(it): float(it.properties["s2:processing_baseline"])
+        for it in items
+        if it.properties.get("s2:processing_baseline") is not None
+    }
+    bad = ~ro.s2_clear_mask(ds[assets["scl"]].values)
+    clear = np.stack([~ndimage.binary_dilation(b, iterations=S2_CLOUD_GROW_PX) for b in bad])
+    out = []
+    for b in RGB:
+        dn = ds[assets[b]].values
+        refl = np.empty(dn.shape, dtype="float32")
+        for t, ts in enumerate(ds.time.values):
+            day = ts.astype("datetime64[D]").item()
+            refl[t] = ro.s2_to_reflectance(dn[t], baseline.get(day), src.S2_HARMONISED["planetary"])
+        out.append(ro.masked_median(refl, clear, min_obs=1))
+    return np.stack(out)
+
+
 def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{x}_{y}.npy"
@@ -165,7 +217,13 @@ def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
     bbox = _tile_lonlat(x, y, CHUNK_Z)
     area = Area(f"uae_{x}_{y}", f"UAE chunk {x}/{y}", bbox)
     gbox = _geobox(x, y)
-    comp = _composite(area, season_range(year), gbox, year)
+
+    def composite(window: str, other: int) -> np.ndarray | None:
+        if SENSOR == "s2":
+            return _s2_composite(area, window, gbox)
+        return _composite(area, window, gbox, other)
+
+    comp = composite(season_range(year), year)
     if comp is None:
         comp = np.full((3, CHUNK_PX, CHUNK_PX), np.nan, dtype="float32")
     holes = ~np.isfinite(comp).all(axis=0)
@@ -179,7 +237,7 @@ def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
     for window, other in fills:
         if holes.mean() < 0.002:
             break
-        fill = _composite(area, window, gbox, other)
+        fill = composite(window, other)
         if fill is None:
             continue
         comp = np.where(holes, fill, comp)
@@ -227,24 +285,31 @@ def smooth_sea(comp: np.ndarray) -> np.ndarray:
     """
     from scipy import ndimage
 
+    k = 2 ** (MAX_Z - 12)  # the sizes above are for the 38 m grid
     red, _, blue = comp
     ok = np.isfinite(comp).all(axis=0)
-    sea = ok & (red < SEA_RED) & (blue >= red)
-    sea = ndimage.binary_opening(sea, structure=np.ones((SEA_OPEN_PX, SEA_OPEN_PX)))
+    size = SEA_OPEN_PX * k
+    sea = (ok & (red < SEA_RED) & (blue >= red)).astype("uint8")
+    sea = ndimage.maximum_filter(ndimage.minimum_filter(sea, size), size)  # opening
     if sea.mean() < 0.01:
         return comp
     w = sea.astype("float32")
     # The seam itself is a thin brighter line that fails the test: close over it, so it is
     # blurred too and does not count as coast.
-    sea = ndimage.binary_closing(sea, structure=np.ones((SEA_OPEN_PX, SEA_OPEN_PX))) & ok
-    norm = ndimage.gaussian_filter(w, SEA_SIGMA_PX)
+    sea = ndimage.minimum_filter(ndimage.maximum_filter(sea, size), size).astype(bool) & ok
+
+    def blur(a: np.ndarray) -> np.ndarray:
+        b = ndimage.gaussian_filter(a[::k, ::k], SEA_SIGMA_PX)
+        return np.repeat(np.repeat(b, k, axis=0), k, axis=1)[: a.shape[0], : a.shape[1]]
+
+    norm = blur(w)
     out = comp.copy()
     # Weight of the blur: 0 at the coast, 1 from SEA_COAST_PX offshore.
-    off = np.clip(ndimage.distance_transform_edt(sea) / SEA_COAST_PX, 0, 1) * sea
+    off = np.clip(ndimage.distance_transform_edt(sea) / (SEA_COAST_PX * k), 0, 1) * sea
     for i in range(3):
         band = np.where(sea, comp[i], 0).astype("float32")
-        blur = ndimage.gaussian_filter(band, SEA_SIGMA_PX) / np.maximum(norm, 1e-6)
-        out[i] = np.where(sea, comp[i] * (1 - off) + blur * off, comp[i])
+        smooth = blur(band) / np.maximum(norm, 1e-6)
+        out[i] = np.where(sea, comp[i] * (1 - off) + smooth * off, comp[i])
     return out
 
 
@@ -278,7 +343,8 @@ def _fill_from_years(comp: np.ndarray, out_dir: Path, year: int, name: str) -> n
         holes = ~np.isfinite(comp).all(axis=0)
         if holes.mean() < 0.0005:
             break
-        other = out_dir.parent / f"then_{year + k}" / name
+        prefix = out_dir.name.rsplit("_", 1)[0]
+        other = out_dir.parent / f"{prefix}_{year + k}" / name
         if other.exists():
             comp = np.where(holes, np.load(other).astype("float32"), comp)
     return comp
@@ -331,8 +397,10 @@ def write_pmtiles(
     # Zoom 8 and out: stitch the zoom-9 tiles into one picture and cut it again.
     xs = [c[0] for c in level9]
     ys = [c[1] for c in level9]
-    x0, y0 = min(xs) & ~7, min(ys) & ~7  # align to zoom 6
-    w, h = (max(xs) - x0 + 1 + 7) // 8 * 8, (max(ys) - y0 + 1 + 7) // 8 * 8
+    step = 2 ** (CHUNK_Z - MIN_Z)  # align to zoom 6
+    x0, y0 = min(xs) // step * step, min(ys) // step * step
+    w = (max(xs) - x0 + step) // step * step
+    h = (max(ys) - y0 + step) // step * step
     big = np.zeros((h * 256, w * 256, 4), dtype="uint8")
     for (cx, cy), img in level9.items():
         big[(cy - y0) * 256 : (cy - y0 + 1) * 256, (cx - x0) * 256 : (cx - x0 + 1) * 256] = img
@@ -370,8 +438,12 @@ def write_pmtiles(
             },
             {
                 "name": f"{name} {year}",
-                "attribution": "Landsat courtesy of the U.S. Geological Survey",
-                "description": f"Landsat winter {year} median, harmonised to OLI",
+                "attribution": "Contains modified Copernicus Sentinel data"
+                if SENSOR == "s2"
+                else "Landsat courtesy of the U.S. Geological Survey",
+                "description": f"Sentinel-2 winter {year} median"
+                if SENSOR == "s2"
+                else f"Landsat winter {year} median, harmonised to OLI",
             },
         )
     log.info("→ %s: %d tiles, %.0f MB", target, len(tiles), target.stat().st_size / 1e6)

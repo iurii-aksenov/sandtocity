@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, inCityThen } from "@/lib/catalog";
+import { HAS_COUNTRY_THEN, THEN_AROUND, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, inCityThen } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { useI18n } from "./language";
@@ -93,7 +93,7 @@ function styleWith(paint: RasterPaint): maplibregl.StyleSpecification {
  * It replaces any older one and sits under the place's frame.
  */
 function putCountry(map: maplibregl.Map, year: number) {
-  if (!HAS_COUNTRY_THEN) return;
+  if (!HAS_COUNTRY_THEN || !THEN_AROUND) return;
   if (map.getLayer("country")) map.removeLayer("country");
   if (map.getSource("country")) map.removeSource("country");
   map.addSource("country", { type: "raster", url: countryThenUrl(year), tileSize: 256 });
@@ -122,6 +122,7 @@ function firstAbove(map: maplibregl.Map, kind: "country" | "city"): string | und
  * old one, which goes only once the new tiles are in, so playing the timeline does not flash.
  */
 function putCity(map: maplibregl.Map, year: number | null) {
+  if (!THEN_AROUND) return;
   const old = map.getStyle().layers.filter((l) => l.id.startsWith("city-")).map((l) => l.id);
   const drop = (keep?: string) => {
     for (const id of old) {
@@ -672,12 +673,12 @@ export default function CompareMap({
             {sharpNow ? t.now : afterLabel}
           </span>
         </div>
-        {HAS_COUNTRY_THEN && (
+        {(!THEN_AROUND || HAS_COUNTRY_THEN) && (
           <span
             className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"
             style={{ bottom: `calc(${inset.bottom}px + 12px)` }}
           >
-            {cityCaption ? t.cityThen(beforeYear) : t.countryThen(countryYear)}
+            {!THEN_AROUND ? t.aroundToday : cityCaption ? t.cityThen(beforeYear) : t.countryThen(countryYear)}
           </span>
         )}
         {!touched && (
