@@ -38,7 +38,16 @@ type Props = {
   photos?: SwipePhoto[];
   activePhoto?: string | null;
   onPhoto?: (id: string) => void;
+  /** The other places: outlined on both sides, their winter of the same year on the old side. */
+  neighbours?: Neighbour[];
+  /** A neighbour's outline was tapped: make it the main place. */
+  onPickPlace?: (id: string) => void;
+  /** The map centre moved over another place (or back to none). */
+  onCenterPlace?: (id: string | null) => void;
 };
+
+/** `src` is empty when the place has no winter near this year: then only its outline shows. */
+export type Neighbour = { id: string; bbox: Corner; src: string; name: string };
 
 export type SwipePhoto = { id: string; lng: number; lat: number; src: string; years: string; label: string; color: string };
 
@@ -88,10 +97,26 @@ function putCountry(map: maplibregl.Map, year: number) {
   if (map.getLayer("country")) map.removeLayer("country");
   if (map.getSource("country")) map.removeSource("country");
   map.addSource("country", { type: "raster", url: countryThenUrl(year), tileSize: 256 });
-  map.addLayer(
-    { id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } },
-    map.getLayer("before") ? "before" : undefined,
-  );
+  // Under the neighbours' frames, their outlines and the place's own frame.
+  const firstFrame = map
+    .getStyle()
+    .layers.find((l) => l.id.startsWith("nbimg-") || l.id === "nb-fill" || l.id === "before")?.id;
+  map.addLayer({ id: "country", type: "raster", source: "country", paint: { "raster-resampling": "linear" } }, firstFrame);
+}
+
+/** Neighbour frames load only when this close: at country zoom they would be dozens of images. */
+const NEIGHBOUR_MIN_ZOOM = 9;
+
+function intersects(a: Corner, b: maplibregl.LngLatBounds): boolean {
+  return a[0] <= b.getEast() && a[2] >= b.getWest() && a[1] <= b.getNorth() && a[3] >= b.getSouth();
+}
+
+/** Maps past their "load" event. `isStyleLoaded()` is false again while any tile or image loads. */
+const loadedMaps = new WeakSet<maplibregl.Map>();
+
+function whenLoaded(map: maplibregl.Map, fn: () => void) {
+  if (loadedMaps.has(map)) fn();
+  else map.once("load", fn);
 }
 
 /** Winter frame on the left, live satellite (or another winter) on the right. Both zoom together. */
@@ -108,6 +133,9 @@ export default function CompareMap({
   photos = [],
   activePhoto = null,
   onPhoto,
+  neighbours = [],
+  onPickPlace,
+  onCenterPlace,
 }: Props) {
   const countryYear = countryThenYear(beforeYear);
   const { t } = useI18n();
@@ -185,6 +213,8 @@ export default function CompareMap({
     });
     back.current = backMap;
     front.current = frontMap;
+    // Registered before any other "load" handler, so whenLoaded sees the flag inside them.
+    for (const map of [backMap, frontMap]) map.once("load", () => loadedMaps.add(map));
 
     backMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const corner = backMap.getContainer().querySelector(".maplibregl-ctrl-top-right");
@@ -332,6 +362,142 @@ export default function CompareMap({
       for (const marker of markers) marker.remove();
     };
   }, [pin]);
+
+  const bboxRef = useRef(bbox);
+  const onPickRef = useRef(onPickPlace);
+  const onCenterRef = useRef(onCenterPlace);
+  const neighboursRef = useRef(neighbours);
+  useEffect(() => {
+    bboxRef.current = bbox;
+    onPickRef.current = onPickPlace;
+    onCenterRef.current = onCenterPlace;
+    neighboursRef.current = neighbours;
+  });
+  const outlineKey = neighbours.map((n) => n.id).join(",");
+  const framesKey = neighbours.map((n) => n.src).join(",");
+
+  // Outlines of the other places on both sides, like regions on a game map: tap one to open it.
+  useEffect(() => {
+    const list = neighboursRef.current;
+    if (list.length === 0) return;
+    const data: Parameters<maplibregl.GeoJSONSource["setData"]>[0] = {
+      type: "FeatureCollection",
+      features: list.map((n) => ({
+        type: "Feature",
+        properties: { id: n.id },
+        geometry: { type: "Polygon", coordinates: [[...corners(n.bbox), corners(n.bbox)[0]]] },
+      })),
+    };
+    const cleanups: (() => void)[] = [];
+    for (const map of [back.current, front.current]) {
+      if (!map) continue;
+      whenLoaded(map, () => {
+        const source = map.getSource("nb-outline") as maplibregl.GeoJSONSource | undefined;
+        if (source) {
+          source.setData(data);
+          return;
+        }
+        map.addSource("nb-outline", { type: "geojson", data });
+        // Under the open place's own frame, so outlines of overlapping places do not cross it.
+        const own = ["before", "after"].find((l) => map.getLayer(l));
+        map.addLayer(
+          { id: "nb-fill", type: "fill", source: "nb-outline", paint: { "fill-color": "#e4c48a", "fill-opacity": 0.04 } },
+          own,
+        );
+        // A dark casing under the dashes: sand on desert imagery alone is invisible.
+        map.addLayer(
+          {
+            id: "nb-casing",
+            type: "line",
+            source: "nb-outline",
+            paint: { "line-color": "#0b1418", "line-opacity": 0.55, "line-width": 3.5 },
+          },
+          own,
+        );
+        map.addLayer(
+          {
+            id: "nb-line",
+            type: "line",
+            source: "nb-outline",
+            paint: { "line-color": "#f1d9a8", "line-opacity": 0.95, "line-width": 1.5, "line-dasharray": [2, 2] },
+          },
+          own,
+        );
+      });
+    }
+    // Only the back map takes pointer events; the front one is drawn over it, clipped by the swipe.
+    const map = back.current;
+    if (map) {
+      const onClick = (e: maplibregl.MapLayerMouseEvent) => {
+        // Places overlap: a tap inside the open place stays with it.
+        const own = bboxRef.current;
+        const { lng, lat } = e.lngLat;
+        if (lng >= own[0] && lng <= own[2] && lat >= own[1] && lat <= own[3]) return;
+        const id = e.features?.[0]?.properties?.id;
+        if (typeof id === "string") onPickRef.current?.(id);
+      };
+      const onEnter = () => (map.getCanvas().style.cursor = "pointer");
+      const onLeave = () => (map.getCanvas().style.cursor = "");
+      map.on("click", "nb-fill", onClick);
+      map.on("mouseenter", "nb-fill", onEnter);
+      map.on("mouseleave", "nb-fill", onLeave);
+      cleanups.push(() => {
+        map.off("click", "nb-fill", onClick);
+        map.off("mouseenter", "nb-fill", onEnter);
+        map.off("mouseleave", "nb-fill", onLeave);
+      });
+    }
+    return () => cleanups.forEach((c) => c());
+  }, [outlineKey, bboxKey]);
+
+  // The old side shows every neighbour's winter of (nearly) the same year, so the timeline moves
+  // the whole visible map, not one rectangle. Loaded lazily, when a frame comes into view.
+  useEffect(() => {
+    const map = front.current;
+    if (!map) return;
+    const refresh = () => {
+      if (!loadedMaps.has(map)) return;
+      const bounds = map.getBounds();
+      const close = map.getZoom() >= NEIGHBOUR_MIN_ZOOM;
+      for (const n of neighboursRef.current) {
+        const id = `nbimg-${n.id}`;
+        const src = map.getSource(id) as maplibregl.ImageSource | undefined;
+        if (!n.src) {
+          if (src) {
+            map.removeLayer(id);
+            map.removeSource(id);
+          }
+        } else if (src) {
+          if (src.url !== n.src) src.updateImage({ url: n.src, coordinates: corners(n.bbox) });
+        } else if (close && intersects(n.bbox, bounds)) {
+          map.addSource(id, { type: "image", url: n.src, coordinates: corners(n.bbox) });
+          // Under the outlines and the open place's frame.
+          map.addLayer({ id, type: "raster", source: id }, ["nb-fill", "before"].find((l) => map.getLayer(l)));
+        }
+      }
+    };
+    whenLoaded(map, refresh);
+    map.on("moveend", refresh);
+    return () => {
+      map.off("moveend", refresh);
+    };
+  }, [framesKey, bboxKey]);
+
+  // Which other place the centre of the view is over: the page offers to open it.
+  useEffect(() => {
+    const map = back.current;
+    if (!map) return;
+    const report = () => {
+      const c = map.getCenter();
+      const inside = (b: Corner) => c.lng >= b[0] && c.lng <= b[2] && c.lat >= b[1] && c.lat <= b[3];
+      const other = inside(bboxRef.current) ? undefined : neighboursRef.current.find((n) => inside(n.bbox));
+      onCenterRef.current?.(other?.id ?? null);
+    };
+    map.on("moveend", report);
+    return () => {
+      map.off("moveend", report);
+    };
+  }, [bboxKey]);
 
   const onPhotoRef = useRef(onPhoto);
   useEffect(() => {

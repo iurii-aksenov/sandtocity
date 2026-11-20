@@ -58,6 +58,8 @@ export type Messages = {
   yourPlace: string;
   outsideTile: string;
   openNearest: string;
+  /** Chip when the map centre is over another place: "Open: Al Barsha". */
+  openPlace: string;
   share: string;
   shareTitle: string;
   shareVia: string;
@@ -228,6 +230,7 @@ const en: Messages = {
   yourPlace: "Your place on this frame",
   outsideTile: "No winter frames here yet. The live picture still shows this address.",
   openNearest: "Nearest frames",
+  openPlace: "Open",
   share: "Share",
   shareTitle: "Share or download",
   shareVia: "Share via…",
@@ -405,6 +408,7 @@ const ru: Messages = {
   yourPlace: "Ваше место на этом кадре",
   outsideTile: "Зимних кадров здесь пока нет. Живой снимок это место показывает.",
   openNearest: "Ближайшие кадры",
+  openPlace: "Открыть",
   share: "Поделиться",
   shareTitle: "Поделиться или скачать",
   shareVia: "Отправить через…",
@@ -583,6 +587,7 @@ const ar: Messages = {
   yourPlace: "مكانك على هذا الإطار",
   outsideTile: "لا تتوفر صور شتوية لهذا الموقع بعد. لا يزال هذا العنوان ظاهرًا في الصورة الحالية.",
   openNearest: "أقرب إطارات",
+  openPlace: "افتح",
   share: "شارك",
   shareTitle: "شارك أو نزّل",
   shareVia: "شارك عبر…",
@@ -764,6 +769,7 @@ const es: Messages = {
   yourPlace: "Tu lugar en esta imagen",
   outsideTile: "Aquí todavía no hay imágenes de invierno. La imagen actual sí muestra esta dirección.",
   openNearest: "Imágenes más cercanas",
+  openPlace: "Abrir",
   share: "Compartir",
   shareTitle: "Compartir o descargar",
   shareVia: "Compartir con…",
@@ -944,6 +950,7 @@ const fr: Messages = {
   yourPlace: "Votre lieu sur cette image",
   outsideTile: "Pas encore d’images d’hiver ici. L’image actuelle montre tout de même cette adresse.",
   openNearest: "Images les plus proches",
+  openPlace: "Ouvrir",
   share: "Partager",
   shareTitle: "Partager ou télécharger",
   shareVia: "Partager via…",
@@ -1129,6 +1136,7 @@ const hi: Messages = {
   yourPlace: "इस फ़्रेम पर आपकी जगह",
   outsideTile: "यहाँ अभी सर्दियों की सैटेलाइट तस्वीरें उपलब्ध नहीं हैं। मौजूदा बेसमैप पर यह पता फिर भी दिखाई देता है।",
   openNearest: "सबसे पास के फ़्रेम",
+  openPlace: "खोलें",
   share: "शेयर करें",
   shareTitle: "शेयर करें या डाउनलोड करें",
   shareVia: "इसके ज़रिए शेयर करें…",
@@ -1307,6 +1315,7 @@ const ur: Messages = {
   yourPlace: "اس فریم پر آپ کی جگہ",
   outsideTile: "یہاں اس مقام کی سردیوں کی سیٹلائٹ تصاویر ابھی دستیاب نہیں۔ موجودہ نقشے کی تصویر میں یہ پتہ پھر بھی نظر آتا ہے۔",
   openNearest: "قریب ترین فریم",
+  openPlace: "کھولیں",
   share: "شیئر کریں",
   shareTitle: "شیئر کریں یا ڈاؤن لوڈ کریں",
   shareVia: "اس کے ذریعے شیئر کریں…",
@@ -1485,6 +1494,7 @@ const zh: Messages = {
   yourPlace: "您在这一画面中的位置",
   outsideTile: "这里暂时没有对应的冬季卫星影像，但当前底图仍能显示这个地址。",
   openNearest: "最近的画面",
+  openPlace: "打开",
   share: "分享",
   shareTitle: "分享或下载",
   shareVia: "分享至…",

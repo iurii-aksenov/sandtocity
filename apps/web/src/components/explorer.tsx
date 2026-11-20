@@ -480,6 +480,35 @@ export default function Explorer() {
     [area],
   );
   const swipePhoto = mode === "swipe" && swipePhotoId ? photoById(swipePhotoId) : undefined;
+  // The other places, like regions on a game map: outlined, and on the old side their winter of the
+  // same year, so changing the year moves the whole visible map, not one rectangle.
+  const beforeYear = beforeFrame?.year;
+  const neighbours =
+    !area || beforeYear == null
+      ? []
+      : CATALOG.areas
+          .filter((a) => a.id !== area.id && a.frames.length > 0)
+          .map((a) => {
+            const f = nearestFrame(a, beforeYear);
+            return {
+              id: a.id,
+              bbox: [a.bbox[0], a.bbox[1], a.bbox[2], a.bbox[3]] as [number, number, number, number],
+              // A winter years away would pass for this year: show only the outline then.
+              src: Math.abs(f.year - beforeYear) <= 3 ? viewSrc(f) : "",
+              name: areaName(locale, a.id, a.title),
+            };
+          });
+  const [centerPlaceId, setCenterPlaceId] = useState<string | null>(null);
+  const centerPlace = centerPlaceId && centerPlaceId !== areaId ? neighbours.find((n) => n.id === centerPlaceId) : undefined;
+  /** Make another place the open one, keeping the year on the old side. */
+  const pickPlace = (id: string) => {
+    if (id === areaId) return;
+    setPlaying(false);
+    clearPlace();
+    if (beforeYear != null) setQueuedShare({ year: beforeYear });
+    setCenterPlaceId(null);
+    setAreaId(id);
+  };
   /** Open a photo on the Swipe screen: its place, and the winter nearest to when it was taken. */
   const openSwipePhoto = (id: string) => {
     const photo = photoById(id);
@@ -707,21 +736,10 @@ export default function Explorer() {
             }))}
             activePhoto={swipePhotoId}
             onPhoto={openSwipePhoto}
+            neighbours={neighbours}
+            onPickPlace={pickPlace}
+            onCenterPlace={setCenterPlaceId}
           />
-        )}
-        {booted && mode === "swipe" && area && placePhotos.length > 0 && (
-          <button
-            type="button"
-            onClick={togglePins}
-            aria-pressed={!pinsHidden}
-            aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
-            title={pinsHidden ? t.showPhotos : t.hidePhotos}
-            // Under the zoom buttons, which sit at 46% of the height on the right.
-            style={{ top: "calc(46% + 2.9rem)" }}
-            className="absolute right-3 z-10 grid size-9 place-items-center rounded-full border border-white/20 bg-ink/75 text-white/85 shadow-lg backdrop-blur-md transition hover:bg-ink"
-          >
-            {pinsHidden ? <PhotoOffIcon size={17} /> : <PhotoIcon size={17} />}
-          </button>
         )}
         {mode === "photos" && (
           <PhotoMap
@@ -917,7 +935,18 @@ export default function Explorer() {
       </header>
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
-        {booted && mode === "swipe" && since == null && !swipePhoto && (
+        {booted && mode === "swipe" && centerPlace && (
+          <div className="mb-2 flex justify-center animate-fade">
+            <button
+              type="button"
+              onClick={() => pickPlace(centerPlace.id)}
+              className="pointer-events-auto max-w-[90vw] truncate rounded-full bg-sand px-4 py-1.5 text-xs font-medium text-ink shadow-[0_0_28px_rgba(228,196,138,0.3)] transition hover:brightness-105 sm:py-2 sm:text-sm"
+            >
+              {t.openPlace}: {centerPlace.name}
+            </button>
+          </div>
+        )}
+        {booted && mode === "swipe" && since == null && !swipePhoto && !centerPlace && (
           <div className="mb-2 flex justify-center short:hidden lg:hidden">
             <button
               type="button"
@@ -998,6 +1027,21 @@ export default function Explorer() {
                   }}
                 />
               </div>
+              {/* Next to the photo dots on the timeline it controls, not among the map's zoom buttons. */}
+              {mode === "swipe" && placePhotos.length > 0 && (
+                <button
+                  type="button"
+                  onClick={togglePins}
+                  aria-pressed={!pinsHidden}
+                  aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
+                  title={pinsHidden ? t.showPhotos : t.hidePhotos}
+                  className={`grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 ${
+                    pinsHidden ? "border-white/15 text-white/45 hover:bg-white/10" : "border-sand/45 text-sand hover:bg-sand/10"
+                  }`}
+                >
+                  {pinsHidden ? <PhotoOffIcon size={16} /> : <PhotoIcon size={16} />}
+                </button>
+              )}
             </div>
           )}
 
