@@ -111,6 +111,10 @@ export type Messages = {
   /** Hides the header and the bottom panel, leaving only the map (and its credits). */
   hidePanel: string;
   showPanel: string;
+  /** Map button: photos as thumbnails instead of dots. */
+  photoThumbs: string;
+  /** Hides the photo card; the map keeps the picked spot, its view wedge and thumbnail. */
+  hideCard: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -284,6 +288,8 @@ const en: Messages = {
   showPhotos: "Show photos",
   hidePanel: "Hide panel",
   showPanel: "Show panel",
+  photoThumbs: "Photo thumbnails",
+  hideCard: "Hide card",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -467,6 +473,8 @@ const ru: Messages = {
   showPhotos: "Показать фото",
   hidePanel: "Скрыть панель",
   showPanel: "Показать панель",
+  photoThumbs: "Миниатюры фото",
+  hideCard: "Скрыть карточку",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -651,6 +659,8 @@ const ar: Messages = {
   showPhotos: "إظهار الصور",
   hidePanel: "إخفاء اللوحة",
   showPanel: "إظهار اللوحة",
+  photoThumbs: "صور مصغّرة",
+  hideCard: "إخفاء البطاقة",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -838,6 +848,8 @@ const es: Messages = {
   showPhotos: "Mostrar fotos",
   hidePanel: "Ocultar panel",
   showPanel: "Mostrar panel",
+  photoThumbs: "Miniaturas de fotos",
+  hideCard: "Ocultar ficha",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -1025,6 +1037,8 @@ const fr: Messages = {
   showPhotos: "Afficher les photos",
   hidePanel: "Masquer le panneau",
   showPanel: "Afficher le panneau",
+  photoThumbs: "Vignettes des photos",
+  hideCard: "Masquer la fiche",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1215,6 +1229,8 @@ const hi: Messages = {
   showPhotos: "तस्वीरें दिखाएँ",
   hidePanel: "पैनल छिपाएँ",
   showPanel: "पैनल दिखाएँ",
+  photoThumbs: "फ़ोटो थंबनेल",
+  hideCard: "कार्ड छिपाएँ",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1399,6 +1415,8 @@ const ur: Messages = {
   showPhotos: "تصاویر دکھائیں",
   hidePanel: "پینل چھپائیں",
   showPanel: "پینل دکھائیں",
+  photoThumbs: "تصاویر کے تھمب نیل",
+  hideCard: "کارڈ چھپائیں",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1583,6 +1601,8 @@ const zh: Messages = {
   showPhotos: "显示照片",
   hidePanel: "隐藏面板",
   showPanel: "显示面板",
+  photoThumbs: "照片缩略图",
+  hideCard: "隐藏卡片",
   metreUnit: "米",
   howPage: {
     title: "工作原理",

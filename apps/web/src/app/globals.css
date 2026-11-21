@@ -173,6 +173,143 @@ select option {
   border-color: #ffffff;
 }
 
+/*
+ * Photos as dots (PastVu, Mapillary): a year-coloured dot on the camera spot with a tick for the
+ * direction it looked. The button is a 30px touch target around a 14px dot.
+ */
+/* Absolute like every MapLibre marker; anything else puts the dots in flow, off their spot. */
+.photo-dot {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-dot-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--pin, #e4c48a);
+  box-shadow: 0 0 0 1px rgba(11, 15, 20, 0.55), 0 2px 8px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 160ms ease, height 160ms ease, box-shadow 160ms ease;
+}
+
+/* A small triangle just outside the dot, turned to the camera's bearing on the ground. */
+.photo-dot-tick {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--bearing, 0deg) - var(--map-bearing, 0deg)));
+  pointer-events: none;
+}
+
+.photo-dot-tick::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  border: 5px solid transparent;
+  border-top: 0;
+  border-bottom: 7px solid #fff;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 1.5px rgba(11, 15, 20, 0.9));
+}
+
+/* The thumbnail above the dot: on hover, and on the picked dot while the card is hidden. */
+.photo-dot-peek {
+  position: absolute;
+  bottom: calc(50% + 13px);
+  left: 50%;
+  display: none;
+  width: 56px;
+  border: 2px solid var(--pin, rgba(255, 255, 255, 0.85));
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1215;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+}
+
+.photo-dot.peek-below .photo-dot-peek {
+  top: calc(50% + 13px);
+  bottom: auto;
+}
+
+.photo-dot-peek img {
+  display: block;
+  width: 52px;
+  height: 39px;
+  object-fit: cover;
+}
+
+.photo-dot-peek span {
+  display: block;
+  padding: 1px 0 2px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #0b1215;
+  background: var(--pin, #e4c48a);
+}
+
+@media (hover: hover) {
+  .photo-dot:hover {
+    z-index: 3;
+  }
+
+  .photo-dot:hover .photo-dot-peek {
+    display: block;
+  }
+}
+
+.photo-dot:focus-visible {
+  outline: none;
+}
+
+.photo-dot:focus-visible .photo-dot-core {
+  box-shadow: 0 0 0 3px var(--gulf), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.photo-dot.is-active {
+  z-index: 2;
+}
+
+.photo-dot.is-active .photo-dot-core {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 0 0 4px rgba(243, 217, 164, 0.45), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.photo-dot.is-peek .photo-dot-peek {
+  display: block;
+  border-color: #fff;
+}
+
+/* The map's "thumbnails" toggle: a light glyph on the glass, sand when on. */
+/* Alone in its group, so MapLibre's `:only-child { border-radius: inherit }` would square it. */
+.maplibregl-ctrl.maplibregl-ctrl-group button:not(:has(.maplibregl-ctrl-icon)) {
+  border-radius: 999px;
+  color: rgba(244, 239, 230, 0.9);
+}
+
+.maplibregl-ctrl-group button[aria-pressed="true"] {
+  color: #0b1215;
+  background-color: rgba(228, 196, 138, 0.95);
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-group button[aria-pressed="true"]:not(:disabled):hover {
+  background-color: #e4c48a;
+}
+
 /* Two range inputs on one track: the period filter on the photo map, over the year colour scale. */
 .dual-range::before {
   content: "";

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { photoThumb, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
-import { CloseIcon } from "./icons";
+import { ChevronIcon, CloseIcon } from "./icons";
 import { useI18n } from "./language";
 
 type Props = {
@@ -23,9 +23,11 @@ type Props = {
    * Tapping the thumbnail opens the full card.
    */
   compact?: boolean;
+  /** Hides the card but keeps the photo picked, so its view stays on the map. */
+  onHide?: () => void;
 };
 
-export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick, compact = false }: Props) {
+export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick, compact = false, onHide }: Props) {
   const { locale, t } = useI18n();
   const copy = photoCopy(locale, photo.id);
   const title = copy?.title ?? photo.title;
@@ -112,14 +114,27 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
       <div className="relative h-[clamp(6.5rem,18dvh,12rem)] shrink-0 bg-black">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photo.src} alt={title} className="h-full w-full object-cover" />
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute end-2 top-2 grid size-8 place-items-center rounded-full bg-ink/70 text-sm text-white hover:bg-ink"
-          aria-label={t.close}
-        >
-          <CloseIcon size={15} />
-        </button>
+        <div className="absolute end-2 top-2 flex gap-1.5">
+          {onHide && (
+            <button
+              type="button"
+              onClick={onHide}
+              className="grid size-8 place-items-center rounded-full bg-ink/70 text-white hover:bg-ink"
+              aria-label={t.hideCard}
+              title={t.hideCard}
+            >
+              <ChevronIcon size={17} />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="grid size-8 place-items-center rounded-full bg-ink/70 text-sm text-white hover:bg-ink"
+            aria-label={t.close}
+          >
+            <CloseIcon size={15} />
+          </button>
+        </div>
         <div className="absolute bottom-2 start-2 flex gap-1.5">
           <span dir="ltr" className="rounded-full bg-sand px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
             {photoYears(photo)}

@@ -24,11 +24,23 @@ const M_PER_DEG = 111_320;
 const THEN_UNTIL = 2003;
 type GeoJSONFeature = { type: "Feature"; properties: Record<string, never>; geometry: { type: "Polygon"; coordinates: [number, number][][] } };
 
+/** Photos as small dots with a direction tick (PastVu, Mapillary) or as thumbnails. */
+type MarkerStyle = "dots" | "thumbs";
+const MARKER_KEY = "stc.photoMarkers";
+
+function readMarkerStyle(): MarkerStyle {
+  try {
+    return window.localStorage.getItem(MARKER_KEY) === "thumbs" ? "thumbs" : "dots";
+  } catch {
+    return "dots";
+  }
+}
+
 /**
- * Where the camera looked, as a 50° wedge from the shot point (PastVu-style). Uses the stored
- * bearing, else the direction to the subject. Orbital shots and photos with no direction get none.
+ * Which way the camera looked: the stored bearing, else the direction to the subject.
+ * Orbital shots and photos with no direction get none.
  */
-function viewCone(photo: ArchivePhoto): GeoJSONFeature | null {
+function lookDirection(photo: ArchivePhoto): { bearing: number; dist: number; kx: number } | null {
   if (photo.kind === "orbital") return null;
   const { lat, lng } = photo.shotFrom;
   const kx = M_PER_DEG * Math.cos((lat * Math.PI) / 180);
@@ -36,7 +48,23 @@ function viewCone(photo: ArchivePhoto): GeoJSONFeature | null {
   const dy = (photo.subject.lat - lat) * M_PER_DEG;
   const dist = Math.hypot(dx, dy);
   const bearing = photo.bearing ?? (dist > 30 ? (Math.atan2(dx, dy) * 180) / Math.PI : null);
-  if (bearing == null) return null;
+  return bearing == null ? null : { bearing, dist, kx };
+}
+
+/** A dot's thumbnail waits in data-src until it is first shown. */
+function loadPeek(el: HTMLElement) {
+  const img = el.querySelector<HTMLImageElement>("img[data-src]");
+  if (!img?.dataset.src) return;
+  img.src = img.dataset.src;
+  img.removeAttribute("data-src");
+}
+
+/** Where the camera looked, as a 50° wedge from the shot point (PastVu-style). */
+function viewCone(photo: ArchivePhoto): GeoJSONFeature | null {
+  const look = lookDirection(photo);
+  if (!look) return null;
+  const { lat, lng } = photo.shotFrom;
+  const { bearing, dist, kx } = look;
   const radius = Math.min(3000, Math.max(250, dist || 400));
   const ring: [number, number][] = [[lng, lat]];
   for (let a = bearing - 25; a <= bearing + 25; a += 5) {
@@ -79,9 +107,16 @@ type Props = {
   userPin?: { lng: number; lat: number; label: string } | null;
   /** When true, the camera stays on the user's pin instead of a photo. */
   frameUser?: boolean;
+  /** False while the photo card is hidden: the selected spot then shows its thumbnail on the map. */
+  cardOpen?: boolean;
+  /** Tapping the selected photo again while its card is hidden brings the card back. */
+  onOpenCard?: () => void;
 };
 
-export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin, frameUser }: Props) {
+const PHOTO_GLYPH =
+  '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>';
+
+export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin, frameUser, cardOpen = true, onOpenCard }: Props) {
   const { locale, t } = useI18n();
   const shell = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
@@ -97,10 +132,20 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     HAS_COUNTRY_THEN && selected && photoMidYear(selected) <= THEN_UNTIL ? countryThenYear(photoMidYear(selected)) : null;
   const showThen = thenYear != null && thenFor === selectedId;
   const onSelectRef = useRef(onSelect);
+  const onOpenCardRef = useRef(onOpenCard);
+  const selectedRef = useRef(selectedId);
+  const cardOpenRef = useRef(cardOpen);
+  const [markerStyle, setMarkerStyle] = useState<MarkerStyle>(readMarkerStyle);
+  const styleButton = useRef<HTMLButtonElement | null>(null);
+  /** The selection and card state the camera last framed, so restyling pins does not move it. */
+  const framed = useRef<{ id: string | null; open: boolean }>({ id: null, open: false });
 
   useEffect(() => {
     onSelectRef.current = onSelect;
-  }, [onSelect]);
+    onOpenCardRef.current = onOpenCard;
+    selectedRef.current = selectedId;
+    cardOpenRef.current = cardOpen;
+  }, [onSelect, onOpenCard, selectedId, cardOpen]);
 
   useEffect(() => {
     insetRef.current = inset;
@@ -132,6 +177,29 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       attributionControl: false,
     });
     m.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
+    // Under +/-: dots or thumbnails for the photos.
+    const styleGroup = document.createElement("div");
+    styleGroup.className = "maplibregl-ctrl maplibregl-ctrl-group";
+    const styleBtn = document.createElement("button");
+    styleBtn.type = "button";
+    styleBtn.innerHTML = PHOTO_GLYPH;
+    styleBtn.addEventListener("click", () => {
+      setMarkerStyle((s) => {
+        const next = s === "dots" ? "thumbs" : "dots";
+        try {
+          window.localStorage.setItem(MARKER_KEY, next);
+        } catch {
+          /* private mode: the choice lasts for this visit only */
+        }
+        return next;
+      });
+    });
+    styleGroup.append(styleBtn);
+    styleButton.current = styleBtn;
+    m.addControl({ onAdd: () => styleGroup, onRemove: () => styleGroup.remove() }, "top-right");
+    // Direction ticks on the dots point at the ground, so they turn with the map.
+    const container = m.getContainer();
+    m.on("rotate", () => container.style.setProperty("--map-bearing", `${m.getBearing()}deg`));
     const corner = m.getContainer().querySelector(".maplibregl-ctrl-top-right");
     if (corner instanceof HTMLElement) {
       corner.style.top = "46%";
@@ -139,6 +207,8 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       corner.style.transform = "translateY(-50%)";
     }
     map.current = m;
+    // A new map has framed nothing yet (React may build it twice in development).
+    framed.current = { id: null, open: false };
 
     m.on("load", () => {
       m.addSource("look-line", {
@@ -223,26 +293,49 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     markers.current.forEach((mk) => mk.remove());
     markers.current = [];
 
+    const dots = markerStyle === "dots";
     for (const photo of photos) {
       const el = document.createElement("button");
       el.type = "button";
-      el.className = "photo-pin";
       const label = photoCopy(locale, photo.id)?.title ?? photo.title;
       el.setAttribute("aria-label", titleWithYears(label, photo, ", ", true));
       el.style.setProperty("--pin", yearColor(photo.year));
       el.dataset.id = photo.id;
-      el.innerHTML = `<img src="${photoThumb(photo)}" alt="" draggable="false" /><span dir="ltr">${photoYears(photo)}</span>`;
+      const thumb = `<img ${dots ? "data-src" : "src"}="${photoThumb(photo)}" alt="" draggable="false" /><span dir="ltr">${photoYears(photo)}</span>`;
+      if (dots) {
+        // A coloured dot, a tick for the camera's direction, and the thumbnail on hover or when picked.
+        const look = lookDirection(photo);
+        el.className = "photo-dot";
+        if (look) el.style.setProperty("--bearing", `${look.bearing}deg`);
+        // The thumbnail goes on the side away from the view wedge, so it does not hide where it starts.
+        if (look && Math.cos((look.bearing * Math.PI) / 180) > 0) el.classList.add("peek-below");
+        el.innerHTML = `${look ? '<i class="photo-dot-tick"></i>' : ""}<b class="photo-dot-core"></b><span class="photo-dot-peek">${thumb}</span>`;
+        // Load the thumbnail only once someone looks at it: 44 pictures for one hover is waste.
+        el.addEventListener("pointerenter", () => loadPeek(el), { once: true });
+      } else {
+        el.className = "photo-pin";
+        el.innerHTML = thumb;
+      }
       el.addEventListener("click", (e) => {
         e.stopPropagation();
-        onSelectRef.current(photo.id);
+        if (photo.id === selectedRef.current && !cardOpenRef.current) onOpenCardRef.current?.();
+        else onSelectRef.current(photo.id);
       });
       markers.current.push(
-        new maplibregl.Marker({ element: el, anchor: "bottom" })
+        new maplibregl.Marker({ element: el, anchor: dots ? "center" : "bottom" })
           .setLngLat([photo.shotFrom.lng, photo.shotFrom.lat])
           .addTo(m),
       );
     }
-  }, [photos, locale]);
+  }, [photos, locale, markerStyle]);
+
+  useEffect(() => {
+    const btn = styleButton.current;
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", String(markerStyle === "thumbs"));
+    btn.setAttribute("aria-label", t.photoThumbs);
+    btn.title = t.photoThumbs;
+  }, [markerStyle, t]);
 
   useEffect(() => {
     const m = map.current;
@@ -250,7 +343,12 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     const photo = photos.find((p) => p.id === selectedId) ?? null;
 
     for (const mk of markers.current) {
-      mk.getElement().classList.toggle("is-active", mk.getElement().dataset.id === selectedId);
+      const el = mk.getElement();
+      const active = el.dataset.id === selectedId;
+      el.classList.toggle("is-active", active);
+      // With the card hidden, the picked dot shows its picture; a tap on it brings the card back.
+      el.classList.toggle("is-peek", active && !cardOpen);
+      if (active && !cardOpen) loadPeek(el);
     }
 
     const applyLine = () => {
@@ -286,16 +384,23 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     if (lineReady.current) applyLine();
     else m.once("load", applyLine);
 
+    // Frame a new pick, or the same one when its card comes or goes; restyling the pins leaves
+    // the camera alone.
+    const last = framed.current;
+    const reframe = last.id !== selectedId || cardOpen !== last.open;
+    framed.current = { id: selectedId, open: cardOpen };
     // Only frame a pin when it belongs to the current filtered set
-    if (!frameUser && photo && photos.some((p) => p.id === photo.id)) {
-      const bounds = new maplibregl.LngLatBounds(
-        [photo.shotFrom.lng, photo.shotFrom.lat],
-        [photo.subject.lng, photo.subject.lat],
-      );
+    if (reframe && !frameUser && photo && photos.some((p) => p.id === photo.id)) {
+      const from: [number, number] = [photo.shotFrom.lng, photo.shotFrom.lat];
+      const to: [number, number] = [photo.subject.lng, photo.subject.lat];
+      const bounds = new maplibregl.LngLatBounds(from, to);
+      const view = m.getBounds();
+      // Card hidden: someone is looking around, so keep their view unless the shot is off screen.
+      if (!cardOpen && view.contains(from) && view.contains(to)) return;
       // Wait a frame so the photo card is laid out, then frame the shot beside it, not under it.
       requestAnimationFrame(() => m.fitBounds(bounds, { padding: framePadding(m, insetRef.current), maxZoom: 13.5, duration: 900 }));
     }
-  }, [selectedId, photos, frameUser]);
+  }, [selectedId, photos, frameUser, cardOpen, markerStyle]);
 
   // On request, under a photo from before 2004: the whole-UAE winter of 1990 or 2000 instead of today.
   useEffect(() => {

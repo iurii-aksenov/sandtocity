@@ -217,6 +217,8 @@ export default function Explorer() {
     [photoFilter, yearFrom, yearTo],
   );
   const [photoId, setPhotoId] = useState<string | null>(ARCHIVE.photos[0]?.id ?? null);
+  /** The photo card tucked away: the picked spot keeps its view wedge and thumbnail on the map. */
+  const [cardHidden, setCardHidden] = useState(false);
   const [place, setPlace] = useState<PlaceHit | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
@@ -797,6 +799,8 @@ export default function Explorer() {
             focus={mapFocus}
             userPin={place}
             frameUser={false}
+            cardOpen={!cardHidden}
+            onOpenCard={() => setCardHidden(false)}
           />
         )}
       </div>
@@ -813,10 +817,11 @@ export default function Explorer() {
         />
       )}
 
-      {mode === "photos" && selectedPhoto && (
+      {mode === "photos" && selectedPhoto && !cardHidden && (
         <PhotoCard
           photo={selectedPhoto}
           onClose={() => setPhotoId(null)}
+          onHide={() => setCardHidden(true)}
           bottom={inset.bottom}
           // On phones the card spans the width and must clear the old-map button under the header.
           top={narrow ? inset.top + 32 : inset.top + 8}
@@ -1219,7 +1224,10 @@ export default function Explorer() {
                   <button
                     key={p.id}
                     type="button"
-                    onClick={() => setPhotoId(p.id)}
+                    onClick={() => {
+                      setPhotoId(p.id);
+                      setCardHidden(false);
+                    }}
                     aria-pressed={photoId === p.id}
                     className={`flex shrink-0 items-center gap-2 rounded-full border py-1 ps-1 pe-3 text-[11px] transition ${
                       photoId === p.id ? "border-sand bg-sand/15 text-sand" : "border-white/10 bg-white/[0.04] text-white/70 hover:text-white"
