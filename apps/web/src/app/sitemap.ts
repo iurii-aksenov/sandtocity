@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { languageAlternates, localePath, LOCALES } from "@/lib/locale";
+import { ARCHIVE } from "@/lib/archive";
 import { absoluteMedia } from "@/lib/catalog";
 import { allPlaces, ogImage, placeInfo } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -27,6 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         images: [absoluteMedia(ogImage(area.id)), ...area.frames.map((f) => absoluteMedia(f.src))],
       }),
     ),
+    ...page("/photos", {
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: ARCHIVE.photos.map((p) => at(p.src)),
+    }),
     ...page("/how-it-works", { changeFrequency: "yearly", priority: 0.5 }),
     ...page("/about", { changeFrequency: "yearly", priority: 0.4 }),
   ];

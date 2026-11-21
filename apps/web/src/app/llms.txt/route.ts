@@ -35,6 +35,7 @@ ${places
 
 - [Map](${SITE.url}/): one place, one timeline: compare two years, play every year, old photos on the map
 - [All places](${SITE.url}/places)
+- [All photos](${SITE.url}/photos): historical photos, each pinned where it was taken
 - [How it works](${SITE.url}/how-it-works): sources, resolution, what a frame year means
 - [About](${SITE.url}/about)
 - Every page is also in Russian under ${SITE.url}/ru (e.g. ${SITE.url}/ru/places) and in Arabic under ${SITE.url}/ar.

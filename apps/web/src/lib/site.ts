@@ -7,6 +7,9 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sandtocity.ae",
 } as const;
 
+/** Where to write to us (old photos to add, corrections): Yurii's LinkedIn. */
+export const CONTACT_URL = "https://www.linkedin.com/in/iurii-aksenov/";
+
 export const ATTRIBUTION =
   "Contains modified Copernicus Sentinel data 2015–2026 · Landsat imagery courtesy of NASA / USGS · © OpenStreetMap contributors";
 

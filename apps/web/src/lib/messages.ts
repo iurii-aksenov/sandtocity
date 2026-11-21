@@ -159,6 +159,18 @@ export type Messages = {
     placeImageAlt: (name: string, first: number, last: number) => string;
     shareDescription: (name: string, emirate: string, before: number, last: number, first: number) => string;
   };
+  /** The list of photos beside the photo map (wide screens). */
+  photoListShow: string;
+  photoListHide: string;
+  photosPage: {
+    title: (photos: number, first: number, last: number) => string;
+    description: string;
+    /** Call to share or add a photo, with a link to write to us. */
+    addTitle: string;
+    addBody: string;
+    addCta: string;
+    onMap: string;
+  };
   placesPage: {
     title: (places: number, first: number, last: number) => string;
     description: string;
@@ -339,6 +351,17 @@ const en: Messages = {
     placeImageAlt: (name, first, last) => `${name} from space, ${first} and ${last} side by side`,
     shareDescription: (name, emirate, before, last, first) =>
       `Drag the line to compare ${name}, ${emirate}, in ${before} and ${last}. Real satellite pictures from ${first} to today.`,
+  },
+  photoListShow: "Show the list of photos",
+  photoListHide: "Hide the list",
+  photosPage: {
+    title: (photos, first, last) => `Old photos of the UAE: ${photos} photos, ${first} to ${last}`,
+    description:
+      "Historical photos of Dubai, Abu Dhabi and the other emirates, each pinned to the spot it was taken from. Open any photo on the map to see where the camera stood.",
+    addTitle: "Have an old photo of the UAE?",
+    addBody: "Want to share a photo or add one to the map? Write to us.",
+    addCta: "Write on LinkedIn",
+    onMap: "On the map",
   },
   placesPage: {
     title: (places, first, last) => `UAE from space: ${places} places, ${first} to ${last}`,
@@ -526,6 +549,17 @@ const ru: Messages = {
     shareDescription: (name, emirate, before, last, first) =>
       `${name}, ${emirate}: тяните линию, чтобы сравнить ${before} и ${last} год. Настоящие спутниковые снимки с ${first} года по сегодняшний день.`,
   },
+  photoListShow: "Показать список фото",
+  photoListHide: "Скрыть список",
+  photosPage: {
+    title: (photos, first, last) => `Старые фото ОАЭ: ${photos} фото, ${first}–${last}`,
+    description:
+      "Исторические фотографии Дубая, Абу-Даби и других эмиратов, каждая привязана к точке съёмки. Откройте фото на карте и увидите, откуда смотрела камера.",
+    addTitle: "Есть старые фото ОАЭ?",
+    addBody: "Хотите поделиться фотографией или добавить её на карту? Напишите нам.",
+    addCta: "Написать в LinkedIn",
+    onMap: "На карте",
+  },
   placesPage: {
     title: (places, first, last) => `ОАЭ из космоса: ${places} ${ruPlural(places, "место", "места", "мест")}, ${first}–${last}`,
     description:
@@ -711,6 +745,17 @@ const ar: Messages = {
     placeImageAlt: (name, first, last) => `${name} من الفضاء، ${first} و${last} جنبًا إلى جنب`,
     shareDescription: (name, emirate, before, last, first) =>
       `اسحب الخط لمقارنة ${name}، ${emirate}، بين ${before} و${last}. صور حقيقية من الأقمار الصناعية من ${first} حتى اليوم.`,
+  },
+  photoListShow: "إظهار قائمة الصور",
+  photoListHide: "إخفاء القائمة",
+  photosPage: {
+    title: (photos, first, last) => `صور قديمة للإمارات: ${photos} صورة، من ${first} إلى ${last}`,
+    description:
+      "صور تاريخية لدبي وأبوظبي وبقية الإمارات، كل صورة مثبتة في المكان الذي التُقطت منه. افتح أي صورة على الخريطة لترى أين وقفت الكاميرا.",
+    addTitle: "هل لديك صورة قديمة للإمارات؟",
+    addBody: "تريد مشاركة صورة أو إضافتها إلى الخريطة؟ راسلنا.",
+    addCta: "راسلنا على LinkedIn",
+    onMap: "على الخريطة",
   },
   placesPage: {
     title: (places, first, last) => `الإمارات من الفضاء: ${places} مكانًا، من ${first} إلى ${last}`,
@@ -901,6 +946,17 @@ const es: Messages = {
     shareDescription: (name, emirate, before, last, first) =>
       `Arrastra la línea para comparar ${name}, ${emirate}, en ${before} y en ${last}. Imágenes reales de satélite desde ${first} hasta hoy.`,
   },
+  photoListShow: "Mostrar la lista de fotos",
+  photoListHide: "Ocultar la lista",
+  photosPage: {
+    title: (photos, first, last) => `Fotos antiguas de los EAU: ${photos} fotos, ${first}–${last}`,
+    description:
+      "Fotos históricas de Dubái, Abu Dabi y los demás emiratos, cada una situada en el punto desde donde se tomó. Abre cualquier foto en el mapa para ver dónde estaba la cámara.",
+    addTitle: "¿Tienes una foto antigua de los EAU?",
+    addBody: "¿Quieres compartirla o añadirla al mapa? Escríbenos.",
+    addCta: "Escríbenos en LinkedIn",
+    onMap: "En el mapa",
+  },
   placesPage: {
     title: (places, first, last) => `Los EAU desde el espacio: ${places} lugares, ${first}–${last}`,
     description:
@@ -1090,6 +1146,17 @@ const fr: Messages = {
     placeImageAlt: (name, first, last) => `${name} depuis l’espace\u00a0: ${first} et ${last} côte à côte`,
     shareDescription: (name, emirate, before, last, first) =>
       `Faites glisser la ligne pour comparer ${name}, ${emirate}, en ${before} et en ${last}. De vraies images satellite de ${first} à aujourd’hui.`,
+  },
+  photoListShow: "Afficher la liste des photos",
+  photoListHide: "Masquer la liste",
+  photosPage: {
+    title: (photos, first, last) => `Photos anciennes des EAU\u00a0: ${photos} photos, ${first}–${last}`,
+    description:
+      "Photos historiques de Dubaï, d’Abou Dabi et des autres émirats, chacune placée à l’endroit d’où elle a été prise. Ouvrez une photo sur la carte pour voir où se tenait l’appareil.",
+    addTitle: "Vous avez une photo ancienne des EAU ?",
+    addBody: "Envie de la partager ou de l’ajouter à la carte ? Écrivez-nous.",
+    addCta: "Nous écrire sur LinkedIn",
+    onMap: "Sur la carte",
   },
   placesPage: {
     title: (places, first, last) => `Les EAU depuis l’espace\u00a0: ${places} lieux, ${first}–${last}`,
@@ -1282,6 +1349,17 @@ const hi: Messages = {
     shareDescription: (name, emirate, before, last, first) =>
       `${name}, ${emirate} की ${before} और ${last} की तस्वीरों की तुलना करने के लिए विभाजक रेखा को खिसकाएँ। ${first} से आज तक की असली सैटेलाइट तस्वीरें।`,
   },
+  photoListShow: "तस्वीरों की सूची दिखाएँ",
+  photoListHide: "सूची छिपाएँ",
+  photosPage: {
+    title: (photos, first, last) => `यूएई की पुरानी तस्वीरें: ${photos} तस्वीरें, ${first}–${last}`,
+    description:
+      "दुबई, अबू धाबी और बाकी अमीरात की ऐतिहासिक तस्वीरें, हर एक उसी जगह पर लगी है जहाँ से ली गई थी। किसी भी तस्वीर को नक्शे पर खोलें और देखें कि कैमरा कहाँ था।",
+    addTitle: "क्या आपके पास यूएई की कोई पुरानी तस्वीर है?",
+    addBody: "उसे साझा करना या नक्शे पर जोड़ना चाहते हैं? हमें लिखें।",
+    addCta: "LinkedIn पर लिखें",
+    onMap: "नक्शे पर",
+  },
   placesPage: {
     title: (places, first, last) => `अंतरिक्ष से यूएई: ${places} जगहें, ${first}–${last}`,
     description:
@@ -1468,6 +1546,17 @@ const ur: Messages = {
     shareDescription: (name, emirate, before, last, first) =>
       `${name}، ${emirate} کی ${before} اور ${last} کی تصاویر کا موازنہ کرنے کے لیے تقسیمی لکیر کو گھسیٹیں۔ ${first} سے آج تک کی حقیقی سیٹلائٹ تصاویر۔`,
   },
+  photoListShow: "تصاویر کی فہرست دکھائیں",
+  photoListHide: "فہرست چھپائیں",
+  photosPage: {
+    title: (photos, first, last) => `یو اے ای کی پرانی تصاویر: ${photos} تصاویر، ${first}–${last}`,
+    description:
+      "دبئی، ابوظبی اور باقی امارات کی تاریخی تصاویر، ہر ایک اسی جگہ پر لگی ہے جہاں سے لی گئی تھی۔ کسی بھی تصویر کو نقشے پر کھولیں اور دیکھیں کہ کیمرا کہاں تھا۔",
+    addTitle: "کیا آپ کے پاس یو اے ای کی کوئی پرانی تصویر ہے؟",
+    addBody: "اسے شیئر کرنا یا نقشے پر شامل کرنا چاہتے ہیں؟ ہمیں لکھیں۔",
+    addCta: "LinkedIn پر لکھیں",
+    onMap: "نقشے پر",
+  },
   placesPage: {
     title: (places, first, last) => `خلا سے یو اے ای: ${places} مقامات، ${first}–${last}`,
     description:
@@ -1653,6 +1742,17 @@ const zh: Messages = {
     placeImageAlt: (name, first, last) => `从太空看 ${name}：${first} 年与 ${last} 年的影像并排展示`,
     shareDescription: (name, emirate, before, last, first) =>
       `拖动分割线，对比 ${name}（${emirate}）${before} 年和 ${last} 年的样子。${first} 年至今的真实卫星影像。`,
+  },
+  photoListShow: "显示照片列表",
+  photoListHide: "隐藏列表",
+  photosPage: {
+    title: (photos, first, last) => `阿联酋老照片：${photos} 张，${first}–${last}`,
+    description:
+      "迪拜、阿布扎比及其他酋长国的历史照片，每张都标在拍摄地点。在地图上打开任意照片，看看相机当时在哪里。",
+    addTitle: "你有阿联酋的老照片吗？",
+    addBody: "想分享照片或把它加到地图上？请联系我们。",
+    addCta: "在 LinkedIn 上联系我们",
+    onMap: "在地图上",
   },
   placesPage: {
     title: (places, first, last) => `从太空看阿联酋：${places} 个地点，${first}–${last}`,

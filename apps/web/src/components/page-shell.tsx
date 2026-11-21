@@ -7,9 +7,9 @@ import { LanguageSwitch, useI18n } from "./language";
 import { Uae55Badge } from "./uae55";
 
 /** Header + footer for the text pages, so About and How it works link to each other and back to the map. */
-export default function PageShell({ current, children }: { current: "how" | "about" | "places"; children: ReactNode }) {
+export default function PageShell({ current, children }: { current: "how" | "about" | "places" | "photos"; children: ReactNode }) {
   const { t, href: to } = useI18n();
-  const link = (href: string, id: "how" | "about" | "places", label: string) => (
+  const link = (href: string, id: "how" | "about" | "places" | "photos", label: string) => (
     <Link
       href={to(href)}
       aria-current={current === id ? "page" : undefined}
@@ -30,6 +30,7 @@ export default function PageShell({ current, children }: { current: "how" | "abo
           </Link>
           <nav className="order-last -ms-3 flex w-full items-center gap-0.5 sm:order-none sm:ms-0 sm:w-auto">
             {link("/places", "places", t.places)}
+            {link("/photos", "photos", t.modes.photos)}
             {link("/how-it-works", "how", t.how)}
             {link("/about", "about", t.about)}
           </nav>

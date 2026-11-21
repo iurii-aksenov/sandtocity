@@ -74,6 +74,12 @@ function framePadding(m: maplibregl.Map, inset: { top: number; bottom: number })
   const gap = 40;
   const box = m.getContainer().getBoundingClientRect();
   const base = { top: inset.top, bottom: inset.bottom, left: gap, right: gap };
+  // The photo list on wide screens is always there at one side: keep the frame clear of it.
+  const list = document.querySelector("[data-photo-list]")?.getBoundingClientRect();
+  if (list && list.width > 0) {
+    if (list.left - box.left > box.width / 2) base.right = box.right - list.left + gap;
+    else base.left = list.right - box.left + gap;
+  }
   const card = document.querySelector("[data-photo-card]")?.getBoundingClientRect();
   if (!card || card.width === 0) return base;
   const options = [
@@ -127,6 +133,10 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   const cardOpenRef = useRef(cardOpen);
   /** The selection and card state the camera last framed, so restyling pins does not move it. */
   const framed = useRef<{ id: string | null; open: boolean }>({ id: null, open: false });
+  /** False until this map has seen its first emirate focus. */
+  const focusSeen = useRef(false);
+  /** The map opened on a photo (a link to it), not on the whole UAE. */
+  const opensOnPhoto = useRef(photos.some((p) => p.id === selectedId));
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -171,12 +181,14 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     const corner = m.getContainer().querySelector(".maplibregl-ctrl-top-right");
     if (corner instanceof HTMLElement) {
       corner.style.top = "46%";
-      corner.style.right = "0.75rem";
       corner.style.transform = "translateY(-50%)";
+      // The photo list (wide screens) sits at the inline end, which is this right side in left-to-right languages.
+      if (document.documentElement.dir !== "rtl") corner.style.setProperty("right", "calc(0.75rem + var(--photo-list-room, 0px))", "important");
     }
     map.current = m;
     // A new map has framed nothing yet (React may build it twice in development).
     framed.current = { id: null, open: false };
+    focusSeen.current = false;
 
     m.on("load", () => {
       m.addSource("look-line", {
@@ -237,6 +249,10 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   useEffect(() => {
     const m = map.current;
     if (!m || !focus || frameUser) return;
+    const first = !focusSeen.current;
+    focusSeen.current = true;
+    // A link to one photo opens the map already framed on it: flying to its emirate would cut that short.
+    if (first && opensOnPhoto.current) return;
     m.flyTo({ center: focus.center, zoom: focus.zoom, duration: 900 });
   }, [focus, frameUser]);
 
@@ -389,8 +405,9 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
           onClick={() => setThenFor(showThen ? null : selectedId)}
           aria-pressed={showThen}
           // Just under the header, on the side away from the photo card (which sits at the start).
-          style={{ top: inset.top - 4 }}
-          className="absolute end-3 z-10 rounded-full border border-white/20 bg-ink/75 px-3 py-1 text-[11px] text-white/85 shadow-lg backdrop-blur-md hover:bg-ink"
+          // Beside the photo list when it is open (wide screens).
+          style={{ top: inset.top - 4, insetInlineEnd: "calc(0.75rem + var(--photo-list-room, 0px))" }}
+          className="absolute z-10 rounded-full border border-white/20 bg-ink/75 px-3 py-1 text-[11px] text-white/85 shadow-lg backdrop-blur-md hover:bg-ink"
         >
           {showThen ? t.photoMapThen(thenYear) : t.photoMapToday(thenYear)}
         </button>

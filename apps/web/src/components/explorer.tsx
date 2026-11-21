@@ -239,6 +239,30 @@ export default function Explorer() {
   const [photoId, setPhotoId] = useState<string | null>(ARCHIVE.photos[0]?.id ?? null);
   /** The photo card tucked away: the picked spot keeps its view wedge and thumbnail on the map. */
   const [cardHidden, setCardHidden] = useState(false);
+  /** Wide screens: every photo of the current filter in a list beside the map (remembered on this device). */
+  const [listOpen, setListOpen] = useState(() => {
+    try {
+      return typeof window === "undefined" || window.localStorage.getItem("stc.photoList") !== "off";
+    } catch {
+      return true;
+    }
+  });
+  const toggleList = () => {
+    setListOpen((open) => {
+      try {
+        window.localStorage.setItem("stc.photoList", open ? "off" : "on");
+      } catch {
+        /* private mode: the choice lasts for this visit only */
+      }
+      return !open;
+    });
+  };
+  const listRef = useRef<HTMLUListElement>(null);
+  // The picked photo stays in sight in the list, also when it was picked on the map.
+  useEffect(() => {
+    if (mode !== "photos" || !listOpen || !photoId) return;
+    listRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(photoId)}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [mode, listOpen, photoId]);
   const [place, setPlace] = useState<PlaceHit | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
@@ -764,7 +788,9 @@ export default function Explorer() {
     />
   );
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-ink text-white">
+    <div
+      className={`relative h-dvh w-full overflow-hidden bg-ink text-white ${mode === "photos" && listOpen ? "lg:[--photo-list-room:20rem]" : ""}`}
+    >
       <ShareSheet
         open={shareOpen}
         onClose={() => setShareOpen(false)}
@@ -852,6 +878,92 @@ export default function Explorer() {
         />
       )}
 
+      {/* Wide screens: the whole filtered set as a list at the end side, away from the card. */}
+      {mode === "photos" &&
+        (listOpen ? (
+          <aside
+            data-photo-list
+            aria-label={t.photosCount(archivePhotos.length)}
+            className="pointer-events-auto absolute end-5 z-20 hidden w-[18.5rem] flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/88 shadow-2xl backdrop-blur-xl lg:flex"
+            style={{ top: inset.top + 8, bottom: inset.bottom }}
+          >
+            <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
+              <p className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+                {t.photosCount(archivePhotos.length)}
+              </p>
+              <button
+                type="button"
+                onClick={toggleList}
+                aria-label={t.photoListHide}
+                title={t.photoListHide}
+                className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white"
+              >
+                <ChevronIcon size={15} className="-rotate-90 rtl:rotate-90" />
+              </button>
+            </div>
+            {archivePhotos.length === 0 ? (
+              <p className="p-3.5 text-xs text-white/60">
+                {t.photosNone}{" "}
+                <button type="button" onClick={resetPeriod} className="text-gulf underline underline-offset-2 hover:text-sand">
+                  {t.photosAllYears}
+                </button>
+              </p>
+            ) : (
+              <ul ref={listRef} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+                {archivePhotos.map((p) => {
+                  const c = photoCopy(locale, p.id);
+                  const active = photoId === p.id;
+                  return (
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        data-id={p.id}
+                        onClick={() => {
+                          setPhotoId(p.id);
+                          setCardHidden(false);
+                        }}
+                        aria-pressed={active}
+                        className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-start transition ${
+                          active ? "bg-sand/15 ring-1 ring-sand/60" : "hover:bg-white/[0.06]"
+                        }`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={photoThumb(p)}
+                          alt=""
+                          loading="lazy"
+                          className="h-12 w-16 shrink-0 rounded-lg border-2 object-cover"
+                          style={{ borderColor: yearColor(p.year) }}
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span dir="ltr" className="block font-mono text-[10px] tabular-nums" style={{ color: yearColor(p.year) }}>
+                            {photoYears(p)}
+                          </span>
+                          <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-sand" : "text-white/85"}`}>
+                            {c?.title ?? p.title}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </aside>
+        ) : (
+          <button
+            type="button"
+            onClick={toggleList}
+            aria-label={t.photoListShow}
+            title={t.photoListShow}
+            className="pointer-events-auto absolute end-5 z-20 hidden items-center gap-1.5 rounded-full border border-white/15 bg-ink/80 px-3 py-1.5 text-xs text-white/85 shadow-lg backdrop-blur-md hover:bg-ink lg:inline-flex"
+            style={{ top: inset.top + 8 }}
+          >
+            <ChevronIcon size={13} className="rotate-90 rtl:-rotate-90" />
+            {t.photosCount(archivePhotos.length)}
+          </button>
+        ))}
+
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
           <Link href={href("/")} className="min-w-0 flex-1 lg:flex-none" aria-label={SITE.name}>
@@ -872,6 +984,9 @@ export default function Explorer() {
           <nav className="hidden shrink-0 items-center gap-1 sm:flex lg:ms-auto">
             <Link href={href("/places")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.places}
+            </Link>
+            <Link href={href("/photos")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+              {t.modes.photos}
             </Link>
             <Link href={href("/how-it-works")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.how}
@@ -1249,14 +1364,14 @@ export default function Explorer() {
                 <span className="font-mono text-[11px] tabular-nums text-white/70">{yearTo}</span>
               </div>
               {archivePhotos.length === 0 && (
-                <p className="py-1 text-[11px] text-white/60">
+                <p className={`py-1 text-[11px] text-white/60 ${listOpen ? "lg:hidden" : ""}`}>
                   {t.photosNone}{" "}
                   <button type="button" onClick={resetPeriod} className="text-gulf underline underline-offset-2 hover:text-sand">
                     {t.photosAllYears}
                   </button>
                 </p>
               )}
-              <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className={`flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${listOpen ? "lg:hidden" : ""}`}>
                 {archivePhotos.map((p) => (
                   <button
                     key={p.id}
