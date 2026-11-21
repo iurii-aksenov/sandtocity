@@ -8,7 +8,7 @@ import { CATALOG, withEmirate } from "@/lib/catalog";
 import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { myYearCopy, ogMine } from "@/lib/my-year";
-import { allPlaces, LICENSE_NOTE, ogPair, ogPhoto, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
+import { allPlaces, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
 import { readShareParams } from "@/lib/share-link";
 import { FIRST_YEAR, LAST_YEAR, SITE } from "@/lib/site";
 
@@ -85,8 +85,9 @@ const STRUCTURED = {
       url: SITE.url,
       description: SITE.description,
       inLanguage: [...LOCALES],
-      publisher: PUBLISHER,
+      publisher: { "@id": ORGANIZATION["@id"] },
     },
+    ORGANIZATION,
     {
       "@type": "WebApplication",
       name: "Sand to City",

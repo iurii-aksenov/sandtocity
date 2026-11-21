@@ -165,5 +165,23 @@ export const PUBLISHER = {
   url: `${SITE.url}/about`,
 };
 
+/**
+ * The project as an entity: Google takes the site's logo and knowledge-panel facts from here.
+ * When the project gets its own public profiles (X, Instagram, Wikidata…), list them in `sameAs`.
+ */
+export const ORGANIZATION = {
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: "Sand to City",
+  alternateName: SITE.name,
+  url: SITE.url,
+  logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
+  description: SITE.description,
+  founder: [
+    { "@type": "Person", name: "Yurii Aksenov", sameAs: ["https://www.linkedin.com/in/iurii-aksenov/"] },
+    { "@type": "Person", name: "Arina Borovik", sameAs: ["https://www.linkedin.com/in/arina-borovik/"] },
+  ],
+};
+
 export const LICENSE_NOTE =
   "Landsat imagery courtesy of NASA / USGS (public domain). Contains modified Copernicus Sentinel data (free and open).";
