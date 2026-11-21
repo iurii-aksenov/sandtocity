@@ -39,6 +39,8 @@ RGB = ("red", "green", "blue")
 # "landsat" (30 m, every year) or "s2" (Sentinel-2, 10 m, from 2016): see use_s2().
 SENSOR = "landsat"
 S2_FIRST = 2016
+# Composite of the whole calendar year instead of the winter (see use_full_year()).
+FULL_YEAR = False
 
 
 def use_s2() -> None:
@@ -168,23 +170,24 @@ def _composite(area: Area, window: str, gbox, year: int) -> np.ndarray | None:
     return np.stack([ro.masked_median(stack[:, i], clear, min_obs=1) for i in range(3)])
 
 
-# Sentinel-2 passes every 5 days: a dozen of the clearest make a clean median, and more would not
-# fit in memory at 2048 px.
-S2_MAX_SCENES = 12
-# The scene classification misses the soft edges of clouds and their shadows: grow them by ~30 m.
-S2_CLOUD_GROW_PX = 3
+# Processing as the place frames (composites.s2_season): every scene under 40% cloud, a pixel
+# needs two clear passes. Earth Search's harmonised archive over Dubai starts in December 2017
+# and is thin until 2020; Planetary Computer has every winter. Per window, the richer one.
+S2_BACKENDS = ("earthsearch", "planetary")
 
 
 def _s2_composite(area: Area, window: str, gbox) -> np.ndarray | None:
-    from scipy import ndimage
-
     from .composites import _item_day
 
-    items = src.search("planetary", src.S2_COLLECTION["planetary"], area, window, max_cloud=40)
+    found = {
+        b: src.search(b, src.S2_COLLECTION[b], area, window, max_cloud=40) for b in S2_BACKENDS
+    }
+    backend = max(S2_BACKENDS, key=lambda b: len(found[b]))  # a tie keeps Earth Search
+    items = found[backend]
     if not items:
         return None
-    items = sorted(items, key=lambda it: it.properties.get("eo:cloud_cover", 100))[:S2_MAX_SCENES]
-    assets = src.S2_ASSETS["planetary"]
+    log.info("%s %s: %d scenes from %s", area.name, window, len(items), backend)
+    assets = src.S2_ASSETS[backend]
     ds = src.load(
         items,
         [assets[b] for b in (*RGB, "scl")],
@@ -196,17 +199,24 @@ def _s2_composite(area: Area, window: str, gbox) -> np.ndarray | None:
         for it in items
         if it.properties.get("s2:processing_baseline") is not None
     }
-    bad = ~ro.s2_clear_mask(ds[assets["scl"]].values)
-    clear = np.stack([~ndimage.binary_dilation(b, iterations=S2_CLOUD_GROW_PX) for b in bad])
+    clear = ro.s2_clear_mask(ds[assets["scl"]].values)
     out = []
     for b in RGB:
         dn = ds[assets[b]].values
         refl = np.empty(dn.shape, dtype="float32")
         for t, ts in enumerate(ds.time.values):
             day = ts.astype("datetime64[D]").item()
-            refl[t] = ro.s2_to_reflectance(dn[t], baseline.get(day), src.S2_HARMONISED["planetary"])
-        out.append(ro.masked_median(refl, clear, min_obs=1))
+            refl[t] = ro.s2_to_reflectance(dn[t], baseline.get(day), src.S2_HARMONISED[backend])
+        out.append(ro.masked_median(refl, clear, min_obs=2))
     return np.stack(out)
+
+
+def use_full_year() -> None:
+    """Build the calendar-year composite. A place frame whose winter was thin or cloudy is the
+    whole year's median (composites._search_with_fallback); near such a frame the layer takes this
+    variant (frame_match), so the sand and the shore look the same on both sides of its edge."""
+    global FULL_YEAR
+    FULL_YEAR = True
 
 
 def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
@@ -223,14 +233,15 @@ def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
             return _s2_composite(area, window, gbox)
         return _composite(area, window, gbox, other)
 
-    comp = composite(season_range(year), year)
+    full = f"{year}-01-01/{year}-12-31"
+    comp = composite(full if FULL_YEAR else season_range(year), year)
     if comp is None:
         comp = np.full((3, CHUNK_PX, CHUNK_PX), np.nan, dtype="float32")
     holes = ~np.isfinite(comp).all(axis=0)
     # Cloud, a missing pass or Landsat 7 stripes: first the rest of the same year (the stripes move
     # from pass to pass), then the winters either side, nothing else.
     fills = [
-        (f"{year}-01-01/{year}-12-31", year),
+        (season_range(year) if FULL_YEAR else full, year),
         (season_range(year - 1), year - 1),
         (season_range(year + 1), year + 1),
     ]
@@ -359,7 +370,9 @@ def write_pmtiles(
     name: str = "UAE",
     limits_from: list[Path] | None = None,
     sea: bool = False,
+    match=None,
 ) -> int:
+    """``match``: a frame_match.FrameMatch, colours from the place frames instead of one stretch."""
     from pmtiles.tile import Compression, TileType, zxy_to_tileid
     from pmtiles.writer import Writer
 
@@ -378,7 +391,10 @@ def write_pmtiles(
         if not p.exists():
             continue
         comp = _fill_from_years(np.load(p).astype("float32"), out_dir, year, p.name)
-        img = _rgba(smooth_sea(comp) if sea else comp, lo, hi, gamma)
+        if match:
+            comp = match.mix(comp, cx, cy)
+        comp = smooth_sea(comp) if sea else comp
+        img = match.rgba(comp, cx, cy) if match else _rgba(comp, lo, hi, gamma)
         for z in range(MAX_Z, CHUNK_Z - 1, -1):
             n = img.shape[0] // 256
             k = 2 ** (z - CHUNK_Z)

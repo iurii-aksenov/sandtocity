@@ -4,6 +4,8 @@
     uv run python scripts/country_layer.py 1990 --tiles    # tiles only, from cached chunks
     uv run python scripts/country_layer.py 2005 --region dubai   # Dubai only
     uv run python scripts/country_layer.py 2020 --region dubai --s2 --shared-limits   # 10 m
+    uv run python scripts/country_layer.py 2005 --region dubai --full-year   # for whole-year frames
+    uv run python scripts/country_layer.py 2005 --region dubai --tiles --match-frames  # frame colour
 
 Output: apps/web/public/tiles/<region>_<year>.pmtiles (not in git; upload with scripts/media.sh r2).
 """
@@ -30,6 +32,14 @@ def main() -> None:
     ap.add_argument("--region", choices=sorted(country.REGIONS), default="uae")
     ap.add_argument("--max-scenes", type=int, help="least cloudy scenes per window (default: all)")
     ap.add_argument("--s2", action="store_true", help="Sentinel-2 at 10 m (2016 on), zoom 14")
+    ap.add_argument(
+        "--full-year",
+        action="store_true",
+        help="chunks of the calendar-year composite (data/<region>/<kind>_full_<year>), for frames",
+    )
+    ap.add_argument(
+        "--match-frames", action="store_true", help="colour like the place frames around each spot"
+    )
     ap.add_argument("--no-sea", action="store_true", help="skip smoothing the sea seam")
     ap.add_argument(
         "--shared-limits",
@@ -43,7 +53,15 @@ def main() -> None:
     if args.s2:
         country.use_s2()
     kind = "s2" if args.s2 else "then"
-    out_dir = ROOT.parent / "data" / args.region / f"{kind}_{args.year}"
+    data = ROOT.parent / "data" / args.region
+    out_dir = data / f"{kind}_{args.year}"
+    full_dir = data / f"{kind}_full_{args.year}"
+    if args.full_year:
+        # Only the chunks: frame_match mixes them in near frames of the whole year.
+        src.configure_public()
+        country.use_full_year()
+        country.build_chunks(args.year, full_dir, args.workers, bbox)
+        return
     if not args.tiles:
         src.configure_public()
         country.build_chunks(args.year, out_dir, args.workers, bbox)
@@ -54,10 +72,25 @@ def main() -> None:
     # The Landsat years set the stretch for Sentinel-2 too (both are surface reflectance), so the
     # layer and the place frames, rendered with the same limits, keep one look across 2015/2016.
     shared = (
-        sorted((ROOT.parent / "data" / args.region).glob("then_*")) if args.shared_limits else None
+        sorted((ROOT.parent / "data" / args.region).glob("then_[0-9]*"))
+        if args.shared_limits
+        else None
     )
+    match = None
+    if args.match_frames:
+        from sandtocity.frame_match import FrameMatch
+
+        samples = ROOT.parent / "apps" / "web" / "public" / "samples"
+        match = FrameMatch(args.year, out_dir, samples, bbox, ROOT.parent / "data", full_dir)
     country.write_pmtiles(
-        args.year, out_dir, target, bbox=bbox, name=name, limits_from=shared, sea=not args.no_sea
+        args.year,
+        out_dir,
+        target,
+        bbox=bbox,
+        name=name,
+        limits_from=shared,
+        sea=not args.no_sea,
+        match=match,
     )
 
 

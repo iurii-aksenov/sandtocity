@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { HAS_COUNTRY_THEN, THEN_AROUND, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, inCityThen } from "@/lib/catalog";
+import { COUNTRY_AROUND, HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, inCityThen } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { useI18n } from "./language";
@@ -93,7 +93,7 @@ function styleWith(paint: RasterPaint): maplibregl.StyleSpecification {
  * It replaces any older one and sits under the place's frame.
  */
 function putCountry(map: maplibregl.Map, year: number) {
-  if (!HAS_COUNTRY_THEN || !THEN_AROUND) return;
+  if (!HAS_COUNTRY_THEN || !COUNTRY_AROUND) return;
   if (map.getLayer("country")) map.removeLayer("country");
   if (map.getSource("country")) map.removeSource("country");
   map.addSource("country", { type: "raster", url: countryThenUrl(year), tileSize: 256 });
@@ -122,7 +122,7 @@ function firstAbove(map: maplibregl.Map, kind: "country" | "city"): string | und
  * old one, which goes only once the new tiles are in, so playing the timeline does not flash.
  */
 function putCity(map: maplibregl.Map, year: number | null) {
-  if (!THEN_AROUND) return;
+  if (!HAS_COUNTRY_THEN) return;
   const old = map.getStyle().layers.filter((l) => l.id.startsWith("city-")).map((l) => l.id);
   const drop = (keep?: string) => {
     for (const id of old) {
@@ -192,6 +192,8 @@ export default function CompareMap({
   const sharpRef = useRef(sharpNow);
   const countryYearRef = useRef(countryYear);
   const cityYearRef = useRef(cityYear);
+  // Set once the first idle has put the then-layers; year changes before that wait for it.
+  const thenReady = useRef(false);
   const bboxKey = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
   const [pctKey, setPctKey] = useState(bboxKey);
   const [pct, setPct] = useState(50);
@@ -227,6 +229,7 @@ export default function CompareMap({
     if (!backEl || !frontEl) return;
     ensureMapLibreWorker();
     holdView.current = false;
+    thenReady.current = false;
 
     const center: [number, number] = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2];
     const shared = {
@@ -282,6 +285,7 @@ export default function CompareMap({
     frontMap.once("idle", () => {
       putCountry(frontMap, countryYearRef.current);
       putCity(frontMap, cityYearRef.current);
+      thenReady.current = true;
     });
     if (!sharpRef.current) placeImage(backMap, "after", afterUrl.current);
 
@@ -368,7 +372,7 @@ export default function CompareMap({
     cityYearRef.current = cityYear;
     // Before the first idle the init effect puts it; after that, here.
     whenLoaded(map, () => {
-      if (map.getLayer("country") || cityYear == null) putCity(map, cityYear);
+      if (thenReady.current) putCity(map, cityYear);
     });
   }, [cityYear]);
 
@@ -673,14 +677,16 @@ export default function CompareMap({
             {sharpNow ? t.now : afterLabel}
           </span>
         </div>
-        {(!THEN_AROUND || HAS_COUNTRY_THEN) && (
-          <span
-            className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"
-            style={{ bottom: `calc(${inset.bottom}px + 12px)` }}
-          >
-            {!THEN_AROUND ? t.aroundToday : cityCaption ? t.cityThen(beforeYear) : t.countryThen(countryYear)}
-          </span>
-        )}
+        <span
+          className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"
+          style={{ bottom: `calc(${inset.bottom}px + 12px)` }}
+        >
+          {cityCaption
+            ? t.cityThen(beforeYear)
+            : COUNTRY_AROUND && HAS_COUNTRY_THEN
+              ? t.countryThen(countryYear)
+              : t.aroundToday}
+        </span>
         {!touched && (
           <span
             className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md motion-safe:animate-pulse"

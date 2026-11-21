@@ -52,11 +52,12 @@ const COUNTRY_THEN_BASE = MEDIA_URL
 export const HAS_COUNTRY_THEN = COUNTRY_THEN_BASE !== "";
 
 /**
- * Old layers around the frames on the swipe map. Off while the Dubai layer is rebuilt to look like
- * the frames: around them the old side shows today's picture, greyed, and the frames are windows
- * into the past. The photo map keeps its own "map of 1990" switch.
+ * The whole-country layers (1990, 2000) around frames on the swipe map. Off: at 30 m with one
+ * stretch they look blurry and green next to the frames. Dubai has its own layer for every year,
+ * coloured like the frames (`--match-frames`); elsewhere the old side shows today's picture,
+ * greyed, and the frames are windows into the past. The photo map keeps its own "map of 1990".
  */
-export const THEN_AROUND = false;
+export const COUNTRY_AROUND = false;
 
 /** The country layer nearest to a frame's year: up to 1995 the 1990 one, from 1996 the 2000 one. */
 export function countryThenYear(frameYear: number): number {
