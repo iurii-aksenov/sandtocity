@@ -896,9 +896,11 @@ export default function Explorer() {
         {mine == null && !place && mode === "swipe" && frames.length > 0 && (
           <Uae55Line
             onShow={() => {
-              setPlaying(false);
+              // Sand to city: every winter from the first, so something visibly happens.
               setSince(null);
+              setSwipePhotoId(null);
               setBefore(frames[0].year);
+              setPlaying(true);
             }}
           />
         )}

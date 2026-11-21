@@ -1,7 +1,7 @@
 "use client";
 
 import { uae55Copy, useUae55, useUae55Line } from "@/lib/uae55";
-import { ChevronIcon, CloseIcon } from "./icons";
+import { CloseIcon, PlayIcon } from "./icons";
 import { useI18n } from "./language";
 
 /** The UAE flag, drawn rather than an emoji (Windows shows 🇦🇪 as two letters). Never mirrored. */
@@ -28,7 +28,7 @@ export function Uae55Badge() {
   );
 }
 
-/** "55 years, and a city rose from the sand": tap shows the first winter against today. */
+/** "55 years, and a city rose from the sand": Watch plays every winter from the first one. */
 export function Uae55Line({ onShow }: { onShow: () => void }) {
   const { locale } = useI18n();
   const [shown, hide] = useUae55Line();
@@ -39,12 +39,14 @@ export function Uae55Line({ onShow }: { onShow: () => void }) {
       <button
         type="button"
         onClick={onShow}
-        title={copy.show}
-        className="flex min-w-0 flex-1 items-center gap-2 rounded-full py-1.5 ps-2 pe-1 text-start hover:text-white"
+        className="group flex min-w-0 flex-1 items-center gap-2 rounded-full py-1 ps-2 pe-1 text-start"
       >
         <Flag className="h-2.5 w-5" />
         <span className="truncate">{copy.line}</span>
-        <ChevronIcon size={12} className="shrink-0 -rotate-90 text-sand rtl:rotate-90" />
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sand px-2.5 py-1 font-medium text-ink transition group-hover:brightness-105">
+          <PlayIcon size={11} />
+          {copy.show}
+        </span>
       </button>
       <button
         type="button"

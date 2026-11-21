@@ -15,7 +15,7 @@ export type Uae55Copy = {
   badge: string;
   /** One line under the header: 55 years, and a city grown from sand. */
   line: string;
-  /** What tapping the line does: the old side jumps to the first winter. */
+  /** The button on the line: plays every winter from the first one, sand to city. */
   show: string;
   hide: string;
   /** The dashed end of the timeline after the newest winter. */
@@ -27,7 +27,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   en: {
     badge: "UAE 55",
     line: "1971–2026: 55 years, and a city rose from the sand",
-    show: "Show the first winter",
+    show: "Watch",
     hide: "Hide",
     future: "Future",
     futureHint: "What comes next, we build together",
@@ -35,7 +35,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   ru: {
     badge: "ОАЭ 55",
     line: "1971–2026: 55 лет — и город вырос из песка",
-    show: "Показать первую зиму",
+    show: "Смотреть",
     hide: "Скрыть",
     future: "Будущее",
     futureHint: "Дальше — строим вместе",
@@ -43,7 +43,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   ar: {
     badge: "الإمارات 55",
     line: "1971–2026: 55 عامًا، ومدينة نهضت من الرمال",
-    show: "اعرض أول شتاء",
+    show: "شاهد",
     hide: "إخفاء",
     future: "المستقبل",
     futureHint: "ما سيأتي، نبنيه معًا",
@@ -51,7 +51,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   es: {
     badge: "EAU 55",
     line: "1971–2026: 55 años, y una ciudad surgió de la arena",
-    show: "Ver el primer invierno",
+    show: "Ver",
     hide: "Ocultar",
     future: "Futuro",
     futureHint: "Lo que viene, lo construimos juntos",
@@ -59,7 +59,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   fr: {
     badge: "ÉAU 55",
     line: "1971–2026 : 55 ans, et une ville est sortie du sable",
-    show: "Voir le premier hiver",
+    show: "Voir",
     hide: "Masquer",
     future: "Avenir",
     futureHint: "La suite, nous la construisons ensemble",
@@ -67,7 +67,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   hi: {
     badge: "यूएई 55",
     line: "1971–2026: 55 साल, और रेत से उभरा एक शहर",
-    show: "पहली सर्दी दिखाएँ",
+    show: "देखें",
     hide: "छिपाएँ",
     future: "भविष्य",
     futureHint: "आगे का सफ़र, हम मिलकर बनाएँगे",
@@ -75,7 +75,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   ur: {
     badge: "یو اے ای 55",
     line: "1971–2026: 55 برس، اور ریت سے ابھرا ایک شہر",
-    show: "پہلی سردی دکھائیں",
+    show: "دیکھیں",
     hide: "چھپائیں",
     future: "مستقبل",
     futureHint: "آگے کا سفر، ہم مل کر بنائیں گے",
@@ -83,7 +83,7 @@ const COPY: Record<Locale, Uae55Copy> = {
   zh: {
     badge: "阿联酋 55",
     line: "1971–2026：55 年，一座城市从沙中崛起",
-    show: "查看最早的冬季",
+    show: "观看",
     hide: "隐藏",
     future: "未来",
     futureHint: "接下来，我们一起建设",
