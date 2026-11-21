@@ -178,7 +178,11 @@ export const ORGANIZATION = {
   logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
   description: SITE.description,
   founder: [
-    { "@type": "Person", name: "Yurii Aksenov", sameAs: ["https://www.linkedin.com/in/iurii-aksenov/"] },
+    {
+      "@type": "Person",
+      name: "Yurii Aksenov",
+      sameAs: ["https://www.linkedin.com/in/iurii-aksenov/", "https://github.com/iurii-aksenov"],
+    },
     { "@type": "Person", name: "Arina Borovik", sameAs: ["https://www.linkedin.com/in/arina-borovik/"] },
   ],
 };

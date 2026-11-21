@@ -115,7 +115,9 @@ const STRUCTURED = {
       keywords: ["satellite imagery", "Landsat", "Sentinel-2", "urban growth", "UAE", "Dubai", "timelapse"],
       hasPart: allPlaces().map((area) => {
         const info = placeInfo(area);
-        return { "@type": "Dataset", name: info.title, url: `${SITE.url}${info.path}` };
+        // Google rejects a Dataset without a description, even a nested one.
+        const url = `${SITE.url}${info.path}`;
+        return { "@type": "Dataset", "@id": `${url}#dataset`, name: info.title, description: info.description, url };
       }),
     },
   ],

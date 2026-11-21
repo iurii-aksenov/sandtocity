@@ -39,7 +39,7 @@ function structured(locale: Locale) {
         homeLocation: { "@type": "Place", name: "Dubai, United Arab Emirates" },
         image: `${SITE.url}/about/yurii.jpg`,
         description: page.yuriiBio,
-        sameAs: ["https://www.linkedin.com/in/iurii-aksenov/"],
+        sameAs: ["https://www.linkedin.com/in/iurii-aksenov/", "https://github.com/iurii-aksenov"],
       },
       {
         "@type": "Person",
