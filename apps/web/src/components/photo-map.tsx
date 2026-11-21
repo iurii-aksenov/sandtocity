@@ -369,7 +369,9 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     if (reframe && !frameUser && photo && photos.some((p) => p.id === photo.id)) {
       const from: [number, number] = [photo.shotFrom.lng, photo.shotFrom.lat];
       const to: [number, number] = [photo.subject.lng, photo.subject.lat];
-      const bounds = new maplibregl.LngLatBounds(from, to);
+      // Not LngLatBounds(from, to): that reads them as south-west and north-east, so a camera east
+      // of its subject makes a box the long way round the globe and the map zooms out to the UAE.
+      const bounds = new maplibregl.LngLatBounds(from, from).extend(to);
       const view = m.getBounds();
       // Card hidden: someone is looking around, so keep their view unless the shot is off screen.
       if (!cardOpen && view.contains(from) && view.contains(to)) return;
