@@ -79,7 +79,7 @@ export function countryThenUrl(layerYear: number): string {
  */
 type CityLayer = { id: string; bbox: readonly [number, number, number, number]; version: string };
 export const CITY_LAYERS: readonly CityLayer[] = [
-  { id: "dubai", bbox: [54.85, 24.75, 55.65, 25.37], version: "2026-11-21" },
+  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-21b" },
 ];
 const CITY_THEN_FIRST = 1986;
 const CITY_THEN_LAST = 2026;
@@ -91,10 +91,18 @@ export function cityThenYear(frameYear: number): number | null {
 }
 
 /**
- * The region a place sits on, for the caption: Dubai if the place's box reaches into it (Aljada,
- * Sharjah Creek), otherwise the region holding the box's centre; null outside every layer.
+ * The emirate to name in the caption, or null when the place is outside every regional layer.
+ * The Dubai layer reaches Sharjah and Ajman, so the caption names the place's own emirate.
  */
 export function cityThenRegion(bbox: readonly number[]): string | null {
+  const layer = cityLayerAt(bbox);
+  if (!layer) return null;
+  const area = CATALOG.areas.find((a) => a.bbox.every((v, i) => v === bbox[i]));
+  return area?.emirate ?? layer;
+}
+
+/** Dubai if the place's box reaches into it, otherwise the region holding the box's centre. */
+function cityLayerAt(bbox: readonly number[]): string | null {
   const top = CITY_LAYERS.at(-1);
   for (const r of [...CITY_LAYERS].reverse()) {
     const [x0, y0, x1, y1] = r.bbox;

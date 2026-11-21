@@ -27,8 +27,10 @@ log = logging.getLogger(__name__)
 
 # Land and coast of the UAE with a margin (lon_min, lat_min, lon_max, lat_max).
 UAE_BBOX = (51.5, 22.6, 56.45, 26.15)
-# Dubai from Jebel Ali to the Sharjah line and inland past Al Qudra: a layer for every winter.
-DUBAI_BBOX = (54.85, 24.75, 55.65, 25.37)
+# Dubai from Jebel Ali to Ajman and inland past Al Qudra and Al Faya: a layer for every winter.
+# Sharjah and Ajman are in it: their dunes follow Dubai's year by year within 1 %, so one look
+# and one layer, with no seam between two (Khor Fakkan goes with the east coast).
+DUBAI_BBOX = (54.85, 24.75, 56.05, 25.45)
 # The emirate of Abu Dhabi from the Saudi border to Al Ain, with its islands.
 ABU_DHABI_BBOX = (51.55, 22.6, 56.0, 24.95)
 REGIONS = {"uae": UAE_BBOX, "dubai": DUBAI_BBOX, "abu_dhabi": ABU_DHABI_BBOX}
