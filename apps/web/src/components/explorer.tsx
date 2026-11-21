@@ -894,15 +894,25 @@ export default function Explorer() {
         </div>
 
         {mine == null && !place && mode === "swipe" && frames.length > 0 && (
-          <Uae55Line
-            onShow={() => {
-              // Sand to city: every winter from the first, so something visibly happens.
-              setSince(null);
-              setSwipePhotoId(null);
-              setBefore(frames[0].year);
-              setPlaying(true);
-            }}
-          />
+          <>
+            <Uae55Line
+              onShow={() => {
+                // Sand to city: every winter from the first, so something visibly happens.
+                setSince(null);
+                setSwipePhotoId(null);
+                setBefore(frames[0].year);
+                setPlaying(true);
+              }}
+            />
+            {/* The viral question stays on the first screen: everyone here has a year. */}
+            <button
+              type="button"
+              onClick={() => setMyYearOpen(true)}
+              className="pointer-events-auto mt-2 block w-fit max-w-full truncate rounded-full border border-sand/40 bg-ink/75 px-3 py-1.5 text-[11px] font-medium text-sand backdrop-blur-md animate-fade hover:bg-ink/90 short:hidden sm:text-xs"
+            >
+              {myYear.invite}
+            </button>
+          </>
         )}
 
         {mine != null && beforeFrame && (
