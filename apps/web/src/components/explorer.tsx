@@ -96,45 +96,6 @@ function inBox(photo: ArchivePhoto, bbox: number[]) {
   return photo.subject.lng >= x0 && photo.subject.lng <= x1 && photo.subject.lat >= y0 && photo.subject.lat <= y1;
 }
 
-type Option = { value: string; label: string };
-
-/** Native select (good on phones), styled as a pill with the side's colour. */
-function YearSelect({
-  label,
-  tone,
-  value,
-  options,
-  onChange,
-  dir,
-}: {
-  dir: "ltr" | "rtl";
-  label: string;
-  tone: "sand" | "gulf";
-  value: string;
-  options: Option[];
-  onChange: (value: string) => void;
-}) {
-  const dot = tone === "sand" ? "bg-sand" : "bg-gulf";
-  const text = tone === "sand" ? "text-sand" : "text-gulf";
-  return (
-    <label dir={dir} className="relative block min-w-0">
-      <span className="sr-only">{label}</span>
-      <span className={`pointer-events-none absolute start-3 top-1/2 size-2 -translate-y-1/2 rounded-full ${dot}`} />
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`w-full cursor-pointer appearance-none truncate rounded-full border border-white/12 bg-white/[0.06] py-2 ps-7 pe-8 max-[359px]:ps-6 max-[359px]:pe-6 text-base font-medium sm:text-sm tabular-nums outline-none transition hover:bg-white/10 focus-visible:border-white/40 ${text}`}
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <ChevronIcon size={14} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-white/50 max-[359px]:end-2" />
-    </label>
-  );
-}
 
 export default function Explorer() {
   const { locale, t, href } = useI18n();
@@ -202,16 +163,8 @@ export default function Explorer() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [chromeHidden]);
-  /** The list of places, tucked away like the photo list: the map stays clear until it is asked for. */
+  /** The list of places in the left column: the map stays clear until it is asked for. */
   const [placesOpen, setPlacesOpen] = useState(false);
-  useEffect(() => {
-    if (!placesOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPlacesOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [placesOpen]);
   const togglePins = () => {
     setPinsHidden((hidden) => {
       try {
@@ -249,23 +202,25 @@ export default function Explorer() {
   const [photoId, setPhotoId] = useState<string | null>(ARCHIVE.photos[0]?.id ?? null);
   /** The photo card tucked away: the picked spot keeps its view wedge and thumbnail on the map. */
   const [cardHidden, setCardHidden] = useState(false);
-  /** Wide screens: every photo of the current filter in a list beside the map (remembered on this device). */
-  const [listOpen, setListOpen] = useState(() => {
-    try {
-      return typeof window === "undefined" || window.localStorage.getItem("stc.photoList") !== "off";
-    } catch {
-      return true;
-    }
-  });
-  const toggleList = () => {
-    setListOpen((open) => {
-      try {
-        window.localStorage.setItem("stc.photoList", open ? "off" : "on");
-      } catch {
-        /* private mode: the choice lasts for this visit only */
-      }
-      return !open;
-    });
+  /**
+   * The photo list: opened from the header button into the left column, like the places. The list
+   * and the photo card share that column: a pick shows the card, the card's back button the list.
+   */
+  const [listOpen, setListOpen] = useState(false);
+  useEffect(() => {
+    if (!placesOpen && !listOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setPlacesOpen(false);
+      setListOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [placesOpen, listOpen]);
+  const showCard = (id: string) => {
+    setPhotoId(id);
+    setCardHidden(false);
+    setListOpen(false);
   };
   const listRef = useRef<HTMLUListElement>(null);
   // The picked photo stays in sight in the list, also when it was picked on the map.
@@ -466,18 +421,6 @@ export default function Explorer() {
     setMode("swipe");
   };
 
-  // Swap the two sides. "Now" is the live picture, not a frame, so it cannot go left:
-  // the left side then takes the newest winter and the right side the old year.
-  const swapSides = () => {
-    if (!beforeFrame) return;
-    const right = sharpNow || !afterFrame ? frames.at(-1)?.year : afterFrame.year;
-    if (right == null) return;
-    setSince(null);
-    setSharpNow(false);
-    setAfter(beforeFrame.year);
-    setBefore(right);
-  };
-
   const openNearest = () => {
     if (!place) return;
     setAreaId(nearestArea(place.lng, place.lat).id);
@@ -519,7 +462,7 @@ export default function Explorer() {
   const pickPhoto = (id: string) => {
     const next = photoById(id);
     if (!next) return;
-    setPhotoId(id);
+    showCard(id);
     if (!archivePhotos.some((p) => p.id === id)) {
       setPhotoFilter("all");
       resetPeriod();
@@ -720,9 +663,8 @@ export default function Explorer() {
     mode !== "photos" && area ? { href: mediaUrl(area.video), filename: `${area.id}-timelapse.mp4`, label: t.downloadVideo } : null;
 
   const unit = t.metreUnit;
-  const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
-  // The place is on its own button and the years on the timeline: only the photo screen needs a hint.
-  const subtitle = mode === "photos" ? t.photosHint : null;
+  // In the year menu there is room for the detail: the year and how sharp that winter is.
+  const yearLabel = (f: { year: number; metres: number }) => `${f.year} · ${f.metres} ${unit}`;
 
   const currentEmirate = area ? withEmirate(area).emirate : EMIRATES[0].id;
   /** Sand to city: every winter from the first, so something visibly happens (the UAE 55 badge). */
@@ -743,22 +685,46 @@ export default function Explorer() {
     // Wide screens keep the list beside the map, as the photo list stays; on phones it covers the map.
     if (!window.matchMedia("(min-width: 1024px)").matches) setPlacesOpen(false);
   };
-  const placeButton = (className: string) => (
+  /** One header button per screen, the same shape: it opens that screen's list in the left column. */
+  const sideOpen = mode === "photos" ? listOpen : placesOpen;
+  const photoFilterTitle = photoFilter === "all" ? t.allUae : emirateName(locale, photoFilter, emirateById(photoFilter).title);
+  const sideButton = (className: string) => (
     <button
       type="button"
-      onClick={() => setPlacesOpen((open) => !open)}
-      aria-expanded={placesOpen}
-      aria-controls="place-list"
+      onClick={() => (mode === "photos" ? setListOpen((open) => !open) : setPlacesOpen((open) => !open))}
+      aria-expanded={sideOpen}
+      aria-controls="side-list"
       className={`min-w-0 max-w-full items-center gap-1.5 rounded-full border px-3 py-2 text-xs backdrop-blur-md transition sm:py-1.5 ${
-        placesOpen ? "border-gulf/80 bg-gulf/20" : "border-white/15 bg-ink/60 hover:border-gulf/60"
+        sideOpen
+          ? mode === "photos"
+            ? "border-sand/80 bg-sand/20"
+            : "border-gulf/80 bg-gulf/20"
+          : `border-white/15 bg-ink/60 ${mode === "photos" ? "hover:border-sand/60" : "hover:border-gulf/60"}`
       } ${className}`}
     >
-      <PinIcon size={13} className="shrink-0 text-gulf" />
-      {area && <span className="shrink-0 text-white/55">{emirateName(locale, currentEmirate, emirateById(currentEmirate).title)}</span>}
-      <span className="truncate font-medium text-gulf">{placeTitle}</span>
-      <ChevronIcon size={13} className={`shrink-0 text-white/60 transition ${placesOpen ? "rotate-180" : ""}`} />
+      {mode === "photos" ? (
+        <>
+          <PhotoIcon size={13} className="shrink-0 text-sand" />
+          <span className="shrink-0 text-white/55">{photoFilterTitle}</span>
+          <span className="truncate font-medium text-sand">{t.photosCount(archivePhotos.length)}</span>
+        </>
+      ) : (
+        <>
+          <PinIcon size={13} className="shrink-0 text-gulf" />
+          {area && <span className="shrink-0 text-white/55">{emirateName(locale, currentEmirate, emirateById(currentEmirate).title)}</span>}
+          <span className="truncate font-medium text-gulf">{placeTitle}</span>
+        </>
+      )}
+      <ChevronIcon size={13} className={`shrink-0 text-white/60 transition ${sideOpen ? "rotate-180" : ""}`} />
     </button>
   );
+  const roundButton = (on: boolean) =>
+    `grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 sm:size-8 ${
+      on ? "border-sand/45 text-sand hover:bg-sand/10" : "border-white/15 text-white/75 hover:bg-white/10 hover:text-white"
+    }`;
+  /** The left column: places, photos or a photo card, always the same box under the header. */
+  const sideColumn =
+    "pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/90 shadow-2xl backdrop-blur-xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[24rem]";
 
   const chip = (active: boolean, tone: "sand" | "gulf") =>
     `shrink-0 rounded-full border px-3 py-2 text-xs transition backdrop-blur-md sm:py-1.5 ${
@@ -804,31 +770,40 @@ export default function Explorer() {
       </button>
     </div>
   );
-  const rightSelect = (
-    <YearSelect
-      dir={dirFor(locale)}
-      label={t.rightSide}
-      tone="gulf"
-      value={sharpNow || !afterFrame ? "now" : String(afterFrame.year)}
-      options={[
-        { value: "now", label: narrow ? t.now : t.nowOption },
-        ...frames
-          .slice()
-          .reverse()
-          .map((f) => ({ value: String(f.year), label: yearLabel(f) })),
-      ]}
-      onChange={(v) => {
-        if (v === "now") setSharpNow(true);
-        else {
-          setSharpNow(false);
-          setAfter(Number(v));
-        }
-      }}
-    />
-  );
+  /** The year labels beside the swipe line are the year pickers: the left winter and the right side. */
+  const beforePick = beforeFrame
+    ? {
+        label: t.leftSide,
+        value: String(beforeFrame.year),
+        options: frames.map((f) => ({ value: String(f.year), label: yearLabel(f) })),
+        onChange: (v: string) => {
+          setPlaying(false);
+          setSince(null);
+          setBefore(Number(v));
+        },
+      }
+    : undefined;
+  const afterPick = {
+    label: t.rightSide,
+    value: sharpNow || !afterFrame ? "now" : String(afterFrame.year),
+    options: [
+      { value: "now", label: t.nowOption },
+      ...frames
+        .slice()
+        .reverse()
+        .map((f) => ({ value: String(f.year), label: yearLabel(f) })),
+    ],
+    onChange: (v: string) => {
+      if (v === "now") setSharpNow(true);
+      else {
+        setSharpNow(false);
+        setAfter(Number(v));
+      }
+    },
+  };
   return (
     <div
-      className={`relative h-dvh w-full overflow-hidden bg-ink text-white ${mode === "photos" && listOpen ? "lg:[--photo-list-room:20rem]" : ""}`}
+      className="relative h-dvh w-full overflow-hidden bg-ink text-white"
     >
       <ShareSheet
         open={shareOpen}
@@ -858,6 +833,8 @@ export default function Explorer() {
             beforeYear={beforeFrame.year}
             beforeLabel={`${beforeFrame.year}`}
             afterLabel={`${afterFrame.year}`}
+            beforePick={beforePick}
+            afterPick={afterPick}
             lookAt={lookAt}
             pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
             photos={(pinsHidden ? [] : placePhotos).map((p) => ({
@@ -880,12 +857,15 @@ export default function Explorer() {
           <PhotoMap
             photos={archivePhotos}
             selectedId={photoId}
-            onSelect={setPhotoId}
+            onSelect={showCard}
             focus={mapFocus}
             userPin={place}
             frameUser={false}
             cardOpen={!cardHidden}
-            onOpenCard={() => setCardHidden(false)}
+            onOpenCard={() => {
+              setCardHidden(false);
+              setListOpen(false);
+            }}
             markerStyle={markerStyle}
           />
         )}
@@ -903,11 +883,17 @@ export default function Explorer() {
         />
       )}
 
-      {mode === "photos" && selectedPhoto && !cardHidden && (
+      {mode === "photos" && selectedPhoto && !cardHidden && !listOpen && !chromeHidden && (
         <PhotoCard
           photo={selectedPhoto}
           onClose={() => setPhotoId(null)}
-          onHide={() => setCardHidden(true)}
+          onList={{
+            label: t.photosCount(archivePhotos.length),
+            onClick: () => {
+              setCardHidden(true);
+              setListOpen(true);
+            },
+          }}
           bottom={inset.bottom}
           // On phones the card spans the width and must clear the old-map button under the header.
           top={narrow ? inset.top + 32 : inset.top + 8}
@@ -917,98 +903,100 @@ export default function Explorer() {
         />
       )}
 
-      {/* Wide screens: the whole filtered set as a list at the end side, away from the card. */}
-      {mode === "photos" &&
-        (listOpen ? (
-          <aside
-            data-photo-list
-            aria-label={t.photosCount(archivePhotos.length)}
-            className="pointer-events-auto absolute end-5 z-20 hidden w-[18.5rem] flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/88 shadow-2xl backdrop-blur-xl lg:flex"
-            style={{ top: inset.top + 8, bottom: inset.bottom }}
+      {/* The left column in Photos: the emirate filter, then every photo of the filter and period. */}
+      {mode === "photos" && listOpen && !chromeHidden && (
+        <aside
+          id="side-list"
+          data-photo-list
+          aria-label={t.photosCount(archivePhotos.length)}
+          className={sideColumn}
+          style={{ top: inset.top - 4, bottom: inset.bottom }}
+        >
+          <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
+            <p className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+              {t.photosCount(archivePhotos.length)}
+            </p>
+            <button
+              type="button"
+              onClick={() => setListOpen(false)}
+              aria-label={t.photoListHide}
+              title={t.photoListHide}
+              className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white"
+            >
+              <CloseIcon size={14} />
+            </button>
+          </div>
+          <div
+            ref={chipRow}
+            className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-white/8 px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
-              <p className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
-                {t.photosCount(archivePhotos.length)}
-              </p>
+            {[{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map((e) => (
               <button
+                key={e.id}
                 type="button"
-                onClick={toggleList}
-                aria-label={t.photoListHide}
-                title={t.photoListHide}
-                className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white"
+                onClick={() => setPhotoFilter(e.id)}
+                aria-pressed={photoFilter === e.id}
+                className={chip(photoFilter === e.id, "sand")}
+                title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
               >
-                <ChevronIcon size={15} className="-rotate-90 rtl:rotate-90" />
+                {e.title}
               </button>
-            </div>
-            {archivePhotos.length === 0 ? (
-              <p className="p-3.5 text-xs text-white/60">
-                {t.photosNone}{" "}
-                <button type="button" onClick={resetPeriod} className="text-gulf underline underline-offset-2 hover:text-sand">
-                  {t.photosAllYears}
-                </button>
-              </p>
-            ) : (
-              <ul ref={listRef} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5 [scrollbar-width:thin]">
-                {archivePhotos.map((p) => {
-                  const c = photoCopy(locale, p.id);
-                  const active = photoId === p.id;
-                  return (
-                    <li key={p.id}>
-                      <button
-                        type="button"
-                        data-id={p.id}
-                        onClick={() => {
-                          setPhotoId(p.id);
-                          setCardHidden(false);
-                        }}
-                        aria-pressed={active}
-                        className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-start transition ${
-                          active ? "bg-sand/15 ring-1 ring-sand/60" : "hover:bg-white/[0.06]"
-                        }`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={photoThumb(p)}
-                          alt=""
-                          loading="lazy"
-                          className="h-12 w-16 shrink-0 rounded-lg border-2 object-cover"
-                          style={{ borderColor: yearColor(p.year) }}
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span dir="ltr" className="block font-mono text-[10px] tabular-nums" style={{ color: yearColor(p.year) }}>
-                            {photoYears(p)}
-                          </span>
-                          <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-sand" : "text-white/85"}`}>
-                            {c?.title ?? p.title}
-                          </span>
+            ))}
+          </div>
+          {archivePhotos.length === 0 ? (
+            <p className="p-3.5 text-xs text-white/60">
+              {t.photosNone}{" "}
+              <button type="button" onClick={resetPeriod} className="text-gulf underline underline-offset-2 hover:text-sand">
+                {t.photosAllYears}
+              </button>
+            </p>
+          ) : (
+            <ul ref={listRef} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+              {archivePhotos.map((p) => {
+                const c = photoCopy(locale, p.id);
+                const active = photoId === p.id;
+                return (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      data-id={p.id}
+                      onClick={() => showCard(p.id)}
+                      aria-pressed={active}
+                      className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-start transition ${
+                        active ? "bg-sand/15 ring-1 ring-sand/60" : "hover:bg-white/[0.06]"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photoThumb(p)}
+                        alt=""
+                        loading="lazy"
+                        className="h-12 w-16 shrink-0 rounded-lg border-2 object-cover"
+                        style={{ borderColor: yearColor(p.year) }}
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span dir="ltr" className="block font-mono text-[10px] tabular-nums" style={{ color: yearColor(p.year) }}>
+                          {photoYears(p)}
                         </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </aside>
-        ) : (
-          <button
-            type="button"
-            onClick={toggleList}
-            aria-label={t.photoListShow}
-            title={t.photoListShow}
-            className="pointer-events-auto absolute end-5 z-20 hidden items-center gap-1.5 rounded-full border border-white/15 bg-ink/80 px-3 py-1.5 text-xs text-white/85 shadow-lg backdrop-blur-md hover:bg-ink lg:inline-flex"
-            style={{ top: inset.top + 8 }}
-          >
-            <ChevronIcon size={13} className="rotate-90 rtl:-rotate-90" />
-            {t.photosCount(archivePhotos.length)}
-          </button>
-        ))}
+                        <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-sand" : "text-white/85"}`}>
+                          {c?.title ?? p.title}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </aside>
+      )}
 
       {/* Every place, by emirate, beside the map: shown and hidden like the photo list. */}
       {mode !== "photos" && placesOpen && !chromeHidden && (
         <aside
-          id="place-list"
+          id="side-list"
           aria-label={t.places}
-          className="pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/90 shadow-2xl backdrop-blur-xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[20rem]"
+          className={sideColumn}
           style={{ top: inset.top - 4, bottom: inset.bottom }}
         >
           <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
@@ -1052,7 +1040,7 @@ export default function Explorer() {
       )}
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
-        <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-4">
           <div className="min-w-0 flex-1 lg:flex-none">
             <div className="flex items-center gap-2">
               <Link
@@ -1063,9 +1051,8 @@ export default function Explorer() {
               </Link>
               <Uae55Badge onWatch={watchAll} />
             </div>
-            {subtitle && <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>}
           </div>
-          {mode !== "photos" && placeButton("hidden lg:inline-flex lg:max-w-xs xl:max-w-sm")}
+          {sideButton("hidden lg:inline-flex lg:max-w-xs xl:max-w-sm")}
           <button
             type="button"
             onClick={() => setMyYearOpen(true)}
@@ -1090,42 +1077,23 @@ export default function Explorer() {
             type="button"
             onClick={() => setMyYearOpen(true)}
             aria-label={myYear.cta}
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md lg:hidden"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md lg:hidden"
           >
             <SearchIcon size={16} />
           </button>
           <Link
             href={href("/about")}
             aria-label={t.about}
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md sm:hidden"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md sm:hidden"
           >
             <InfoIcon size={17} />
           </Link>
           <LanguageSwitch />
         </div>
 
-        {/* Narrow screens: the place button gets its own row under the logo. */}
-        {mode !== "photos" && <div className="pointer-events-auto mt-2.5 flex short:mt-1.5 sm:mt-3 lg:hidden">{placeButton("flex")}</div>}
+        {/* Narrow screens: the list button gets its own row under the logo. */}
+        <div className="pointer-events-auto mt-2.5 flex short:mt-1.5 sm:mt-3 lg:hidden">{sideButton("flex")}</div>
 
-        {mode === "photos" && (
-          <div
-            ref={chipRow}
-            className="pointer-events-auto relative mt-2.5 flex min-w-0 gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] short:mt-1.5 sm:mt-3 [&::-webkit-scrollbar]:hidden"
-          >
-            {[{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map((e) => (
-              <button
-                key={e.id}
-                type="button"
-                onClick={() => setPhotoFilter(e.id)}
-                aria-pressed={photoFilter === e.id}
-                className={chip(photoFilter === e.id, "sand")}
-                title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
-              >
-                {e.title}
-              </button>
-            ))}
-          </div>
-        )}
 
         {mine != null && beforeFrame && (
           <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 rounded-2xl border border-sand/35 bg-ink/85 px-3.5 py-2.5 backdrop-blur-md animate-fade">
@@ -1237,14 +1205,9 @@ export default function Explorer() {
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={openShare}
-              aria-label={t.share}
-              className="ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-2 text-xs font-medium text-white hover:bg-white/15 sm:px-3.5 sm:py-1.5"
-            >
-              <ShareIcon size={14} />
-              <span className="max-sm:hidden">{t.share}</span>
+            {/* Three round buttons of one size and one look: share, photos on the map, hide. */}
+            <button type="button" onClick={openShare} aria-label={t.share} title={t.share} className={`ms-auto ${roundButton(false)}`}>
+              <ShareIcon size={15} />
             </button>
             {/* Satellite: show or hide the photos on the map. Photo map: dots or thumbnails. */}
             {mode === "photos" ? (
@@ -1254,9 +1217,7 @@ export default function Explorer() {
                 aria-pressed={markerStyle === "thumbs"}
                 aria-label={t.photoThumbs}
                 title={t.photoThumbs}
-                className={`grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 sm:size-8 ${
-                  markerStyle === "thumbs" ? "border-sand/45 text-sand hover:bg-sand/10" : "border-white/15 text-white/60 hover:bg-white/10"
-                }`}
+                className={roundButton(markerStyle === "thumbs")}
               >
                 <PhotoIcon size={16} />
               </button>
@@ -1268,9 +1229,7 @@ export default function Explorer() {
                   aria-pressed={!pinsHidden}
                   aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
                   title={pinsHidden ? t.showPhotos : t.hidePhotos}
-                  className={`grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 sm:size-8 ${
-                    pinsHidden ? "border-white/15 text-white/45 hover:bg-white/10" : "border-sand/45 text-sand hover:bg-sand/10"
-                  }`}
+                  className={roundButton(!pinsHidden)}
                 >
                   {pinsHidden ? <PhotoOffIcon size={16} /> : <PhotoIcon size={16} />}
                 </button>
@@ -1284,10 +1243,9 @@ export default function Explorer() {
               }}
               aria-label={t.hidePanel}
               title={t.hidePanel}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-2 text-xs text-white/60 transition hover:bg-white/10 hover:text-white active:scale-95 sm:px-2.5 sm:py-1.5"
+              className={roundButton(false)}
             >
-              <ChevronIcon size={15} />
-              <span className="max-sm:hidden">{t.hidePanel}</span>
+              <ChevronIcon size={16} />
             </button>
           </div>
 
@@ -1328,39 +1286,10 @@ export default function Explorer() {
             </div>
           )}
 
-          {mode === "swipe" && area && beforeFrame && (
-            // Under 360 px the swap button is hidden, so two columns.
-            <div dir="ltr" className="mt-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[359px]:grid-cols-2 short:mt-0 short:min-w-0 short:flex-1">
-              <YearSelect
-                dir={dirFor(locale)}
-                label={t.leftSide}
-                tone="sand"
-                value={String(beforeFrame.year)}
-                options={frames.map((f) => ({ value: String(f.year), label: yearLabel(f) }))}
-                onChange={(v) => {
-                  setSince(null);
-                  setBefore(Number(v));
-                }}
-              />
-              <button
-                type="button"
-                onClick={swapSides}
-                aria-label={t.swapSides}
-                title={t.swapSides}
-                className="grid size-9 place-items-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white active:scale-95 max-[359px]:hidden"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
-                </svg>
-              </button>
-              {rightSelect}
-            </div>
-          )}
-
           {mode === "photos" && (
-            <div className="mt-2.5 short:mt-0 short:min-w-0 short:flex-1">
+            <div className="mt-2.5 short:order-2 short:mt-1 short:w-full">
               {/* Years run left to right in every language, like the winter timeline. */}
-              <div dir="ltr" className="mb-2 flex items-center gap-2.5 short:hidden">
+              <div dir="ltr" className="flex min-h-9 items-center gap-2.5">
                 <span className="font-mono text-[11px] tabular-nums text-white/70">{yearFrom}</span>
                 <div
                   className="dual-range relative h-5 flex-1"
@@ -1388,40 +1317,6 @@ export default function Explorer() {
                   />
                 </div>
                 <span className="font-mono text-[11px] tabular-nums text-white/70">{yearTo}</span>
-              </div>
-              {archivePhotos.length === 0 && (
-                <p className={`py-1 text-[11px] text-white/60 ${listOpen ? "lg:hidden" : ""}`}>
-                  {t.photosNone}{" "}
-                  <button type="button" onClick={resetPeriod} className="text-gulf underline underline-offset-2 hover:text-sand">
-                    {t.photosAllYears}
-                  </button>
-                </p>
-              )}
-              <div className={`flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${listOpen ? "lg:hidden" : ""}`}>
-                {archivePhotos.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => {
-                      setPhotoId(p.id);
-                      setCardHidden(false);
-                    }}
-                    aria-pressed={photoId === p.id}
-                    className={`flex shrink-0 items-center gap-2 rounded-full border py-1 ps-1 pe-3 text-[11px] transition ${
-                      photoId === p.id ? "border-sand bg-sand/15 text-sand" : "border-white/10 bg-white/[0.04] text-white/70 hover:text-white"
-                    }`}
-                    title={photoCopy(locale, p.id)?.title ?? p.title}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photoThumb(p)} alt="" className="size-7 rounded-full object-cover" />
-                    <span className="max-w-[10rem] truncate">
-                      <span dir="ltr" className="font-mono tabular-nums" style={{ color: yearColor(p.year) }}>
-                        {photoYears(p)}
-                      </span>{" "}
-                      · {photoCopy(locale, p.id)?.title ?? p.title}
-                    </span>
-                  </button>
-                ))}
               </div>
             </div>
           )}

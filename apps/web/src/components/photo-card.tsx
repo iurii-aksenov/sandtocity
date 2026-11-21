@@ -24,11 +24,11 @@ type Props = {
    * Tapping the thumbnail opens the full card.
    */
   compact?: boolean;
-  /** Hides the card but keeps the photo picked, so its view stays on the map. */
-  onHide?: () => void;
+  /** Back to the photo list in the left column (the card and the list share it). */
+  onList?: { label: string; onClick: () => void };
 };
 
-export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick, compact = false, onHide }: Props) {
+export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick, compact = false, onList }: Props) {
   const { locale, t } = useI18n();
   const copy = photoCopy(locale, photo.id);
   const title = copy?.title ?? photo.title;
@@ -42,7 +42,8 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
   const place = compact
     ? // Physically right in every language: the Swipe map always has the old winter on the left.
       "left-3 right-3 mx-auto max-w-md sm:left-auto sm:right-6 sm:mx-0 sm:w-[22rem]"
-    : "start-3 end-3 mx-auto max-w-md sm:start-6 sm:end-auto";
+    : // The left column, the same box as the places and photo lists.
+      "start-3 end-3 mx-auto max-w-md sm:start-5 sm:end-auto sm:mx-0";
   const room = { bottom, ["--card-room" as string]: `calc(100dvh - ${bottom + top}px)` };
 
   if (small) {
@@ -111,7 +112,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
   return (
     <aside
       data-photo-card
-      className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:max-h-[min(70dvh,var(--card-room))] sm:w-[27rem] ${place}`}
+      className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:max-h-[min(70dvh,var(--card-room))] sm:w-[24rem] ${place}`}
       style={room}
     >
       {/* A short picture so the text, the actions and "Nearby" fit without scrolling. */}
@@ -134,18 +135,18 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
         >
           <ExpandIcon size={15} />
         </button>
+        {onList && (
+          <button
+            type="button"
+            onClick={onList.onClick}
+            title={t.photoListShow}
+            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/75 py-1.5 ps-2 pe-3 text-xs font-medium text-white backdrop-blur-md hover:bg-ink"
+          >
+            <ChevronIcon size={14} className="rotate-90 rtl:-rotate-90" />
+            {onList.label}
+          </button>
+        )}
         <div className="absolute end-2 top-2 flex gap-1.5">
-          {onHide && (
-            <button
-              type="button"
-              onClick={onHide}
-              className="grid size-8 place-items-center rounded-full bg-ink/70 text-white hover:bg-ink"
-              aria-label={t.hideCard}
-              title={t.hideCard}
-            >
-              <ChevronIcon size={17} />
-            </button>
-          )}
           <button
             type="button"
             onClick={onClose}

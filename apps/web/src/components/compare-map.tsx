@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
 import { CITY_LAYERS, COUNTRY_AROUND, HAS_COUNTRY_THEN, cityThenRegion, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear } from "@/lib/catalog";
@@ -23,6 +23,35 @@ function ensureMapLibreWorker() {
 
 type Corner = [number, number, number, number];
 
+export type SidePick = { label: string; value: string; options: { value: string; label: string }[]; onChange: (value: string) => void };
+
+/** A year label that is also a native year menu (phones show their own list). Taps never start a drag. */
+function YearLabel({ pick, className, children }: { pick?: SidePick; className: string; children: ReactNode }) {
+  if (!pick) return <span className={className}>{children}</span>;
+  return (
+    <label className={`pointer-events-auto relative inline-flex cursor-pointer items-center gap-1 pe-2 transition hover:brightness-125 ${className}`}>
+      <span className="sr-only">{pick.label}</span>
+      <span aria-hidden>{children}</span>
+      <svg width="10" height="10" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="opacity-70">
+        <path d="m7 10 5 5 5-5" />
+      </svg>
+      <select
+        value={pick.value}
+        onChange={(e) => pick.onChange(e.target.value)}
+        onPointerDown={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
+        className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+      >
+        {pick.options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 type Props = {
   beforeSrc: string;
   afterSrc: string;
@@ -33,6 +62,9 @@ type Props = {
   beforeYear: number;
   beforeLabel: string;
   afterLabel: string;
+  /** The labels beside the line open a year menu: the left winter, and "now" or a winter on the right. */
+  beforePick?: SidePick;
+  afterPick?: SidePick;
   pin?: { lng: number; lat: number; label: string } | null;
   /** Fly here on the live layer, including addresses with no winter frame. */
   lookAt?: { lng: number; lat: number } | null;
@@ -201,6 +233,8 @@ export default function CompareMap({
   beforeYear,
   beforeLabel,
   afterLabel,
+  beforePick,
+  afterPick,
   pin,
   lookAt,
   photos = [],
@@ -705,17 +739,17 @@ export default function CompareMap({
           className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
           style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2)` }}
         >
-          <span className="rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
+          <YearLabel pick={beforePick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-mono text-xs font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
             {beforeLabel}
-          </span>
+          </YearLabel>
           <span className="knob grid size-11 place-items-center rounded-full border-2 border-white bg-ink/80 text-white shadow-xl backdrop-blur-md">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
             </svg>
           </span>
-          <span className="rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tabular-nums text-gulf shadow-lg backdrop-blur-md">
+          <YearLabel pick={afterPick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-mono text-xs font-medium uppercase tabular-nums text-gulf shadow-lg backdrop-blur-md">
             {sharpNow ? t.now : afterLabel}
-          </span>
+          </YearLabel>
         </div>
         <span
           className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"

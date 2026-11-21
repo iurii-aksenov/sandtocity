@@ -25,11 +25,11 @@ export function Uae55Badge({ onWatch }: { onWatch?: () => void }) {
   if (!useUae55()) return null;
   const copy = uae55Copy(locale);
   const base =
-    "inline-flex shrink-0 items-center gap-1 max-[359px]:hidden rounded-full border border-sand/35 bg-ink/60 py-0.5 ps-1 pe-1.5 align-middle font-sans text-[10px] font-medium leading-none tracking-normal text-sand";
+    "inline-flex shrink-0 items-center gap-1.5 max-[359px]:hidden rounded-full border border-sand/50 bg-ink/70 py-1 ps-1.5 pe-2 align-middle font-sans text-[11px] font-medium leading-none tracking-normal text-sand backdrop-blur-md sm:text-xs";
   if (!onWatch) {
     return (
       <span className={base} title={copy.line}>
-        <Flag className="h-2 w-4" />
+        <Flag className="h-2.5 w-5" />
         {copy.badge}
       </span>
     );
@@ -40,13 +40,15 @@ export function Uae55Badge({ onWatch }: { onWatch?: () => void }) {
       onClick={onWatch}
       title={copy.line}
       aria-label={`${copy.show}: ${copy.line}`}
-      className={`${base} group transition hover:border-sand/70 hover:bg-sand/15`}
+      className={`${base} group pe-1 transition hover:border-sand hover:bg-sand/15`}
     >
-      <Flag className="h-2 w-4" />
-      {copy.badge}
-      {/* Phones: no room beside the wordmark; the badge still plays. */}
-      <span className="hidden text-sand/70 transition group-hover:text-sand sm:inline">
-        <PlayIcon size={9} />
+      <Flag className="h-2.5 w-5" />
+      {/* Phones: the flag already says which country, so the number alone keeps the wordmark whole. */}
+      <span className="max-sm:hidden">{copy.badge}</span>
+      <span aria-hidden className="sm:hidden">55</span>
+      {/* The play disc says "press me": the jubilee film is the first thing to try here. */}
+      <span className="grid size-5 place-items-center rounded-full bg-sand text-ink shadow-[0_0_14px_rgba(228,196,138,0.45)] transition group-hover:brightness-110 sm:size-6">
+        <PlayIcon size={10} />
       </span>
     </button>
   );
