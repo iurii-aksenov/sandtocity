@@ -34,6 +34,8 @@ export type Messages = {
   openOriginal: string;
   how: string;
   about: string;
+  /** Header link back to the main map. */
+  map: string;
   places: string;
   photoCredit: string;
   close: string;
@@ -233,6 +235,7 @@ const en: Messages = {
   how: "How it works",
   about: "About",
   places: "Places",
+  map: "Map",
   photoCredit: "Photos © their authors",
   close: "Close",
   shotFrom: "Shot from",
@@ -430,6 +433,7 @@ const ru: Messages = {
   about: "О проекте",
   places: "Места",
   photoCredit: "Фото © авторов",
+  map: "Карта",
   close: "Закрыть",
   shotFrom: "Откуда",
   lookingAt: "Куда",
@@ -628,6 +632,7 @@ const ar: Messages = {
   places: "الأماكن",
   photoCredit: "الصور © لأصحاب حقوقها",
   close: "إغلاق",
+  map: "الخريطة",
   shotFrom: "موقع التصوير",
   lookingAt: "الموقع المصوَّر",
   credit: "حقوق الصورة",
@@ -829,6 +834,7 @@ const es: Messages = {
   photoCredit: "Fotos © sus autores",
   close: "Cerrar",
   shotFrom: "Tomada desde",
+  map: "Mapa",
   lookingAt: "Hacia",
   credit: "Créditos",
   video: "Vídeo",
@@ -1029,6 +1035,7 @@ const fr: Messages = {
   close: "Fermer",
   shotFrom: "Prise depuis",
   lookingAt: "Vers",
+  map: "Carte",
   credit: "Crédits",
   video: "Vidéo",
   watch: "Voir sur Wikimedia Commons",
@@ -1234,6 +1241,7 @@ const hi: Messages = {
   shotFrom: "कहाँ से ली गई",
   lookingAt: "किस ओर",
   credit: "श्रेय",
+  map: "नक्शा",
   video: "वीडियो",
   watch: "Wikimedia Commons पर देखें",
   source: "Wikimedia Commons पर स्रोत",
@@ -1432,6 +1440,7 @@ const ur: Messages = {
   lookingAt: "کس طرف",
   credit: "کریڈٹ",
   video: "ویڈیو",
+  map: "نقشہ",
   watch: "Wikimedia Commons پر دیکھیں",
   source: "Wikimedia Commons پر ماخذ",
   back: "نقشے پر واپس",
@@ -1630,6 +1639,7 @@ const zh: Messages = {
   credit: "署名信息",
   video: "视频",
   watch: "在维基共享资源上观看",
+  map: "地图",
   source: "维基共享资源上的来源",
   back: "返回地图",
   notAffiliated: "与任何政府机构无关。",
