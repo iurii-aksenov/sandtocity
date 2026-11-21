@@ -38,14 +38,14 @@ import {
   SITE,
   type ViewMode,
 } from "@/lib/site";
-import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
+import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, PinIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
 import { LanguageSwitch, useI18n } from "./language";
 import MyYearSheet from "./my-year-sheet";
 import PhotoCard from "./photo-card";
 import type { MarkerStyle } from "./photo-map";
 import type { PlaceHit } from "./place-search";
 import ShareSheet from "./share-sheet";
-import { Uae55Badge, Uae55Line } from "./uae55";
+import { Uae55Badge } from "./uae55";
 import YearTrack from "./year-track";
 
 const PhotoMap = dynamic(() => import("./photo-map"), {
@@ -202,6 +202,16 @@ export default function Explorer() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [chromeHidden]);
+  /** The list of places, tucked away like the photo list: the map stays clear until it is asked for. */
+  const [placesOpen, setPlacesOpen] = useState(false);
+  useEffect(() => {
+    if (!placesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPlacesOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [placesOpen]);
   const togglePins = () => {
     setPinsHidden((hidden) => {
       try {
@@ -711,15 +721,44 @@ export default function Explorer() {
 
   const unit = t.metreUnit;
   const yearLabel = (f: { year: number; metres: number }) => (narrow ? `${f.year}` : `${f.year} · ${f.metres} ${unit}`);
-  const span = frames.length ? `${frames[0].year}–${frames.at(-1)!.year}` : "";
-  const subtitle =
-    mode === "photos"
-      ? t.photosHint
-      : area
-        ? `${placeTitle} · ${t.winters(frames.length)} · ${span}`
-        : t.uae;
+  // The place is on its own button and the years on the timeline: only the photo screen needs a hint.
+  const subtitle = mode === "photos" ? t.photosHint : null;
 
   const currentEmirate = area ? withEmirate(area).emirate : EMIRATES[0].id;
+  /** Sand to city: every winter from the first, so something visibly happens (the UAE 55 badge). */
+  const watchAll =
+    mode === "swipe" && frames.length > 0
+      ? () => {
+          setSince(null);
+          setSwipePhotoId(null);
+          setBefore(frames[0].year);
+          setPlaying(true);
+        }
+      : undefined;
+  const pickArea = (id: string) => {
+    if (id !== areaId) {
+      clearPlace();
+      setAreaId(id);
+    }
+    // Wide screens keep the list beside the map, as the photo list stays; on phones it covers the map.
+    if (!window.matchMedia("(min-width: 1024px)").matches) setPlacesOpen(false);
+  };
+  const placeButton = (className: string) => (
+    <button
+      type="button"
+      onClick={() => setPlacesOpen((open) => !open)}
+      aria-expanded={placesOpen}
+      aria-controls="place-list"
+      className={`min-w-0 max-w-full items-center gap-1.5 rounded-full border px-3 py-2 text-xs backdrop-blur-md transition sm:py-1.5 ${
+        placesOpen ? "border-gulf/80 bg-gulf/20" : "border-white/15 bg-ink/60 hover:border-gulf/60"
+      } ${className}`}
+    >
+      <PinIcon size={13} className="shrink-0 text-gulf" />
+      {area && <span className="shrink-0 text-white/55">{emirateName(locale, currentEmirate, emirateById(currentEmirate).title)}</span>}
+      <span className="truncate font-medium text-gulf">{placeTitle}</span>
+      <ChevronIcon size={13} className={`shrink-0 text-white/60 transition ${placesOpen ? "rotate-180" : ""}`} />
+    </button>
+  );
 
   const chip = (active: boolean, tone: "sand" | "gulf") =>
     `shrink-0 rounded-full border px-3 py-2 text-xs transition backdrop-blur-md sm:py-1.5 ${
@@ -964,15 +1003,69 @@ export default function Explorer() {
           </button>
         ))}
 
+      {/* Every place, by emirate, beside the map: shown and hidden like the photo list. */}
+      {mode !== "photos" && placesOpen && !chromeHidden && (
+        <aside
+          id="place-list"
+          aria-label={t.places}
+          className="pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/90 shadow-2xl backdrop-blur-xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[20rem]"
+          style={{ top: inset.top - 4, bottom: inset.bottom }}
+        >
+          <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
+            <Link href={href("/places")} className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.14em] text-white/55 hover:text-sand">
+              {t.places} · {CATALOG.areas.length}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setPlacesOpen(false)}
+              aria-label={t.close}
+              title={t.close}
+              className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white"
+            >
+              <CloseIcon size={14} />
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+            {EMIRATES.filter((e) => areasForEmirate(e.id).length).map((e) => (
+              <section key={e.id} className="mb-1.5 last:mb-0">
+                <p className="px-2 pb-1 pt-2 text-[11px] font-medium text-sand/80">{emirateName(locale, e.id, e.title)}</p>
+                <ul className="space-y-0.5">
+                  {areasForEmirate(e.id).map((a) => (
+                    <li key={a.id}>
+                      <button
+                        type="button"
+                        aria-pressed={a.id === areaId}
+                        onClick={() => pickArea(a.id)}
+                        className={`w-full rounded-xl px-2.5 py-2 text-start text-xs transition sm:py-1.5 ${
+                          a.id === areaId ? "bg-gulf/15 text-gulf ring-1 ring-gulf/60" : "text-white/80 hover:bg-white/[0.06] hover:text-white"
+                        }`}
+                      >
+                        {areaName(locale, a.id, a.title)}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </aside>
+      )}
+
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
-          <Link href={href("/")} className="min-w-0 flex-1 lg:flex-none" aria-label={SITE.name}>
-            <p className="font-brand flex items-center gap-2 text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">
-              <span className="truncate">{SITE.name}</span>
-              <Uae55Badge />
-            </p>
-            <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
-          </Link>
+          <div className="min-w-0 flex-1 lg:flex-none">
+            <div className="flex items-center gap-2">
+              <Link
+                href={href("/")}
+                className="font-brand min-w-0 truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]"
+              >
+                {SITE.name}
+              </Link>
+              <Uae55Badge onWatch={watchAll} />
+            </div>
+            {subtitle && <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>}
+          </div>
+          {mode !== "photos" && placeButton("hidden lg:inline-flex lg:max-w-xs xl:max-w-sm")}
           <button
             type="button"
             onClick={() => setMyYearOpen(true)}
@@ -981,15 +1074,13 @@ export default function Explorer() {
             <SearchIcon size={15} className="shrink-0" />
             <span className="truncate">{myYear.cta}</span>
           </button>
+          {/* Two sections and About; how it works is linked from About. */}
           <nav className="hidden shrink-0 items-center gap-1 sm:flex lg:ms-auto">
             <Link href={href("/places")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.places}
             </Link>
             <Link href={href("/photos")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.modes.photos}
-            </Link>
-            <Link href={href("/how-it-works")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
-              {t.how}
             </Link>
             <Link href={href("/about")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
               {t.about}
@@ -1004,8 +1095,8 @@ export default function Explorer() {
             <SearchIcon size={16} />
           </button>
           <Link
-            href={href("/how-it-works")}
-            aria-label={t.how}
+            href={href("/about")}
+            aria-label={t.about}
             className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 sm:size-9 text-white/85 backdrop-blur-md sm:hidden"
           >
             <InfoIcon size={17} />
@@ -1013,92 +1104,27 @@ export default function Explorer() {
           <LanguageSwitch />
         </div>
 
+        {/* Narrow screens: the place button gets its own row under the logo. */}
+        {mode !== "photos" && <div className="pointer-events-auto mt-2.5 flex short:mt-1.5 sm:mt-3 lg:hidden">{placeButton("flex")}</div>}
 
-        {/* One emirate at a time: 25 places in one row read as noise. The emirate picker stays put
-            (a native select, so phones show their own list); only that emirate's places scroll. */}
-        <div className="pointer-events-auto mt-2.5 flex items-center gap-1.5 short:mt-1.5 sm:mt-3">
-          {mode !== "photos" && (
-            <>
-              <label className={`${chip(true, "sand")} relative flex items-center gap-1.5 pe-7`}>
-                <span className="sr-only">{t.emiratePicker}</span>
-                <select
-                  value={currentEmirate}
-                  onChange={(event) => {
-                    const next = areasForEmirate(event.target.value)[0];
-                    if (!next || next.id === areaId) return;
-                    clearPlace();
-                    setAreaId(next.id);
-                  }}
-                  className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-                >
-                  {EMIRATES.filter((e) => areasForEmirate(e.id).length).map((e) => (
-                    <option key={e.id} value={e.id}>
-                      {emirateName(locale, e.id, e.title)} · {areasForEmirate(e.id).length}
-                    </option>
-                  ))}
-                </select>
-                <span aria-hidden className="font-medium">
-                  {emirateName(locale, currentEmirate, emirateById(currentEmirate).title)}
-                </span>
-                <ChevronIcon size={13} className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2" />
-              </label>
-              <span aria-hidden className="h-6 w-px shrink-0 bg-white/15" />
-            </>
-          )}
-          <div ref={chipRow} className="relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {mode === "photos"
-              ? [{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map(
-                  (e) => (
-                    <button
-                      key={e.id}
-                      type="button"
-                      onClick={() => setPhotoFilter(e.id)}
-                      aria-pressed={photoFilter === e.id}
-                      className={chip(photoFilter === e.id, "sand")}
-                      title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
-                    >
-                      {e.title}
-                    </button>
-                  ),
-                )
-              : areasForEmirate(currentEmirate).map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    aria-pressed={a.id === areaId}
-                    onClick={() => {
-                      if (a.id === areaId) return;
-                      clearPlace();
-                      setAreaId(a.id);
-                    }}
-                    className={chip(a.id === areaId, "gulf")}
-                  >
-                    {areaName(locale, a.id, a.title)}
-                  </button>
-                ))}
+        {mode === "photos" && (
+          <div
+            ref={chipRow}
+            className="pointer-events-auto relative mt-2.5 flex min-w-0 gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] short:mt-1.5 sm:mt-3 [&::-webkit-scrollbar]:hidden"
+          >
+            {[{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map((e) => (
+              <button
+                key={e.id}
+                type="button"
+                onClick={() => setPhotoFilter(e.id)}
+                aria-pressed={photoFilter === e.id}
+                className={chip(photoFilter === e.id, "sand")}
+                title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
+              >
+                {e.title}
+              </button>
+            ))}
           </div>
-        </div>
-
-        {mine == null && !place && mode === "swipe" && frames.length > 0 && (
-          <>
-            <Uae55Line
-              onShow={() => {
-                // Sand to city: every winter from the first, so something visibly happens.
-                setSince(null);
-                setSwipePhotoId(null);
-                setBefore(frames[0].year);
-                setPlaying(true);
-              }}
-            />
-            {/* The viral question stays on the first screen: everyone here has a year. */}
-            <button
-              type="button"
-              onClick={() => setMyYearOpen(true)}
-              className="pointer-events-auto mt-2 block w-fit max-w-full truncate rounded-full border border-sand/40 bg-ink/75 px-3 py-1.5 text-[11px] font-medium text-sand backdrop-blur-md animate-fade hover:bg-ink/90 short:hidden sm:text-xs"
-            >
-              {myYear.invite}
-            </button>
-          </>
         )}
 
         {mine != null && beforeFrame && (
