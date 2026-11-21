@@ -62,7 +62,7 @@ Already in the code:
 In the Cloudflare dashboard, once `sandtocity.ae` is a zone in the account (free plan):
 
 1. **Security → Bots**: turn on **Bot Fight Mode**. Leave **Block AI bots** off: it would hide the site from AI answers, the opposite of `robots.txt`.
-2. **Security → WAF → Rate limiting rules**: one rule, path starts with `/api/`, 30 requests per 10 seconds per IP → Block. A second layer in front of the Worker.
+2. **Security → WAF → Rate limiting rules**: one rule, path starts with `/api/`, 30 requests per 10 seconds per IP → Block. A second layer in front of the Worker. The "Page rate limit" rule (300 per minute → Managed Challenge) must leave out `media.sandtocity.ae` (`and http.host ne "media.sandtocity.ae"`): every PMTiles tile is its own range request, so playing the years or zooming makes hundreds a minute, and a challenge answer has no CORS header, so the tiles fail and the map goes blurry and patchy.
 3. **Scrape Shield → Hotlink Protection**: on, so other sites cannot embed the frames and videos directly.
 4. Under attack: **Overview → Under Attack Mode**, one switch, turn it off afterwards.
 

@@ -74,10 +74,11 @@ const COUNTRY_BOUNDS: [[number, number], [number, number]] = [
 
 /**
  * Outside a winter frame there are no old pixels. Showing today's picture there in full
- * colour reads as "1990 already had the Palm", so it is greyed and dimmed as context only.
+ * colour reads as "1990 already had the Palm", so it is greyed as context only. Opaque and only
+ * slightly dimmed: at 35 % over the dark background it read as a black hole around the frames.
  */
 type RasterPaint = { "raster-saturation": number; "raster-opacity": number; "raster-brightness-max": number };
-const CONTEXT_PAINT: RasterPaint = { "raster-saturation": -1, "raster-opacity": 0.35, "raster-brightness-max": 0.7 };
+const CONTEXT_PAINT: RasterPaint = { "raster-saturation": -1, "raster-opacity": 1, "raster-brightness-max": 0.8 };
 const LIVE_PAINT: RasterPaint = { "raster-saturation": 0, "raster-opacity": 1, "raster-brightness-max": 1 };
 
 /** The live picture over a dark background; the country layer is added later by `putCountry`. */
@@ -122,13 +123,20 @@ function firstAbove(map: maplibregl.Map, kind: "country" | "city"): string | und
     )?.id;
 }
 
+/** City layers whose tiles have come in once: the one on screen while the next year loads. */
+const shownCityByMap = new WeakMap<maplibregl.Map, Set<string>>();
+
 /**
  * The regional layers (Dubai, Abu Dhabi, ...) of the frame's own year, over the country layer.
  * A new year is added over the old one, which goes only once the new tiles are in, so playing the
- * timeline does not flash. Layers go in CITY_LAYERS order, so Dubai ends up on top.
+ * timeline does not flash. A year that never finished loading goes at once: kept, playback piled up
+ * a dozen 20 MB layers loading side by side, and the burst of tile requests hit the media rate limit.
+ * Layers go in CITY_LAYERS order, so Dubai ends up on top.
  */
 function putCity(map: maplibregl.Map, year: number | null) {
   if (!HAS_COUNTRY_THEN) return;
+  const shownCity = shownCityByMap.get(map) ?? new Set<string>();
+  shownCityByMap.set(map, shownCity);
   for (const [i, layer] of CITY_LAYERS.entries()) {
     const prefix = `city-${layer.id}-`;
     // Under the layers of the regions after it, so a new Abu Dhabi year never covers Dubai.
@@ -136,12 +144,13 @@ function putCity(map: maplibregl.Map, year: number | null) {
     const under =
       map.getStyle().layers.find((l) => later.some((p) => l.id.startsWith(p)))?.id ?? firstAbove(map, "city");
     const old = map.getStyle().layers.filter((l) => l.id.startsWith(prefix)).map((l) => l.id);
+    const remove = (id: string) => {
+      shownCity.delete(id);
+      if (map.getLayer(id)) map.removeLayer(id);
+      if (map.getSource(id)) map.removeSource(id);
+    };
     const drop = (keep?: string) => {
-      for (const id of old) {
-        if (id === keep) continue;
-        if (map.getLayer(id)) map.removeLayer(id);
-        if (map.getSource(id)) map.removeSource(id);
-      }
+      for (const id of old) if (id !== keep) remove(id);
     };
     if (year == null) {
       drop();
@@ -152,11 +161,16 @@ function putCity(map: maplibregl.Map, year: number | null) {
       drop(id);
       continue;
     }
+    for (const stale of old) if (!shownCity.has(stale)) remove(stale);
     map.addSource(id, { type: "raster", url: cityThenUrl(layer, year), tileSize: 256 });
     map.addLayer({ id, type: "raster", source: id, paint: { "raster-resampling": "linear" } }, under);
     const ready = (e: maplibregl.MapSourceDataEvent) => {
-      if (e.sourceId !== id || !map.getSource(id) || !map.isSourceLoaded(id)) return;
+      if (e.sourceId !== id) return;
+      // Dropped before its tiles came in: stop listening.
+      if (!map.getSource(id)) return void map.off("sourcedata", ready);
+      if (!map.isSourceLoaded(id)) return;
       map.off("sourcedata", ready);
+      shownCity.add(id);
       drop(id);
     };
     map.on("sourcedata", ready);
