@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { LanguageSwitch, useI18n } from "./language";
+import { Uae55Badge } from "./uae55";
 
 /** Header + footer for the text pages, so About and How it works link to each other and back to the map. */
 export default function PageShell({ current, children }: { current: "how" | "about" | "places"; children: ReactNode }) {
@@ -23,8 +24,9 @@ export default function PageShell({ current, children }: { current: "how" | "abo
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/8 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3">
-          <Link href={to("/")} className="font-brand me-auto text-xl tracking-tight text-sand">
+          <Link href={to("/")} className="font-brand me-auto flex items-center gap-2 text-xl tracking-tight text-sand">
             {SITE.name}
+            <Uae55Badge />
           </Link>
           <nav className="order-last -ms-3 flex w-full items-center gap-0.5 sm:order-none sm:ms-0 sm:w-auto">
             {link("/places", "places", t.places)}

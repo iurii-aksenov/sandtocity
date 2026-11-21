@@ -25,6 +25,7 @@ import { dirFor } from "@/lib/locale";
 import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
 import { ogPair } from "@/lib/seo";
+import { uae55Copy } from "@/lib/uae55";
 import { areaName, emirateName } from "@/lib/messages";
 import { buildShareUrl, readShareParams, type ShareParams } from "@/lib/share-link";
 import {
@@ -43,6 +44,7 @@ import MyYearSheet from "./my-year-sheet";
 import PhotoCard from "./photo-card";
 import type { PlaceHit } from "./place-search";
 import ShareSheet from "./share-sheet";
+import { Uae55Badge, Uae55Line } from "./uae55";
 import YearTrack from "./year-track";
 
 const PhotoMap = dynamic(() => import("./photo-map"), {
@@ -568,6 +570,7 @@ export default function Explorer() {
   const placeTitle = area ? areaName(locale, area.id, area.title) : t.uae;
   const photoTitle = selectedPhoto ? (photoCopy(locale, selectedPhoto.id)?.title ?? selectedPhoto.title) : "";
   const myYear = myYearCopy(locale);
+  const future = uae55Copy(locale);
   const mine = mode === "swipe" && since != null && beforeFrame ? since : null;
   const shareTitleText =
     mine != null
@@ -781,7 +784,10 @@ export default function Explorer() {
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
           <Link href={href("/")} className="min-w-0 flex-1 lg:flex-none" aria-label={SITE.name}>
-            <p className="font-brand truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">{SITE.name}</p>
+            <p className="font-brand flex items-center gap-2 text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">
+              <span className="truncate">{SITE.name}</span>
+              <Uae55Badge />
+            </p>
             <p className="mt-1 truncate text-[11px] text-white/60 short:hidden sm:text-xs">{subtitle}</p>
           </Link>
           <button
@@ -886,6 +892,16 @@ export default function Explorer() {
                 ))}
           </div>
         </div>
+
+        {mine == null && !place && mode === "swipe" && frames.length > 0 && (
+          <Uae55Line
+            onShow={() => {
+              setPlaying(false);
+              setSince(null);
+              setBefore(frames[0].year);
+            }}
+          />
+        )}
 
         {mine != null && beforeFrame && (
           <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 rounded-2xl border border-sand/35 bg-ink/85 px-3.5 py-2.5 backdrop-blur-md animate-fade">
@@ -1020,6 +1036,7 @@ export default function Explorer() {
                     onPick: () => openSwipePhoto(p.id),
                   }))}
                   marker={markYear != null ? { year: markYear, label: t.yourYear } : null}
+                  future={{ label: future.future, hint: future.futureHint }}
                   onPick={(i) => {
                     setPlaying(false);
                     setSince(null);
