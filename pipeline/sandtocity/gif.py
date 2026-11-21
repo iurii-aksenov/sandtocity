@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from . import look as look_mod
 from . import rasterops as ro
 from .config import DOMAIN, Area, Settings
 from .io import band, read_raster
@@ -127,10 +128,10 @@ def render(
     sharpen: bool = False,
     gamma: float = 1.2,
     bbox: tuple[float, float, float, float] | None = None,
-    fixed_limits: tuple[np.ndarray, np.ndarray] | None = None,
+    look: dict | None = None,
 ) -> list[Image.Image]:
-    """``fixed_limits``: one stretch for every non-MSS frame instead of the place's own, so the
-    frames match a city layer drawn with the same limits around them."""
+    """``look``: the city layer's look (look.py) instead of the place's own gains and stretch, so
+    each frame matches the layer drawn around it."""
     # load + shared limits per sensor
     loaded = []
     for f in frames:
@@ -143,7 +144,11 @@ def render(
     # Anchor each frame to the pixels that did not change over the years (ro.stable_gains).
     groups: dict[tuple, list[int]] = {}
     for i, (f, rgb, _) in enumerate(loaded):
-        if f["sensor"] != "mss":
+        if look is not None and f["sensor"] != "mss":
+            if bbox is not None:
+                rgb = look_mod.match_frame(look, f["year"], bbox, rgb)
+            loaded[i][1] = look_mod.to_common(look, f["year"], rgb)
+        elif f["sensor"] != "mss":
             groups.setdefault((_stretch_group(f), rgb.shape), []).append(i)
     for idx in groups.values():
         gains = ro.stable_gains(np.stack([loaded[i][1] for i in idx]))
@@ -164,8 +169,9 @@ def render(
         if f["sensor"] == "mss":
             flat = np.where(np.isfinite(rgb), rgb, np.nan).reshape(3, -1)
             lo, hi = np.nanpercentile(flat, 2, axis=1), np.nanpercentile(flat, 98, axis=1)
-        elif fixed_limits is not None:
-            lo, hi = fixed_limits
+        elif look is not None:
+            lo, hi = look_mod.limits(look)
+            gamma = look["gamma"]
         else:
             lo, hi = lims[_stretch_group(f)]
         valid = np.isfinite(rgb).all(axis=0) & (rgb > 0).all(axis=0)

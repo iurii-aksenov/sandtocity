@@ -51,6 +51,13 @@ def use_s2() -> None:
     CHUNK_PX = 256 * 2 ** (MAX_Z - CHUNK_Z)
 
 
+def use_landsat() -> None:
+    """Back to the Landsat grid (zoom-9 chunks, tiles to zoom 12), for code that walks every year."""
+    global SENSOR, CHUNK_Z, MAX_Z, CHUNK_PX
+    SENSOR, CHUNK_Z, MAX_Z = "landsat", 9, 12
+    CHUNK_PX = 256 * 2 ** (MAX_Z - CHUNK_Z)
+
+
 def _query(year: int) -> dict:
     """Landsat 4/5 to 2012 (Landsat 7 too: before June 2003 whole, after it striped, used only
     where nothing else covers a pixel); Landsat 8/9 from 2013."""
@@ -214,7 +221,7 @@ def _s2_composite(area: Area, window: str, gbox) -> np.ndarray | None:
 def use_full_year() -> None:
     """Build the calendar-year composite. A place frame whose winter was thin or cloudy is the
     whole year's median (composites._search_with_fallback); near such a frame the layer takes this
-    variant (frame_match), so the sand and the shore look the same on both sides of its edge."""
+    variant, so the sand and the shore look the same on both sides of its edge."""
     global FULL_YEAR
     FULL_YEAR = True
 
@@ -370,13 +377,23 @@ def write_pmtiles(
     name: str = "UAE",
     limits_from: list[Path] | None = None,
     sea: bool = False,
-    match=None,
+    look: dict | None = None,
 ) -> int:
-    """``match``: a frame_match.FrameMatch, colours from the place frames instead of one stretch."""
+    """``look``: the city's look (look.py), shared with the place frames drawn inside it: the
+    year's line onto the common scale, its stretch and the frames' unsharp mask, instead of this
+    year's own limits."""
     from pmtiles.tile import Compression, TileType, zxy_to_tileid
     from pmtiles.writer import Writer
 
-    lo, hi = _limits(limits_from or out_dir)
+    from .gif import _sharpen
+    from .look import limits as look_limits
+    from .look import to_common
+
+    if look:
+        lo, hi = look_limits(look)
+        gamma = look["gamma"]
+    else:
+        lo, hi = _limits(limits_from or out_dir)
     log.info("stretch limits lo=%s hi=%s", np.round(lo, 3), np.round(hi, 3))
     tiles: dict[int, bytes] = {}
     level9: dict[tuple[int, int], np.ndarray] = {}
@@ -391,10 +408,14 @@ def write_pmtiles(
         if not p.exists():
             continue
         comp = _fill_from_years(np.load(p).astype("float32"), out_dir, year, p.name)
-        if match:
-            comp = match.mix(comp, cx, cy)
         comp = smooth_sea(comp) if sea else comp
-        img = match.rgba(comp, cx, cy) if match else _rgba(comp, lo, hi, gamma)
+        if look:
+            comp = to_common(look, year, comp)
+        img = _rgba(comp, lo, hi, gamma)
+        if look:
+            rgb = Image.fromarray(np.ascontiguousarray(img[..., :3]))
+            rgb = _sharpen(rgb, 10 if SENSOR == "s2" else 30)
+            img = np.concatenate([np.asarray(rgb), img[..., 3:]], axis=-1)
         for z in range(MAX_Z, CHUNK_Z - 1, -1):
             n = img.shape[0] // 256
             k = 2 ** (z - CHUNK_Z)

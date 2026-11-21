@@ -5,7 +5,8 @@
     uv run python scripts/country_layer.py 2005 --region dubai   # Dubai only
     uv run python scripts/country_layer.py 2020 --region dubai --s2 --shared-limits   # 10 m
     uv run python scripts/country_layer.py 2005 --region dubai --full-year   # for whole-year frames
-    uv run python scripts/country_layer.py 2005 --region dubai --tiles --match-frames  # frame colour
+    uv run python scripts/country_layer.py --region dubai --compute-look   # after all years: look.json
+    uv run python scripts/country_layer.py 2005 --region dubai --tiles --look   # as the place frames
 
 Output: apps/web/public/tiles/<region>_<year>.pmtiles (not in git; upload with scripts/media.sh r2).
 """
@@ -26,7 +27,7 @@ from sandtocity import sources as src  # noqa: E402
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("year", type=int)
+    ap.add_argument("year", type=int, nargs="?")
     ap.add_argument("--tiles", action="store_true", help="skip downloading, tile cached chunks")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--region", choices=sorted(country.REGIONS), default="uae")
@@ -38,7 +39,12 @@ def main() -> None:
         help="chunks of the calendar-year composite (data/<region>/<kind>_full_<year>), for frames",
     )
     ap.add_argument(
-        "--match-frames", action="store_true", help="colour like the place frames around each spot"
+        "--compute-look",
+        action="store_true",
+        help="year gains and one stretch from every built year (data/<region>/look.json), then exit",
+    )
+    ap.add_argument(
+        "--look", action="store_true", help="draw with look.json, as the place frames inside it"
     )
     ap.add_argument("--no-sea", action="store_true", help="skip smoothing the sea seam")
     ap.add_argument(
@@ -49,15 +55,22 @@ def main() -> None:
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     bbox = country.REGIONS[args.region]
+    data = ROOT.parent / "data" / args.region
+    if args.compute_look:
+        from sandtocity import look
+
+        print(look.compute(data))
+        return
+    if args.year is None:
+        ap.error("year is required")
     country.MAX_SCENES = args.max_scenes
     if args.s2:
         country.use_s2()
     kind = "s2" if args.s2 else "then"
-    data = ROOT.parent / "data" / args.region
     out_dir = data / f"{kind}_{args.year}"
     full_dir = data / f"{kind}_full_{args.year}"
     if args.full_year:
-        # Only the chunks: frame_match mixes them in near frames of the whole year.
+        # Only the chunks of the calendar-year composite; nothing is tiled from them.
         src.configure_public()
         country.use_full_year()
         country.build_chunks(args.year, full_dir, args.workers, bbox)
@@ -76,12 +89,11 @@ def main() -> None:
         if args.shared_limits
         else None
     )
-    match = None
-    if args.match_frames:
-        from sandtocity.frame_match import FrameMatch
+    look = None
+    if args.look:
+        from sandtocity import look as look_mod
 
-        samples = ROOT.parent / "apps" / "web" / "public" / "samples"
-        match = FrameMatch(args.year, out_dir, samples, bbox, ROOT.parent / "data", full_dir)
+        look = look_mod.load(data)
     country.write_pmtiles(
         args.year,
         out_dir,
@@ -90,7 +102,7 @@ def main() -> None:
         name=name,
         limits_from=shared,
         sea=not args.no_sea,
-        match=match,
+        look=look,
     )
 
 

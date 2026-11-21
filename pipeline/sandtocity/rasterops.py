@@ -18,7 +18,7 @@ S2_SCL_BAD = (0, 1, 3, 8, 9, 10)
 
 S2_SCALE = 1e-4
 # Since processing baseline 04.00 (25 Jan 2022) ESA adds +1000 to L2A digital numbers.
-# Earth Search "sentinel-2-c1-l2a" is already harmonised; Planetary / CDSE items are not.
+# No backend removes it: Earth Search "sentinel-2-c1-l2a" (baseline 05.00) keeps it too.
 S2_BOA_OFFSET = 1000
 
 

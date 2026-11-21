@@ -44,8 +44,10 @@ S2_COLLECTION = {
     "planetary": "sentinel-2-l2a",
     "cdse": "sentinel-2-l2a",
 }
-# Earth Search Collection 1 already removes the processing-baseline-04.00 offset.
-S2_HARMONISED = {"earthsearch": True, "planetary": False, "cdse": False}
+# Whether the digital numbers already lack the processing-baseline-04.00 offset (-1000). Earth Search
+# Collection 1 is the archive reprocessed at baseline 05.00 and keeps the offset (its STAC lists
+# offset -0.1): treated as harmonised, its sand came out 0.1 brighter than Planetary's and Landsat's.
+S2_HARMONISED = {"earthsearch": False, "planetary": False, "cdse": False}
 
 LANDSAT_L2 = "landsat-c2-l2"
 LANDSAT_L1 = "landsat-c2-l1"  # MSS 1972–2013, used for the intro frames

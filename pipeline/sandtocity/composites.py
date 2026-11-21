@@ -99,7 +99,7 @@ def s2_season(area: Area, year: int, settings: Settings, max_cloud: float = 40) 
     path = settings.out(area.name, "s2", f"s2_{year}.tif")
     write_cog(
         path, comp, src.grid_of(gbox), S2_BANDS,
-        tags={"sensor": "sentinel-2", "season": window, "backend": backend,
+        tags={"sensor": "sentinel-2", "season": window, "backend": backend, "boa_offset": "removed",
               "scenes": len(items), "valid_fraction": round(frac, 4), "resolution_m": 10},
     )  # fmt: skip
     log.info("→ %s (valid %.0f%%)", path, frac * 100)

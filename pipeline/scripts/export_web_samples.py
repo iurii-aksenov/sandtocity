@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 
 import argparse  # noqa: E402
 
-from sandtocity import country  # noqa: E402
+from sandtocity import country, look  # noqa: E402
 from sandtocity.config import AREA_EMIRATE, Settings, get_area  # noqa: E402
 from sandtocity.gif import collect_frames, render  # noqa: E402
 
@@ -223,10 +223,6 @@ def _frame_ok(path, year: int, skip: set[int]) -> bool:
         return True
 
 
-# Places drawn with the Dubai layer's stretch, so the frame and the city around it match.
-CITY_GAMMA = 1.2
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated places to export; the rest keep their files")
@@ -236,8 +232,10 @@ def main() -> None:
     out_root = ROOT.parent / "apps" / "web" / "public" / "samples"
     out_root.mkdir(parents=True, exist_ok=True)
     catalog: list[dict] = []
-    city_dirs = sorted((ROOT.parent / "data" / "dubai").glob("then_*"))
-    city_limits = country._limits(city_dirs) if city_dirs else None
+    # Places inside Dubai are drawn with the Dubai layer's look, so the frame and the city around
+    # it match (sandtocity/look.py; country_layer.py --compute-look writes it).
+    city_look_path = ROOT.parent / "data" / "dubai" / "look.json"
+    city_look = look.load(city_look_path.parent) if city_look_path.exists() else None
 
     for name in STORY:
         if only is not None and name not in only:
@@ -258,16 +256,16 @@ def main() -> None:
         # the swipe look soft. The timelapse video is 720 px wide and captioned.
         b, c = area.bbox, country.DUBAI_BBOX
         in_city = (
-            city_limits is not None and b[0] < c[2] and b[2] > c[0] and b[1] < c[3] and b[3] > c[1]
+            city_look is not None and b[0] < c[2] and b[2] > c[0] and b[1] < c[3] and b[3] > c[1]
         )
         images = render(
             frames,
             width=None,
             labels=False,
             sharpen=True,
-            gamma=CITY_GAMMA if in_city else 1.06,
+            gamma=1.06,
             bbox=area.bbox,
-            fixed_limits=city_limits if in_city else None,
+            look=city_look if in_city else None,
         )
         video_images = render(frames, width=720, bbox=area.bbox)
         dest = out_root / name
