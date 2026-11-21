@@ -164,6 +164,8 @@ export default function Explorer() {
   /** A photo opened from its pin or timeline dot on the Swipe screen. */
   const [swipePhotoId, setSwipePhotoId] = useState<string | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
+  /** Just the map: header and bottom panel out of the way, for looking around. */
+  const [chromeHidden, setChromeHidden] = useState(false);
   // Photo pins can cover the place on a phone: one tap hides them (remembered on this device).
   const [pinsHidden, setPinsHidden] = useState(() => {
     try {
@@ -172,6 +174,14 @@ export default function Explorer() {
       return false;
     }
   });
+  useEffect(() => {
+    if (!chromeHidden) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setChromeHidden(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [chromeHidden]);
   const togglePins = () => {
     setPinsHidden((hidden) => {
       try {
@@ -674,6 +684,41 @@ export default function Explorer() {
         : "border-white/12 bg-ink/55 text-white/75 hover:border-white/35 hover:text-white"
     }`;
 
+  // One short credit line that names the visible imagery (Esri / Mapbox must stay on the map);
+  // the info button opens the full list. The full line also goes with every shared picture.
+  const creditRow = (className: string) => (
+    <div className={`flex items-start gap-1.5 text-[9.5px] leading-snug text-white/35 short:text-[9px] sm:text-[10px] ${className}`}>
+      <p className={`min-w-0 flex-1 ${creditsOpen ? "" : "truncate"}`}>
+        {showsEsri && SATELLITE_PROVIDER === "mapbox" ? (
+          <>
+            {MAPBOX_LINKS.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener" className="mr-1.5 underline-offset-2 hover:underline">
+                {l.label}
+              </a>
+            ))}
+            <a href="https://www.mapbox.com/" target="_blank" rel="noopener" aria-label="Mapbox" className="mr-1.5 inline-block align-middle">
+              {/* eslint-disable-next-line @next/next/no-img-element -- Mapbox requires its wordmark unaltered */}
+              <img src="/mapbox-logo.svg" alt="Mapbox" width={66} height={17} />
+            </a>
+            {" · "}
+          </>
+        ) : null}
+        {showsEsri && SATELLITE_PROVIDER === "esri" ? `${creditsOpen ? SATELLITE_ATTRIBUTION : SATELLITE_ATTRIBUTION_SHORT} · ` : ""}
+        {creditsOpen ? ATTRIBUTION : ATTRIBUTION_SHORT}
+        {mode === "photos" ? ` · ${t.photoCredit}` : ""}
+      </p>
+      <button
+        type="button"
+        onClick={() => setCreditsOpen((v) => !v)}
+        aria-expanded={creditsOpen}
+        aria-label={t.credit}
+        title={t.credit}
+        className="-my-0.5 grid size-5 shrink-0 place-items-center rounded-full text-white/45 hover:bg-white/10 hover:text-white"
+      >
+        {creditsOpen ? <CloseIcon size={11} /> : <InfoIcon size={12} />}
+      </button>
+    </div>
+  );
   const rightSelect = (
     <YearSelect
       dir={dirFor(locale)}
@@ -781,7 +826,7 @@ export default function Explorer() {
         />
       )}
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
+      <header hidden={chromeHidden} className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
           <Link href={href("/")} className="min-w-0 flex-1 lg:flex-none" aria-label={SITE.name}>
             <p className="font-brand flex items-center gap-2 text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">
@@ -963,6 +1008,21 @@ export default function Explorer() {
       </header>
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
+        {chromeHidden ? (
+          <div className="flex flex-col items-center gap-1.5 animate-fade">
+            <button
+              type="button"
+              onClick={() => setChromeHidden(false)}
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/75 px-3.5 py-2 text-xs font-medium text-white/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-ink/90 hover:text-white sm:py-1.5"
+            >
+              <ChevronIcon size={13} className="rotate-180" />
+              {t.showPanel}
+            </button>
+            {/* The imagery credit stays on the map even with the panel away. */}
+            {creditRow("pointer-events-auto w-full max-w-2xl rounded-full bg-ink/60 px-3 py-1 backdrop-blur-md")}
+          </div>
+        ) : (
+          <>
         {booted && mode === "swipe" && centerPlace && (
           <div className="mb-2 flex justify-center animate-fade">
             <button
@@ -1019,6 +1079,18 @@ export default function Explorer() {
             >
               <ShareIcon size={14} />
               <span className="max-sm:sr-only">{t.share}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setCreditsOpen(false);
+                setChromeHidden(true);
+              }}
+              aria-label={t.hidePanel}
+              title={t.hidePanel}
+              className="-ms-1 grid size-9 shrink-0 place-items-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white active:scale-95 sm:size-8"
+            >
+              <ChevronIcon size={16} />
             </button>
           </div>
 
@@ -1168,40 +1240,10 @@ export default function Explorer() {
             </div>
           )}
 
-          {/* One short credit line that names the visible imagery (Esri / Mapbox must stay on the map);
-              the info button opens the full list. The full line also goes with every shared picture. */}
-          <div className="mt-2 flex items-start gap-1.5 border-t border-white/8 pt-1.5 text-[9.5px] leading-snug text-white/35 short:order-3 short:mt-1 short:w-full short:pt-1 short:text-[9px] sm:text-[10px]">
-            <p className={`min-w-0 flex-1 ${creditsOpen ? "" : "truncate"}`}>
-              {showsEsri && SATELLITE_PROVIDER === "mapbox" ? (
-                <>
-                  {MAPBOX_LINKS.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noopener" className="mr-1.5 underline-offset-2 hover:underline">
-                      {l.label}
-                    </a>
-                  ))}
-                  <a href="https://www.mapbox.com/" target="_blank" rel="noopener" aria-label="Mapbox" className="mr-1.5 inline-block align-middle">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- Mapbox requires its wordmark unaltered */}
-                    <img src="/mapbox-logo.svg" alt="Mapbox" width={66} height={17} />
-                  </a>
-                  {" · "}
-                </>
-              ) : null}
-              {showsEsri && SATELLITE_PROVIDER === "esri" ? `${creditsOpen ? SATELLITE_ATTRIBUTION : SATELLITE_ATTRIBUTION_SHORT} · ` : ""}
-              {creditsOpen ? ATTRIBUTION : ATTRIBUTION_SHORT}
-              {mode === "photos" ? ` · ${t.photoCredit}` : ""}
-            </p>
-            <button
-              type="button"
-              onClick={() => setCreditsOpen((v) => !v)}
-              aria-expanded={creditsOpen}
-              aria-label={t.credit}
-              title={t.credit}
-              className="-my-0.5 grid size-5 shrink-0 place-items-center rounded-full text-white/45 hover:bg-white/10 hover:text-white"
-            >
-              {creditsOpen ? <CloseIcon size={11} /> : <InfoIcon size={12} />}
-            </button>
-          </div>
+          {creditRow("mt-2 border-t border-white/8 pt-1.5 short:order-3 short:mt-1 short:w-full short:pt-1")}
         </div>
+          </>
+        )}
       </footer>
     </div>
   );

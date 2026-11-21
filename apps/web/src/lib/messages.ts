@@ -108,6 +108,9 @@ export type Messages = {
   openPhoto: string;
   hidePhotos: string;
   showPhotos: string;
+  /** Hides the header and the bottom panel, leaving only the map (and its credits). */
+  hidePanel: string;
+  showPanel: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -279,6 +282,8 @@ const en: Messages = {
   openPhoto: "Open photo",
   hidePhotos: "Hide photos",
   showPhotos: "Show photos",
+  hidePanel: "Hide panel",
+  showPanel: "Show panel",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -460,6 +465,8 @@ const ru: Messages = {
   openPhoto: "Открыть фото",
   hidePhotos: "Скрыть фото",
   showPhotos: "Показать фото",
+  hidePanel: "Скрыть панель",
+  showPanel: "Показать панель",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -642,6 +649,8 @@ const ar: Messages = {
   openPhoto: "افتح الصورة",
   hidePhotos: "إخفاء الصور",
   showPhotos: "إظهار الصور",
+  hidePanel: "إخفاء اللوحة",
+  showPanel: "إظهار اللوحة",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -827,6 +836,8 @@ const es: Messages = {
   openPhoto: "Abrir foto",
   hidePhotos: "Ocultar fotos",
   showPhotos: "Mostrar fotos",
+  hidePanel: "Ocultar panel",
+  showPanel: "Mostrar panel",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -1012,6 +1023,8 @@ const fr: Messages = {
   openPhoto: "Ouvrir la photo",
   hidePhotos: "Masquer les photos",
   showPhotos: "Afficher les photos",
+  hidePanel: "Masquer le panneau",
+  showPanel: "Afficher le panneau",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1200,6 +1213,8 @@ const hi: Messages = {
   openPhoto: "फ़ोटो खोलें",
   hidePhotos: "तस्वीरें छिपाएँ",
   showPhotos: "तस्वीरें दिखाएँ",
+  hidePanel: "पैनल छिपाएँ",
+  showPanel: "पैनल दिखाएँ",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1382,6 +1397,8 @@ const ur: Messages = {
   openPhoto: "تصویر کھولیں",
   hidePhotos: "تصاویر چھپائیں",
   showPhotos: "تصاویر دکھائیں",
+  hidePanel: "پینل چھپائیں",
+  showPanel: "پینل دکھائیں",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1564,6 +1581,8 @@ const zh: Messages = {
   openPhoto: "打开照片",
   hidePhotos: "隐藏照片",
   showPhotos: "显示照片",
+  hidePanel: "隐藏面板",
+  showPanel: "显示面板",
   metreUnit: "米",
   howPage: {
     title: "工作原理",
