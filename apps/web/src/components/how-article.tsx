@@ -41,7 +41,7 @@ export default function HowArticle() {
   const page = t.howPage;
   return (
     <PageShell current="how">
-      <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{page.title}</h1>
+      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">{page.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
       <div className="mt-6">
         <MapButton label={page.open} />

@@ -78,11 +78,11 @@ export function photoMidYear(photo: Pick<ArchivePhoto, "year" | "yearTo">): numb
 export const ARCHIVE_FIRST_YEAR = Math.min(...ARCHIVE.photos.map((p) => p.year));
 export const ARCHIVE_LAST_YEAR = Math.max(...ARCHIVE.photos.map((p) => p.yearTo ?? p.year));
 
-/** The site's own "then" and "now" colours (Swipe labels): sand for the oldest photo, gulf teal for today. */
-const THEN_RGB = [228, 196, 138];
-const NOW_RGB = [62, 207, 191];
+/** The site's own "then" and "now" colours (Swipe labels): sand for the oldest photo, sage for today. */
+const THEN_RGB = [211, 185, 138];
+const NOW_RGB = [197, 219, 180];
 
-/** Pin colour by year: a straight blend from sand (oldest) to teal (newest), no rainbow. */
+/** Pin colour by year: a straight blend from sand (oldest) to sage (newest), no rainbow. */
 export function yearColor(year: number): string {
   const span = Math.max(1, ARCHIVE_LAST_YEAR - ARCHIVE_FIRST_YEAR);
   const t = Math.min(1, Math.max(0, (year - ARCHIVE_FIRST_YEAR) / span));

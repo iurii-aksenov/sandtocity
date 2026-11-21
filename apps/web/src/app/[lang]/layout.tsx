@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import {
-  Bricolage_Grotesque,
-  Figtree,
+  Cormorant_Garamond,
   IBM_Plex_Mono,
-  IBM_Plex_Sans,
   IBM_Plex_Sans_Arabic,
+  Instrument_Serif,
+  Inter_Tight,
   Noto_Nastaliq_Urdu,
   Noto_Sans_Devanagari,
 } from "next/font/google";
@@ -18,16 +18,18 @@ import { MESSAGES } from "@/lib/messages";
 import { KEYWORDS, pageMeta, SITE_OG } from "@/lib/seo";
 import { SATELLITE_TILES, SITE } from "@/lib/site";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
-  weight: ["500", "600", "700"],
-});
-
-const body = Figtree({
-  subsets: ["latin"],
+// Brand book v1: titles and interface in Inter Tight (Latin + Cyrillic), the line under a title in Instrument Serif Italic.
+const body = Inter_Tight({
+  subsets: ["latin", "cyrillic"],
   variable: "--font-body",
   weight: ["400", "500", "600"],
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const mono = IBM_Plex_Mono({
@@ -36,10 +38,13 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-const cyr = IBM_Plex_Sans({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-cyr",
-  weight: ["400", "500", "600"],
+// Russian subtitles: Instrument Serif has no Cyrillic. Loaded only on Russian pages.
+const serifCyr = Cormorant_Garamond({
+  subsets: ["cyrillic"],
+  variable: "--font-serif-cyr",
+  weight: ["500"],
+  style: ["italic"],
+  preload: false,
 });
 
 const arabic = IBM_Plex_Sans_Arabic({
@@ -110,8 +115,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   // The browser bar follows the system theme; a theme picked on the site is not known to the server.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4efe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1215" },
+    { media: "(prefers-color-scheme: light)", color: "#efebe2" },
+    { media: "(prefers-color-scheme: dark)", color: "#07100b" },
   ],
 };
 
@@ -141,7 +146,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={dirFor(locale)}
       // The head script sets data-theme before React hydrates.
       suppressHydrationWarning
-      className={`h-full antialiased ${display.variable} ${body.variable} ${mono.variable} ${cyr.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
+      className={`h-full antialiased ${body.variable} ${serif.variable} ${serifCyr.variable} ${mono.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
     >
       <body className="flex min-h-full flex-col font-sans">
         {/* Before the first paint (Next puts it in <head>): the stored or system theme, so the page never flashes the other one. */}

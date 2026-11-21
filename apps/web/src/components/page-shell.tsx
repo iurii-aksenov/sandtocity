@@ -27,8 +27,8 @@ export default function PageShell({
     <Link
       href={to(href)}
       aria-current={current === id ? "page" : undefined}
-      className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition ${
-        current === id ? "bg-white/10 text-sand" : "text-white/70 hover:bg-white/10 hover:text-white"
+      className={`caps whitespace-nowrap rounded-full border px-3 py-1.5 transition ${
+        current === id ? "border-gulf/60 text-gulf" : "border-transparent text-white/70 hover:border-white/20 hover:text-white"
       }`}
     >
       {label}
@@ -38,8 +38,8 @@ export default function PageShell({
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/8 bg-background/85 backdrop-blur-md">
         <div className={`mx-auto flex ${width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
-          <Link href={to("/")} className="font-brand me-auto flex items-center gap-2 text-xl tracking-tight text-sand">
-            {SITE.name}
+          <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-2 text-xl text-foreground">
+            <Wordmark />
             <Uae55Badge />
           </Link>
           <nav className="order-last -ms-3 flex w-full items-center gap-0.5 sm:order-none sm:ms-0 sm:w-auto">
@@ -57,13 +57,44 @@ export default function PageShell({
   );
 }
 
+/** The two arcs of the brand mark "Meet" (brand book v1), on a 64 × 64 grid. Also in src/app/icon.svg. */
+const MARK_PATHS = [
+  "M10 10A22 22 0 0 1 10 54V44A12 12 0 0 0 10 20Z",
+  "M54 10A22 22 0 0 0 54 54V44A12 12 0 0 1 54 20Z",
+];
+
+/**
+ * The mark: two arcs back to back, desert on the left and city on the right, touching at one point,
+ * the swipe line. Drawn in currentColor; never mirrored in right-to-left languages.
+ */
+export function BrandMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="8 8 48 48" aria-hidden className={`shrink-0 ${className}`}>
+      {MARK_PATHS.map((d) => (
+        <path key={d} d={d} fill="currentColor" />
+      ))}
+    </svg>
+  );
+}
+
+/** SAND TO CITY: the mark in sand, then the name in Inter Tight capitals. Never translated. */
+export function Wordmark({ className = "" }: { className?: string }) {
+  return (
+    <span dir="ltr" translate="no" className={`font-brand inline-flex items-center gap-[0.5em] whitespace-nowrap leading-none ${className}`}>
+      <BrandMark className="size-[1.15em] text-sand" />
+      <span className="uppercase">Sand to City</span>
+    </span>
+  );
+}
+
 export function MapButton({ label }: { label: string }) {
   const { href } = useI18n();
   return (
     <Link
       href={href("/")}
-      className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink hover:brightness-105"
+      className="caps inline-flex items-center gap-2 rounded-full bg-sand py-2.5 ps-3 pe-5 text-ink hover:brightness-105"
     >
+      <span aria-hidden className="size-2.5 rounded-full bg-ink" />
       {label}
       <span aria-hidden className="inline-block rtl:rotate-180">
         →

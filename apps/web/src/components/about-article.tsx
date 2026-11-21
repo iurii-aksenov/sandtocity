@@ -54,7 +54,7 @@ export default function AboutArticle() {
   const myYear = myYearCopy(locale);
   return (
     <PageShell current="about">
-      <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{page.title}</h1>
+      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">{page.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
 
       {/* Why: the answer to "why not just Google Earth" — a person's year, not an archive. */}
@@ -67,7 +67,7 @@ export default function AboutArticle() {
         ))}
         <Link
           href={href("/?my=1")}
-          className="relative mt-5 inline-flex rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink shadow-[0_0_28px_rgba(228,196,138,0.3)] hover:brightness-105"
+          className="relative mt-5 inline-flex rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] hover:brightness-105"
         >
           {myYear.aboutCta}
         </Link>

@@ -13,7 +13,7 @@ import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SVG = await readFile(path.join(ROOT, "src", "app", "icon.svg"));
-const INK = "#0b1215";
+const INK = "#0f1d14";
 
 const rounded = (size) => sharp(SVG, { density: 72 * Math.max(1, size / 16) }).resize(size, size).png().toBuffer();
 

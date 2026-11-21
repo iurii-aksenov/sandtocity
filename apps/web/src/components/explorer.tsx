@@ -42,6 +42,7 @@ import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, P
 import { LanguageSwitch, useI18n } from "./language";
 import { ThemeSwitch } from "./theme";
 import MyYearSheet from "./my-year-sheet";
+import { Wordmark } from "./page-shell";
 import PhotoCard from "./photo-card";
 import type { MarkerStyle } from "./photo-map";
 import type { PlaceHit } from "./place-search";
@@ -1049,9 +1050,10 @@ export default function Explorer() {
             <div className="flex items-center gap-2">
               <Link
                 href={href("/")}
-                className="font-brand min-w-0 truncate text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]"
+                aria-label={SITE.title}
+                className="min-w-0 truncate text-xl leading-none text-white max-[359px]:text-lg sm:text-[1.75rem]"
               >
-                {SITE.name}
+                <Wordmark />
               </Link>
               <Uae55Badge onWatch={watchAll} />
             </div>
@@ -1067,13 +1069,13 @@ export default function Explorer() {
           </button>
           {/* Two sections and About; how it works is linked from About. */}
           <nav className="hidden shrink-0 items-center gap-1 sm:flex lg:ms-auto">
-            <Link href={href("/places")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+            <Link href={href("/places")} className="caps rounded-full border border-transparent px-3 py-1.5 text-white/80 transition hover:border-white/25 hover:text-white">
               {t.places}
             </Link>
-            <Link href={href("/photos")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+            <Link href={href("/photos")} className="caps rounded-full border border-transparent px-3 py-1.5 text-white/80 transition hover:border-white/25 hover:text-white">
               {t.modes.photos}
             </Link>
-            <Link href={href("/about")} className="rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white">
+            <Link href={href("/about")} className="caps rounded-full border border-transparent px-3 py-1.5 text-white/80 transition hover:border-white/25 hover:text-white">
               {t.about}
             </Link>
           </nav>
@@ -1114,7 +1116,7 @@ export default function Explorer() {
               <button
                 type="button"
                 onClick={sinceOwn ? openShare : () => setMyYearOpen(true)}
-                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-medium text-ink shadow-[0_0_24px_rgba(228,196,138,0.3)] hover:brightness-105"
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-medium text-ink shadow-[0_0_24px_rgba(211,185,138,0.3)] hover:brightness-105"
               >
                 {sinceOwn && <ShareIcon size={13} />}
                 {sinceOwn ? myYear.shareMine : myYear.invite}
@@ -1171,7 +1173,7 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => pickPlace(centerPlace.id)}
-              className="pointer-events-auto max-w-[90vw] truncate rounded-full bg-sand px-4 py-1.5 text-xs font-medium text-ink shadow-[0_0_28px_rgba(228,196,138,0.3)] transition hover:brightness-105 sm:py-2 sm:text-sm"
+              className="pointer-events-auto max-w-[90vw] truncate rounded-full bg-sand px-4 py-1.5 text-xs font-medium text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] transition hover:brightness-105 sm:py-2 sm:text-sm"
             >
               {t.openPlace}: {centerPlace.name}
             </button>
@@ -1182,7 +1184,7 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => setMyYearOpen(true)}
-              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-3.5 py-1.5 text-xs text-sand shadow-[0_0_28px_rgba(228,196,138,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2 sm:text-sm"
+              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-3.5 py-1.5 text-xs text-sand shadow-[0_0_28px_rgba(211,185,138,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2 sm:text-sm"
             >
               {myYear.cta}
             </button>
@@ -1205,8 +1207,8 @@ export default function Explorer() {
                     }
                     setMode(m);
                   }}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition max-[359px]:px-2.5 sm:py-1 ${
-                    mode === m ? "bg-white/90 text-ink" : "text-white/70 hover:text-white"
+                  className={`caps rounded-full px-3 py-1.5 transition max-[359px]:px-2.5 sm:py-1 ${
+                    mode === m ? "bg-gulf text-ink" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {m === "swipe" ? t.toSatellite : t.photosTab(ARCHIVE.photos.length)}

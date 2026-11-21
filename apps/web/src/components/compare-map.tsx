@@ -119,7 +119,7 @@ function styleWith(paint: RasterPaint): maplibregl.StyleSpecification {
   return {
     ...base,
     layers: [
-      { id: "bg", type: "background", paint: { "background-color": "#0b1215" } },
+      { id: "bg", type: "background", paint: { "background-color": "#07100b" } },
       { id: "satellite", type: "raster", source: "satellite", paint },
     ],
   };
@@ -529,7 +529,7 @@ export default function CompareMap({
         // Under the open place's own frame, so outlines of overlapping places do not cross it.
         const own = ["before", "after"].find((l) => map.getLayer(l));
         map.addLayer(
-          { id: "nb-fill", type: "fill", source: "nb-outline", paint: { "fill-color": "#e4c48a", "fill-opacity": SHOW_OUTLINES ? 0.04 : 0 } },
+          { id: "nb-fill", type: "fill", source: "nb-outline", paint: { "fill-color": "#d3b98a", "fill-opacity": SHOW_OUTLINES ? 0.04 : 0 } },
           own,
         );
         // A dark casing under the dashes: sand on desert imagery alone is invisible.

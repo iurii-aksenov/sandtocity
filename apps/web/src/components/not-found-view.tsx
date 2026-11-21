@@ -22,7 +22,7 @@ export default function NotFoundView() {
   return (
     <PageShell>
       <p className="font-mono text-sm text-sand">404</p>
-      <h1 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">{copy.title}</h1>
+      <h1 className="mt-2 font-display text-[2.6rem] leading-[1] sm:text-6xl">{copy.title}</h1>
       <p className="mt-4 max-w-xl text-lg text-mist">{copy.body}</p>
       <div className="mt-8">
         <MapButton label={t.howPage.open} />

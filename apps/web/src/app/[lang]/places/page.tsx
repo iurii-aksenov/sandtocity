@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
+import { SplitTitle } from "@/components/split-title";
 import { frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
@@ -55,7 +56,9 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
   return (
     <PageShell current="places" wide>
       <JsonLd data={structured} />
-      <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{title}</h1>
+      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">
+        <SplitTitle text={title} />
+      </h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{description}</p>
       {/* Grouped by emirate: one long list of 25 cards was hard to scan, on a phone above all. */}
       <nav aria-label={t.emiratePicker} className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

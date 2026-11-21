@@ -129,7 +129,7 @@ export default function YearTrack({ frames, index, onPick, label, min, dots = []
           )}
           {current && (
             <span
-              className="absolute top-3.5 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(228,196,138,0.25)] transition-[left] duration-200"
+              className="absolute top-3.5 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(211,185,138,0.25)] transition-[left] duration-200"
               style={{ left: `${pos(current.year)}%` }}
             />
           )}

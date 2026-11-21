@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
+import { SplitTitle } from "@/components/split-title";
 import { absoluteMedia, frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
 import { localePath, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
@@ -118,8 +119,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         </Link>{" "}
         / {info.emirate}
       </nav>
-      <h1 className="font-display mt-2 text-4xl tracking-tight sm:text-5xl">
-        {page.h1(info.name, info.first, info.last)}
+      <h1 className="font-display mt-3 text-[2.6rem] leading-[1] sm:text-6xl">
+        <SplitTitle text={page.h1(info.name, info.first, info.last)} />
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">
         {info.note} {page.lede(area.frames.length, info.emirate)}

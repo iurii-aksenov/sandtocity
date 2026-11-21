@@ -47,7 +47,7 @@ export function Uae55Badge({ onWatch }: { onWatch?: () => void }) {
       <span className="max-sm:hidden">{copy.badge}</span>
       <span aria-hidden className="sm:hidden">55</span>
       {/* The play disc says "press me": the jubilee film is the first thing to try here. */}
-      <span className="grid size-5 place-items-center rounded-full bg-sand text-ink shadow-[0_0_14px_rgba(228,196,138,0.45)] transition group-hover:brightness-110 sm:size-6">
+      <span className="grid size-5 place-items-center rounded-full bg-sand text-ink shadow-[0_0_14px_rgba(211,185,138,0.45)] transition group-hover:brightness-110 sm:size-6">
         <PlayIcon size={10} />
       </span>
     </button>

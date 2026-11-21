@@ -203,7 +203,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
         id: "look-cone",
         type: "fill",
         source: "look-cone",
-        paint: { "fill-color": "#e4c48a", "fill-opacity": 0.4 },
+        paint: { "fill-color": "#d3b98a", "fill-opacity": 0.4 },
       });
       // A dark halo under a bright edge, so the wedge stays sharp on any satellite picture.
       m.addLayer({
@@ -225,7 +225,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
         type: "line",
         source: "look-line",
         paint: {
-          "line-color": "#e4c48a",
+          "line-color": "#d3b98a",
           "line-width": 2,
           "line-dasharray": [2, 2],
           "line-opacity": 0.85,
