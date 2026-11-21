@@ -14,231 +14,264 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1986.jpg",
-      "webp": "/samples/rak_marjan/1986.webp"
+      "webp": "/samples/rak_marjan/1986.webp",
+      "v": "39f8b102"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1987.jpg",
-      "webp": "/samples/rak_marjan/1987.webp"
+      "webp": "/samples/rak_marjan/1987.webp",
+      "v": "f6741ff6"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1988.jpg",
-      "webp": "/samples/rak_marjan/1988.webp"
+      "webp": "/samples/rak_marjan/1988.webp",
+      "v": "2052ca66"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1989.jpg",
-      "webp": "/samples/rak_marjan/1989.webp"
+      "webp": "/samples/rak_marjan/1989.webp",
+      "v": "5ca46757"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1991.jpg",
-      "webp": "/samples/rak_marjan/1991.webp"
+      "webp": "/samples/rak_marjan/1991.webp",
+      "v": "9202a86f"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1992.jpg",
-      "webp": "/samples/rak_marjan/1992.webp"
+      "webp": "/samples/rak_marjan/1992.webp",
+      "v": "82c4beb4"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1993.jpg",
-      "webp": "/samples/rak_marjan/1993.webp"
+      "webp": "/samples/rak_marjan/1993.webp",
+      "v": "281abd01"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1994.jpg",
-      "webp": "/samples/rak_marjan/1994.webp"
+      "webp": "/samples/rak_marjan/1994.webp",
+      "v": "b6cc15c9"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1995.jpg",
-      "webp": "/samples/rak_marjan/1995.webp"
+      "webp": "/samples/rak_marjan/1995.webp",
+      "v": "cd602680"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1996.jpg",
-      "webp": "/samples/rak_marjan/1996.webp"
+      "webp": "/samples/rak_marjan/1996.webp",
+      "v": "59266251"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1997.jpg",
-      "webp": "/samples/rak_marjan/1997.webp"
+      "webp": "/samples/rak_marjan/1997.webp",
+      "v": "7abd814e"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1998.jpg",
-      "webp": "/samples/rak_marjan/1998.webp"
+      "webp": "/samples/rak_marjan/1998.webp",
+      "v": "7163fd66"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/1999.jpg",
-      "webp": "/samples/rak_marjan/1999.webp"
+      "webp": "/samples/rak_marjan/1999.webp",
+      "v": "a588457a"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2000.jpg",
-      "webp": "/samples/rak_marjan/2000.webp"
+      "webp": "/samples/rak_marjan/2000.webp",
+      "v": "83154a45"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2001.jpg",
-      "webp": "/samples/rak_marjan/2001.webp"
+      "webp": "/samples/rak_marjan/2001.webp",
+      "v": "59596a6f"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2002.jpg",
-      "webp": "/samples/rak_marjan/2002.webp"
+      "webp": "/samples/rak_marjan/2002.webp",
+      "v": "0e2ec054"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2007.jpg",
-      "webp": "/samples/rak_marjan/2007.webp"
+      "webp": "/samples/rak_marjan/2007.webp",
+      "v": "f8fb0e80"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2009.jpg",
-      "webp": "/samples/rak_marjan/2009.webp"
+      "webp": "/samples/rak_marjan/2009.webp",
+      "v": "af12eb75"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2010.jpg",
-      "webp": "/samples/rak_marjan/2010.webp"
+      "webp": "/samples/rak_marjan/2010.webp",
+      "v": "f86647bf"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2011.jpg",
-      "webp": "/samples/rak_marjan/2011.webp"
+      "webp": "/samples/rak_marjan/2011.webp",
+      "v": "b5f99825"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2012.jpg",
-      "webp": "/samples/rak_marjan/2012.webp"
+      "webp": "/samples/rak_marjan/2012.webp",
+      "v": "1aa6edf5"
     },
     {
       "year": 2013,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2013.jpg",
-      "webp": "/samples/rak_marjan/2013.webp"
+      "webp": "/samples/rak_marjan/2013.webp",
+      "v": "c02e1441"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2014.jpg",
-      "webp": "/samples/rak_marjan/2014.webp"
+      "webp": "/samples/rak_marjan/2014.webp",
+      "v": "471a4707"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/rak_marjan/2015.jpg",
-      "webp": "/samples/rak_marjan/2015.webp"
+      "webp": "/samples/rak_marjan/2015.webp",
+      "v": "7a7aa1a4"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2018.jpg",
-      "webp": "/samples/rak_marjan/2018.webp"
+      "webp": "/samples/rak_marjan/2018.webp",
+      "v": "b5c95ce5"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2019.jpg",
-      "webp": "/samples/rak_marjan/2019.webp"
+      "webp": "/samples/rak_marjan/2019.webp",
+      "v": "66a0fd6d"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2020.jpg",
-      "webp": "/samples/rak_marjan/2020.webp"
+      "webp": "/samples/rak_marjan/2020.webp",
+      "v": "c1f26992"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2021.jpg",
-      "webp": "/samples/rak_marjan/2021.webp"
+      "webp": "/samples/rak_marjan/2021.webp",
+      "v": "f7adb9e8"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2022.jpg",
-      "webp": "/samples/rak_marjan/2022.webp"
+      "webp": "/samples/rak_marjan/2022.webp",
+      "v": "5fe549da"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2023.jpg",
-      "webp": "/samples/rak_marjan/2023.webp"
+      "webp": "/samples/rak_marjan/2023.webp",
+      "v": "5d846a92"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2024.jpg",
-      "webp": "/samples/rak_marjan/2024.webp"
+      "webp": "/samples/rak_marjan/2024.webp",
+      "v": "8973f62c"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2025.jpg",
-      "webp": "/samples/rak_marjan/2025.webp"
+      "webp": "/samples/rak_marjan/2025.webp",
+      "v": "c1dca073"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/rak_marjan/2026.jpg",
-      "webp": "/samples/rak_marjan/2026.webp"
+      "webp": "/samples/rak_marjan/2026.webp",
+      "v": "ef305f62"
     }
   ],
   "video": "/samples/rak_marjan/timelapse_1986_2026.mp4",

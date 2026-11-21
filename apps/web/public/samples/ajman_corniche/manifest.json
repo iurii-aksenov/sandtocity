@@ -14,266 +14,304 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1986.jpg",
-      "webp": "/samples/ajman_corniche/1986.webp"
+      "webp": "/samples/ajman_corniche/1986.webp",
+      "v": "891a9b83"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1987.jpg",
-      "webp": "/samples/ajman_corniche/1987.webp"
+      "webp": "/samples/ajman_corniche/1987.webp",
+      "v": "d56a4e03"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1988.jpg",
-      "webp": "/samples/ajman_corniche/1988.webp"
+      "webp": "/samples/ajman_corniche/1988.webp",
+      "v": "476f22fc"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1989.jpg",
-      "webp": "/samples/ajman_corniche/1989.webp"
+      "webp": "/samples/ajman_corniche/1989.webp",
+      "v": "23f73b8d"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1990.jpg",
-      "webp": "/samples/ajman_corniche/1990.webp"
+      "webp": "/samples/ajman_corniche/1990.webp",
+      "v": "e48a19a1"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1991.jpg",
-      "webp": "/samples/ajman_corniche/1991.webp"
+      "webp": "/samples/ajman_corniche/1991.webp",
+      "v": "36867864"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1992.jpg",
-      "webp": "/samples/ajman_corniche/1992.webp"
+      "webp": "/samples/ajman_corniche/1992.webp",
+      "v": "c7577854"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1993.jpg",
-      "webp": "/samples/ajman_corniche/1993.webp"
+      "webp": "/samples/ajman_corniche/1993.webp",
+      "v": "acb87c75"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1994.jpg",
-      "webp": "/samples/ajman_corniche/1994.webp"
+      "webp": "/samples/ajman_corniche/1994.webp",
+      "v": "311c41b1"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1995.jpg",
-      "webp": "/samples/ajman_corniche/1995.webp"
+      "webp": "/samples/ajman_corniche/1995.webp",
+      "v": "0fc899ad"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1996.jpg",
-      "webp": "/samples/ajman_corniche/1996.webp"
+      "webp": "/samples/ajman_corniche/1996.webp",
+      "v": "cc1452dc"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1997.jpg",
-      "webp": "/samples/ajman_corniche/1997.webp"
+      "webp": "/samples/ajman_corniche/1997.webp",
+      "v": "8a953598"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1998.jpg",
-      "webp": "/samples/ajman_corniche/1998.webp"
+      "webp": "/samples/ajman_corniche/1998.webp",
+      "v": "23cd0437"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/1999.jpg",
-      "webp": "/samples/ajman_corniche/1999.webp"
+      "webp": "/samples/ajman_corniche/1999.webp",
+      "v": "aa5612c2"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2000.jpg",
-      "webp": "/samples/ajman_corniche/2000.webp"
+      "webp": "/samples/ajman_corniche/2000.webp",
+      "v": "702e2581"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2001.jpg",
-      "webp": "/samples/ajman_corniche/2001.webp"
+      "webp": "/samples/ajman_corniche/2001.webp",
+      "v": "e09d6862"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2002.jpg",
-      "webp": "/samples/ajman_corniche/2002.webp"
+      "webp": "/samples/ajman_corniche/2002.webp",
+      "v": "91c76014"
     },
     {
       "year": 2005,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2005.jpg",
-      "webp": "/samples/ajman_corniche/2005.webp"
+      "webp": "/samples/ajman_corniche/2005.webp",
+      "v": "02967250"
     },
     {
       "year": 2006,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2006.jpg",
-      "webp": "/samples/ajman_corniche/2006.webp"
+      "webp": "/samples/ajman_corniche/2006.webp",
+      "v": "02201bac"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2007.jpg",
-      "webp": "/samples/ajman_corniche/2007.webp"
+      "webp": "/samples/ajman_corniche/2007.webp",
+      "v": "0243daeb"
     },
     {
       "year": 2008,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2008.jpg",
-      "webp": "/samples/ajman_corniche/2008.webp"
+      "webp": "/samples/ajman_corniche/2008.webp",
+      "v": "e614d935"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2009.jpg",
-      "webp": "/samples/ajman_corniche/2009.webp"
+      "webp": "/samples/ajman_corniche/2009.webp",
+      "v": "272caf8a"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2010.jpg",
-      "webp": "/samples/ajman_corniche/2010.webp"
+      "webp": "/samples/ajman_corniche/2010.webp",
+      "v": "8238c304"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2011.jpg",
-      "webp": "/samples/ajman_corniche/2011.webp"
+      "webp": "/samples/ajman_corniche/2011.webp",
+      "v": "bbebf723"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2012.jpg",
-      "webp": "/samples/ajman_corniche/2012.webp"
+      "webp": "/samples/ajman_corniche/2012.webp",
+      "v": "07d79704"
     },
     {
       "year": 2013,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2013.jpg",
-      "webp": "/samples/ajman_corniche/2013.webp"
+      "webp": "/samples/ajman_corniche/2013.webp",
+      "v": "c8b50a73"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2014.jpg",
-      "webp": "/samples/ajman_corniche/2014.webp"
+      "webp": "/samples/ajman_corniche/2014.webp",
+      "v": "00ff3335"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/ajman_corniche/2015.jpg",
-      "webp": "/samples/ajman_corniche/2015.webp"
+      "webp": "/samples/ajman_corniche/2015.webp",
+      "v": "0aacbd9b"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2017.jpg",
-      "webp": "/samples/ajman_corniche/2017.webp"
+      "webp": "/samples/ajman_corniche/2017.webp",
+      "v": "156e1d00"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2018.jpg",
-      "webp": "/samples/ajman_corniche/2018.webp"
+      "webp": "/samples/ajman_corniche/2018.webp",
+      "v": "9727b8b4"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2019.jpg",
-      "webp": "/samples/ajman_corniche/2019.webp"
+      "webp": "/samples/ajman_corniche/2019.webp",
+      "v": "44e1c27c"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2020.jpg",
-      "webp": "/samples/ajman_corniche/2020.webp"
+      "webp": "/samples/ajman_corniche/2020.webp",
+      "v": "34019fcb"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2021.jpg",
-      "webp": "/samples/ajman_corniche/2021.webp"
+      "webp": "/samples/ajman_corniche/2021.webp",
+      "v": "9a430248"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2022.jpg",
-      "webp": "/samples/ajman_corniche/2022.webp"
+      "webp": "/samples/ajman_corniche/2022.webp",
+      "v": "66c65145"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2023.jpg",
-      "webp": "/samples/ajman_corniche/2023.webp"
+      "webp": "/samples/ajman_corniche/2023.webp",
+      "v": "2da09107"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2024.jpg",
-      "webp": "/samples/ajman_corniche/2024.webp"
+      "webp": "/samples/ajman_corniche/2024.webp",
+      "v": "2a8c5fdb"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2025.jpg",
-      "webp": "/samples/ajman_corniche/2025.webp"
+      "webp": "/samples/ajman_corniche/2025.webp",
+      "v": "8f26efe8"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/ajman_corniche/2026.jpg",
-      "webp": "/samples/ajman_corniche/2026.webp"
+      "webp": "/samples/ajman_corniche/2026.webp",
+      "v": "fc5cbff5"
     }
   ],
   "video": "/samples/ajman_corniche/timelapse_1986_2026.mp4",

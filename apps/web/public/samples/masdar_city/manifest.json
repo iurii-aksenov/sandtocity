@@ -14,266 +14,304 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1986.jpg",
-      "webp": "/samples/masdar_city/1986.webp"
+      "webp": "/samples/masdar_city/1986.webp",
+      "v": "4da8ba13"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1987.jpg",
-      "webp": "/samples/masdar_city/1987.webp"
+      "webp": "/samples/masdar_city/1987.webp",
+      "v": "71de3cd8"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1988.jpg",
-      "webp": "/samples/masdar_city/1988.webp"
+      "webp": "/samples/masdar_city/1988.webp",
+      "v": "3fe9f68c"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1989.jpg",
-      "webp": "/samples/masdar_city/1989.webp"
+      "webp": "/samples/masdar_city/1989.webp",
+      "v": "03d9427a"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1990.jpg",
-      "webp": "/samples/masdar_city/1990.webp"
+      "webp": "/samples/masdar_city/1990.webp",
+      "v": "16d515be"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1991.jpg",
-      "webp": "/samples/masdar_city/1991.webp"
+      "webp": "/samples/masdar_city/1991.webp",
+      "v": "a631ef39"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1992.jpg",
-      "webp": "/samples/masdar_city/1992.webp"
+      "webp": "/samples/masdar_city/1992.webp",
+      "v": "f8adb278"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1993.jpg",
-      "webp": "/samples/masdar_city/1993.webp"
+      "webp": "/samples/masdar_city/1993.webp",
+      "v": "661f28aa"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1994.jpg",
-      "webp": "/samples/masdar_city/1994.webp"
+      "webp": "/samples/masdar_city/1994.webp",
+      "v": "fdb1bcc9"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1995.jpg",
-      "webp": "/samples/masdar_city/1995.webp"
+      "webp": "/samples/masdar_city/1995.webp",
+      "v": "f181f744"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1996.jpg",
-      "webp": "/samples/masdar_city/1996.webp"
+      "webp": "/samples/masdar_city/1996.webp",
+      "v": "b3b6d5e7"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1997.jpg",
-      "webp": "/samples/masdar_city/1997.webp"
+      "webp": "/samples/masdar_city/1997.webp",
+      "v": "283247b4"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1998.jpg",
-      "webp": "/samples/masdar_city/1998.webp"
+      "webp": "/samples/masdar_city/1998.webp",
+      "v": "0966fc25"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/1999.jpg",
-      "webp": "/samples/masdar_city/1999.webp"
+      "webp": "/samples/masdar_city/1999.webp",
+      "v": "1deda8ea"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2000.jpg",
-      "webp": "/samples/masdar_city/2000.webp"
+      "webp": "/samples/masdar_city/2000.webp",
+      "v": "54b1c74c"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2001.jpg",
-      "webp": "/samples/masdar_city/2001.webp"
+      "webp": "/samples/masdar_city/2001.webp",
+      "v": "2fa1bd1f"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2002.jpg",
-      "webp": "/samples/masdar_city/2002.webp"
+      "webp": "/samples/masdar_city/2002.webp",
+      "v": "447691fa"
     },
     {
       "year": 2003,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2003.jpg",
-      "webp": "/samples/masdar_city/2003.webp"
+      "webp": "/samples/masdar_city/2003.webp",
+      "v": "ebf08461"
     },
     {
       "year": 2004,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2004.jpg",
-      "webp": "/samples/masdar_city/2004.webp"
+      "webp": "/samples/masdar_city/2004.webp",
+      "v": "9eb83f03"
     },
     {
       "year": 2005,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2005.jpg",
-      "webp": "/samples/masdar_city/2005.webp"
+      "webp": "/samples/masdar_city/2005.webp",
+      "v": "5b58f5b7"
     },
     {
       "year": 2006,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2006.jpg",
-      "webp": "/samples/masdar_city/2006.webp"
+      "webp": "/samples/masdar_city/2006.webp",
+      "v": "1b4e7d19"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2007.jpg",
-      "webp": "/samples/masdar_city/2007.webp"
+      "webp": "/samples/masdar_city/2007.webp",
+      "v": "80a60e5e"
     },
     {
       "year": 2008,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2008.jpg",
-      "webp": "/samples/masdar_city/2008.webp"
+      "webp": "/samples/masdar_city/2008.webp",
+      "v": "e66adfe7"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2009.jpg",
-      "webp": "/samples/masdar_city/2009.webp"
+      "webp": "/samples/masdar_city/2009.webp",
+      "v": "410758c1"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2010.jpg",
-      "webp": "/samples/masdar_city/2010.webp"
+      "webp": "/samples/masdar_city/2010.webp",
+      "v": "3ac16998"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2011.jpg",
-      "webp": "/samples/masdar_city/2011.webp"
+      "webp": "/samples/masdar_city/2011.webp",
+      "v": "782675d1"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2012.jpg",
-      "webp": "/samples/masdar_city/2012.webp"
+      "webp": "/samples/masdar_city/2012.webp",
+      "v": "f6286a42"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2014.jpg",
-      "webp": "/samples/masdar_city/2014.webp"
+      "webp": "/samples/masdar_city/2014.webp",
+      "v": "7c367387"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/masdar_city/2015.jpg",
-      "webp": "/samples/masdar_city/2015.webp"
+      "webp": "/samples/masdar_city/2015.webp",
+      "v": "dd886263"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2018.jpg",
-      "webp": "/samples/masdar_city/2018.webp"
+      "webp": "/samples/masdar_city/2018.webp",
+      "v": "453ad1eb"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2019.jpg",
-      "webp": "/samples/masdar_city/2019.webp"
+      "webp": "/samples/masdar_city/2019.webp",
+      "v": "51e0c9e2"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2020.jpg",
-      "webp": "/samples/masdar_city/2020.webp"
+      "webp": "/samples/masdar_city/2020.webp",
+      "v": "faab8b89"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2021.jpg",
-      "webp": "/samples/masdar_city/2021.webp"
+      "webp": "/samples/masdar_city/2021.webp",
+      "v": "9e1c3040"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2022.jpg",
-      "webp": "/samples/masdar_city/2022.webp"
+      "webp": "/samples/masdar_city/2022.webp",
+      "v": "e4c10d4d"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2023.jpg",
-      "webp": "/samples/masdar_city/2023.webp"
+      "webp": "/samples/masdar_city/2023.webp",
+      "v": "7597046a"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2024.jpg",
-      "webp": "/samples/masdar_city/2024.webp"
+      "webp": "/samples/masdar_city/2024.webp",
+      "v": "ba16d7fe"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2025.jpg",
-      "webp": "/samples/masdar_city/2025.webp"
+      "webp": "/samples/masdar_city/2025.webp",
+      "v": "eb027d75"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/masdar_city/2026.jpg",
-      "webp": "/samples/masdar_city/2026.webp"
+      "webp": "/samples/masdar_city/2026.webp",
+      "v": "b6b1d8f7"
     }
   ],
   "video": "/samples/masdar_city/timelapse_1986_2026.mp4",

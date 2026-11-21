@@ -14,210 +14,240 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1986.jpg",
-      "webp": "/samples/dibba/1986.webp"
+      "webp": "/samples/dibba/1986.webp",
+      "v": "ac83e4ca"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1987.jpg",
-      "webp": "/samples/dibba/1987.webp"
+      "webp": "/samples/dibba/1987.webp",
+      "v": "1e39a469"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1988.jpg",
-      "webp": "/samples/dibba/1988.webp"
+      "webp": "/samples/dibba/1988.webp",
+      "v": "6bc35e88"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1989.jpg",
-      "webp": "/samples/dibba/1989.webp"
+      "webp": "/samples/dibba/1989.webp",
+      "v": "bce5da96"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1990.jpg",
-      "webp": "/samples/dibba/1990.webp"
+      "webp": "/samples/dibba/1990.webp",
+      "v": "5bdda92b"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1991.jpg",
-      "webp": "/samples/dibba/1991.webp"
+      "webp": "/samples/dibba/1991.webp",
+      "v": "f6824e2e"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1992.jpg",
-      "webp": "/samples/dibba/1992.webp"
+      "webp": "/samples/dibba/1992.webp",
+      "v": "56db9d7b"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1993.jpg",
-      "webp": "/samples/dibba/1993.webp"
+      "webp": "/samples/dibba/1993.webp",
+      "v": "d96af788"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1994.jpg",
-      "webp": "/samples/dibba/1994.webp"
+      "webp": "/samples/dibba/1994.webp",
+      "v": "a58480c9"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1995.jpg",
-      "webp": "/samples/dibba/1995.webp"
+      "webp": "/samples/dibba/1995.webp",
+      "v": "aa0f2392"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1996.jpg",
-      "webp": "/samples/dibba/1996.webp"
+      "webp": "/samples/dibba/1996.webp",
+      "v": "93b9deb1"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1997.jpg",
-      "webp": "/samples/dibba/1997.webp"
+      "webp": "/samples/dibba/1997.webp",
+      "v": "1ea95fc7"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1998.jpg",
-      "webp": "/samples/dibba/1998.webp"
+      "webp": "/samples/dibba/1998.webp",
+      "v": "4a97ed1e"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/1999.jpg",
-      "webp": "/samples/dibba/1999.webp"
+      "webp": "/samples/dibba/1999.webp",
+      "v": "e156d155"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/2000.jpg",
-      "webp": "/samples/dibba/2000.webp"
+      "webp": "/samples/dibba/2000.webp",
+      "v": "ebc6da5e"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/2001.jpg",
-      "webp": "/samples/dibba/2001.webp"
+      "webp": "/samples/dibba/2001.webp",
+      "v": "02e44bc3"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/2002.jpg",
-      "webp": "/samples/dibba/2002.webp"
+      "webp": "/samples/dibba/2002.webp",
+      "v": "941c9b9e"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/2009.jpg",
-      "webp": "/samples/dibba/2009.webp"
+      "webp": "/samples/dibba/2009.webp",
+      "v": "a4075ff4"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/2010.jpg",
-      "webp": "/samples/dibba/2010.webp"
+      "webp": "/samples/dibba/2010.webp",
+      "v": "47b85f38"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/2014.jpg",
-      "webp": "/samples/dibba/2014.webp"
+      "webp": "/samples/dibba/2014.webp",
+      "v": "ece830d5"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dibba/2015.jpg",
-      "webp": "/samples/dibba/2015.webp"
+      "webp": "/samples/dibba/2015.webp",
+      "v": "1e57f6f8"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2018.jpg",
-      "webp": "/samples/dibba/2018.webp"
+      "webp": "/samples/dibba/2018.webp",
+      "v": "468109d3"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2019.jpg",
-      "webp": "/samples/dibba/2019.webp"
+      "webp": "/samples/dibba/2019.webp",
+      "v": "05a5523f"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2020.jpg",
-      "webp": "/samples/dibba/2020.webp"
+      "webp": "/samples/dibba/2020.webp",
+      "v": "39361e6d"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2021.jpg",
-      "webp": "/samples/dibba/2021.webp"
+      "webp": "/samples/dibba/2021.webp",
+      "v": "3457443c"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2022.jpg",
-      "webp": "/samples/dibba/2022.webp"
+      "webp": "/samples/dibba/2022.webp",
+      "v": "75af365a"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2023.jpg",
-      "webp": "/samples/dibba/2023.webp"
+      "webp": "/samples/dibba/2023.webp",
+      "v": "2d219a9f"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2024.jpg",
-      "webp": "/samples/dibba/2024.webp"
+      "webp": "/samples/dibba/2024.webp",
+      "v": "8c1bcaec"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2025.jpg",
-      "webp": "/samples/dibba/2025.webp"
+      "webp": "/samples/dibba/2025.webp",
+      "v": "87540a9f"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dibba/2026.jpg",
-      "webp": "/samples/dibba/2026.webp"
+      "webp": "/samples/dibba/2026.webp",
+      "v": "51e2932a"
     }
   ],
   "video": "/samples/dibba/timelapse_1986_2026.mp4",

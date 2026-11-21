@@ -14,252 +14,288 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1986.jpg",
-      "webp": "/samples/intl_city/1986.webp"
+      "webp": "/samples/intl_city/1986.webp",
+      "v": "f1c37279"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1987.jpg",
-      "webp": "/samples/intl_city/1987.webp"
+      "webp": "/samples/intl_city/1987.webp",
+      "v": "7f8994db"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1988.jpg",
-      "webp": "/samples/intl_city/1988.webp"
+      "webp": "/samples/intl_city/1988.webp",
+      "v": "f25c1e0e"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1989.jpg",
-      "webp": "/samples/intl_city/1989.webp"
+      "webp": "/samples/intl_city/1989.webp",
+      "v": "449945a0"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1990.jpg",
-      "webp": "/samples/intl_city/1990.webp"
+      "webp": "/samples/intl_city/1990.webp",
+      "v": "62a1a07e"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1991.jpg",
-      "webp": "/samples/intl_city/1991.webp"
+      "webp": "/samples/intl_city/1991.webp",
+      "v": "875105c4"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1992.jpg",
-      "webp": "/samples/intl_city/1992.webp"
+      "webp": "/samples/intl_city/1992.webp",
+      "v": "8b548a8f"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1993.jpg",
-      "webp": "/samples/intl_city/1993.webp"
+      "webp": "/samples/intl_city/1993.webp",
+      "v": "1b48a1a0"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1994.jpg",
-      "webp": "/samples/intl_city/1994.webp"
+      "webp": "/samples/intl_city/1994.webp",
+      "v": "049d3b69"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1995.jpg",
-      "webp": "/samples/intl_city/1995.webp"
+      "webp": "/samples/intl_city/1995.webp",
+      "v": "348d626d"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1996.jpg",
-      "webp": "/samples/intl_city/1996.webp"
+      "webp": "/samples/intl_city/1996.webp",
+      "v": "53bc32c7"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1997.jpg",
-      "webp": "/samples/intl_city/1997.webp"
+      "webp": "/samples/intl_city/1997.webp",
+      "v": "dea2e81e"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1998.jpg",
-      "webp": "/samples/intl_city/1998.webp"
+      "webp": "/samples/intl_city/1998.webp",
+      "v": "b834e5e8"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/1999.jpg",
-      "webp": "/samples/intl_city/1999.webp"
+      "webp": "/samples/intl_city/1999.webp",
+      "v": "56945aca"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2000.jpg",
-      "webp": "/samples/intl_city/2000.webp"
+      "webp": "/samples/intl_city/2000.webp",
+      "v": "a308248a"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2001.jpg",
-      "webp": "/samples/intl_city/2001.webp"
+      "webp": "/samples/intl_city/2001.webp",
+      "v": "740a16dc"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2002.jpg",
-      "webp": "/samples/intl_city/2002.webp"
+      "webp": "/samples/intl_city/2002.webp",
+      "v": "b8dbf200"
     },
     {
       "year": 2003,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2003.jpg",
-      "webp": "/samples/intl_city/2003.webp"
+      "webp": "/samples/intl_city/2003.webp",
+      "v": "b3331c7c"
     },
     {
       "year": 2004,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2004.jpg",
-      "webp": "/samples/intl_city/2004.webp"
+      "webp": "/samples/intl_city/2004.webp",
+      "v": "0367afbd"
     },
     {
       "year": 2006,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2006.jpg",
-      "webp": "/samples/intl_city/2006.webp"
+      "webp": "/samples/intl_city/2006.webp",
+      "v": "15cc8d26"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2007.jpg",
-      "webp": "/samples/intl_city/2007.webp"
+      "webp": "/samples/intl_city/2007.webp",
+      "v": "e3ff7a52"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2009.jpg",
-      "webp": "/samples/intl_city/2009.webp"
+      "webp": "/samples/intl_city/2009.webp",
+      "v": "1e9aa9f7"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2011.jpg",
-      "webp": "/samples/intl_city/2011.webp"
+      "webp": "/samples/intl_city/2011.webp",
+      "v": "4906f46c"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2012.jpg",
-      "webp": "/samples/intl_city/2012.webp"
+      "webp": "/samples/intl_city/2012.webp",
+      "v": "a61c3f07"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2014.jpg",
-      "webp": "/samples/intl_city/2014.webp"
+      "webp": "/samples/intl_city/2014.webp",
+      "v": "ca7549b7"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/intl_city/2015.jpg",
-      "webp": "/samples/intl_city/2015.webp"
+      "webp": "/samples/intl_city/2015.webp",
+      "v": "3fd10f60"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2017.jpg",
-      "webp": "/samples/intl_city/2017.webp"
+      "webp": "/samples/intl_city/2017.webp",
+      "v": "23dddd57"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2018.jpg",
-      "webp": "/samples/intl_city/2018.webp"
+      "webp": "/samples/intl_city/2018.webp",
+      "v": "11d40387"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2019.jpg",
-      "webp": "/samples/intl_city/2019.webp"
+      "webp": "/samples/intl_city/2019.webp",
+      "v": "319dffe7"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2020.jpg",
-      "webp": "/samples/intl_city/2020.webp"
+      "webp": "/samples/intl_city/2020.webp",
+      "v": "5981ac88"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2021.jpg",
-      "webp": "/samples/intl_city/2021.webp"
+      "webp": "/samples/intl_city/2021.webp",
+      "v": "693867ca"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2022.jpg",
-      "webp": "/samples/intl_city/2022.webp"
+      "webp": "/samples/intl_city/2022.webp",
+      "v": "e0f8ba30"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2023.jpg",
-      "webp": "/samples/intl_city/2023.webp"
+      "webp": "/samples/intl_city/2023.webp",
+      "v": "d42d29e7"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2024.jpg",
-      "webp": "/samples/intl_city/2024.webp"
+      "webp": "/samples/intl_city/2024.webp",
+      "v": "78a0d448"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2025.jpg",
-      "webp": "/samples/intl_city/2025.webp"
+      "webp": "/samples/intl_city/2025.webp",
+      "v": "b8538432"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/intl_city/2026.jpg",
-      "webp": "/samples/intl_city/2026.webp"
+      "webp": "/samples/intl_city/2026.webp",
+      "v": "e0b0ec62"
     }
   ],
   "video": "/samples/intl_city/timelapse_1986_2026.mp4",

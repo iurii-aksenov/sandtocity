@@ -14,280 +14,320 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1986.jpg",
-      "webp": "/samples/marina_palm/1986.webp"
+      "webp": "/samples/marina_palm/1986.webp",
+      "v": "703f1b9f"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1987.jpg",
-      "webp": "/samples/marina_palm/1987.webp"
+      "webp": "/samples/marina_palm/1987.webp",
+      "v": "15387067"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1988.jpg",
-      "webp": "/samples/marina_palm/1988.webp"
+      "webp": "/samples/marina_palm/1988.webp",
+      "v": "b2a63aa5"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1989.jpg",
-      "webp": "/samples/marina_palm/1989.webp"
+      "webp": "/samples/marina_palm/1989.webp",
+      "v": "9d5b6f8f"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1990.jpg",
-      "webp": "/samples/marina_palm/1990.webp"
+      "webp": "/samples/marina_palm/1990.webp",
+      "v": "91b4e5db"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1991.jpg",
-      "webp": "/samples/marina_palm/1991.webp"
+      "webp": "/samples/marina_palm/1991.webp",
+      "v": "1e531ba1"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1992.jpg",
-      "webp": "/samples/marina_palm/1992.webp"
+      "webp": "/samples/marina_palm/1992.webp",
+      "v": "467e7a64"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1993.jpg",
-      "webp": "/samples/marina_palm/1993.webp"
+      "webp": "/samples/marina_palm/1993.webp",
+      "v": "6aebf05f"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1994.jpg",
-      "webp": "/samples/marina_palm/1994.webp"
+      "webp": "/samples/marina_palm/1994.webp",
+      "v": "4894db34"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1995.jpg",
-      "webp": "/samples/marina_palm/1995.webp"
+      "webp": "/samples/marina_palm/1995.webp",
+      "v": "e937f092"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1996.jpg",
-      "webp": "/samples/marina_palm/1996.webp"
+      "webp": "/samples/marina_palm/1996.webp",
+      "v": "154131e1"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1997.jpg",
-      "webp": "/samples/marina_palm/1997.webp"
+      "webp": "/samples/marina_palm/1997.webp",
+      "v": "c2d18dd1"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1998.jpg",
-      "webp": "/samples/marina_palm/1998.webp"
+      "webp": "/samples/marina_palm/1998.webp",
+      "v": "e2d220bc"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/1999.jpg",
-      "webp": "/samples/marina_palm/1999.webp"
+      "webp": "/samples/marina_palm/1999.webp",
+      "v": "77ced332"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2000.jpg",
-      "webp": "/samples/marina_palm/2000.webp"
+      "webp": "/samples/marina_palm/2000.webp",
+      "v": "c070a284"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2001.jpg",
-      "webp": "/samples/marina_palm/2001.webp"
+      "webp": "/samples/marina_palm/2001.webp",
+      "v": "30683fe7"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2002.jpg",
-      "webp": "/samples/marina_palm/2002.webp"
+      "webp": "/samples/marina_palm/2002.webp",
+      "v": "e2e8fd28"
     },
     {
       "year": 2003,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2003.jpg",
-      "webp": "/samples/marina_palm/2003.webp"
+      "webp": "/samples/marina_palm/2003.webp",
+      "v": "5fe00e8d"
     },
     {
       "year": 2004,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2004.jpg",
-      "webp": "/samples/marina_palm/2004.webp"
+      "webp": "/samples/marina_palm/2004.webp",
+      "v": "96b7af7d"
     },
     {
       "year": 2005,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2005.jpg",
-      "webp": "/samples/marina_palm/2005.webp"
+      "webp": "/samples/marina_palm/2005.webp",
+      "v": "808054a3"
     },
     {
       "year": 2006,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2006.jpg",
-      "webp": "/samples/marina_palm/2006.webp"
+      "webp": "/samples/marina_palm/2006.webp",
+      "v": "399d8dd2"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2007.jpg",
-      "webp": "/samples/marina_palm/2007.webp"
+      "webp": "/samples/marina_palm/2007.webp",
+      "v": "db97b3f7"
     },
     {
       "year": 2008,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2008.jpg",
-      "webp": "/samples/marina_palm/2008.webp"
+      "webp": "/samples/marina_palm/2008.webp",
+      "v": "fcd5de71"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2010.jpg",
-      "webp": "/samples/marina_palm/2010.webp"
+      "webp": "/samples/marina_palm/2010.webp",
+      "v": "41fba18b"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2011.jpg",
-      "webp": "/samples/marina_palm/2011.webp"
+      "webp": "/samples/marina_palm/2011.webp",
+      "v": "5c78b40d"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2012.jpg",
-      "webp": "/samples/marina_palm/2012.webp"
+      "webp": "/samples/marina_palm/2012.webp",
+      "v": "586a413c"
     },
     {
       "year": 2013,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2013.jpg",
-      "webp": "/samples/marina_palm/2013.webp"
+      "webp": "/samples/marina_palm/2013.webp",
+      "v": "734bfdb9"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2014.jpg",
-      "webp": "/samples/marina_palm/2014.webp"
+      "webp": "/samples/marina_palm/2014.webp",
+      "v": "4fdcc05e"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/marina_palm/2015.jpg",
-      "webp": "/samples/marina_palm/2015.webp"
+      "webp": "/samples/marina_palm/2015.webp",
+      "v": "ffad21c7"
     },
     {
       "year": 2016,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2016.jpg",
-      "webp": "/samples/marina_palm/2016.webp"
+      "webp": "/samples/marina_palm/2016.webp",
+      "v": "a955c285"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2017.jpg",
-      "webp": "/samples/marina_palm/2017.webp"
+      "webp": "/samples/marina_palm/2017.webp",
+      "v": "cddba2a1"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2018.jpg",
-      "webp": "/samples/marina_palm/2018.webp"
+      "webp": "/samples/marina_palm/2018.webp",
+      "v": "18b16309"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2019.jpg",
-      "webp": "/samples/marina_palm/2019.webp"
+      "webp": "/samples/marina_palm/2019.webp",
+      "v": "486a2ec7"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2020.jpg",
-      "webp": "/samples/marina_palm/2020.webp"
+      "webp": "/samples/marina_palm/2020.webp",
+      "v": "a85eb7cb"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2021.jpg",
-      "webp": "/samples/marina_palm/2021.webp"
+      "webp": "/samples/marina_palm/2021.webp",
+      "v": "4f223b40"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2022.jpg",
-      "webp": "/samples/marina_palm/2022.webp"
+      "webp": "/samples/marina_palm/2022.webp",
+      "v": "23fa9332"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2023.jpg",
-      "webp": "/samples/marina_palm/2023.webp"
+      "webp": "/samples/marina_palm/2023.webp",
+      "v": "91de96bf"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2024.jpg",
-      "webp": "/samples/marina_palm/2024.webp"
+      "webp": "/samples/marina_palm/2024.webp",
+      "v": "00ee017b"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2025.jpg",
-      "webp": "/samples/marina_palm/2025.webp"
+      "webp": "/samples/marina_palm/2025.webp",
+      "v": "930c6d7b"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/marina_palm/2026.jpg",
-      "webp": "/samples/marina_palm/2026.webp"
+      "webp": "/samples/marina_palm/2026.webp",
+      "v": "d146f178"
     }
   ],
   "video": "/samples/marina_palm/timelapse_1986_2026.mp4",

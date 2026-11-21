@@ -14,266 +14,304 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1986.jpg",
-      "webp": "/samples/sharjah_aljada/1986.webp"
+      "webp": "/samples/sharjah_aljada/1986.webp",
+      "v": "87409c85"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1987.jpg",
-      "webp": "/samples/sharjah_aljada/1987.webp"
+      "webp": "/samples/sharjah_aljada/1987.webp",
+      "v": "6a4c7812"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1988.jpg",
-      "webp": "/samples/sharjah_aljada/1988.webp"
+      "webp": "/samples/sharjah_aljada/1988.webp",
+      "v": "a4873cb4"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1989.jpg",
-      "webp": "/samples/sharjah_aljada/1989.webp"
+      "webp": "/samples/sharjah_aljada/1989.webp",
+      "v": "e7545944"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1990.jpg",
-      "webp": "/samples/sharjah_aljada/1990.webp"
+      "webp": "/samples/sharjah_aljada/1990.webp",
+      "v": "e80de687"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1991.jpg",
-      "webp": "/samples/sharjah_aljada/1991.webp"
+      "webp": "/samples/sharjah_aljada/1991.webp",
+      "v": "4e97f216"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1992.jpg",
-      "webp": "/samples/sharjah_aljada/1992.webp"
+      "webp": "/samples/sharjah_aljada/1992.webp",
+      "v": "0b9d7e6e"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1993.jpg",
-      "webp": "/samples/sharjah_aljada/1993.webp"
+      "webp": "/samples/sharjah_aljada/1993.webp",
+      "v": "b5ad13a1"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1994.jpg",
-      "webp": "/samples/sharjah_aljada/1994.webp"
+      "webp": "/samples/sharjah_aljada/1994.webp",
+      "v": "5f3c4372"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1995.jpg",
-      "webp": "/samples/sharjah_aljada/1995.webp"
+      "webp": "/samples/sharjah_aljada/1995.webp",
+      "v": "7ebd6bce"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1996.jpg",
-      "webp": "/samples/sharjah_aljada/1996.webp"
+      "webp": "/samples/sharjah_aljada/1996.webp",
+      "v": "6947fc0b"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1997.jpg",
-      "webp": "/samples/sharjah_aljada/1997.webp"
+      "webp": "/samples/sharjah_aljada/1997.webp",
+      "v": "ecf1bece"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1998.jpg",
-      "webp": "/samples/sharjah_aljada/1998.webp"
+      "webp": "/samples/sharjah_aljada/1998.webp",
+      "v": "0ffae478"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/1999.jpg",
-      "webp": "/samples/sharjah_aljada/1999.webp"
+      "webp": "/samples/sharjah_aljada/1999.webp",
+      "v": "10acd679"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2000.jpg",
-      "webp": "/samples/sharjah_aljada/2000.webp"
+      "webp": "/samples/sharjah_aljada/2000.webp",
+      "v": "e5808fda"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2001.jpg",
-      "webp": "/samples/sharjah_aljada/2001.webp"
+      "webp": "/samples/sharjah_aljada/2001.webp",
+      "v": "2543e2aa"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2002.jpg",
-      "webp": "/samples/sharjah_aljada/2002.webp"
+      "webp": "/samples/sharjah_aljada/2002.webp",
+      "v": "66408730"
     },
     {
       "year": 2003,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2003.jpg",
-      "webp": "/samples/sharjah_aljada/2003.webp"
+      "webp": "/samples/sharjah_aljada/2003.webp",
+      "v": "74c59809"
     },
     {
       "year": 2004,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2004.jpg",
-      "webp": "/samples/sharjah_aljada/2004.webp"
+      "webp": "/samples/sharjah_aljada/2004.webp",
+      "v": "5a21031d"
     },
     {
       "year": 2006,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2006.jpg",
-      "webp": "/samples/sharjah_aljada/2006.webp"
+      "webp": "/samples/sharjah_aljada/2006.webp",
+      "v": "d1e50f71"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2007.jpg",
-      "webp": "/samples/sharjah_aljada/2007.webp"
+      "webp": "/samples/sharjah_aljada/2007.webp",
+      "v": "c8d908e6"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2009.jpg",
-      "webp": "/samples/sharjah_aljada/2009.webp"
+      "webp": "/samples/sharjah_aljada/2009.webp",
+      "v": "79811da3"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2010.jpg",
-      "webp": "/samples/sharjah_aljada/2010.webp"
+      "webp": "/samples/sharjah_aljada/2010.webp",
+      "v": "112528d9"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2011.jpg",
-      "webp": "/samples/sharjah_aljada/2011.webp"
+      "webp": "/samples/sharjah_aljada/2011.webp",
+      "v": "7314dbcf"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2012.jpg",
-      "webp": "/samples/sharjah_aljada/2012.webp"
+      "webp": "/samples/sharjah_aljada/2012.webp",
+      "v": "8b071cf1"
     },
     {
       "year": 2013,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2013.jpg",
-      "webp": "/samples/sharjah_aljada/2013.webp"
+      "webp": "/samples/sharjah_aljada/2013.webp",
+      "v": "ab18280f"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2014.jpg",
-      "webp": "/samples/sharjah_aljada/2014.webp"
+      "webp": "/samples/sharjah_aljada/2014.webp",
+      "v": "07f886af"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/sharjah_aljada/2015.jpg",
-      "webp": "/samples/sharjah_aljada/2015.webp"
+      "webp": "/samples/sharjah_aljada/2015.webp",
+      "v": "58d402d4"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2017.jpg",
-      "webp": "/samples/sharjah_aljada/2017.webp"
+      "webp": "/samples/sharjah_aljada/2017.webp",
+      "v": "d708ef21"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2018.jpg",
-      "webp": "/samples/sharjah_aljada/2018.webp"
+      "webp": "/samples/sharjah_aljada/2018.webp",
+      "v": "645e26a9"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2019.jpg",
-      "webp": "/samples/sharjah_aljada/2019.webp"
+      "webp": "/samples/sharjah_aljada/2019.webp",
+      "v": "8f7add23"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2020.jpg",
-      "webp": "/samples/sharjah_aljada/2020.webp"
+      "webp": "/samples/sharjah_aljada/2020.webp",
+      "v": "e9d9673a"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2021.jpg",
-      "webp": "/samples/sharjah_aljada/2021.webp"
+      "webp": "/samples/sharjah_aljada/2021.webp",
+      "v": "c6e191c3"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2022.jpg",
-      "webp": "/samples/sharjah_aljada/2022.webp"
+      "webp": "/samples/sharjah_aljada/2022.webp",
+      "v": "f7095d03"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2023.jpg",
-      "webp": "/samples/sharjah_aljada/2023.webp"
+      "webp": "/samples/sharjah_aljada/2023.webp",
+      "v": "81a96821"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2024.jpg",
-      "webp": "/samples/sharjah_aljada/2024.webp"
+      "webp": "/samples/sharjah_aljada/2024.webp",
+      "v": "78971f02"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2025.jpg",
-      "webp": "/samples/sharjah_aljada/2025.webp"
+      "webp": "/samples/sharjah_aljada/2025.webp",
+      "v": "af47aa4c"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/sharjah_aljada/2026.jpg",
-      "webp": "/samples/sharjah_aljada/2026.webp"
+      "webp": "/samples/sharjah_aljada/2026.webp",
+      "v": "c0577fa0"
     }
   ],
   "video": "/samples/sharjah_aljada/timelapse_1986_2026.mp4",

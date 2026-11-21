@@ -14,287 +14,328 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1986.jpg",
-      "webp": "/samples/dubai_south/1986.webp"
+      "webp": "/samples/dubai_south/1986.webp",
+      "v": "84b68adf"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1987.jpg",
-      "webp": "/samples/dubai_south/1987.webp"
+      "webp": "/samples/dubai_south/1987.webp",
+      "v": "cfdab7c2"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1988.jpg",
-      "webp": "/samples/dubai_south/1988.webp"
+      "webp": "/samples/dubai_south/1988.webp",
+      "v": "8a501693"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1989.jpg",
-      "webp": "/samples/dubai_south/1989.webp"
+      "webp": "/samples/dubai_south/1989.webp",
+      "v": "636058ae"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1990.jpg",
-      "webp": "/samples/dubai_south/1990.webp"
+      "webp": "/samples/dubai_south/1990.webp",
+      "v": "01cd6053"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1991.jpg",
-      "webp": "/samples/dubai_south/1991.webp"
+      "webp": "/samples/dubai_south/1991.webp",
+      "v": "38a2c786"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1992.jpg",
-      "webp": "/samples/dubai_south/1992.webp"
+      "webp": "/samples/dubai_south/1992.webp",
+      "v": "bb17eab1"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1993.jpg",
-      "webp": "/samples/dubai_south/1993.webp"
+      "webp": "/samples/dubai_south/1993.webp",
+      "v": "44b4f1ac"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1994.jpg",
-      "webp": "/samples/dubai_south/1994.webp"
+      "webp": "/samples/dubai_south/1994.webp",
+      "v": "2a00b822"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1995.jpg",
-      "webp": "/samples/dubai_south/1995.webp"
+      "webp": "/samples/dubai_south/1995.webp",
+      "v": "dd89cddf"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1996.jpg",
-      "webp": "/samples/dubai_south/1996.webp"
+      "webp": "/samples/dubai_south/1996.webp",
+      "v": "735a78f0"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1997.jpg",
-      "webp": "/samples/dubai_south/1997.webp"
+      "webp": "/samples/dubai_south/1997.webp",
+      "v": "23839938"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1998.jpg",
-      "webp": "/samples/dubai_south/1998.webp"
+      "webp": "/samples/dubai_south/1998.webp",
+      "v": "a6643fa5"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/1999.jpg",
-      "webp": "/samples/dubai_south/1999.webp"
+      "webp": "/samples/dubai_south/1999.webp",
+      "v": "13b05044"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2000.jpg",
-      "webp": "/samples/dubai_south/2000.webp"
+      "webp": "/samples/dubai_south/2000.webp",
+      "v": "db28adf2"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2001.jpg",
-      "webp": "/samples/dubai_south/2001.webp"
+      "webp": "/samples/dubai_south/2001.webp",
+      "v": "152e5485"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2002.jpg",
-      "webp": "/samples/dubai_south/2002.webp"
+      "webp": "/samples/dubai_south/2002.webp",
+      "v": "40f72b05"
     },
     {
       "year": 2003,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2003.jpg",
-      "webp": "/samples/dubai_south/2003.webp"
+      "webp": "/samples/dubai_south/2003.webp",
+      "v": "e60ee98c"
     },
     {
       "year": 2004,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2004.jpg",
-      "webp": "/samples/dubai_south/2004.webp"
+      "webp": "/samples/dubai_south/2004.webp",
+      "v": "a27e2fbe"
     },
     {
       "year": 2005,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2005.jpg",
-      "webp": "/samples/dubai_south/2005.webp"
+      "webp": "/samples/dubai_south/2005.webp",
+      "v": "1cc11a59"
     },
     {
       "year": 2006,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2006.jpg",
-      "webp": "/samples/dubai_south/2006.webp"
+      "webp": "/samples/dubai_south/2006.webp",
+      "v": "edf37bcf"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2007.jpg",
-      "webp": "/samples/dubai_south/2007.webp"
+      "webp": "/samples/dubai_south/2007.webp",
+      "v": "5f8925de"
     },
     {
       "year": 2008,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2008.jpg",
-      "webp": "/samples/dubai_south/2008.webp"
+      "webp": "/samples/dubai_south/2008.webp",
+      "v": "73661c8c"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2009.jpg",
-      "webp": "/samples/dubai_south/2009.webp"
+      "webp": "/samples/dubai_south/2009.webp",
+      "v": "bd97ec67"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2010.jpg",
-      "webp": "/samples/dubai_south/2010.webp"
+      "webp": "/samples/dubai_south/2010.webp",
+      "v": "da5a2049"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2011.jpg",
-      "webp": "/samples/dubai_south/2011.webp"
+      "webp": "/samples/dubai_south/2011.webp",
+      "v": "81b87dcb"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2012.jpg",
-      "webp": "/samples/dubai_south/2012.webp"
+      "webp": "/samples/dubai_south/2012.webp",
+      "v": "32f91915"
     },
     {
       "year": 2013,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2013.jpg",
-      "webp": "/samples/dubai_south/2013.webp"
+      "webp": "/samples/dubai_south/2013.webp",
+      "v": "12803bbe"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2014.jpg",
-      "webp": "/samples/dubai_south/2014.webp"
+      "webp": "/samples/dubai_south/2014.webp",
+      "v": "02fb01a1"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/dubai_south/2015.jpg",
-      "webp": "/samples/dubai_south/2015.webp"
+      "webp": "/samples/dubai_south/2015.webp",
+      "v": "aa450e69"
     },
     {
       "year": 2016,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2016.jpg",
-      "webp": "/samples/dubai_south/2016.webp"
+      "webp": "/samples/dubai_south/2016.webp",
+      "v": "caba5b02"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2017.jpg",
-      "webp": "/samples/dubai_south/2017.webp"
+      "webp": "/samples/dubai_south/2017.webp",
+      "v": "29ae60ef"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2018.jpg",
-      "webp": "/samples/dubai_south/2018.webp"
+      "webp": "/samples/dubai_south/2018.webp",
+      "v": "06099b76"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2019.jpg",
-      "webp": "/samples/dubai_south/2019.webp"
+      "webp": "/samples/dubai_south/2019.webp",
+      "v": "f89aa176"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2020.jpg",
-      "webp": "/samples/dubai_south/2020.webp"
+      "webp": "/samples/dubai_south/2020.webp",
+      "v": "61e8e4fb"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2021.jpg",
-      "webp": "/samples/dubai_south/2021.webp"
+      "webp": "/samples/dubai_south/2021.webp",
+      "v": "0cd4de8d"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2022.jpg",
-      "webp": "/samples/dubai_south/2022.webp"
+      "webp": "/samples/dubai_south/2022.webp",
+      "v": "46df81e8"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2023.jpg",
-      "webp": "/samples/dubai_south/2023.webp"
+      "webp": "/samples/dubai_south/2023.webp",
+      "v": "350e863a"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2024.jpg",
-      "webp": "/samples/dubai_south/2024.webp"
+      "webp": "/samples/dubai_south/2024.webp",
+      "v": "1a749e28"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2025.jpg",
-      "webp": "/samples/dubai_south/2025.webp"
+      "webp": "/samples/dubai_south/2025.webp",
+      "v": "bd2aedec"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/dubai_south/2026.jpg",
-      "webp": "/samples/dubai_south/2026.webp"
+      "webp": "/samples/dubai_south/2026.webp",
+      "v": "e50f7cfe"
     }
   ],
   "video": "/samples/dubai_south/timelapse_1986_2026.mp4",

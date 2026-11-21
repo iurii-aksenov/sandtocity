@@ -14,280 +14,320 @@
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1986.jpg",
-      "webp": "/samples/arabian_ranches/1986.webp"
+      "webp": "/samples/arabian_ranches/1986.webp",
+      "v": "221888c3"
     },
     {
       "year": 1987,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1987.jpg",
-      "webp": "/samples/arabian_ranches/1987.webp"
+      "webp": "/samples/arabian_ranches/1987.webp",
+      "v": "69fc4a1e"
     },
     {
       "year": 1988,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1988.jpg",
-      "webp": "/samples/arabian_ranches/1988.webp"
+      "webp": "/samples/arabian_ranches/1988.webp",
+      "v": "1369beea"
     },
     {
       "year": 1989,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1989.jpg",
-      "webp": "/samples/arabian_ranches/1989.webp"
+      "webp": "/samples/arabian_ranches/1989.webp",
+      "v": "f20ffe2e"
     },
     {
       "year": 1990,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1990.jpg",
-      "webp": "/samples/arabian_ranches/1990.webp"
+      "webp": "/samples/arabian_ranches/1990.webp",
+      "v": "9df056bf"
     },
     {
       "year": 1991,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1991.jpg",
-      "webp": "/samples/arabian_ranches/1991.webp"
+      "webp": "/samples/arabian_ranches/1991.webp",
+      "v": "f7d4b62e"
     },
     {
       "year": 1992,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1992.jpg",
-      "webp": "/samples/arabian_ranches/1992.webp"
+      "webp": "/samples/arabian_ranches/1992.webp",
+      "v": "2ff63ca2"
     },
     {
       "year": 1993,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1993.jpg",
-      "webp": "/samples/arabian_ranches/1993.webp"
+      "webp": "/samples/arabian_ranches/1993.webp",
+      "v": "9ac376ec"
     },
     {
       "year": 1994,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1994.jpg",
-      "webp": "/samples/arabian_ranches/1994.webp"
+      "webp": "/samples/arabian_ranches/1994.webp",
+      "v": "12b5bc1e"
     },
     {
       "year": 1995,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1995.jpg",
-      "webp": "/samples/arabian_ranches/1995.webp"
+      "webp": "/samples/arabian_ranches/1995.webp",
+      "v": "53dd0ee7"
     },
     {
       "year": 1996,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1996.jpg",
-      "webp": "/samples/arabian_ranches/1996.webp"
+      "webp": "/samples/arabian_ranches/1996.webp",
+      "v": "bcc93934"
     },
     {
       "year": 1997,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1997.jpg",
-      "webp": "/samples/arabian_ranches/1997.webp"
+      "webp": "/samples/arabian_ranches/1997.webp",
+      "v": "485a64a5"
     },
     {
       "year": 1998,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1998.jpg",
-      "webp": "/samples/arabian_ranches/1998.webp"
+      "webp": "/samples/arabian_ranches/1998.webp",
+      "v": "97b35b95"
     },
     {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/1999.jpg",
-      "webp": "/samples/arabian_ranches/1999.webp"
+      "webp": "/samples/arabian_ranches/1999.webp",
+      "v": "f1575531"
     },
     {
       "year": 2000,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2000.jpg",
-      "webp": "/samples/arabian_ranches/2000.webp"
+      "webp": "/samples/arabian_ranches/2000.webp",
+      "v": "6e7f2b1e"
     },
     {
       "year": 2001,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2001.jpg",
-      "webp": "/samples/arabian_ranches/2001.webp"
+      "webp": "/samples/arabian_ranches/2001.webp",
+      "v": "fc512045"
     },
     {
       "year": 2002,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2002.jpg",
-      "webp": "/samples/arabian_ranches/2002.webp"
+      "webp": "/samples/arabian_ranches/2002.webp",
+      "v": "6878c683"
     },
     {
       "year": 2003,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2003.jpg",
-      "webp": "/samples/arabian_ranches/2003.webp"
+      "webp": "/samples/arabian_ranches/2003.webp",
+      "v": "d2c42927"
     },
     {
       "year": 2004,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2004.jpg",
-      "webp": "/samples/arabian_ranches/2004.webp"
+      "webp": "/samples/arabian_ranches/2004.webp",
+      "v": "06248d69"
     },
     {
       "year": 2005,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2005.jpg",
-      "webp": "/samples/arabian_ranches/2005.webp"
+      "webp": "/samples/arabian_ranches/2005.webp",
+      "v": "f1a2f1c7"
     },
     {
       "year": 2006,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2006.jpg",
-      "webp": "/samples/arabian_ranches/2006.webp"
+      "webp": "/samples/arabian_ranches/2006.webp",
+      "v": "3b6c96d0"
     },
     {
       "year": 2007,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2007.jpg",
-      "webp": "/samples/arabian_ranches/2007.webp"
+      "webp": "/samples/arabian_ranches/2007.webp",
+      "v": "83e14061"
     },
     {
       "year": 2008,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2008.jpg",
-      "webp": "/samples/arabian_ranches/2008.webp"
+      "webp": "/samples/arabian_ranches/2008.webp",
+      "v": "7b8faa97"
     },
     {
       "year": 2009,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2009.jpg",
-      "webp": "/samples/arabian_ranches/2009.webp"
+      "webp": "/samples/arabian_ranches/2009.webp",
+      "v": "bcc5cfde"
     },
     {
       "year": 2010,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2010.jpg",
-      "webp": "/samples/arabian_ranches/2010.webp"
+      "webp": "/samples/arabian_ranches/2010.webp",
+      "v": "1aadf06f"
     },
     {
       "year": 2011,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2011.jpg",
-      "webp": "/samples/arabian_ranches/2011.webp"
+      "webp": "/samples/arabian_ranches/2011.webp",
+      "v": "f1e2295f"
     },
     {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2012.jpg",
-      "webp": "/samples/arabian_ranches/2012.webp"
+      "webp": "/samples/arabian_ranches/2012.webp",
+      "v": "7109c30b"
     },
     {
       "year": 2013,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2013.jpg",
-      "webp": "/samples/arabian_ranches/2013.webp"
+      "webp": "/samples/arabian_ranches/2013.webp",
+      "v": "945acf6c"
     },
     {
       "year": 2014,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2014.jpg",
-      "webp": "/samples/arabian_ranches/2014.webp"
+      "webp": "/samples/arabian_ranches/2014.webp",
+      "v": "3e520583"
     },
     {
       "year": 2015,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/arabian_ranches/2015.jpg",
-      "webp": "/samples/arabian_ranches/2015.webp"
+      "webp": "/samples/arabian_ranches/2015.webp",
+      "v": "984bad51"
     },
     {
       "year": 2017,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2017.jpg",
-      "webp": "/samples/arabian_ranches/2017.webp"
+      "webp": "/samples/arabian_ranches/2017.webp",
+      "v": "5756bfb5"
     },
     {
       "year": 2018,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2018.jpg",
-      "webp": "/samples/arabian_ranches/2018.webp"
+      "webp": "/samples/arabian_ranches/2018.webp",
+      "v": "28e89dfa"
     },
     {
       "year": 2019,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2019.jpg",
-      "webp": "/samples/arabian_ranches/2019.webp"
+      "webp": "/samples/arabian_ranches/2019.webp",
+      "v": "2b6d432f"
     },
     {
       "year": 2020,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2020.jpg",
-      "webp": "/samples/arabian_ranches/2020.webp"
+      "webp": "/samples/arabian_ranches/2020.webp",
+      "v": "f74d3cf4"
     },
     {
       "year": 2021,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2021.jpg",
-      "webp": "/samples/arabian_ranches/2021.webp"
+      "webp": "/samples/arabian_ranches/2021.webp",
+      "v": "9de432a8"
     },
     {
       "year": 2022,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2022.jpg",
-      "webp": "/samples/arabian_ranches/2022.webp"
+      "webp": "/samples/arabian_ranches/2022.webp",
+      "v": "e26f3736"
     },
     {
       "year": 2023,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2023.jpg",
-      "webp": "/samples/arabian_ranches/2023.webp"
+      "webp": "/samples/arabian_ranches/2023.webp",
+      "v": "ff151d15"
     },
     {
       "year": 2024,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2024.jpg",
-      "webp": "/samples/arabian_ranches/2024.webp"
+      "webp": "/samples/arabian_ranches/2024.webp",
+      "v": "aae971d0"
     },
     {
       "year": 2025,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2025.jpg",
-      "webp": "/samples/arabian_ranches/2025.webp"
+      "webp": "/samples/arabian_ranches/2025.webp",
+      "v": "7ddc4a5f"
     },
     {
       "year": 2026,
       "label": "Sentinel-2",
       "metres": 10,
       "src": "/samples/arabian_ranches/2026.jpg",
-      "webp": "/samples/arabian_ranches/2026.webp"
+      "webp": "/samples/arabian_ranches/2026.webp",
+      "v": "5c9de04e"
     }
   ],
   "video": "/samples/arabian_ranches/timelapse_1986_2026.mp4",
