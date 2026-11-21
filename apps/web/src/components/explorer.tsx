@@ -1165,7 +1165,6 @@ export default function Explorer() {
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-white/45 max-sm:hidden short:hidden">{t.dashed}</p>
             </div>
           )}
 

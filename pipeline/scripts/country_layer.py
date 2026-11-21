@@ -7,6 +7,7 @@
     uv run python scripts/country_layer.py 2005 --region dubai --full-year   # for whole-year frames
     uv run python scripts/country_layer.py --region dubai --compute-look   # after all years: look.json
     uv run python scripts/country_layer.py 2005 --region dubai --tiles --look   # as the place frames
+    uv run python scripts/country_layer.py 2005 --region abu_dhabi --patches   # only the look's patches
 
 Output: apps/web/public/tiles/<region>_<year>.pmtiles (not in git; upload with scripts/media.sh r2).
 """
@@ -46,6 +47,13 @@ def main() -> None:
     ap.add_argument(
         "--look", action="store_true", help="draw with look.json, as the place frames inside it"
     )
+    ap.add_argument(
+        "--patches",
+        action="store_true",
+        help="only the chunks under the region's look patches, so look.json can be computed "
+        "before the whole region is built (a big region does not fit on disk for every year)",
+    )
+    ap.add_argument("--chunks-only", action="store_true", help="build chunks, do not tile")
     ap.add_argument("--no-sea", action="store_true", help="skip smoothing the sea seam")
     ap.add_argument(
         "--shared-limits",
@@ -75,9 +83,18 @@ def main() -> None:
         country.use_full_year()
         country.build_chunks(args.year, full_dir, args.workers, bbox)
         return
+    if args.patches:
+        from sandtocity.look import PATCHES
+
+        src.configure_public()
+        for box in PATCHES[args.region]:
+            country.build_chunks(args.year, out_dir, args.workers, box)
+        return
     if not args.tiles:
         src.configure_public()
         country.build_chunks(args.year, out_dir, args.workers, bbox)
+    if args.chunks_only:
+        return
     target = (
         ROOT.parent / "apps" / "web" / "public" / "tiles" / f"{args.region}_{args.year}.pmtiles"
     )

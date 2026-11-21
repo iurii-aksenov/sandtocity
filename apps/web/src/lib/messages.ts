@@ -9,8 +9,8 @@ function ruPlural(n: number, one: string, few: string, many: string): string {
   return many;
 }
 
-const ruWinters = (n: number) => `${n} ${ruPlural(n, "зима", "зимы", "зим")}`;
-const arWinters = (n: number) => (n === 1 ? "شتاء واحد" : n === 2 ? "شتاءان" : n <= 10 ? `${n} فصول شتاء` : `${n} شتاءً`);
+const ruFrames = (n: number) => `${n} ${ruPlural(n, "кадр", "кадра", "кадров")}`;
+const arFrames = (n: number) => (n === 1 ? "إطار واحد" : n === 2 ? "إطاران" : n <= 10 ? `${n} إطارات` : `${n} إطارًا`);
 
 export type Messages = {
   srTitle: string;
@@ -46,6 +46,7 @@ export type Messages = {
   back: string;
   notAffiliated: string;
   photosCount: (n: number) => string;
+  /** Count of yearly frames: "35 frames". The key name is older than the wording. */
   winters: (n: number) => string;
   searchPlaceholder: string;
   searchButton: string;
@@ -87,7 +88,7 @@ export type Messages = {
   /** Caption for the whole-country Landsat layer around the place's frame. */
   countryThen: (year: number) => string;
   /** The same caption when Dubai's own layer of that year is shown. */
-  cityThen: (year: number) => string;
+  cityThen: (year: number, emirate: string) => string;
   aroundToday: string;
   fromSpace: (year: number) => string;
   photoMapThen: (year: number) => string;
@@ -116,7 +117,11 @@ export type Messages = {
     swipe: string;
     animate: string;
     photos: string;
+    /** Neighbouring places and the Dubai layer around the open frame. */
+    around: string;
     search: string;
+    /** Heading of the bottom block: sources, frame year, resolution. */
+    techTitle: string;
     sourcesTitle: string;
     srcLandsat: string;
     srcSentinel: string;
@@ -143,7 +148,7 @@ export type Messages = {
     /** FAQ questions for /how-it-works: sources, frame year, sharpness, coverage, reuse. */
     faq: [string, string, string, string, string];
     placeTitle: (name: string, first: number, last: number) => string;
-    placeDescription: (name: string, emirate: string, winters: number, first: number, last: number) => string;
+    placeDescription: (name: string, emirate: string, frames: number, first: number, last: number) => string;
     placeImageAlt: (name: string, first: number, last: number) => string;
     shareDescription: (name: string, emirate: string, before: number, last: number, first: number) => string;
   };
@@ -152,7 +157,7 @@ export type Messages = {
     description: string;
     cardAlt: (name: string, emirate: string, year: number) => string;
     h1: (name: string, first: number, last: number) => string;
-    lede: (winters: number, emirate: string) => string;
+    lede: (frames: number, emirate: string) => string;
     frameAlt: (name: string, emirate: string, year: number, label: string, metres: number) => string;
     metres: (n: number) => string;
     swipe: (before: number, after: number) => string;
@@ -175,9 +180,9 @@ export type Messages = {
     title: string;
     lede: string;
     ideaTitle: string;
-    idea: string;
-    /** Why the site is in many languages. */
-    languages: string;
+    /** Data sources, old photos and languages in one short paragraph. */
+    sourcesTitle: string;
+    sources: string;
     yuriiName: string;
     yuriiRole: string;
     yuriiBio: string;
@@ -185,7 +190,6 @@ export type Messages = {
     arinaRole: string;
     arinaBio: string;
     linkedin: string;
-    open: string;
   };
 };
 
@@ -221,7 +225,7 @@ const en: Messages = {
   back: "Back to the map",
   notAffiliated: "Not affiliated with any government body.",
   photosCount: (n) => `${n} photos`,
-  winters: (n) => (n === 1 ? "1 winter" : `${n} winters`),
+  winters: (n) => (n === 1 ? "1 frame" : `${n} frames`),
   searchPlaceholder: "Tower, community, Makani, or coordinates",
   searchButton: "Find",
   searching: "Searching…",
@@ -231,7 +235,7 @@ const en: Messages = {
   poBox: "A PO Box is not a place. Try the building, tower, or community.",
   makaniMiss: "That Makani number was not found.",
   yourPlace: "Your place on this frame",
-  outsideTile: "No winter frames here yet. The live picture still shows this address.",
+  outsideTile: "No satellite frames here yet. The live picture still shows this address.",
   openNearest: "Nearest frames",
   openPlace: "Open",
   share: "Share",
@@ -259,9 +263,9 @@ const en: Messages = {
   rightSide: "Right side",
   dragHint: "drag the line",
   countryThen: (y) => `Around the frame: whole UAE in ${y}`,
-  cityThen: (y) => `Around the frame: Dubai in ${y}`,
+  cityThen: (y, e) => `Around the frame: ${e} in ${y}`,
   aroundToday: "Around the frames: today",
-  fromSpace: (y) => `This place from space, winter ${y}`,
+  fromSpace: (y) => `This place from space in ${y}`,
   photoMapThen: (y) => `Map: whole UAE in ${y} · show today`,
   photoMapToday: (y) => `Show the map of ${y}`,
   nearby: "Nearby",
@@ -278,29 +282,31 @@ const en: Messages = {
   metreUnit: "m",
   howPage: {
     title: "How it works",
-    lede: "Every frame is made from real satellite pictures of one winter. Pick a place and a year, compare it with today, play every winter in between, and see old photos of the same place on the same map.",
+    lede: "Real satellite pictures of the UAE from 1986 to today, one frame for every year. Pick a place and a year, compare it with today, play every year in between, and see old photos of the same place on the same map.",
     modesTitle: "One place, one timeline",
-    swipe: "Compare. The left side is an old winter, the right side is today. Drag the line across the picture, or move along the timeline under it to change the old year.",
-    animate: "Play. The play button next to the timeline steps the old side through every winter, from 1986 to 2026. A gap on the timeline is a year with no clean picture.",
-    photos: "Photos. Old photos of the place are pinned where they were taken and marked as dots on the timeline. Tap one to see it next to the winter it was taken in. “All photos” opens the map of every photo in the seven emirates.",
-    search: "“Where and since when?” takes a tower, community, Makani number or coordinates, and the year you arrived if you like, and opens that place.",
+    swipe: "Compare. The left side is an old year, the right side is today or any year you pick. Drag the line across the picture, or move along the timeline under it to change the old year.",
+    animate: "Play. The play button next to the timeline steps the old side through every year from 1986 to 2026. A gap on the timeline is a year with no clean picture.",
+    photos: "Photos. Old photos are pinned where they were taken and marked as dots on the timeline. Tap one to see it next to the satellite picture of its year. “All photos” opens the map of every photo in the seven emirates.",
+    around: "Neighbours. Other places are outlined on the map and change year with the timeline: tap an outline to open that place. Around places in Dubai the whole city is shown in the same year.",
+    search: "“Where and since when?” takes a tower, community, Makani number or coordinates and, if you like, the year you have lived in the UAE since, and shows that place then and now.",
+    coverageTitle: "What it covers",
+    coverageBody: (places, dubai) =>
+      `${places} places, at least one in every emirate, ${dubai} of them in Dubai: the coast, the creeks and old towns, and the districts that grew out of empty sand. Greater Dubai is on the map for every year; the rest of the country comes next.`,
+    reuseTitle: "Using the pictures",
+    reuseBody:
+      "Download any frame, the before | after comparison or the timelapse, or share a link with its preview. Keep the credit line with it: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. The “Now” picture belongs to Esri and its partners: link to it, do not copy it.",
+    techTitle: "Technical details",
     sourcesTitle: "Where the pictures come from",
-    srcLandsat: "1986–2015: Landsat 4, 5, 7 and 8 (NASA / USGS). One pixel is 30 m, about a villa with its garden.",
-    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA). One pixel is 10 m, enough for streets and blocks.",
+    srcLandsat: "1986–2015: Landsat 4, 5, 7 and 8 (NASA / USGS), 30 m per pixel.",
+    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 m per pixel.",
     srcNow: "“Now”: Esri World Imagery, about 0.5 m in cities. It loads live from Esri and is not stored on this site.",
     srcPhotos: "Photos: Wikimedia Commons, NASA and Flickr, all under open licences. The author and licence are on every card.",
     yearTitle: "What a frame year means",
     yearBody:
-      "A frame is the median of every clear picture from 1 November to 31 March, when there is the least dust and cloud. The year is the March the winter ends in: 2026 means November 2025 to March 2026. Winter 2027 started on 1 November 2026 and is not in yet.",
+      "A frame is the median of every clear picture from November to March, the months with the least dust and cloud. The year is the March it ends in: 2026 means November 2025 to March 2026. Colours are evened out between years and satellites; a year without a clean picture is left out.",
     sharpTitle: "Why old years look soft",
     sharpBody:
-      "A 30 m pixel cannot show a single house, only the shape of a district, a road or a new island. Landsat 7 pictures from 2004 to 2012 also carry faint stripes over the sea: the satellite’s scan corrector failed in 2003, and the gaps are filled from other passes of the same winter.",
-    coverageTitle: "What it covers",
-    coverageBody: (places, dubai) =>
-      `${places} places, at least one in every emirate, ${dubai} of them in Dubai: the coast, the creeks and old towns, and the districts that grew out of empty sand. The whole country comes next.`,
-    reuseTitle: "Using the pictures",
-    reuseBody:
-      "Download any frame or timelapse and post it. Keep the credit line with it: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. The “Now” picture belongs to Esri and its partners: link to it, do not copy it.",
+      "Until 2015 one pixel is 30 m, about a villa with its garden: you see the shape of a district, a road or a new island, not a single house. From 2016 it is 10 m, enough for streets and blocks.",
     open: "Open the map",
   },
   seo: {
@@ -317,26 +323,26 @@ const en: Messages = {
       "Can I reuse the pictures?",
     ],
     placeTitle: (name, first, last) => `${name} from space, ${first} vs ${last}`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `Satellite before/after and timelapse of ${name}, ${emirate}: ${winters} winters from ${first} to ${last}. Landsat 30 m until 2015, Sentinel-2 10 m from 2016. Free to share.`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `Satellite before/after and timelapse of ${name}, ${emirate}: ${frames} yearly frames from ${first} to ${last}. Landsat 30 m until 2015, Sentinel-2 10 m from 2016. Free to share.`,
     placeImageAlt: (name, first, last) => `${name} from space, ${first} and ${last} side by side`,
     shareDescription: (name, emirate, before, last, first) =>
-      `Drag the line to compare ${name}, ${emirate}, in ${before} and ${last}. Real satellite pictures of every winter since ${first}.`,
+      `Drag the line to compare ${name}, ${emirate}, in ${before} and ${last}. Real satellite pictures from ${first} to today.`,
   },
   placesPage: {
     title: (places, first, last) => `UAE from space: ${places} places, ${first} to ${last}`,
     description:
-      "Satellite before/after and timelapse of Dubai Marina, Palm Jumeirah, Downtown Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Every winter since 1990.",
+      "Satellite before/after and timelapse of Dubai Marina, Palm Jumeirah, Downtown Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Year by year since 1986.",
     cardAlt: (name, emirate, year) => `${name}, ${emirate}, from space in ${year}`,
     h1: (name, first, last) => `${name} from space, ${first} to ${last}`,
-    lede: (winters, emirate) => `${winters} cloud-free winters of real satellite pictures, ${emirate}, United Arab Emirates.`,
+    lede: (frames, emirate) => `${frames} cloud-free yearly frames of real satellite pictures, ${emirate}, United Arab Emirates.`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}, ${emirate}, satellite picture of winter ${year} (${label}, ${metres} m per pixel)`,
+      `${name}, ${emirate}, satellite picture of ${year} (${label}, ${metres} m per pixel)`,
     metres: (n) => `${n} m`,
     swipe: (before, after) => `Swipe ${before} ↔ ${after}`,
     play: "Play the timelapse",
     downloadVideo: "Download video",
-    everyWinter: "Every winter on the map",
+    everyWinter: "Every year on the map",
     compareWith: (last) => `Compare any year with ${last}.`,
     facts: "Facts",
     emirate: "Emirate",
@@ -351,21 +357,20 @@ const en: Messages = {
   },
   aboutPage: {
     title: "About",
-    lede: "Sand to City is a project by Yurii Aksenov and Arina Borovik. We live in Dubai. Yurii works in IT, Arina is an architect, and we wanted to make something together that needs both.",
+    lede: "Sand to City was made by Yurii Aksenov and Arina Borovik, a programmer and an architect who live in Dubai.",
     ideaTitle: "Why we made it",
-    idea:
-      "Dubai grew from sand into a city within one lifetime. We wanted to see that from space, in all seven emirates, using open satellite data that anyone can check. Pick a place, move through the years and watch it being built.",
-    languages: "The site is in eight languages so that everyone who lives in the UAE can see for themselves how much the Emirates have built.",
+    sourcesTitle: "What it's made of",
+    sources:
+      "Satellite images of all seven emirates from 1986 to today: open Landsat and Sentinel-2 data that anyone can check. Old photos come from open archives. The site is in eight languages.",
     yuriiName: "Yurii Aksenov",
     yuriiRole: "CTO, Startup Studio · Dubai",
     yuriiBio:
-      "Software engineer with ten years in backend development and engineering management. CTO at Startup Studio, which builds subscription mobile apps; before that, CTO at Emex DWC. Built the satellite pipeline and the site.",
+      "Ten years in backend development and engineering management; before Startup Studio, CTO at Emex DWC. Built the satellite pipeline and the site.",
     arinaName: "Arina Borovik",
     arinaRole: "Architecture Specialist, Loci architecture + design · Dubai",
     arinaBio:
-      "Architecture Specialist at Loci architecture + design in Dubai since 2023; before that, an architect at the Nowadays studio in Moscow. Bachelor of Architecture from USPTU, with competition entries for Barcelona, Warsaw and Saint-Denis. Went through every frame and knows many of these buildings from work.",
+      "At Loci since 2023; before that, an architect at the Nowadays studio in Moscow. Bachelor of Architecture from USPTU, with competition entries for Barcelona, Warsaw and Saint-Denis. Went through every frame and knows many of these buildings from work.",
     linkedin: "LinkedIn",
-    open: "Open the map",
   },
 };
 
@@ -401,7 +406,7 @@ const ru: Messages = {
   back: "К карте",
   notAffiliated: "Не связано ни с одним государственным органом.",
   photosCount: (n) => `${n} фото`,
-  winters: ruWinters,
+  winters: ruFrames,
   searchPlaceholder: "Башня, район, Makani или координаты",
   searchButton: "Найти",
   searching: "Ищем…",
@@ -411,7 +416,7 @@ const ru: Messages = {
   poBox: "Абонентский ящик — это не точка на карте. Напишите башню, район или сообщество.",
   makaniMiss: "Такой номер Makani не найден.",
   yourPlace: "Ваше место на этом кадре",
-  outsideTile: "Зимних кадров здесь пока нет. Живой снимок это место показывает.",
+  outsideTile: "Спутниковых кадров здесь пока нет. Живой снимок это место показывает.",
   openNearest: "Ближайшие кадры",
   openPlace: "Открыть",
   share: "Поделиться",
@@ -439,9 +444,9 @@ const ru: Messages = {
   rightSide: "Справа",
   dragHint: "тяните линию",
   countryThen: (y) => `Вокруг рамки: вся страна в ${y} году`,
-  cityThen: (y) => `Вокруг рамки: Дубай в ${y} году`,
+  cityThen: (y, e) => `Вокруг рамки: ${e} в ${y} году`,
   aroundToday: "Вокруг рамок: сегодня",
-  fromSpace: (y) => `Это место из космоса, зима ${y}`,
+  fromSpace: (y) => `Это место из космоса, ${y} год`,
   photoMapThen: (y) => `Карта: вся страна в ${y} году · показать сегодня`,
   photoMapToday: (y) => `Показать карту ${y} года`,
   nearby: "Рядом",
@@ -458,29 +463,31 @@ const ru: Messages = {
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
-    lede: "Каждый кадр собран из настоящих спутниковых снимков одной зимы. Выберите место и год, сравните с сегодняшним днём, проиграйте все зимы между ними и посмотрите старые фото того же места на той же карте.",
+    lede: "Настоящие спутниковые снимки ОАЭ с 1986 года до сегодняшнего дня, по кадру на каждый год. Выберите место и год, сравните с сегодняшним днём, проиграйте все годы между ними и посмотрите старые фото того же места на той же карте.",
     modesTitle: "Одно место, одна шкала",
-    swipe: "Сравнение. Слева старая зима, справа сегодняшний день. Тяните линию по снимку или ведите по шкале под ним, чтобы сменить старый год.",
-    animate: "Проигрывание. Кнопка ▶ рядом со шкалой проводит старую сторону через все зимы, с 1986 по 2026. Пропуск на шкале — год без чистого снимка.",
-    photos: "Фото. Старые фото места приколоты там, где их сняли, и отмечены точками на шкале. Нажмите на фото — рядом встанет зима того года. «Все фото» открывает карту всех снимков семи эмиратов.",
-    search: "«Где и с какого года?» понимает башню, район, номер Makani или координаты, а по желанию и год приезда, и открывает это место.",
+    swipe: "Сравнение. Слева старый год, справа сегодняшний день или любой выбранный год. Тяните линию по снимку или ведите по шкале под ним, чтобы сменить старый год.",
+    animate: "Проигрывание. Кнопка ▶ рядом со шкалой проводит старую сторону через все годы, с 1986 по 2026. Пропуск на шкале — год без чистого снимка.",
+    photos: "Фото. Старые фото приколоты там, где их сняли, и отмечены точками на шкале. Нажмите на фото — рядом встанет спутниковый снимок того же года. «Все фото» открывает карту всех снимков семи эмиратов.",
+    around: "Соседи. Другие места обведены на карте и меняют год вместе со шкалой: нажмите на контур, чтобы открыть место. Вокруг мест в Дубае показан весь город в том же году.",
+    search: "«Где и с какого года?» понимает башню, район, номер Makani или координаты, а по желанию и год, с которого вы живёте в ОАЭ, и показывает это место тогда и сейчас.",
+    coverageTitle: "Что покрыто",
+    coverageBody: (places, dubai) =>
+      `${places} ${ruPlural(places, "место", "места", "мест")}, хотя бы одно в каждом эмирате, из них ${dubai} в Дубае: побережье, бухты и старые города, а ещё районы, выросшие на пустом песке. Большой Дубай есть на карте за каждый год, следующий шаг — вся страна.`,
+    reuseTitle: "Как использовать снимки",
+    reuseBody:
+      "Любой кадр, сравнение «до и после» и ролик можно скачать и выложить или поделиться ссылкой с превью. Оставьте рядом подпись: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. Снимок «Сейчас» принадлежит Esri и партнёрам: на него можно дать ссылку, копировать нельзя.",
+    techTitle: "Технические детали",
     sourcesTitle: "Откуда снимки",
-    srcLandsat: "1986–2015: Landsat 4, 5, 7 и 8 (NASA / USGS). Один пиксель — 30 м, примерно вилла с участком.",
-    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA). Один пиксель — 10 м, видно улицы и кварталы.",
+    srcLandsat: "1986–2015: Landsat 4, 5, 7 и 8 (NASA / USGS), 30 м на пиксель.",
+    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 м на пиксель.",
     srcNow: "«Сейчас»: Esri World Imagery, в городах около 0,5 м. Грузится напрямую с Esri и на этом сайте не хранится.",
     srcPhotos: "Фото: Wikimedia Commons, NASA и Flickr, все под открытыми лицензиями. Автор и лицензия указаны на каждой карточке.",
     yearTitle: "Что значит год кадра",
     yearBody:
-      "Кадр — медиана всех ясных снимков с 1 ноября по 31 марта, когда меньше всего пыли и облаков. Год — это март, которым кончается зима: 2026 — это ноябрь 2025 – март 2026. Зима 2027 началась 1 ноября 2026 и ещё не собрана.",
+      "Кадр — медиана всех ясных снимков с ноября по март, когда меньше всего пыли и облаков. Год — это март, которым кончается период: 2026 — это ноябрь 2025 – март 2026. Цвета выровнены между годами и спутниками; год без чистого снимка пропущен.",
     sharpTitle: "Почему старые годы мягче",
     sharpBody:
-      "Пиксель 30 м не покажет отдельный дом, только форму района, дорогу или новый остров. На снимках Landsat 7 за 2004–2012 над морем видны слабые полосы: в 2003 году у спутника сломался корректор сканирования, и пропуски заполнены другими пролётами той же зимы.",
-    coverageTitle: "Что покрыто",
-    coverageBody: (places, dubai) =>
-      `${places} ${ruPlural(places, "место", "места", "мест")}, хотя бы одно в каждом эмирате, из них ${dubai} в Дубае: побережье, бухты и старые города, а ещё районы, выросшие на пустом песке. Следующий шаг — вся страна.`,
-    reuseTitle: "Как использовать снимки",
-    reuseBody:
-      "Любой кадр и ролик можно скачать и выложить. Оставьте рядом подпись: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. Снимок «Сейчас» принадлежит Esri и партнёрам: на него можно дать ссылку, копировать нельзя.",
+      "До 2015 года один пиксель — 30 м, примерно вилла с участком: видна форма района, дорога или новый остров, но не отдельный дом. С 2016 года — 10 м, видно улицы и кварталы.",
     open: "Открыть карту",
   },
   seo: {
@@ -498,26 +505,26 @@ const ru: Messages = {
       "Можно ли использовать снимки?",
     ],
     placeTitle: (name, first, last) => `${name} из космоса, ${first} и ${last}`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `Спутниковые снимки «до и после» и таймлапс: ${name}, ${emirate}. ${ruWinters(winters)} с ${first} по ${last}. Landsat 30 м до 2015, Sentinel-2 10 м с 2016. Можно свободно делиться.`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `Спутниковые снимки «до и после» и таймлапс: ${name}, ${emirate}. ${ruFrames(frames)} с ${first} по ${last}. Landsat 30 м до 2015, Sentinel-2 10 м с 2016. Можно свободно делиться.`,
     placeImageAlt: (name, first, last) => `${name} из космоса: ${first} и ${last} рядом`,
     shareDescription: (name, emirate, before, last, first) =>
-      `${name}, ${emirate}: тяните линию, чтобы сравнить ${before} и ${last} год. Настоящие спутниковые снимки каждой зимы с ${first} года.`,
+      `${name}, ${emirate}: тяните линию, чтобы сравнить ${before} и ${last} год. Настоящие спутниковые снимки с ${first} года по сегодняшний день.`,
   },
   placesPage: {
     title: (places, first, last) => `ОАЭ из космоса: ${places} ${ruPlural(places, "место", "места", "мест")}, ${first}–${last}`,
     description:
-      "Спутниковые снимки «до и после» и таймлапсы Дубай Марины, Палм-Джумейры, Даунтауна, Абу-Даби, Шарджи, Аджмана, Умм-эль-Кайвайна, Рас-эль-Хаймы и Фуджейры. Каждая зима с 1990 года.",
+      "Спутниковые снимки «до и после» и таймлапсы Дубай Марины, Палм-Джумейры, Даунтауна, Абу-Даби, Шарджи, Аджмана, Умм-эль-Кайвайна, Рас-эль-Хаймы и Фуджейры. Год за годом с 1986-го.",
     cardAlt: (name, emirate, year) => `${name}, ${emirate}, из космоса в ${year} году`,
     h1: (name, first, last) => `${name} из космоса, ${first}–${last}`,
-    lede: (winters, emirate) => `${ruWinters(winters)} без облаков на настоящих спутниковых снимках, ${emirate}, Объединённые Арабские Эмираты.`,
+    lede: (frames, emirate) => `${ruFrames(frames)} без облаков на настоящих спутниковых снимках, ${emirate}, Объединённые Арабские Эмираты.`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}, ${emirate}: спутниковый снимок зимы ${year} (${label}, ${metres} м на пиксель)`,
+      `${name}, ${emirate}: спутниковый снимок ${year} года (${label}, ${metres} м на пиксель)`,
     metres: (n) => `${n} м`,
     swipe: (before, after) => `Сравнить ${before} ↔ ${after}`,
     play: "Смотреть таймлапс",
     downloadVideo: "Скачать видео",
-    everyWinter: "Каждая зима на карте",
+    everyWinter: "Все годы на карте",
     compareWith: (last) => `Сравните любой год с ${last}.`,
     facts: "Факты",
     emirate: "Эмират",
@@ -532,21 +539,20 @@ const ru: Messages = {
   },
   aboutPage: {
     title: "О проекте",
-    lede: "Sand to City — проект Юрия Аксёнова и Арины Боровик. Мы живём в Дубае. Юрий работает в ИТ, Арина — архитектор, и нам захотелось сделать вместе что-то на стыке этих двух областей.",
+    lede: "Sand to City сделали Юрий Аксёнов и Арина Боровик, программист и архитектор из Дубая.",
     ideaTitle: "Зачем",
-    idea:
-      "Дубай за одну жизнь вырос из песка в город. Мы хотели посмотреть на это из космоса во всех семи эмиратах, на открытых спутниковых данных, которые может проверить любой. Выберите место, листайте годы и смотрите, как его строят.",
-    languages: "Сайт на восьми языках, чтобы каждый, кто живёт в ОАЭ, мог своими глазами увидеть, как много построили Эмираты.",
+    sourcesTitle: "Из чего сделано",
+    sources:
+      "Спутниковые снимки всех семи эмиратов с 1986 года до сегодня: открытые данные Landsat и Sentinel-2, которые может проверить любой. Старые фото взяты из открытых архивов. Сайт на восьми языках.",
     yuriiName: "Юрий Аксёнов",
     yuriiRole: "CTO, Startup Studio · Дубай",
     yuriiBio:
-      "Программист, десять лет в бэкенд-разработке и управлении командами. CTO в Startup Studio, которая делает мобильные приложения по подписке, до этого CTO в Emex DWC. Сделал обработку спутниковых снимков и сайт.",
+      "Десять лет в бэкенд-разработке и управлении командами, до Startup Studio был CTO в Emex DWC. Сделал обработку спутниковых снимков и сайт.",
     arinaName: "Арина Боровик",
     arinaRole: "Architecture Specialist, Loci architecture + design · Дубай",
     arinaBio:
-      "Architecture Specialist в Loci architecture + design в Дубае с 2023 года, до этого архитектор в бюро Nowadays в Москве. Бакалавр архитектуры USPTU, участвовала в архитектурных конкурсах для Барселоны, Варшавы и Сен-Дени. Просмотрела каждый кадр, многие из этих зданий знает по работе.",
+      "В Loci с 2023 года, до этого архитектор в бюро Nowadays в Москве. Бакалавр архитектуры USPTU, участвовала в архитектурных конкурсах для Барселоны, Варшавы и Сен-Дени. Просмотрела каждый кадр, многие из этих зданий знает по работе.",
     linkedin: "LinkedIn",
-    open: "Открыть карту",
   },
 };
 
@@ -582,7 +588,7 @@ const ar: Messages = {
   back: "العودة إلى الخريطة",
   notAffiliated: "غير تابع لأي جهة حكومية.",
   photosCount: (n) => `${n} صور`,
-  winters: arWinters,
+  winters: arFrames,
   searchPlaceholder: "برج أو منطقة أو مكاني أو إحداثيات",
   searchButton: "ابحث",
   searching: "جارٍ البحث…",
@@ -592,7 +598,7 @@ const ar: Messages = {
   poBox: "صندوق البريد ليس مكانًا. جرّب البرج أو المنطقة.",
   makaniMiss: "رقم مكاني هذا غير موجود.",
   yourPlace: "مكانك على هذا الإطار",
-  outsideTile: "لا تتوفر صور شتوية لهذا الموقع بعد. لا يزال هذا العنوان ظاهرًا في الصورة الحالية.",
+  outsideTile: "لا تتوفر إطارات فضائية لهذا الموقع بعد. لا يزال هذا العنوان ظاهرًا في الصورة الحالية.",
   openNearest: "أقرب إطارات",
   openPlace: "افتح",
   share: "شارك",
@@ -620,9 +626,9 @@ const ar: Messages = {
   rightSide: "اليمين",
   dragHint: "اسحب الخط",
   countryThen: (y) => `محيط الإطار: الإمارات كلها عام ${y}`,
-  cityThen: (y) => `محيط الإطار: دبي عام ${y}`,
+  cityThen: (y, e) => `محيط الإطار: ${e} عام ${y}`,
   aroundToday: "حول الإطارات: اليوم",
-  fromSpace: (y) => `هذا المكان من الفضاء، شتاء ${y}`,
+  fromSpace: (y) => `هذا المكان من الفضاء، عام ${y}`,
   photoMapThen: (y) => `الخريطة: الإمارات كلها في ${y} · اعرض خريطة اليوم`,
   photoMapToday: (y) => `اعرض خريطة عام ${y}`,
   nearby: "صور قريبة",
@@ -639,29 +645,31 @@ const ar: Messages = {
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
-    lede: "تتكوّن كل لقطة من صور حقيقية التقطتها الأقمار الصناعية خلال شتاء واحد. اختر مكانًا وسنة، وقارن صور المكان في تلك السنة بما يظهر اليوم، واستعرض صور كل شتاء بينهما، وشاهد الصور التاريخية للمكان نفسه على الخريطة ذاتها.",
+    lede: "صور حقيقية التقطتها الأقمار الصناعية للإمارات من 1986 حتى اليوم، بإطار واحد لكل سنة. اختر مكانًا وسنة، وقارنه بما يظهر اليوم، واستعرض كل السنوات بينهما، وشاهد الصور التاريخية للمكان نفسه على الخريطة ذاتها.",
     modesTitle: "مكان واحد وخط زمني واحد",
-    swipe: "مقارنة. على اليسار صورة من شتاء مضى، وعلى اليمين صورة اليوم. اسحب الخط الفاصل عبر الصورة، أو تحرّك على الخط الزمني أسفلها لاختيار سنة قديمة أخرى.",
-    animate: "تشغيل. يعرض زر التشغيل بجوار الخط الزمني تعاقب صور الشتاء على الجانب القديم من 1986 إلى 2026. وتشير الفجوة في الخط الزمني إلى سنة لا تتوفر لها صورة فضائية صالحة للاستخدام.",
-    photos: "الصور. تظهر الصور التاريخية للمكان بدبابيس على الخريطة عند مواقع التقاطها، وبنقاط على الخط الزمني. اضغط على إحداها لعرضها بجوار صورة الأقمار الصناعية لشتاء العام الذي التُقطت فيه. يفتح خيار «كل الصور» خريطة جميع الصور في الإمارات السبع.",
-    search: "يتيح لك خيار «أين ومنذ متى؟» إدخال برج أو منطقة أو رقم مكاني أو إحداثيات، وسنة وصولك إن شئت، ثم يفتح الموقع المحدد على الخريطة.",
+    swipe: "مقارنة. على اليسار سنة مضت، وعلى اليمين صورة اليوم أو أي سنة تختارها. اسحب الخط الفاصل عبر الصورة، أو تحرّك على الخط الزمني أسفلها لاختيار سنة قديمة أخرى.",
+    animate: "تشغيل. يعرض زر التشغيل بجوار الخط الزمني على الجانب القديم كل السنوات من 1986 إلى 2026. وتشير الفجوة في الخط الزمني إلى سنة لا تتوفر لها صورة فضائية صالحة للاستخدام.",
+    photos: "الصور. تظهر الصور التاريخية بدبابيس على الخريطة عند مواقع التقاطها، وبنقاط على الخط الزمني. اضغط على إحداها لعرضها بجوار صورة الأقمار الصناعية للسنة نفسها. يفتح خيار «كل الصور» خريطة جميع الصور في الإمارات السبع.",
+    around: "الجوار. الأماكن المجاورة محددة بخط على الخريطة وتتغير سنتها مع الخط الزمني: اضغط على حدود أي مكان لفتحه. وحول أماكن دبي تظهر المدينة كلها في السنة نفسها.",
+    search: "يتيح لك خيار «أين ومنذ متى؟» إدخال برج أو منطقة أو رقم مكاني أو إحداثيات، وإن شئت سنة بدء إقامتك في الإمارات، ثم يعرض المكان آنذاك واليوم.",
+    coverageTitle: "ما الذي يغطيه",
+    coverageBody: (places, dubai) =>
+      `${places <= 10 ? `${places} أماكن` : `${places} مكانًا`}، مكان واحد على الأقل في كل إمارة، منها ${dubai} في دبي: الساحل والأخوار والبلدات القديمة، والأحياء التي نشأت على رمال خالية. دبي الكبرى موجودة على الخريطة لكل سنة، والخطوة التالية هي بقية الدولة.`,
+    reuseTitle: "استخدام الصور",
+    reuseBody:
+      "يمكنك تنزيل أي إطار أو مقارنة «قبل وبعد» أو فيديو زمني متسارع ونشره، أو مشاركة رابط مع معاينته، مع الاحتفاظ بنص نسب المصدر: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. الصورة الحالية مملوكة لـEsri وشركائها: شارك رابطها ولا تنسخها.",
+    techTitle: "تفاصيل تقنية",
     sourcesTitle: "من أين تأتي الصور",
-    srcLandsat: "1986–2015: لاندسات 4 و5 و7 و8 (ناسا / هيئة المسح الجيولوجي الأمريكية). يمثّل كل بكسل مربعًا على الأرض طول ضلعه نحو 30 مترًا، أي مساحة تقارب مساحة فيلا وحديقتها.",
-    srcSentinel: "2016–2026: كوبرنيكوس سنتينل-2 (وكالة الفضاء الأوروبية). البكسل الواحد 10 م، يكفي للشوارع والأحياء.",
-    srcNow: "«الآن»: صور Esri World Imagery بدقة تقارب 0.5 متر في المدن. تُحمَّل مباشرةً من Esri ولا تُخزَّن على هذا الموقع.",
+    srcLandsat: "1986–2015: لاندسات 4 و5 و7 و8 (ناسا / هيئة المسح الجيولوجي الأمريكية)، 30 مترًا لكل بكسل.",
+    srcSentinel: "2016–2026: كوبرنيكوس سنتينل-2 (وكالة الفضاء الأوروبية)، 10 أمتار لكل بكسل.",
+    srcNow: "«الآن»: صور Esri World Imagery بدقة تقارب 0.5 متر في المدن. تُحمَّل مباشرةً من Esri ولا تُخزَّن على هذا الموقع.",
     srcPhotos: "الصور: ويكيميديا كومنز وناسا وفليكر، كلها برخص مفتوحة. اسم المؤلف والرخصة على كل بطاقة.",
     yearTitle: "ماذا تعني سنة الإطار",
     yearBody:
-      "الإطار هو الوسيط لكل الصور الصافية من 1 نوفمبر إلى 31 مارس، حين يقل الغبار والغيوم. السنة هي مارس الذي ينتهي فيه الشتاء: 2026 تعني نوفمبر 2025 إلى مارس 2026. شتاء 2027 بدأ في 1 نوفمبر 2026 ولم يُضَف بعد.",
+      "الإطار هو الوسيط لكل الصور الصافية من نوفمبر إلى مارس، وهي الأشهر الأقل غبارًا وغيومًا. السنة هي مارس الذي تنتهي فيه هذه الفترة: 2026 تعني نوفمبر 2025 إلى مارس 2026. تُوحَّد الألوان بين السنوات والأقمار الصناعية، وتُستبعد السنة التي لا تتوفر لها صورة صافية.",
     sharpTitle: "لماذا تبدو الصور القديمة أقل حدة",
     sharpBody:
-      "بكسل بحجم 30 م لا يُظهر بيتًا واحدًا، بل شكل الحي أو الطريق أو الجزيرة الجديدة. صور لاندسات 7 من 2004 إلى 2012 تحمل أيضًا خطوطًا خفيفة فوق البحر: تعطّل مصحح المسح في القمر عام 2003، وتُملأ الفجوات من مرورات أخرى في الشتاء نفسه.",
-    coverageTitle: "ما الذي يغطيه",
-    coverageBody: (places, dubai) =>
-      `${places <= 10 ? `${places} أماكن` : `${places} مكانًا`}، مكان واحد على الأقل في كل إمارة، منها ${dubai} في دبي: الساحل والأخوار والبلدات القديمة، والأحياء التي نشأت على رمال خالية. الخطوة التالية هي الدولة كلها.`,
-    reuseTitle: "استخدام الصور",
-    reuseBody:
-      "يمكنك تنزيل أي صورة تاريخية أو فيديو زمني متسارع ونشرهما، مع الاحتفاظ بنص نسب المصدر: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. الصورة الحالية مملوكة لـEsri وشركائها: شارك رابطها ولا تنسخها.",
+      "حتى 2015 يبلغ البكسل 30 مترًا، أي نحو مساحة فيلا وحديقتها: يظهر شكل الحي أو الطريق أو الجزيرة الجديدة، لا البيت الواحد. ومنذ 2016 يبلغ 10 أمتار، وهذا يكفي لرؤية الشوارع والأحياء.",
     open: "افتح الخريطة",
   },
   seo: {
@@ -679,26 +687,26 @@ const ar: Messages = {
       "هل يمكنني إعادة استخدام الصور؟",
     ],
     placeTitle: (name, first, last) => `${name} من الفضاء، ${first} مقابل ${last}`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `صور الأقمار الصناعية لـ${name}، ${emirate}، قبل وبعد وفيديو زمني متسارع: ${arWinters(winters)} من ${first} إلى ${last}. لاندسات بدقة 30 م حتى 2015، وسنتينل-2 بدقة 10 م منذ 2016. متاحة للمشاركة مجانًا.`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `صور الأقمار الصناعية لـ${name}، ${emirate}، قبل وبعد وفيديو زمني متسارع: ${arFrames(frames)} من ${first} إلى ${last}. لاندسات بدقة 30 م حتى 2015، وسنتينل-2 بدقة 10 م منذ 2016. متاحة للمشاركة مجانًا.`,
     placeImageAlt: (name, first, last) => `${name} من الفضاء، ${first} و${last} جنبًا إلى جنب`,
     shareDescription: (name, emirate, before, last, first) =>
-      `اسحب الخط لمقارنة ${name}، ${emirate}، بين ${before} و${last}. صور حقيقية من الأقمار الصناعية لكل شتاء منذ ${first}.`,
+      `اسحب الخط لمقارنة ${name}، ${emirate}، بين ${before} و${last}. صور حقيقية من الأقمار الصناعية من ${first} حتى اليوم.`,
   },
   placesPage: {
     title: (places, first, last) => `الإمارات من الفضاء: ${places} مكانًا، من ${first} إلى ${last}`,
     description:
-      "صور قبل وبعد وفيديوهات متسارعة من الأقمار الصناعية لدبي مارينا ونخلة جميرا ووسط دبي وأبوظبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة. كل شتاء منذ 1990.",
+      "صور قبل وبعد وفيديوهات متسارعة من الأقمار الصناعية لدبي مارينا ونخلة جميرا ووسط دبي وأبوظبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة. سنة بعد سنة منذ 1986.",
     cardAlt: (name, emirate, year) => `${name}، ${emirate}، من الفضاء عام ${year}`,
     h1: (name, first, last) => `${name} من الفضاء، من ${first} إلى ${last}`,
-    lede: (winters, emirate) => `صور أقمار صناعية حقيقية لـ${arWinters(winters)} بلا غيوم، ${emirate}، الإمارات العربية المتحدة.`,
+    lede: (frames, emirate) => `صور أقمار صناعية حقيقية في ${arFrames(frames)} بلا غيوم، ${emirate}، الإمارات العربية المتحدة.`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}، ${emirate}: صورة القمر الصناعي لشتاء ${year} (${label}، ${metres} م لكل بكسل)`,
+      `${name}، ${emirate}: صورة القمر الصناعي لعام ${year} (${label}، ${metres} م لكل بكسل)`,
     metres: (n) => `${n} م`,
     swipe: (before, after) => `قارن ${before} ↔ ${after}`,
     play: "شغّل الفيديو المتسارع",
     downloadVideo: "نزّل الفيديو",
-    everyWinter: "كل شتاء على الخريطة",
+    everyWinter: "كل السنوات على الخريطة",
     compareWith: (last) => `قارن أي سنة بعام ${last}.`,
     facts: "حقائق",
     emirate: "الإمارة",
@@ -713,26 +721,25 @@ const ar: Messages = {
   },
   aboutPage: {
     title: "عن المشروع",
-    lede: "Sand to City مشروع من إنشاء يوري أكسيونوف وأرينا بوروفيك. نعيش في دبي. يعمل يوري في تقنية المعلومات، وأرينا مهندسة معمارية، وأردنا تنفيذ مشروع مشترك يجمع تخصّصينا.",
+    lede: "صنع Sand to City يوري أكسيونوف وأرينا بوروفيك، مبرمج ومهندسة معمارية يعيشان في دبي.",
     ideaTitle: "لماذا صنعناه",
-    idea:
-      "تحوّلت دبي من رمل إلى مدينة خلال عمر واحد. أردنا أن نرى ذلك من الفضاء في الإمارات السبع، ببيانات أقمار صناعية مفتوحة يستطيع أي شخص التحقق منها. اختر مكانًا وتنقّل بين السنوات وشاهده وهو يُبنى.",
-    languages: "الموقع متاح بثماني لغات ليرى كل من يعيش في الدولة بعينيه حجم ما بنته الإمارات.",
+    sourcesTitle: "مما صُنع",
+    sources:
+      "صور أقمار صناعية للإمارات السبع من 1986 حتى اليوم: بيانات لاندسات وسنتينل-2 المفتوحة التي يستطيع أي شخص التحقق منها. الصور القديمة من أرشيفات مفتوحة. الموقع متاح بثماني لغات.",
     yuriiName: "يوري أكسيونوف",
     yuriiRole: "المدير التقني، Startup Studio · دبي",
     yuriiBio:
-      "مهندس برمجيات، عشر سنوات في تطوير الأنظمة الخلفية وإدارة الفرق التقنية. مدير تقني في Startup Studio التي تطوّر تطبيقات جوّال بالاشتراك، وقبلها مدير تقني في Emex DWC. بنى معالجة صور الأقمار الصناعية والموقع.",
+      "عشر سنوات في تطوير الأنظمة الخلفية وإدارة الفرق التقنية، وقبل Startup Studio كان مديرًا تقنيًا في Emex DWC. بنى معالجة صور الأقمار الصناعية والموقع.",
     arinaName: "أرينا بوروفيك",
     arinaRole: "أخصائية عمارة، Loci architecture + design · دبي",
     arinaBio:
-      "أخصائية عمارة في Loci architecture + design في دبي منذ 2023، وقبل ذلك معمارية في استوديو Nowadays في موسكو. حاصلة على بكالوريوس العمارة من USPTU، وشاركت في مسابقات معمارية لبرشلونة ووارسو وسان دوني. راجعت كل إطار، وتعرف كثيرًا من هذه المباني من عملها.",
+      "في Loci منذ 2023، وقبل ذلك معمارية في استوديو Nowadays في موسكو. حاصلة على بكالوريوس العمارة من USPTU، وشاركت في مسابقات معمارية لبرشلونة ووارسو وسان دوني. راجعت كل إطار، وتعرف كثيرًا من هذه المباني من عملها.",
     linkedin: "لينكدإن",
-    open: "افتح الخريطة",
   },
 };
 
-const esWinters = (n: number) => (n === 1 ? "1 invierno" : `${n} inviernos`);
-const frWinters = (n: number) => (n <= 1 ? `${n} hiver` : `${n} hivers`);
+const esFrames = (n: number) => (n === 1 ? "1 imagen" : `${n} imágenes`);
+const frFrames = (n: number) => (n <= 1 ? `${n} image` : `${n} images`);
 
 const es: Messages = {
   srTitle: "Sand to City — los siete emiratos desde el espacio, antes y ahora",
@@ -766,7 +773,7 @@ const es: Messages = {
   back: "Volver al mapa",
   notAffiliated: "Sin relación con ningún organismo gubernamental.",
   photosCount: (n) => (n === 1 ? "1 foto" : `${n} fotos`),
-  winters: esWinters,
+  winters: esFrames,
   searchPlaceholder: "Torre, barrio, Makani o coordenadas",
   searchButton: "Buscar",
   searching: "Buscando…",
@@ -776,7 +783,7 @@ const es: Messages = {
   poBox: "Un apartado postal no es un lugar. Prueba con el edificio, la torre o el barrio.",
   makaniMiss: "No se encontró ese número Makani.",
   yourPlace: "Tu lugar en esta imagen",
-  outsideTile: "Aquí todavía no hay imágenes de invierno. La imagen actual sí muestra esta dirección.",
+  outsideTile: "Aquí todavía no hay imágenes de satélite. La imagen actual sí muestra esta dirección.",
   openNearest: "Imágenes más cercanas",
   openPlace: "Abrir",
   share: "Compartir",
@@ -804,9 +811,9 @@ const es: Messages = {
   rightSide: "Lado derecho",
   dragHint: "arrastra la línea",
   countryThen: (y) => `Alrededor del recuadro: los EAU completos en ${y}`,
-  cityThen: (y) => `Alrededor del recuadro: Dubái en ${y}`,
+  cityThen: (y, e) => `Alrededor del recuadro: ${e} en ${y}`,
   aroundToday: "Alrededor de los recuadros: hoy",
-  fromSpace: (y) => `Este lugar visto desde el espacio en el invierno de ${y}`,
+  fromSpace: (y) => `Este lugar visto desde el espacio en ${y}`,
   photoMapThen: (y) => `Mapa: todo el territorio de los EAU en ${y} · ver el mapa actual`,
   photoMapToday: (y) => `Ver el mapa de ${y}`,
   nearby: "Fotos cercanas",
@@ -823,29 +830,31 @@ const es: Messages = {
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
-    lede: "Cada imagen se compone de fotografías reales de satélite tomadas durante un mismo invierno. Elige un lugar y un año, compara su aspecto con el de hoy, recorre las imágenes de todos los inviernos intermedios y consulta en el mismo mapa las fotos antiguas de ese lugar.",
+    lede: "Imágenes reales de satélite de los EAU desde 1986 hasta hoy, una por cada año. Elige un lugar y un año, compáralo con su aspecto actual, recorre todos los años intermedios y consulta en el mismo mapa las fotos antiguas de ese lugar.",
     modesTitle: "Un lugar, una línea de tiempo",
-    swipe: "Comparar. A la izquierda se ve una imagen de un invierno pasado; a la derecha, la imagen actual. Arrastra la línea divisoria sobre la imagen o desplázate por la línea de tiempo inferior para elegir otro año del pasado.",
-    animate: "Reproducir. El botón situado junto a la línea de tiempo hace avanzar las imágenes antiguas, en el lado izquierdo, por los inviernos de 1986 a 2026. Un hueco en la línea indica que no hay una imagen de satélite utilizable de ese año.",
-    photos: "Fotos. Las fotos antiguas aparecen marcadas en el mapa en los lugares donde se tomaron y como puntos en la línea de tiempo. Toca una para verla junto a la imagen de satélite del invierno en que se tomó. «Todas las fotos» abre el mapa con las fotos de los siete emiratos.",
-    search: "«¿Dónde y desde cuándo?» permite introducir una torre, un barrio, un número Makani o unas coordenadas y, si quieres, el año de tu llegada. Así se abre ese lugar en el mapa.",
+    swipe: "Comparar. A la izquierda se ve un año pasado; a la derecha, la imagen actual o el año que elijas. Arrastra la línea divisoria sobre la imagen o desplázate por la línea de tiempo inferior para elegir otro año del pasado.",
+    animate: "Reproducir. El botón situado junto a la línea de tiempo hace avanzar el lado izquierdo por todos los años de 1986 a 2026. Un hueco en la línea indica que no hay una imagen de satélite utilizable de ese año.",
+    photos: "Fotos. Las fotos antiguas aparecen marcadas en el mapa donde se tomaron y como puntos en la línea de tiempo. Toca una para verla junto a la imagen de satélite de ese año. «Todas las fotos» abre el mapa con las fotos de los siete emiratos.",
+    around: "Alrededor. Los lugares vecinos aparecen contorneados en el mapa y cambian de año con la línea de tiempo: toca un contorno para abrir ese lugar. Alrededor de los lugares de Dubái se muestra toda la ciudad en el mismo año.",
+    search: "«¿Dónde y desde cuándo?» permite introducir una torre, un barrio, un número Makani o unas coordenadas y, si quieres, el año desde el que vives en los EAU, y muestra ese lugar entonces y ahora.",
+    coverageTitle: "Qué incluye",
+    coverageBody: (places, dubai) =>
+      `${places} lugares, al menos uno en cada emirato, ${dubai} de ellos en Dubái: la costa, los brazos de mar y los cascos antiguos, y los barrios que surgieron sobre la arena. El Gran Dubái está en el mapa para cada año; después llegará el resto del país.`,
+    reuseTitle: "Cómo usar las imágenes",
+    reuseBody:
+      "Descarga y publica cualquier imagen, la comparación antes | después o el timelapse, o comparte un enlace con su vista previa. Conserva esta mención de autoría: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. La imagen actual pertenece a Esri y sus socios: comparte un enlace, no la copies.",
+    techTitle: "Detalles técnicos",
     sourcesTitle: "De dónde salen las imágenes",
-    srcLandsat: "1986–2015: Landsat 4, 5, 7 y 8 (NASA / USGS). Cada píxel representa unos 30 m de lado sobre el terreno, aproximadamente lo que ocupa una villa con jardín.",
-    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA). Un píxel mide 10 m, suficiente para ver calles y manzanas.",
+    srcLandsat: "1986–2015: Landsat 4, 5, 7 y 8 (NASA / USGS), 30 m por píxel.",
+    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 m por píxel.",
     srcNow: "«Actual»: Esri World Imagery, con una resolución de unos 0,5 m en las ciudades. Se carga directamente desde Esri y no se almacena en este sitio.",
     srcPhotos: "Fotos: Wikimedia Commons, NASA y Flickr, todas con licencias abiertas. El autor y la licencia aparecen en cada ficha.",
     yearTitle: "Qué significa el año de una imagen",
     yearBody:
-      "Cada imagen es la mediana de todas las fotos despejadas del 1 de noviembre al 31 de marzo, cuando hay menos polvo y nubes. El año es el del mes de marzo en que termina el invierno: 2026 significa de noviembre de 2025 a marzo de 2026. El invierno de 2027 empezó el 1 de noviembre de 2026 y todavía no está incluido.",
+      "Cada imagen es la mediana de todas las fotos despejadas de noviembre a marzo, los meses con menos polvo y nubes. El año es el del marzo en que termina ese periodo: 2026 significa de noviembre de 2025 a marzo de 2026. Los colores se igualan entre años y satélites, y se omite el año que no tiene una imagen limpia.",
     sharpTitle: "Por qué las imágenes antiguas se ven borrosas",
     sharpBody:
-      "Un píxel de 30 m no muestra una casa concreta, solo la forma de un barrio, una carretera o una isla nueva. Las imágenes de Landsat 7 de 2004 a 2012 tienen además unas rayas tenues sobre el mar: en 2003 se averió el corrector de líneas de barrido del satélite, y los huecos se rellenan con otras pasadas del mismo invierno.",
-    coverageTitle: "Qué incluye",
-    coverageBody: (places, dubai) =>
-      `${places} lugares, al menos uno en cada emirato, ${dubai} de ellos en Dubái: la costa, los brazos de mar y los cascos antiguos, y los barrios que surgieron sobre la arena. Después llegará el país entero.`,
-    reuseTitle: "Cómo usar las imágenes",
-    reuseBody:
-      "Descarga y publica cualquier imagen histórica o timelapse, pero conserva esta mención de autoría: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. La imagen actual pertenece a Esri y sus socios: comparte un enlace, no la copies.",
+      "Hasta 2015 cada píxel mide 30 m, más o menos lo que ocupa una villa con jardín: se ve la forma de un barrio, una carretera o una isla nueva, no una casa concreta. Desde 2016 mide 10 m, suficiente para ver calles y manzanas.",
     open: "Abrir el mapa",
   },
   seo: {
@@ -863,26 +872,26 @@ const es: Messages = {
       "¿Puedo reutilizar las imágenes?",
     ],
     placeTitle: (name, first, last) => `${name} desde el espacio, ${first} y ${last}`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `Antes y después por satélite y timelapse de ${name}, ${emirate}: ${esWinters(winters)} de ${first} a ${last}. Landsat 30 m hasta 2015, Sentinel-2 10 m desde 2016. Libre para compartir.`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `Antes y después por satélite y timelapse de ${name}, ${emirate}: ${esFrames(frames)} de ${first} a ${last}. Landsat 30 m hasta 2015, Sentinel-2 10 m desde 2016. Libre para compartir.`,
     placeImageAlt: (name, first, last) => `${name} desde el espacio: ${first} y ${last} en paralelo`,
     shareDescription: (name, emirate, before, last, first) =>
-      `Arrastra la línea para comparar ${name}, ${emirate}, en ${before} y en ${last}. Imágenes reales de satélite de cada invierno desde ${first}.`,
+      `Arrastra la línea para comparar ${name}, ${emirate}, en ${before} y en ${last}. Imágenes reales de satélite desde ${first} hasta hoy.`,
   },
   placesPage: {
     title: (places, first, last) => `Los EAU desde el espacio: ${places} lugares, ${first}–${last}`,
     description:
-      "Antes y después por satélite y timelapse de Dubai Marina, Palm Jumeirah, Downtown Dubai, Abu Dabi, Sharjah, Ajmán, Umm al Qaywayn, Ras al Jaima y Fuyaira. Cada invierno desde 1990.",
+      "Antes y después por satélite y timelapse de Dubai Marina, Palm Jumeirah, Downtown Dubai, Abu Dabi, Sharjah, Ajmán, Umm al Qaywayn, Ras al Jaima y Fuyaira. Año a año desde 1986.",
     cardAlt: (name, emirate, year) => `${name}, ${emirate}, desde el espacio en ${year}`,
     h1: (name, first, last) => `${name} desde el espacio, ${first}–${last}`,
-    lede: (winters, emirate) => `${esWinters(winters)} sin nubes en imágenes reales de satélite, ${emirate}, Emiratos Árabes Unidos.`,
+    lede: (frames, emirate) => `${esFrames(frames)} reales de satélite sin nubes, ${emirate}, Emiratos Árabes Unidos.`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}, ${emirate}: imagen de satélite del invierno de ${year} (${label}, ${metres} m por píxel)`,
+      `${name}, ${emirate}: imagen de satélite de ${year} (${label}, ${metres} m por píxel)`,
     metres: (n) => `${n} m`,
     swipe: (before, after) => `Comparar ${before} ↔ ${after}`,
     play: "Ver el timelapse",
     downloadVideo: "Descargar vídeo",
-    everyWinter: "Todos los inviernos en el mapa",
+    everyWinter: "Todos los años en el mapa",
     compareWith: (last) => `Compara cualquier año con ${last}.`,
     facts: "Datos",
     emirate: "Emirato",
@@ -898,21 +907,20 @@ const es: Messages = {
   },
   aboutPage: {
     title: "Acerca de",
-    lede: "Sand to City es un proyecto de Yurii Aksenov y Arina Borovik. Vivimos en Dubái. Yurii trabaja en tecnología, Arina es arquitecta, y queríamos hacer juntos un proyecto que necesitara las dos profesiones.",
+    lede: "Sand to City lo hicieron Yurii Aksenov y Arina Borovik, un programador y una arquitecta que viven en Dubái.",
     ideaTitle: "Por qué lo hicimos",
-    idea:
-      "En una sola generación, Dubái pasó de la arena a una gran ciudad. Queríamos ver esa transformación desde el espacio en los siete emiratos, usando datos satelitales abiertos que cualquiera puede comprobar. Elige un lugar, recorre los años y observa cómo se fue construyendo.",
-    languages: "El sitio está en ocho idiomas para que cualquiera que viva en los EAU pueda ver con sus propios ojos todo lo que han construido los Emiratos.",
+    sourcesTitle: "De qué está hecho",
+    sources:
+      "Imágenes de satélite de los siete emiratos desde 1986 hasta hoy: datos abiertos de Landsat y Sentinel-2 que cualquiera puede comprobar. Las fotos antiguas vienen de archivos abiertos. El sitio está en ocho idiomas.",
     yuriiName: "Yurii Aksenov",
     yuriiRole: "CTO, Startup Studio · Dubái",
     yuriiBio:
-      "Ingeniero de software con diez años en desarrollo backend y dirección de equipos de ingeniería. CTO en Startup Studio, que crea apps móviles de suscripción; antes, CTO en Emex DWC. Hizo el procesamiento de las imágenes de satélite y el sitio web.",
+      "Diez años en desarrollo backend y dirección de equipos de ingeniería; antes de Startup Studio, CTO en Emex DWC. Hizo el procesamiento de las imágenes de satélite y el sitio web.",
     arinaName: "Arina Borovik",
     arinaRole: "Especialista en arquitectura, Loci architecture + design · Dubái",
     arinaBio:
-      "Especialista en arquitectura en Loci architecture + design, en Dubái, desde 2023; antes, arquitecta en el estudio Nowadays de Moscú. Licenciada en arquitectura por la USPTU, presentó propuestas a concursos para Barcelona, Varsovia y Saint-Denis. Revisó cada imagen y conoce muchos de estos edificios por su trabajo.",
+      "En Loci desde 2023; antes, arquitecta en el estudio Nowadays de Moscú. Licenciada en arquitectura por la USPTU, presentó propuestas a concursos para Barcelona, Varsovia y Saint-Denis. Revisó cada imagen y conoce muchos de estos edificios por su trabajo.",
     linkedin: "LinkedIn",
-    open: "Abrir el mapa",
   },
 };
 
@@ -949,7 +957,7 @@ const fr: Messages = {
   back: "Retour à la carte",
   notAffiliated: "Aucun lien avec un organisme gouvernemental.",
   photosCount: (n) => (n <= 1 ? `${n} photo` : `${n} photos`),
-  winters: frWinters,
+  winters: frFrames,
   searchPlaceholder: "Tour, quartier, Makani ou coordonnées",
   searchButton: "Chercher",
   searching: "Recherche…",
@@ -959,7 +967,7 @@ const fr: Messages = {
   poBox: "Une boîte postale n’est pas un lieu. Essayez le bâtiment, la tour ou le quartier.",
   makaniMiss: "Ce numéro Makani est introuvable.",
   yourPlace: "Votre lieu sur cette image",
-  outsideTile: "Pas encore d’images d’hiver ici. L’image actuelle montre tout de même cette adresse.",
+  outsideTile: "Pas encore d’images satellite ici. L’image actuelle montre tout de même cette adresse.",
   openNearest: "Images les plus proches",
   openPlace: "Ouvrir",
   share: "Partager",
@@ -988,9 +996,9 @@ const fr: Messages = {
   rightSide: "Côté droit",
   dragHint: "faites glisser la ligne",
   countryThen: (y) => `Autour de la zone affichée\u00a0: l’ensemble des EAU en ${y}`,
-  cityThen: (y) => `Autour de la zone affichée\u00a0: Dubaï en ${y}`,
+  cityThen: (y, e) => `Autour de la zone affichée\u00a0: ${e} en ${y}`,
   aroundToday: "Autour des zones affichées\u00a0: aujourd’hui",
-  fromSpace: (y) => `Ce lieu vu de l’espace durant l’hiver ${y}`,
+  fromSpace: (y) => `Ce lieu vu de l’espace en ${y}`,
   photoMapThen: (y) => `Carte : l’ensemble des EAU en ${y} · voir la carte actuelle`,
   photoMapToday: (y) => `Voir la carte de ${y}`,
   nearby: "À proximité",
@@ -1007,30 +1015,32 @@ const fr: Messages = {
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
-    lede: "Chaque image est composée de véritables images satellitaires prises au cours d’un même hiver. Choisissez un lieu et une année, comparez son aspect à celui d’aujourd’hui, faites défiler les images de tous les hivers intermédiaires et découvrez les photos anciennes du même endroit sur la même carte.",
+    lede: "De véritables images satellitaires des EAU de 1986 à aujourd’hui, une par année. Choisissez un lieu et une année, comparez-le à aujourd’hui, faites défiler toutes les années intermédiaires et découvrez les photos anciennes du même endroit sur la même carte.",
     modesTitle: "Un lieu, une frise",
-    swipe: "Comparer. À gauche, une image prise pendant un hiver passé ; à droite, l’image actuelle. Faites glisser la ligne de séparation sur l’image, ou parcourez la frise chronologique en dessous pour choisir une autre année passée.",
-    animate: "Lecture. Le bouton près de la frise chronologique fait défiler, dans la moitié gauche, les images des hivers de 1986 à 2026. Une interruption sur la frise indique une année sans image satellite exploitable.",
-    photos: "Photos. Les photos anciennes du lieu sont épinglées sur la carte à l’endroit où elles ont été prises, et signalées par des points sur la frise chronologique. Touchez-en une pour l’afficher à côté de l’image satellite de l’hiver correspondant. « Toutes les photos » ouvre la carte de toutes les photos des sept émirats.",
-    search: "Dans « Où et depuis quand ? », indiquez une tour, un quartier, un numéro Makani ou des coordonnées et, si vous le souhaitez, l’année de votre arrivée. La carte s’ouvrira à cet endroit.",
-    sourcesTitle: "D’où viennent les images",
-    srcLandsat: "1986–2015 : Landsat 4, 5, 7 et 8 (NASA / USGS). Chaque pixel couvre environ 30 m de côté au sol, soit à peu près la surface d’une villa avec son jardin.",
-    srcSentinel: "2016–2026\u00a0: Copernicus Sentinel-2 (ESA). Un pixel fait 10\u00a0m, assez pour voir les rues et les pâtés de maisons.",
-    srcNow:
-      "«\u00a0Actuel\u00a0»\u00a0: Esri World Imagery, avec une résolution d’environ 0,5\u00a0m en ville. L’image est chargée directement depuis Esri et n’est pas stockée sur ce site.",
-    srcPhotos: "Photos : Wikimedia Commons, NASA et Flickr, toutes sous licence ouverte. L’auteur et la licence figurent sur chaque fiche.",
-    yearTitle: "Ce que signifie l’année d’une image",
-    yearBody:
-      "Une image est la médiane de toutes les vues dégagées du 1er novembre au 31 mars, quand il y a le moins de poussière et de nuages. L’année est celle du mois de mars où l’hiver se termine\u00a0: 2026 veut dire de novembre 2025 à mars 2026. L’hiver 2027 a commencé le 1er novembre 2026 et n’est pas encore inclus.",
-    sharpTitle: "Pourquoi les anciennes images sont floues",
-    sharpBody:
-      "Un pixel de 30\u00a0m ne montre pas une maison, seulement la forme d’un quartier, d’une route ou d’une nouvelle île. Les images Landsat 7 de 2004 à 2012 portent aussi de légères rayures sur la mer\u00a0: le correcteur de lignes de balayage du satellite est tombé en panne en 2003, et les trous sont comblés par d’autres passages du même hiver.",
+    swipe: "Comparer. À gauche, une année passée\u00a0; à droite, l’image actuelle ou l’année de votre choix. Faites glisser la ligne de séparation sur l’image, ou parcourez la frise chronologique en dessous pour choisir une autre année passée.",
+    animate: "Lecture. Le bouton près de la frise chronologique fait défiler, dans la moitié gauche, toutes les années de 1986 à 2026. Une interruption sur la frise indique une année sans image satellite exploitable.",
+    photos: "Photos. Les photos anciennes sont épinglées sur la carte à l’endroit où elles ont été prises, et signalées par des points sur la frise. Touchez-en une pour l’afficher à côté de l’image satellite de la même année. «\u00a0Toutes les photos\u00a0» ouvre la carte de toutes les photos des sept émirats.",
+    around: "Alentours. Les lieux voisins sont entourés sur la carte et changent d’année avec la frise\u00a0: touchez un contour pour ouvrir ce lieu. Autour des lieux de Dubaï, toute la ville est affichée à la même année.",
+    search: "Dans «\u00a0Où et depuis quand\u00a0?\u00a0», indiquez une tour, un quartier, un numéro Makani ou des coordonnées et, si vous le souhaitez, l’année depuis laquelle vous vivez aux EAU. La carte montre ce lieu autrefois et aujourd’hui.",
     coverageTitle: "Ce qui est couvert",
     coverageBody: (places, dubai) =>
-      `${places}\u00a0lieux, au moins un dans chaque émirat, dont ${dubai} à Dubaï\u00a0: les côtes, les bras de mer et les vieilles villes, ainsi que les quartiers sortis du sable. Le pays entier viendra ensuite.`,
+      `${places}\u00a0lieux, au moins un dans chaque émirat, dont ${dubai} à Dubaï\u00a0: les côtes, les bras de mer et les vieilles villes, ainsi que les quartiers sortis du sable. Le Grand Dubaï est sur la carte pour chaque année\u00a0; le reste du pays viendra ensuite.`,
     reuseTitle: "Réutiliser les images",
     reuseBody:
-      "Vous pouvez télécharger et publier n’importe quelle image historique ou timelapse. Conservez cette mention de crédit\u00a0: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. L’image actuelle appartient à Esri et à ses partenaires\u00a0: partagez un lien, ne la copiez pas.",
+      "Vous pouvez télécharger et publier n’importe quelle image, la comparaison avant | après ou le timelapse, ou partager un lien avec son aperçu. Conservez cette mention de crédit\u00a0: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. L’image actuelle appartient à Esri et à ses partenaires\u00a0: partagez un lien, ne la copiez pas.",
+    techTitle: "Détails techniques",
+    sourcesTitle: "D’où viennent les images",
+    srcLandsat: "1986–2015\u00a0: Landsat 4, 5, 7 et 8 (NASA / USGS), 30\u00a0m par pixel.",
+    srcSentinel: "2016–2026\u00a0: Copernicus Sentinel-2 (ESA), 10\u00a0m par pixel.",
+    srcNow:
+      "«\u00a0Actuel\u00a0»\u00a0: Esri World Imagery, avec une résolution d’environ 0,5\u00a0m en ville. L’image est chargée directement depuis Esri et n’est pas stockée sur ce site.",
+    srcPhotos: "Photos\u00a0: Wikimedia Commons, NASA et Flickr, toutes sous licence ouverte. L’auteur et la licence figurent sur chaque fiche.",
+    yearTitle: "Ce que signifie l’année d’une image",
+    yearBody:
+      "Une image est la médiane de toutes les vues dégagées de novembre à mars, les mois où il y a le moins de poussière et de nuages. L’année est celle du mois de mars où cette période se termine\u00a0: 2026 veut dire de novembre 2025 à mars 2026. Les couleurs sont harmonisées entre les années et les satellites\u00a0; une année sans image nette est omise.",
+    sharpTitle: "Pourquoi les anciennes images sont floues",
+    sharpBody:
+      "Jusqu’en 2015, un pixel fait 30\u00a0m, soit à peu près une villa avec son jardin\u00a0: on voit la forme d’un quartier, d’une route ou d’une nouvelle île, pas une maison. Depuis 2016, il fait 10\u00a0m, assez pour voir les rues et les pâtés de maisons.",
     open: "Ouvrir la carte",
   },
   seo: {
@@ -1048,26 +1058,26 @@ const fr: Messages = {
       "Puis-je réutiliser les images\u202f?",
     ],
     placeTitle: (name, first, last) => `${name} depuis l’espace, ${first} et ${last}`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `Avant / après satellite et timelapse\u00a0: ${name}, ${emirate}. ${frWinters(winters)} de ${first} à ${last}. Landsat 30\u00a0m jusqu’en 2015, Sentinel-2 10\u00a0m depuis 2016. À partager librement.`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `Avant / après satellite et timelapse\u00a0: ${name}, ${emirate}. ${frFrames(frames)} de ${first} à ${last}. Landsat 30\u00a0m jusqu’en 2015, Sentinel-2 10\u00a0m depuis 2016. À partager librement.`,
     placeImageAlt: (name, first, last) => `${name} depuis l’espace\u00a0: ${first} et ${last} côte à côte`,
     shareDescription: (name, emirate, before, last, first) =>
-      `Faites glisser la ligne pour comparer ${name}, ${emirate}, en ${before} et en ${last}. De vraies images satellite de chaque hiver depuis ${first}.`,
+      `Faites glisser la ligne pour comparer ${name}, ${emirate}, en ${before} et en ${last}. De vraies images satellite de ${first} à aujourd’hui.`,
   },
   placesPage: {
     title: (places, first, last) => `Les EAU depuis l’espace\u00a0: ${places} lieux, ${first}–${last}`,
     description:
-      "Avant / après satellite et timelapse de Dubai Marina, Palm Jumeirah, Downtown Dubai, Abou Dabi, Charjah, Ajman, Oumm al Qaïwaïn, Ras el Khaïmah et Foujaïrah. Chaque hiver depuis 1990.",
+      "Avant / après satellite et timelapse de Dubai Marina, Palm Jumeirah, Downtown Dubai, Abou Dabi, Charjah, Ajman, Oumm al Qaïwaïn, Ras el Khaïmah et Foujaïrah. Année après année depuis 1986.",
     cardAlt: (name, emirate, year) => `${name}, ${emirate}, depuis l’espace en ${year}`,
     h1: (name, first, last) => `${name} depuis l’espace, ${first}–${last}`,
-    lede: (winters, emirate) => `${frWinters(winters)} sans nuages, en vraies images satellite, ${emirate}, Émirats arabes unis.`,
+    lede: (frames, emirate) => `${frFrames(frames)} satellite réelles sans nuages, ${emirate}, Émirats arabes unis.`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}, ${emirate}\u00a0: image satellite de l’hiver ${year} (${label}, ${metres}\u00a0m par pixel)`,
+      `${name}, ${emirate}\u00a0: image satellite de ${year} (${label}, ${metres}\u00a0m par pixel)`,
     metres: (n) => `${n}\u00a0m`,
     swipe: (before, after) => `Comparer ${before} ↔ ${after}`,
     play: "Voir le timelapse",
     downloadVideo: "Télécharger la vidéo",
-    everyWinter: "Chaque hiver sur la carte",
+    everyWinter: "Toutes les années sur la carte",
     compareWith: (last) => `Comparez n’importe quelle année avec ${last}.`,
     facts: "En bref",
     emirate: "Émirat",
@@ -1083,27 +1093,26 @@ const fr: Messages = {
   },
   aboutPage: {
     title: "À propos",
-    lede: "Sand to City est un projet de Yurii Aksenov et Arina Borovik. Nous vivons à Dubaï. Yurii travaille dans l’informatique, Arina est architecte, et nous voulions faire ensemble un projet qui demande les deux métiers.",
+    lede: "Sand to City a été fait par Yurii Aksenov et Arina Borovik, un développeur et une architecte qui vivent à Dubaï.",
     ideaTitle: "Pourquoi ce projet",
-    idea:
-      "En une vie, Dubaï est passée du sable à la ville. Nous voulions voir cela depuis l’espace, dans les sept émirats, avec des données satellite ouvertes que chacun peut vérifier. Choisissez un lieu, parcourez les années et regardez-le se construire.",
-    languages: "Le site existe en huit langues pour que chaque personne qui vit aux EAU puisse voir de ses propres yeux tout ce que les Émirats ont construit.",
+    sourcesTitle: "De quoi c’est fait",
+    sources:
+      "Des images satellite des sept émirats de 1986 à aujourd’hui, tirées des données ouvertes Landsat et Sentinel-2 que chacun peut vérifier. Les photos anciennes viennent d’archives ouvertes. Le site existe en huit langues.",
     yuriiName: "Yurii Aksenov",
     yuriiRole: "CTO, Startup Studio · Dubaï",
     yuriiBio:
-      "Ingénieur logiciel, dix ans de développement backend et de management d’équipes techniques. CTO de Startup Studio, qui crée des applications mobiles par abonnement ; auparavant CTO chez Emex DWC. A développé le traitement des images satellite et le site.",
+      "Dix ans de développement backend et de management d’équipes techniques. Avant Startup Studio, CTO chez Emex DWC. A développé le traitement des images satellite et le site.",
     arinaName: "Arina Borovik",
     arinaRole: "Spécialiste en architecture, Loci architecture + design · Dubaï",
     arinaBio:
-      "Spécialiste en architecture chez Loci architecture + design à Dubaï depuis 2023 ; auparavant architecte à l’agence Nowadays à Moscou. Licence d’architecture de l’USPTU, a participé à des concours pour Barcelone, Varsovie et Saint-Denis. A passé en revue chaque image et connaît beaucoup de ces bâtiments par son travail.",
+      "Chez Loci depuis 2023, auparavant architecte à l’agence Nowadays à Moscou. Licence d’architecture de l’USPTU, a participé à des concours pour Barcelone, Varsovie et Saint-Denis. A passé en revue chaque image et connaît beaucoup de ces bâtiments par son travail.",
     linkedin: "LinkedIn",
-    open: "Ouvrir la carte",
   },
 };
 
-const hiWinters = (n: number) => (n === 1 ? "1 सर्दी" : `${n} सर्दियाँ`);
-const urWinters = (n: number) => (n === 1 ? "1 سردی" : `${n} سردیاں`);
-const zhWinters = (n: number) => `${n} 个冬季`;
+const hiFrames = (n: number) => `${n} फ़्रेम`;
+const urFrames = (n: number) => `${n} فریم`;
+const zhFrames = (n: number) => `${n} 帧画面`;
 
 const hi: Messages = {
   srTitle: "Sand to City — अंतरिक्ष से सातों अमीरात, तब और अब",
@@ -1137,7 +1146,7 @@ const hi: Messages = {
   back: "नक्शे पर वापस",
   notAffiliated: "किसी भी सरकारी संस्था से संबद्ध नहीं।",
   photosCount: (n) => (n === 1 ? "1 तस्वीर" : `${n} तस्वीरें`),
-  winters: hiWinters,
+  winters: hiFrames,
   searchPlaceholder: "टावर, इलाका, Makani या निर्देशांक",
   searchButton: "खोजें",
   searching: "खोज रहे हैं…",
@@ -1147,7 +1156,7 @@ const hi: Messages = {
   poBox: "PO Box कोई जगह नहीं है। इमारत, टावर या इलाके का नाम लिखें।",
   makaniMiss: "यह Makani नंबर नहीं मिला।",
   yourPlace: "इस फ़्रेम पर आपकी जगह",
-  outsideTile: "यहाँ अभी सर्दियों की सैटेलाइट तस्वीरें उपलब्ध नहीं हैं। मौजूदा बेसमैप पर यह पता फिर भी दिखाई देता है।",
+  outsideTile: "यहाँ अभी सैटेलाइट फ़्रेम उपलब्ध नहीं हैं। मौजूदा बेसमैप पर यह पता फिर भी दिखाई देता है।",
   openNearest: "सबसे पास के फ़्रेम",
   openPlace: "खोलें",
   share: "शेयर करें",
@@ -1175,9 +1184,9 @@ const hi: Messages = {
   rightSide: "दायाँ हिस्सा",
   dragHint: "विभाजक रेखा को खिसकाएँ",
   countryThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में पूरा यूएई`,
-  cityThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में दुबई`,
+  cityThen: (y, e) => `चुने गए फ़्रेम के आसपास: ${y} में ${e}`,
   aroundToday: "फ़्रेमों के आसपास: आज",
-  fromSpace: (y) => `अंतरिक्ष से यह जगह — ${y} की सर्दियाँ`,
+  fromSpace: (y) => `अंतरिक्ष से यह जगह — ${y}`,
   photoMapThen: (y) => `नक्शा: ${y} में पूरा यूएई · आज का नक्शा दिखाएँ`,
   photoMapToday: (y) => `${y} का नक्शा दिखाएँ`,
   nearby: "आसपास",
@@ -1194,29 +1203,31 @@ const hi: Messages = {
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
-    lede: "हर फ़्रेम एक ही सर्दियों के मौसम में ली गई वास्तविक उपग्रह तस्वीरों से बना है। कोई जगह और साल चुनें, उसके पुराने दृश्य की आज के दृश्य से तुलना करें, बीच की हर सर्दी की तस्वीर देखें और उसी जगह की पुरानी फ़ोटो उसी नक्शे पर देखें।",
+    lede: "1986 से आज तक यूएई की वास्तविक उपग्रह तस्वीरें, हर साल का एक फ़्रेम। कोई जगह और साल चुनें, उसकी आज से तुलना करें, बीच के हर साल को चलाकर देखें और उसी जगह की पुरानी फ़ोटो उसी नक्शे पर देखें।",
     modesTitle: "एक जगह, एक टाइमलाइन",
-    swipe: "तुलना। बाईं ओर पुराने साल की सर्दियों का दृश्य है और दाईं ओर आज का दृश्य। तस्वीर के बीच की रेखा खिसकाएँ या पुराना साल बदलने के लिए नीचे की टाइमलाइन पर आगे-पीछे जाएँ।",
-    animate: "प्ले। टाइमलाइन के पास वाला बटन बाईं ओर के पुराने दृश्य को 1986 से 2026 तक हर सर्दी की तस्वीर के अनुसार बदलता है। टाइमलाइन में खाली जगह का मतलब है कि उस साल की उपयोग योग्य, साफ़ उपग्रह तस्वीर उपलब्ध नहीं है।",
-    photos: "तस्वीरें। पुरानी फ़ोटो नक्शे पर उसी जगह चिह्नित हैं जहाँ वे ली गई थीं और टाइमलाइन पर बिंदुओं से भी दिखाई गई हैं। किसी फ़ोटो पर टैप करें ताकि वह उसी साल की सर्दियों के उपग्रह दृश्य के साथ दिखे। “सभी तस्वीरें” सातों अमीरात की तस्वीरों का नक्शा खोलता है।",
-    search: "“कहाँ और कब से?” में टावर, इलाका, Makani नंबर या निर्देशांक और चाहें तो आने का साल लिखें; वह जगह खुल जाएगी।",
+    swipe: "तुलना। बाईं ओर पुराने साल का दृश्य है और दाईं ओर आज का या आपका चुना हुआ कोई भी साल। तस्वीर के बीच की रेखा खिसकाएँ या पुराना साल बदलने के लिए नीचे की टाइमलाइन पर आगे-पीछे जाएँ।",
+    animate: "प्ले। टाइमलाइन के पास वाला बटन बाईं ओर के पुराने दृश्य को 1986 से 2026 तक हर साल से गुज़ारता है। टाइमलाइन में खाली जगह का मतलब है कि उस साल की साफ़ उपग्रह तस्वीर उपलब्ध नहीं है।",
+    photos: "तस्वीरें। पुरानी फ़ोटो नक्शे पर उसी जगह चिह्नित हैं जहाँ वे ली गई थीं और टाइमलाइन पर बिंदुओं से भी दिखाई गई हैं। किसी फ़ोटो पर टैप करें ताकि वह उसी साल के उपग्रह दृश्य के साथ दिखे। “सभी तस्वीरें” सातों अमीरात की तस्वीरों का नक्शा खोलता है।",
+    around: "आसपास। पड़ोसी जगहें नक्शे पर रेखा से घिरी हैं और टाइमलाइन के साथ उनका साल भी बदलता है: किसी जगह को खोलने के लिए उसकी रेखा पर टैप करें। दुबई की जगहों के आसपास पूरा शहर उसी साल का दिखता है।",
+    search: "“कहाँ और कब से?” में टावर, इलाका, Makani नंबर या निर्देशांक और चाहें तो वह साल लिखें जब से आप यूएई में रहते हैं; वह जगह तब और अब दिखेगी।",
+    coverageTitle: "क्या शामिल है",
+    coverageBody: (places, dubai) =>
+      `${places} जगहें, हर अमीरात में कम से कम एक, इनमें से ${dubai} दुबई में: तट, क्रीक और पुराने शहर, और ख़ाली रेत पर उभरे इलाके। ग्रेटर दुबई हर साल के लिए नक्शे पर है; आगे बाकी देश आएगा।`,
+    reuseTitle: "तस्वीरों का इस्तेमाल",
+    reuseBody:
+      "कोई भी फ़्रेम, पहले | बाद की तुलना या टाइमलैप्स डाउनलोड करके पोस्ट करें, या प्रीव्यू वाला लिंक शेयर करें। उसके साथ यह श्रेय ज़रूर रखें: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. वर्तमान बेसमैप Esri और उसके भागीदारों का है: उसका लिंक शेयर करें, तस्वीर कॉपी न करें।",
+    techTitle: "तकनीकी जानकारी",
     sourcesTitle: "तस्वीरें कहाँ से आती हैं",
-    srcLandsat: "1986–2015: Landsat 4, 5, 7 और 8 (NASA / USGS)। हर पिक्सेल ज़मीन पर लगभग 30 × 30 मीटर का क्षेत्र दिखाता है—लगभग बगीचे सहित एक विला के भूखंड जितना।",
-    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA)। एक पिक्सेल 10 मीटर का है, सड़कें और ब्लॉक देखने के लिए काफ़ी।",
+    srcLandsat: "1986–2015: Landsat 4, 5, 7 और 8 (NASA / USGS), 30 मीटर प्रति पिक्सेल।",
+    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 मीटर प्रति पिक्सेल।",
     srcNow: "“वर्तमान”: Esri World Imagery, शहरों में लगभग 0.5 मीटर प्रति पिक्सेल। तस्वीरें सीधे Esri से लोड होती हैं और इस साइट पर सेव नहीं की जातीं।",
     srcPhotos: "तस्वीरें: Wikimedia Commons, NASA और Flickr, सभी खुले लाइसेंस के तहत। हर कार्ड पर लेखक और लाइसेंस लिखा है।",
     yearTitle: "फ़्रेम के साल का मतलब",
     yearBody:
-      "फ़्रेम 1 नवंबर से 31 मार्च तक की सभी साफ़ तस्वीरों का मीडियन है, जब धूल और बादल सबसे कम होते हैं। साल वह मार्च है जिसमें सर्दी ख़त्म होती है: 2026 का मतलब नवंबर 2025 से मार्च 2026। 2027 की सर्दी 1 नवंबर 2026 को शुरू हुई और अभी शामिल नहीं है।",
+      "फ़्रेम नवंबर से मार्च तक की सभी साफ़ तस्वीरों का मीडियन है, जब धूल और बादल सबसे कम होते हैं। साल वह मार्च है जिसमें यह अवधि ख़त्म होती है: 2026 का मतलब नवंबर 2025 से मार्च 2026। अलग-अलग सालों और उपग्रहों के रंग आपस में मिलाए गए हैं; जिस साल की साफ़ तस्वीर नहीं है, वह छोड़ दिया गया है।",
     sharpTitle: "पुरानी तस्वीरें धुंधली क्यों दिखती हैं",
     sharpBody:
-      "30 मीटर का पिक्सेल एक घर नहीं दिखा सकता, सिर्फ़ इलाके, सड़क या नए द्वीप का आकार। 2004 से 2012 तक की Landsat 7 तस्वीरों में समुद्र पर हल्की धारियाँ भी हैं: 2003 में सैटेलाइट का स्कैन लाइन करेक्टर ख़राब हो गया था, और ख़ाली जगहें उसी सर्दी की दूसरी तस्वीरों से भरी गई हैं।",
-    coverageTitle: "क्या शामिल है",
-    coverageBody: (places, dubai) =>
-      `${places} जगहें, हर अमीरात में कम से कम एक, इनमें से ${dubai} दुबई में: तट, क्रीक और पुराने शहर, और ख़ाली रेत पर उभरे इलाके। आगे पूरा देश आएगा।`,
-    reuseTitle: "तस्वीरों का इस्तेमाल",
-    reuseBody:
-      "कोई भी ऐतिहासिक फ़्रेम या टाइमलैप्स डाउनलोड करके पोस्ट कर सकते हैं। उसके साथ यह श्रेय ज़रूर रखें: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. वर्तमान बेसमैप Esri और उसके भागीदारों का है: उसका लिंक शेयर करें, तस्वीर कॉपी न करें।",
+      "2015 तक एक पिक्सेल 30 मीटर का है, लगभग बगीचे सहित एक विला जितना: इलाके, सड़क या नए द्वीप का आकार दिखता है, एक घर नहीं। 2016 से यह 10 मीटर है, सड़कें और ब्लॉक देखने के लिए काफ़ी।",
     open: "नक्शा खोलें",
   },
   seo: {
@@ -1234,26 +1245,26 @@ const hi: Messages = {
       "क्या मैं ये तस्वीरें दोबारा इस्तेमाल कर सकता हूँ?",
     ],
     placeTitle: (name, first, last) => `अंतरिक्ष से ${name}, ${first} और ${last}`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `${name}, ${emirate} की सैटेलाइट पहले/बाद की तस्वीरें और टाइमलैप्स: ${first} से ${last} तक ${hiWinters(winters)}। 2015 तक Landsat 30 मी, 2016 से Sentinel-2 10 मी। शेयर करने के लिए मुफ़्त।`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `${name}, ${emirate} की सैटेलाइट पहले/बाद की तस्वीरें और टाइमलैप्स: ${first} से ${last} तक ${hiFrames(frames)}। 2015 तक Landsat 30 मी, 2016 से Sentinel-2 10 मी। शेयर करने के लिए मुफ़्त।`,
     placeImageAlt: (name, first, last) => `अंतरिक्ष से ${name}: ${first} और ${last} साथ-साथ`,
     shareDescription: (name, emirate, before, last, first) =>
-      `${name}, ${emirate} की ${before} और ${last} की तस्वीरों की तुलना करने के लिए विभाजक रेखा को खिसकाएँ। ${first} से हर सर्दी की असली सैटेलाइट तस्वीरें।`,
+      `${name}, ${emirate} की ${before} और ${last} की तस्वीरों की तुलना करने के लिए विभाजक रेखा को खिसकाएँ। ${first} से आज तक की असली सैटेलाइट तस्वीरें।`,
   },
   placesPage: {
     title: (places, first, last) => `अंतरिक्ष से यूएई: ${places} जगहें, ${first}–${last}`,
     description:
-      "दुबई मरीना, पाम जुमेराह, डाउनटाउन दुबई, अबू धाबी, शारजाह, अजमान, उम्म अल क़ुवैन, रास अल ख़ैमा और फ़ुजैरा की सैटेलाइट पहले/बाद की तस्वीरें और टाइमलैप्स। 1990 से हर सर्दी।",
+      "दुबई मरीना, पाम जुमेराह, डाउनटाउन दुबई, अबू धाबी, शारजाह, अजमान, उम्म अल क़ुवैन, रास अल ख़ैमा और फ़ुजैरा की सैटेलाइट पहले/बाद की तस्वीरें और टाइमलैप्स। 1986 से साल-दर-साल।",
     cardAlt: (name, emirate, year) => `अंतरिक्ष से ${name}, ${emirate}, ${year} में`,
     h1: (name, first, last) => `अंतरिक्ष से ${name}, ${first}–${last}`,
-    lede: (winters, emirate) => `असली सैटेलाइट तस्वीरों में बिना बादलों की ${hiWinters(winters)}, ${emirate}, संयुक्त अरब अमीरात।`,
+    lede: (frames, emirate) => `बिना बादलों वाली असली सैटेलाइट तस्वीरों के ${hiFrames(frames)}, ${emirate}, संयुक्त अरब अमीरात।`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}, ${emirate}: ${year} की सर्दी की सैटेलाइट तस्वीर (${label}, ${metres} मी प्रति पिक्सेल)`,
+      `${name}, ${emirate}: ${year} की सैटेलाइट तस्वीर (${label}, ${metres} मी प्रति पिक्सेल)`,
     metres: (n) => `${n} मी`,
     swipe: (before, after) => `तुलना करें ${before} ↔ ${after}`,
     play: "टाइमलैप्स देखें",
     downloadVideo: "वीडियो डाउनलोड करें",
-    everyWinter: "नक्शे पर हर सर्दी",
+    everyWinter: "नक्शे पर हर साल",
     compareWith: (last) => `किसी भी साल की तुलना ${last} से करें।`,
     facts: "तथ्य",
     emirate: "अमीरात",
@@ -1268,21 +1279,20 @@ const hi: Messages = {
   },
   aboutPage: {
     title: "हमारे बारे में",
-    lede: "Sand to City यूरी अक्सेनोव और अरीना बोरोविक का प्रोजेक्ट है। हम दुबई में रहते हैं। यूरी आईटी में काम करते हैं, अरीना आर्किटेक्ट हैं, और हम साथ मिलकर ऐसा प्रोजेक्ट बनाना चाहते थे जिसमें दोनों पेशों की ज़रूरत हो।",
+    lede: "Sand to City को यूरी अक्सेनोव और अरीना बोरोविक ने बनाया है, जो दुबई में रहने वाले एक प्रोग्रामर और एक आर्किटेक्ट हैं।",
     ideaTitle: "हमने इसे क्यों बनाया",
-    idea:
-      "दुबई एक ही पीढ़ी में रेगिस्तान से महानगर बन गया। हम इस बदलाव को सातों अमीरात में अंतरिक्ष से देखना चाहते थे, ऐसे खुले सैटेलाइट डेटा के ज़रिए जिसे कोई भी जाँच सके। कोई जगह चुनें, साल बदलें और उसका विकास देखें।",
-    languages: "यह साइट आठ भाषाओं में है, ताकि यूएई में रहने वाला हर व्यक्ति अपनी आँखों से देख सके कि अमीरात ने कितना कुछ बनाया है।",
+    sourcesTitle: "यह किससे बना है",
+    sources:
+      "1986 से आज तक सातों अमीरात की सैटेलाइट तस्वीरें: Landsat और Sentinel-2 का खुला डेटा, जिसे कोई भी जाँच सकता है। पुरानी तस्वीरें खुले अभिलेखागारों से ली गई हैं। यह साइट आठ भाषाओं में है।",
     yuriiName: "यूरी अक्सेनोव",
     yuriiRole: "CTO, Startup Studio · दुबई",
     yuriiBio:
-      "सॉफ़्टवेयर इंजीनियर, बैकएंड डेवलपमेंट और इंजीनियरिंग टीमों के प्रबंधन में दस साल का अनुभव। Startup Studio में CTO, जो सब्सक्रिप्शन वाले मोबाइल ऐप बनाता है; इससे पहले Emex DWC में CTO। सैटेलाइट तस्वीरों की प्रोसेसिंग और यह साइट बनाई।",
+      "बैकएंड डेवलपमेंट और इंजीनियरिंग टीमों के प्रबंधन में दस साल का अनुभव; Startup Studio से पहले Emex DWC में CTO। सैटेलाइट तस्वीरों की प्रोसेसिंग और यह साइट बनाई।",
     arinaName: "अरीना बोरोविक",
     arinaRole: "आर्किटेक्चर स्पेशलिस्ट, Loci architecture + design · दुबई",
     arinaBio:
-      "2023 से दुबई में Loci architecture + design में आर्किटेक्चर स्पेशलिस्ट, इससे पहले मॉस्को के Nowadays स्टूडियो में आर्किटेक्ट। USPTU से आर्किटेक्चर में स्नातक, बार्सिलोना, वारसॉ और सेंट-डेनिस की वास्तुकला प्रतियोगिताओं में भाग लिया। हर फ़्रेम को जाँचा और इनमें से कई इमारतों को अपने काम से जानती हैं।",
+      "2023 से Loci में, इससे पहले मॉस्को के Nowadays स्टूडियो में आर्किटेक्ट। USPTU से आर्किटेक्चर में स्नातक, बार्सिलोना, वारसॉ और सेंट-डेनिस की वास्तुकला प्रतियोगिताओं में भाग लिया। हर फ़्रेम को जाँचा और इनमें से कई इमारतों को अपने काम से जानती हैं।",
     linkedin: "LinkedIn",
-    open: "नक्शा खोलें",
   },
 };
 
@@ -1318,7 +1328,7 @@ const ur: Messages = {
   back: "نقشے پر واپس",
   notAffiliated: "کسی سرکاری ادارے سے وابستہ نہیں۔",
   photosCount: (n) => (n === 1 ? "1 تصویر" : `${n} تصاویر`),
-  winters: urWinters,
+  winters: urFrames,
   searchPlaceholder: "ٹاور، علاقہ، Makani یا کوآرڈینیٹس",
   searchButton: "تلاش کریں",
   searching: "تلاش جاری ہے…",
@@ -1328,7 +1338,7 @@ const ur: Messages = {
   poBox: "PO Box کوئی جگہ نہیں ہے۔ عمارت، ٹاور یا علاقے کا نام لکھیں۔",
   makaniMiss: "یہ Makani نمبر نہیں ملا۔",
   yourPlace: "اس فریم پر آپ کی جگہ",
-  outsideTile: "یہاں اس مقام کی سردیوں کی سیٹلائٹ تصاویر ابھی دستیاب نہیں۔ موجودہ نقشے کی تصویر میں یہ پتہ پھر بھی نظر آتا ہے۔",
+  outsideTile: "یہاں اس مقام کے سیٹلائٹ فریم ابھی دستیاب نہیں۔ موجودہ نقشے کی تصویر میں یہ پتہ پھر بھی نظر آتا ہے۔",
   openNearest: "قریب ترین فریم",
   openPlace: "کھولیں",
   share: "شیئر کریں",
@@ -1356,9 +1366,9 @@ const ur: Messages = {
   rightSide: "دائیں طرف",
   dragHint: "تقسیمی لکیر کو گھسیٹیں",
   countryThen: (y) => `منتخب فریم کے اردگرد: ${y} میں پورا متحدہ عرب امارات`,
-  cityThen: (y) => `منتخب فریم کے اردگرد: ${y} میں دبئی`,
+  cityThen: (y, e) => `منتخب فریم کے اردگرد: ${y} میں ${e}`,
   aroundToday: "فریموں کے اردگرد: آج",
-  fromSpace: (y) => `خلا سے یہ مقام — ${y} کی سردیوں میں`,
+  fromSpace: (y) => `خلا سے یہ مقام — ${y}`,
   photoMapThen: (y) => `نقشہ: ${y} میں پورا متحدہ عرب امارات · آج کا نقشہ دکھائیں`,
   photoMapToday: (y) => `${y} کا نقشہ دکھائیں`,
   nearby: "قریب",
@@ -1375,29 +1385,31 @@ const ur: Messages = {
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
-    lede: "ہر فریم ایک ہی سردیوں کے موسم میں لی گئی حقیقی سیٹلائٹ تصاویر سے تیار کیا گیا ہے۔ کوئی جگہ اور سال منتخب کریں، اس کے پرانے منظر کا آج کے منظر سے موازنہ کریں، درمیان کے ہر سال کی سردیوں کی تصاویر دیکھیں اور اسی نقشے پر اس مقام کی پرانی تصاویر بھی دیکھیں۔",
+    lede: "1986 سے آج تک متحدہ عرب امارات کی حقیقی سیٹلائٹ تصاویر، ہر سال کا ایک فریم۔ کوئی جگہ اور سال منتخب کریں، اس کا آج سے موازنہ کریں، درمیان کے ہر سال کو چلا کر دیکھیں اور اسی نقشے پر اس مقام کی پرانی تصاویر بھی دیکھیں۔",
     modesTitle: "ایک جگہ، ایک ٹائم لائن",
-    swipe: "موازنہ۔ بائیں جانب کسی پرانے سال کی سردیوں کا منظر ہے اور دائیں جانب آج کا منظر۔ تصویر پر لکیر گھسیٹیں یا پرانا سال بدلنے کے لیے نیچے دی گئی ٹائم لائن پر آگے پیچھے جائیں۔",
-    animate: "پلے۔ ٹائم لائن کے پاس موجود بٹن بائیں طرف کے پرانے منظر کو 1986 سے 2026 تک ہر سال کی سردیوں کی تصویر سے بدلتا جاتا ہے۔ ٹائم لائن میں خالی جگہ کا مطلب ہے کہ اس سال کی صاف، قابلِ استعمال سیٹلائٹ تصویر دستیاب نہیں۔",
-    photos: "تصاویر۔ پرانی تصاویر نقشے پر اسی مقام پر نشان زد ہیں جہاں وہ لی گئی تھیں اور ٹائم لائن پر نقطوں سے بھی دکھائی گئی ہیں۔ کسی تصویر پر ٹیپ کرنے سے وہ اسی سال کی سردیوں کے سیٹلائٹ منظر کے ساتھ دکھائی دے گی۔ «تمام تصاویر» ساتوں امارات کی تمام تصاویر کا نقشہ کھولتا ہے۔",
-    search: "“کہاں اور کب سے؟” میں ٹاور، علاقہ، Makani نمبر یا کوآرڈینیٹس اور چاہیں تو آنے کا سال لکھیں؛ وہ جگہ کھل جائے گی۔",
+    swipe: "موازنہ۔ بائیں جانب کسی پرانے سال کا منظر ہے اور دائیں جانب آج کا یا آپ کا منتخب کردہ کوئی بھی سال۔ تصویر پر لکیر گھسیٹیں یا پرانا سال بدلنے کے لیے نیچے دی گئی ٹائم لائن پر آگے پیچھے جائیں۔",
+    animate: "پلے۔ ٹائم لائن کے پاس موجود بٹن بائیں طرف کے پرانے منظر کو 1986 سے 2026 تک ہر سال سے گزارتا ہے۔ ٹائم لائن میں خالی جگہ کا مطلب ہے کہ اس سال کی صاف سیٹلائٹ تصویر دستیاب نہیں۔",
+    photos: "تصاویر۔ پرانی تصاویر نقشے پر اسی مقام پر نشان زد ہیں جہاں وہ لی گئی تھیں اور ٹائم لائن پر نقطوں سے بھی دکھائی گئی ہیں۔ کسی تصویر پر ٹیپ کرنے سے وہ اسی سال کے سیٹلائٹ منظر کے ساتھ دکھائی دے گی۔ «تمام تصاویر» ساتوں امارات کی تمام تصاویر کا نقشہ کھولتا ہے۔",
+    around: "اردگرد۔ پڑوسی مقامات نقشے پر لکیر سے گھیرے ہوئے ہیں اور ٹائم لائن کے ساتھ ان کا سال بھی بدلتا ہے: کسی مقام کو کھولنے کے لیے اس کی لکیر پر ٹیپ کریں۔ دبئی کے مقامات کے اردگرد پورا شہر اسی سال کا دکھائی دیتا ہے۔",
+    search: "“کہاں اور کب سے؟” میں ٹاور، علاقہ، Makani نمبر یا کوآرڈینیٹس اور چاہیں تو وہ سال لکھیں جب سے آپ امارات میں رہتے ہیں؛ وہ جگہ تب اور اب دکھائی دے گی۔",
+    coverageTitle: "کیا شامل ہے",
+    coverageBody: (places, dubai) =>
+      `${places} مقامات، ہر امارت میں کم از کم ایک، ان میں سے ${dubai} دبئی میں: ساحل، کریک اور پرانے شہر، اور خالی ریت پر ابھرے علاقے۔ گریٹر دبئی ہر سال کے لیے نقشے پر موجود ہے؛ آگے باقی ملک آئے گا۔`,
+    reuseTitle: "تصاویر کا استعمال",
+    reuseBody:
+      "کوئی بھی فریم، پہلے | بعد کا موازنہ یا ٹائم لیپس ڈاؤن لوڈ کر کے پوسٹ کریں، یا پیش منظر والا لنک شیئر کریں۔ اس کے ساتھ یہ کریڈٹ ضرور رکھیں: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. موجودہ نقشے کی تصویر Esri اور اس کے شراکت داروں کی ملکیت ہے: اس کا لنک شیئر کریں، تصویر نقل نہ کریں۔",
+    techTitle: "تکنیکی تفصیلات",
     sourcesTitle: "تصاویر کہاں سے آتی ہیں",
-    srcLandsat: "1986–2015: Landsat 4، 5، 7 اور 8 (NASA / USGS)۔ ہر پکسل زمین پر تقریباً 30 × 30 میٹر کے رقبے کی نمائندگی کرتا ہے—یعنی باغ سمیت ایک ولا کے پلاٹ کے لگ بھگ۔",
-    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA)۔ ایک پکسل 10 میٹر کا ہے، سڑکیں اور بلاک دیکھنے کے لیے کافی۔",
+    srcLandsat: "1986–2015: Landsat 4، 5، 7 اور 8 (NASA / USGS)، 30 میٹر فی پکسل۔",
+    srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA)، 10 میٹر فی پکسل۔",
     srcNow: "«موجودہ»: Esri World Imagery، شہروں میں تقریباً 0.5 میٹر فی پکسل۔ یہ تصاویر براہِ راست Esri سے لوڈ ہوتی ہیں اور اس ویب سائٹ پر محفوظ نہیں کی جاتیں۔",
     srcPhotos: "تصاویر: Wikimedia Commons، NASA اور Flickr، سب کھلے لائسنس کے تحت۔ ہر کارڈ پر مصنف اور لائسنس درج ہے۔",
     yearTitle: "فریم کے سال کا مطلب",
     yearBody:
-      "فریم 1 نومبر سے 31 مارچ تک کی تمام صاف تصاویر کا میڈین ہے، جب دھول اور بادل سب سے کم ہوتے ہیں۔ سال وہ مارچ ہے جس میں سردی ختم ہوتی ہے: 2026 کا مطلب نومبر 2025 سے مارچ 2026۔ 2027 کی سردی 1 نومبر 2026 کو شروع ہوئی اور ابھی شامل نہیں ہے۔",
+      "فریم نومبر سے مارچ تک کی تمام صاف تصاویر کا میڈین ہے، جب دھول اور بادل سب سے کم ہوتے ہیں۔ سال وہ مارچ ہے جس میں یہ مدت ختم ہوتی ہے: 2026 کا مطلب نومبر 2025 سے مارچ 2026۔ مختلف سالوں اور سیٹلائٹس کے رنگ ہم آہنگ کیے گئے ہیں؛ جس سال کی صاف تصویر نہیں، وہ چھوڑ دیا گیا ہے۔",
     sharpTitle: "پرانی تصاویر دھندلی کیوں دکھائی دیتی ہیں",
     sharpBody:
-      "30 میٹر کا پکسل کسی ایک گھر کی تفصیل نہیں دکھا سکتا؛ صرف محلے، سڑک یا نئے جزیرے کی مجموعی شکل نظر آتی ہے۔ 2004 سے 2012 تک Landsat 7 کی تصاویر میں سمندر پر ہلکی دھاریاں بھی دکھائی دیتی ہیں: 2003 میں سیٹلائٹ کا اسکین لائن درست کرنے والا نظام (Scan Line Corrector) خراب ہو گیا تھا، اور خالی حصے اسی موسمِ سرما کی دوسری تصاویر سے بھرے گئے ہیں۔",
-    coverageTitle: "کیا شامل ہے",
-    coverageBody: (places, dubai) =>
-      `${places} مقامات، ہر امارت میں کم از کم ایک، ان میں سے ${dubai} دبئی میں: ساحل، کریک اور پرانے شہر، اور خالی ریت پر ابھرے علاقے۔ آگے پورا ملک آئے گا۔`,
-    reuseTitle: "تصاویر کا استعمال",
-    reuseBody:
-      "کوئی بھی تاریخی فریم یا ٹائم لیپس ڈاؤن لوڈ کر کے پوسٹ کر سکتے ہیں۔ اس کے ساتھ یہ کریڈٹ ضرور رکھیں: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. موجودہ نقشے کی تصویر Esri اور اس کے شراکت داروں کی ملکیت ہے: اس کا لنک شیئر کریں، تصویر نقل نہ کریں۔",
+      "2015 تک ایک پکسل 30 میٹر کا ہے، تقریباً باغ سمیت ایک ولا جتنا: محلے، سڑک یا نئے جزیرے کی شکل نظر آتی ہے، کوئی ایک گھر نہیں۔ 2016 سے یہ 10 میٹر ہے، سڑکیں اور بلاک دیکھنے کے لیے کافی۔",
     open: "نقشہ کھولیں",
   },
   seo: {
@@ -1415,26 +1427,26 @@ const ur: Messages = {
       "کیا میں یہ تصاویر دوبارہ استعمال کر سکتا ہوں؟",
     ],
     placeTitle: (name, first, last) => `خلا سے ${name}، ${first} اور ${last}`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `${name}، ${emirate} کی سیٹلائٹ پہلے/بعد کی تصاویر اور ٹائم لیپس: ${first} سے ${last} تک ${urWinters(winters)}۔ 2015 تک Landsat 30 میٹر، 2016 سے Sentinel-2 10 میٹر۔ شیئر کرنے کے لیے مفت۔`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `${name}، ${emirate} کی سیٹلائٹ پہلے/بعد کی تصاویر اور ٹائم لیپس: ${first} سے ${last} تک ${urFrames(frames)}۔ 2015 تک Landsat 30 میٹر، 2016 سے Sentinel-2 10 میٹر۔ شیئر کرنے کے لیے مفت۔`,
     placeImageAlt: (name, first, last) => `خلا سے ${name}: ${first} اور ${last} ساتھ ساتھ`,
     shareDescription: (name, emirate, before, last, first) =>
-      `${name}، ${emirate} کی ${before} اور ${last} کی تصاویر کا موازنہ کرنے کے لیے تقسیمی لکیر کو گھسیٹیں۔ ${first} سے ہر موسمِ سرما کی حقیقی سیٹلائٹ تصاویر۔`,
+      `${name}، ${emirate} کی ${before} اور ${last} کی تصاویر کا موازنہ کرنے کے لیے تقسیمی لکیر کو گھسیٹیں۔ ${first} سے آج تک کی حقیقی سیٹلائٹ تصاویر۔`,
   },
   placesPage: {
     title: (places, first, last) => `خلا سے یو اے ای: ${places} مقامات، ${first}–${last}`,
     description:
-      "دبئی مرینا، پام جمیرا، ڈاؤن ٹاؤن دبئی، ابوظہبی، شارجہ، عجمان، ام القوین، راس الخیمہ اور فجیرہ کی سیٹلائٹ پہلے/بعد کی تصاویر اور ٹائم لیپس۔ 1990 سے ہر سردی۔",
+      "دبئی مرینا، پام جمیرا، ڈاؤن ٹاؤن دبئی، ابوظہبی، شارجہ، عجمان، ام القوین، راس الخیمہ اور فجیرہ کی سیٹلائٹ پہلے/بعد کی تصاویر اور ٹائم لیپس۔ 1986 سے سال بہ سال۔",
     cardAlt: (name, emirate, year) => `خلا سے ${name}، ${emirate}، ${year} میں`,
     h1: (name, first, last) => `خلا سے ${name}، ${first}–${last}`,
-    lede: (winters, emirate) => `اصل سیٹلائٹ تصاویر میں بغیر بادلوں کی ${urWinters(winters)}، ${emirate}، متحدہ عرب امارات۔`,
+    lede: (frames, emirate) => `بغیر بادلوں کی اصل سیٹلائٹ تصاویر کے ${urFrames(frames)}، ${emirate}، متحدہ عرب امارات۔`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}، ${emirate}: ${year} کی سردی کی سیٹلائٹ تصویر (${label}، ${metres} میٹر فی پکسل)`,
+      `${name}، ${emirate}: ${year} کی سیٹلائٹ تصویر (${label}، ${metres} میٹر فی پکسل)`,
     metres: (n) => `${n} میٹر`,
     swipe: (before, after) => `موازنہ ${before} ↔ ${after}`,
     play: "ٹائم لیپس دیکھیں",
     downloadVideo: "ویڈیو ڈاؤن لوڈ کریں",
-    everyWinter: "نقشے پر ہر سردی",
+    everyWinter: "نقشے پر ہر سال",
     compareWith: (last) => `کسی بھی سال کا موازنہ ${last} سے کریں۔`,
     facts: "حقائق",
     emirate: "امارت",
@@ -1449,21 +1461,20 @@ const ur: Messages = {
   },
   aboutPage: {
     title: "ہمارے بارے میں",
-    lede: "Sand to City یوری اکسینوف اور ارینا بوروویک کا پروجیکٹ ہے۔ ہم دبئی میں رہتے ہیں۔ یوری آئی ٹی میں کام کرتے ہیں، ارینا آرکیٹیکٹ ہیں، اور ہم مل کر ایسا پروجیکٹ بنانا چاہتے تھے جس میں دونوں پیشوں کی ضرورت ہو۔",
+    lede: "Sand to City یوری اکسینوف اور ارینا بوروویک نے بنایا ہے، جو دبئی میں رہنے والے ایک پروگرامر اور ایک آرکیٹیکٹ ہیں۔",
     ideaTitle: "ہم نے اسے کیوں بنایا",
-    idea:
-      "دبئی ایک ہی زندگی میں ریت سے شہر بن گیا۔ ہم یہ خلا سے دیکھنا چاہتے تھے، ساتوں امارات میں، ایسے کھلے سیٹلائٹ ڈیٹا پر جسے کوئی بھی جانچ سکے۔ کوئی جگہ چنیں، سالوں میں آگے پیچھے جائیں اور اسے بنتے ہوئے دیکھیں۔",
-    languages: "یہ سائٹ آٹھ زبانوں میں ہے تاکہ متحدہ عرب امارات میں رہنے والا ہر شخص اپنی آنکھوں سے دیکھ سکے کہ امارات نے کتنا کچھ تعمیر کیا ہے۔",
+    sourcesTitle: "یہ کس چیز سے بنا ہے",
+    sources:
+      "1986 سے آج تک ساتوں امارات کی سیٹلائٹ تصاویر: Landsat اور Sentinel-2 کا کھلا ڈیٹا، جسے کوئی بھی جانچ سکتا ہے۔ پرانی تصاویر کھلے آرکائیوز سے لی گئی ہیں۔ یہ سائٹ آٹھ زبانوں میں ہے۔",
     yuriiName: "یوری اکسینوف",
     yuriiRole: "CTO، Startup Studio · دبئی",
     yuriiBio:
-      "سافٹ ویئر انجینئر، بیک اینڈ ڈیولپمنٹ اور انجینئرنگ ٹیموں کی قیادت میں دس سال کا تجربہ۔ Startup Studio میں CTO، جو سبسکرپشن والی موبائل ایپس بناتا ہے؛ اس سے پہلے Emex DWC میں CTO۔ سیٹلائٹ تصاویر کی پروسیسنگ اور یہ سائٹ بنائی۔",
+      "بیک اینڈ ڈیولپمنٹ اور انجینئرنگ ٹیموں کی قیادت میں دس سال کا تجربہ؛ Startup Studio سے پہلے Emex DWC میں CTO۔ سیٹلائٹ تصاویر کی پروسیسنگ اور یہ سائٹ بنائی۔",
     arinaName: "ارینا بوروویک",
     arinaRole: "آرکیٹیکچر اسپیشلسٹ، Loci architecture + design · دبئی",
     arinaBio:
-      "2023 سے دبئی میں Loci architecture + design میں آرکیٹیکچر اسپیشلسٹ، اس سے پہلے ماسکو کے Nowadays اسٹوڈیو میں آرکیٹیکٹ۔ USPTU سے آرکیٹیکچر میں بیچلر، بارسلونا، وارسا اور سینٹ ڈینس کے آرکیٹیکچر مقابلوں میں حصہ لیا۔ ہر فریم کو جانچا اور ان میں سے کئی عمارتوں کو اپنے کام سے جانتی ہیں۔",
+      "2023 سے Loci میں، اس سے پہلے ماسکو کے Nowadays اسٹوڈیو میں آرکیٹیکٹ۔ USPTU سے آرکیٹیکچر میں بیچلر، بارسلونا، وارسا اور سینٹ ڈینس کے آرکیٹیکچر مقابلوں میں حصہ لیا۔ ہر فریم کو جانچا اور ان میں سے کئی عمارتوں کو اپنے کام سے جانتی ہیں۔",
     linkedin: "LinkedIn",
-    open: "نقشہ کھولیں",
   },
 };
 
@@ -1499,7 +1510,7 @@ const zh: Messages = {
   back: "返回地图",
   notAffiliated: "与任何政府机构无关。",
   photosCount: (n) => `${n} 张照片`,
-  winters: zhWinters,
+  winters: zhFrames,
   searchPlaceholder: "楼宇、社区、Makani 编号或坐标",
   searchButton: "搜索",
   searching: "正在搜索…",
@@ -1509,7 +1520,7 @@ const zh: Messages = {
   poBox: "邮政信箱不是一个地点。请输入楼宇、塔楼或社区名称。",
   makaniMiss: "没有找到这个 Makani 编号。",
   yourPlace: "您在这一画面中的位置",
-  outsideTile: "这里暂时没有对应的冬季卫星影像，但当前底图仍能显示这个地址。",
+  outsideTile: "这里暂时没有对应的卫星画面，但当前底图仍能显示这个地址。",
   openNearest: "最近的画面",
   openPlace: "打开",
   share: "分享",
@@ -1537,9 +1548,9 @@ const zh: Messages = {
   rightSide: "右侧",
   dragHint: "拖动分割线",
   countryThen: (y) => `所选画面周边：${y} 年的阿联酋全境`,
-  cityThen: (y) => `所选画面周边：${y} 年的迪拜`,
+  cityThen: (y, e) => `所选画面周边：${y} 年的${e}`,
   aroundToday: "画面周边：今天",
-  fromSpace: (y) => `从太空看这里：${y} 年冬季`,
+  fromSpace: (y) => `从太空看这里：${y} 年`,
   photoMapThen: (y) => `地图：${y} 年的阿联酋全境 · 查看当前地图`,
   photoMapToday: (y) => `查看 ${y} 年的地图`,
   nearby: "附近",
@@ -1556,29 +1567,31 @@ const zh: Messages = {
   metreUnit: "米",
   howPage: {
     title: "工作原理",
-    lede: "每一帧都由同一个冬季拍摄的真实卫星影像合成。选择一个地点和年份，将当时的影像与今天的影像对比，播放其间每个冬季的画面，还能在同一张地图上查看该地点的老照片。",
+    lede: "1986 年至今阿联酋的真实卫星影像，每年一帧。选择一个地点和年份，与今天的影像对比，播放其间每一年的画面，还能在同一张地图上查看该地点的老照片。",
     modesTitle: "一个地点，一条时间轴",
-    swipe: "对比：左侧是过去某个冬季的影像，右侧是今天的影像。拖动图片上的分界线，或移动下方时间轴来切换左侧的历史年份。",
-    animate: "播放：点击时间轴旁的播放按钮，左侧历史影像会按年份依次播放 1986 年至 2026 年的冬季画面。时间轴上的空缺表示该年没有可用的清晰卫星影像。",
-    photos: "照片：老照片在地图上标注了拍摄地点，也在时间轴上以圆点标出。点击一张照片，即可将它与拍摄当年冬季的卫星影像并排查看。“全部照片”会打开涵盖七个酋长国所有照片的地图。",
-    search: "“在哪里？从哪一年开始？”支持输入楼宇、社区、Makani 编号或坐标，也可以选择填写抵达这里的年份，然后打开对应地点。",
+    swipe: "对比：左侧是过去某一年的影像，右侧是今天或您选择的任意年份。拖动图片上的分界线，或移动下方时间轴来切换左侧的历史年份。",
+    animate: "播放：点击时间轴旁的播放按钮，左侧会依次播放 1986 年至 2026 年每一年的画面。时间轴上的空缺表示该年没有可用的清晰卫星影像。",
+    photos: "照片：老照片在地图上标注了拍摄地点，也在时间轴上以圆点标出。点击一张照片，即可将它与同一年的卫星影像并排查看。“全部照片”会打开涵盖七个酋长国所有照片的地图。",
+    around: "周边：相邻地点在地图上以轮廓标出，并随时间轴切换年份，点击轮廓即可打开该地点。迪拜的地点周围会显示同一年的整个城市。",
+    search: "“在哪里？从哪一年开始？”支持输入楼宇、社区、Makani 编号或坐标，也可以填写您开始在阿联酋居住的年份，然后显示该地点的过去与现在。",
+    coverageTitle: "覆盖范围",
+    coverageBody: (places, dubai) =>
+      `共 ${places} 个地点，每个酋长国至少一个，其中 ${dubai} 个在迪拜：涵盖海岸、潮汐水道和老城区，以及在沙漠中发展起来的新城区。大迪拜地区每一年都已上图，下一步将覆盖全国其他地区。`,
+    reuseTitle: "如何使用这些影像",
+    reuseBody:
+      "您可以下载并发布任何画面、前后对比图或延时动画，也可以分享带预览的链接，但请保留来源署名：Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data。当前底图版权归 Esri 及其合作伙伴所有：可以分享链接，但不要复制影像。",
+    techTitle: "技术细节",
     sourcesTitle: "影像来源",
-    srcLandsat: "1986–2015 年：Landsat 4、5、7、8（NASA / USGS）。每个像素对应地面约 30 米见方的区域，大致相当于一栋带花园的别墅所占的面积。",
-    srcSentinel: "2016–2026 年：哥白尼 Sentinel-2（ESA）。一个像素为 10 米，足以看清街道和街区。",
+    srcLandsat: "1986–2015 年：Landsat 4、5、7、8（NASA / USGS），每像素 30 米。",
+    srcSentinel: "2016–2026 年：哥白尼 Sentinel-2（ESA），每像素 10 米。",
     srcNow: "“当前影像”：Esri World Imagery，城市地区约 0.5 米分辨率。影像直接从 Esri 加载，不保存在本网站。",
     srcPhotos: "照片来源：维基共享资源、NASA 和 Flickr，均采用开放许可协议。每张卡片都注明作者及许可信息。",
     yearTitle: "画面年份的含义",
     yearBody:
-      "每个画面是 11 月 1 日至 3 月 31 日所有晴朗影像的中位数合成，这段时间沙尘和云最少。年份指冬季结束时的那个 3 月：2026 表示 2025 年 11 月至 2026 年 3 月。2027 年冬季已于 2026 年 11 月 1 日开始，尚未收录。",
+      "每个画面是 11 月至次年 3 月所有晴朗影像的中位数合成，这几个月沙尘和云最少。年份指这段时间结束时的 3 月：2026 表示 2025 年 11 月至 2026 年 3 月。不同年份和卫星之间的色彩已做统一；没有清晰影像的年份会被略过。",
     sharpTitle: "为什么早年的画面比较模糊",
     sharpBody:
-      "30 米的像素看不出单栋房子，只能看出街区、道路或新岛屿的轮廓。2004–2012 年的 Landsat 7 影像在海面上还有淡淡的条纹：卫星的扫描行校正器在 2003 年发生故障，缺口用同一冬季的其他过境影像填补。",
-    coverageTitle: "覆盖范围",
-    coverageBody: (places, dubai) =>
-      `共 ${places} 个地点，每个酋长国至少一个，其中 ${dubai} 个在迪拜：涵盖海岸、潮汐水道和老城区，以及在沙漠中发展起来的新城区。下一步将覆盖全国。`,
-    reuseTitle: "如何使用这些影像",
-    reuseBody:
-      "您可以下载并发布任何历史影像或延时动画，但请保留来源署名：Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data。当前底图版权归 Esri 及其合作伙伴所有：可以分享链接，但不要复制影像。",
+      "2015 年以前每个像素为 30 米，大约相当于一栋带花园的别墅：能看出街区、道路或新岛屿的轮廓，看不出单栋房子。2016 年起为 10 米，足以看清街道和街区。",
     open: "打开地图",
   },
   seo: {
@@ -1596,26 +1609,26 @@ const zh: Messages = {
       "我可以再次使用这些影像吗？",
     ],
     placeTitle: (name, first, last) => `从太空看 ${name}：${first} 年与 ${last} 年对比`,
-    placeDescription: (name, emirate, winters, first, last) =>
-      `${name}（${emirate}）的卫星前后对比和延时动画：${first}–${last} 年共 ${zhWinters(winters)}。2015 年前为 Landsat 30 米，2016 年起为 Sentinel-2 10 米。可自由分享。`,
+    placeDescription: (name, emirate, frames, first, last) =>
+      `${name}（${emirate}）的卫星前后对比和延时动画：${first}–${last} 年共 ${zhFrames(frames)}。2015 年前为 Landsat 30 米，2016 年起为 Sentinel-2 10 米。可自由分享。`,
     placeImageAlt: (name, first, last) => `从太空看 ${name}：${first} 年与 ${last} 年的影像并排展示`,
     shareDescription: (name, emirate, before, last, first) =>
-      `拖动分割线，对比 ${name}（${emirate}）${before} 年和 ${last} 年的样子。${first} 年以来每个冬季的真实卫星影像。`,
+      `拖动分割线，对比 ${name}（${emirate}）${before} 年和 ${last} 年的样子。${first} 年至今的真实卫星影像。`,
   },
   placesPage: {
     title: (places, first, last) => `从太空看阿联酋：${places} 个地点，${first}–${last}`,
     description:
-      "迪拜码头、朱美拉棕榈岛、迪拜市中心、阿布扎比、沙迦、阿治曼、乌姆盖万、哈伊马角和富查伊拉的卫星前后对比和延时动画。1990 年以来的每个冬季。",
+      "迪拜码头、朱美拉棕榈岛、迪拜市中心、阿布扎比、沙迦、阿治曼、乌姆盖万、哈伊马角和富查伊拉的卫星前后对比和延时动画。1986 年以来逐年呈现。",
     cardAlt: (name, emirate, year) => `${year} 年从太空看 ${name}（${emirate}）`,
     h1: (name, first, last) => `从太空看 ${name}：${first}–${last} 年`,
-    lede: (winters, emirate) => `${zhWinters(winters)}的无云真实卫星影像，${emirate}，阿拉伯联合酋长国。`,
+    lede: (frames, emirate) => `无云真实卫星影像共 ${zhFrames(frames)}，${emirate}，阿拉伯联合酋长国。`,
     frameAlt: (name, emirate, year, label, metres) =>
-      `${name}（${emirate}）${year} 年冬季卫星影像（${label}，每像素 ${metres} 米）`,
+      `${name}（${emirate}）${year} 年卫星影像（${label}，每像素 ${metres} 米）`,
     metres: (n) => `${n} 米`,
     swipe: (before, after) => `对比 ${before} ↔ ${after}`,
     play: "观看延时动画",
     downloadVideo: "下载视频",
-    everyWinter: "在地图上查看每个冬季",
+    everyWinter: "在地图上查看每一年",
     compareWith: (last) => `可将任意年份与 ${last} 年对比。`,
     facts: "概况",
     emirate: "酋长国",
@@ -1630,20 +1643,20 @@ const zh: Messages = {
   },
   aboutPage: {
     title: "关于",
-    lede: "Sand to City 是尤里·阿克谢诺夫和阿琳娜·博罗维克的项目。我们住在迪拜。尤里从事 IT 工作，阿琳娜是建筑师，我们想一起做一个同时需要这两种专业的项目。",
+    lede: "Sand to City 由尤里·阿克谢诺夫和阿琳娜·博罗维克制作：一位程序员和一位建筑师，都住在迪拜。",
     ideaTitle: "为什么做这个项目",
-    idea:
-      "迪拜在一代人的时间里从沙漠变成了城市。我们想从太空看这个过程，覆盖七个酋长国，使用任何人都能核实的开放卫星数据。选择一个地点，在年份之间切换，看它如何建起来。",
-    languages: "网站提供八种语言，让每一位生活在阿联酋的人都能亲眼看到阿联酋建设了多少。",
+    sourcesTitle: "数据从哪里来",
+    sources:
+      "1986 年至今七个酋长国的卫星影像，来自任何人都能核实的 Landsat 和 Sentinel-2 开放数据。老照片来自开放档案。网站提供八种语言。",
     yuriiName: "尤里·阿克谢诺夫",
     yuriiRole: "首席技术官，Startup Studio · 迪拜",
-    yuriiBio: "软件工程师，十年后端开发和技术团队管理经验。现任 Startup Studio 首席技术官，该公司开发订阅制移动应用；此前任 Emex DWC 首席技术官。负责卫星影像处理和网站开发。",
+    yuriiBio:
+      "十年后端开发和技术团队管理经验；加入 Startup Studio 之前任 Emex DWC 首席技术官。负责卫星影像处理和网站开发。",
     arinaName: "阿琳娜·博罗维克",
     arinaRole: "建筑专员，Loci architecture + design · 迪拜",
     arinaBio:
-      "自 2023 年起在迪拜 Loci architecture + design 担任建筑专员，此前在莫斯科 Nowadays 工作室担任建筑师。USPTU 建筑学学士，参加过巴塞罗那、华沙和圣但尼的建筑设计竞赛。逐一检查了每个画面，并通过工作熟悉其中许多建筑。",
+      "自 2023 年起在 Loci 工作，此前在莫斯科 Nowadays 工作室担任建筑师。USPTU 建筑学学士，参加过巴塞罗那、华沙和圣但尼的建筑设计竞赛。逐一检查了每个画面，并通过工作熟悉其中许多建筑。",
     linkedin: "LinkedIn",
-    open: "打开地图",
   },
 };
 

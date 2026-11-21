@@ -15,6 +15,16 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** A smaller sub-section inside the technical details block. */
+function Tech({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="mt-4">
+      <h3 className="font-medium text-white/90">{title}</h3>
+      <div className="mt-1">{children}</div>
+    </div>
+  );
+}
+
 /** Splits "Swipe. The left side…" into a bold lead word and the rest. */
 function Lead({ text }: { text: string }) {
   const dot = text.indexOf(". ");
@@ -38,31 +48,14 @@ export default function HowArticle() {
       </div>
 
       <Section title={page.modesTitle}>
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {[page.swipe, page.animate, page.photos].map((item) => (
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {[page.swipe, page.animate, page.photos, page.around].map((item) => (
             <li key={item} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm">
               <Lead text={item} />
             </li>
           ))}
         </ul>
         <p className="text-sm text-white/65">{page.search}</p>
-      </Section>
-
-      <Section title={page.sourcesTitle}>
-        <ul className="space-y-2 ps-5 [list-style:disc]">
-          <li>{page.srcLandsat}</li>
-          <li>{page.srcSentinel}</li>
-          <li>{withSatelliteName(page.srcNow)}</li>
-          <li>{page.srcPhotos}</li>
-        </ul>
-      </Section>
-
-      <Section title={page.yearTitle}>
-        <p>{page.yearBody}</p>
-      </Section>
-
-      <Section title={page.sharpTitle}>
-        <p>{page.sharpBody}</p>
       </Section>
 
       <Section title={page.coverageTitle}>
@@ -72,6 +65,24 @@ export default function HowArticle() {
       <Section title={page.reuseTitle}>
         <p>{withSatelliteName(page.reuseBody)}</p>
       </Section>
+
+      <section className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-sm text-white/70">
+        <h2 className="font-display text-lg tracking-tight text-white">{page.techTitle}</h2>
+        <Tech title={page.sourcesTitle}>
+          <ul className="space-y-1 ps-5 [list-style:disc]">
+            <li>{page.srcLandsat}</li>
+            <li>{page.srcSentinel}</li>
+            <li>{withSatelliteName(page.srcNow)}</li>
+            <li>{page.srcPhotos}</li>
+          </ul>
+        </Tech>
+        <Tech title={page.yearTitle}>
+          <p>{page.yearBody}</p>
+        </Tech>
+        <Tech title={page.sharpTitle}>
+          <p>{page.sharpBody}</p>
+        </Tech>
+      </section>
 
       <p className="mt-12 border-t border-white/8 pt-6 text-sm text-mist">
         {ATTRIBUTION}. {t.notAffiliated}

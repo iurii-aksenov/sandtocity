@@ -41,7 +41,6 @@ export type MyYearCopy = {
   cardLabel: string;
   searching: string;
   /** About page: why the project exists. */
-  aboutTitle: string;
   aboutBody: string[];
   aboutCta: string;
 };
@@ -67,8 +66,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     needOne: "Pick a place, a year, or both.",
     headline: (since) => `Here since ${since}`,
     body: (n) =>
-      n <= 0 ? "Left: this place this winter. Right: today." : `Left: this place back then. Right: today. ${n} ${n === 1 ? "year" : "years"} in between.`,
-    nearest: (y) => `No clear picture that year, so this is the winter of ${y}.`,
+      n <= 0 ? "Left: this place this year. Right: today." : `Left: this place back then. Right: today. ${n} ${n === 1 ? "year" : "years"} in between.`,
+    nearest: (y) => `No clear picture that year, so this is ${y}.`,
     shareTitle: (place, since) => `In the UAE since ${since}. ${place}, then and now`,
     shareDescription: (place, since) => `${place} in ${since} next to today, from space. Enter your own year on Sand to City.`,
     theirHeadline: (since) => `In the UAE since ${since}`,
@@ -77,10 +76,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Share my year",
     cardLabel: "My year card · JPG",
     searching: "Finding the address…",
-    aboutTitle: "What was here in your first year",
     aboutBody: [
       "Google can show you an old satellite picture of almost any address. That is an archive. We wanted a story: the Emirates grew from sand into cities within one lifetime, and for most people who live here it was their lifetime.",
-      "Everyone here has a year: the year they landed, or the year they were born. Tell us yours and your home or office, and the map puts that winter next to today. Then send it to the people who were here with you.",
+      "Everyone here has a year: the year they landed, or the year they were born. Tell us yours and your home or office, and the map puts that year next to today. Then send it to the people who were here with you.",
     ],
     aboutCta: "Find my year",
   },
@@ -96,8 +94,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     needOne: "Выберите место, год или и то и другое.",
     headline: (since) => `Вы здесь с ${since} года`,
     body: (n) =>
-      n <= 0 ? "Слева — это место этой зимой. Справа — сегодня." : `Слева — это место тогда. Справа — сегодня. Между ними ${ruYears(n)}.`,
-    nearest: (y) => `Ясного снимка за тот год нет, поэтому здесь зима ${y}.`,
+      n <= 0 ? "Слева — это место в этом году. Справа — сегодня." : `Слева — это место тогда. Справа — сегодня. Между ними ${ruYears(n)}.`,
+    nearest: (y) => `Ясного снимка за тот год нет, поэтому здесь ${y} год.`,
     shareTitle: (place, since) => `Я в ОАЭ с ${since} года. ${place} тогда и сейчас`,
     shareDescription: (place, since) => `${place}: ${since} и сегодня, снимки из космоса. Введите свой год на Sand to City.`,
     theirHeadline: (since) => `В ОАЭ с ${since} года`,
@@ -106,10 +104,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Поделиться своим годом",
     cardLabel: "Карточка «Мой год» · JPG",
     searching: "Ищем адрес…",
-    aboutTitle: "Что было здесь в ваш первый год",
     aboutBody: [
       "В Google можно найти старый спутниковый снимок почти любого адреса. Это архив. Нам хотелось истории: Эмираты выросли из песка в города за одну человеческую жизнь, и для многих, кто здесь живёт, это была их жизнь.",
-      "У каждого здесь есть свой год: год приезда или год рождения. Назовите свой и укажите дом или работу, и карта поставит ту зиму рядом с сегодняшним днём. А потом отправьте это тем, кто был здесь с вами.",
+      "У каждого здесь есть свой год: год приезда или год рождения. Назовите свой и укажите дом или работу, и карта поставит тот год рядом с сегодняшним днём. А потом отправьте это тем, кто был здесь с вами.",
     ],
     aboutCta: "Найти мой год",
   },
@@ -124,8 +121,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     anyYear: "أي سنة",
     needOne: "اختر مكانًا أو سنة أو كليهما.",
     headline: (since) => `هنا منذ ${since}`,
-    body: (n) => (n <= 0 ? "يسارًا: هذا المكان هذا الشتاء. يمينًا: اليوم." : `يسارًا: هذا المكان كما كان آنذاك. يمينًا: اليوم. الفارق بينهما ${arYears(n)}.`),
-    nearest: (y) => `لا توجد صورة واضحة لتلك السنة، لذا هذا شتاء ${y}.`,
+    body: (n) => (n <= 0 ? "يسارًا: هذا المكان هذا العام. يمينًا: اليوم." : `يسارًا: هذا المكان كما كان آنذاك. يمينًا: اليوم. الفارق بينهما ${arYears(n)}.`),
+    nearest: (y) => `لا توجد صورة واضحة لتلك السنة، لذا هذه صورة عام ${y}.`,
     shareTitle: (place, since) => `في الإمارات منذ ${since}. ${place} آنذاك واليوم`,
     shareDescription: (place, since) => `${place} من الفضاء في عام ${since} مقارنةً بالحاضر. أدخل سنتك، سواء كانت سنة وصولك أو ميلادك هنا، على Sand to City.`,
     theirHeadline: (since) => `في الإمارات منذ ${since}`,
@@ -134,10 +131,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "شارك سنتي",
     cardLabel: "بطاقة سنتي · JPG",
     searching: "جارٍ البحث عن العنوان…",
-    aboutTitle: "ماذا كان هنا في سنتك الأولى",
     aboutBody: [
       "يمكن لـGoogle أن يعرض صورة قمر صناعي قديمة لأي عنوان تقريبًا. هذا أرشيف. أردنا قصة: نمت الإمارات من الرمل إلى مدن خلال عمر إنسان واحد، ولكثير ممن يعيشون هنا كان ذلك عمرهم.",
-      "لكل من هنا سنة: سنة وصوله أو سنة ولادته. أخبرنا بسنتك وبمنزلك أو عملك، فتضع الخريطة ذلك الشتاء بجانب اليوم. ثم أرسلها لمن كانوا هنا معك.",
+      "لكل من هنا سنة: سنة وصوله أو سنة ولادته. أخبرنا بسنتك وبمنزلك أو عملك، فتضع الخريطة تلك السنة بجانب اليوم. ثم أرسلها لمن كانوا هنا معك.",
     ],
     aboutCta: "اعثر على سنتي",
   },
@@ -153,8 +149,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     needOne: "Elige un lugar, un año o ambos.",
     headline: (since) => `Aquí desde ${since}`,
     body: (n) =>
-      n <= 0 ? "Izquierda: este lugar este invierno. Derecha: hoy." : `Izquierda: este lugar entonces. Derecha: hoy. ${n} ${n === 1 ? "año" : "años"} entre ambos.`,
-    nearest: (y) => `No hay imagen clara de ese año; esta es la del invierno de ${y}.`,
+      n <= 0 ? "Izquierda: este lugar este año. Derecha: hoy." : `Izquierda: este lugar entonces. Derecha: hoy. ${n} ${n === 1 ? "año" : "años"} entre ambos.`,
+    nearest: (y) => `No hay imagen clara de ese año; esta es la de ${y}.`,
     shareTitle: (place, since) => `En los EAU desde ${since}. ${place}, antes y ahora`,
     shareDescription: (place, since) => `${place} en ${since} junto a hoy, desde el espacio. Pon tu propio año en Sand to City.`,
     theirHeadline: (since) => `En los EAU desde ${since}`,
@@ -163,10 +159,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Compartir mi año",
     cardLabel: "Tarjeta de mi año · JPG",
     searching: "Buscando la dirección…",
-    aboutTitle: "Qué había aquí en tu primer año",
     aboutBody: [
       "Google puede mostrar una foto satelital antigua de casi cualquier dirección. Eso es un archivo. Queríamos una historia: los Emiratos pasaron de arena a ciudades en una sola vida, y para muchos de los que viven aquí fue su vida.",
-      "Aquí todos tienen un año: el año en que llegaron o en que nacieron. Dinos el tuyo y tu casa o trabajo, y el mapa pone ese invierno junto a hoy. Luego envíalo a quienes estuvieron aquí contigo.",
+      "Aquí todos tienen un año: el año en que llegaron o en que nacieron. Dinos el tuyo y tu casa o trabajo, y el mapa pone ese año junto a hoy. Luego envíalo a quienes estuvieron aquí contigo.",
     ],
     aboutCta: "Buscar mi año",
   },
@@ -183,9 +178,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     headline: (since) => `Ici depuis ${since}`,
     body: (n) =>
       n <= 0
-        ? "À gauche : ce lieu cet hiver. À droite : aujourd’hui."
+        ? "À gauche : ce lieu cette année. À droite : aujourd’hui."
         : `À gauche : ce lieu à l’époque. À droite : aujourd’hui. ${n} ${n === 1 ? "an" : "ans"} d’écart.`,
-    nearest: (y) => `Pas d’image claire cette année-là : voici l’hiver ${y}.`,
+    nearest: (y) => `Pas d’image claire cette année-là : voici l’image de ${y}.`,
     shareTitle: (place, since) => `Aux Émirats depuis ${since}. ${place}, avant et aujourd’hui`,
     shareDescription: (place, since) => `${place} en ${since} face à aujourd’hui, vu de l’espace. Entrez votre année sur Sand to City.`,
     theirHeadline: (since) => `Aux Émirats depuis ${since}`,
@@ -194,10 +189,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Partager mon année",
     cardLabel: "Carte de mon année · JPG",
     searching: "Recherche de l’adresse…",
-    aboutTitle: "Ce qu’il y avait ici lors de votre première année",
     aboutBody: [
       "Google peut montrer une ancienne image satellite de presque n’importe quelle adresse. C’est une archive. Nous voulions une histoire\u00a0: les Émirats sont passés du sable aux villes en une seule vie, et pour beaucoup de ceux qui vivent ici, c’était la leur.",
-      "Ici, chacun a son année\u00a0: celle de son arrivée ou de sa naissance. Indiquez la vôtre et votre domicile ou travail, et la carte place cet hiver à côté d’aujourd’hui. Puis envoyez-la à ceux qui étaient là avec vous.",
+      "Ici, chacun a son année\u00a0: celle de son arrivée ou de sa naissance. Indiquez la vôtre et votre domicile ou travail, et la carte place cette année à côté d’aujourd’hui. Puis envoyez-la à ceux qui étaient là avec vous.",
     ],
     aboutCta: "Trouver mon année",
   },
@@ -212,8 +206,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     anyYear: "कोई भी वर्ष",
     needOne: "कोई जगह, वर्ष या दोनों चुनें।",
     headline: (since) => `${since} से यहाँ`,
-    body: (n) => (n <= 0 ? "बाएँ: इस सर्दी यह जगह। दाएँ: आज।" : `बाएँ: तब यह जगह। दाएँ: आज। बीच में ${n} साल।`),
-    nearest: (y) => `उस साल की साफ़ तस्वीर नहीं है, इसलिए यह ${y} की सर्दी है।`,
+    body: (n) => (n <= 0 ? "बाएँ: इस साल यह जगह। दाएँ: आज।" : `बाएँ: तब यह जगह। दाएँ: आज। बीच में ${n} साल।`),
+    nearest: (y) => `उस साल की साफ़ तस्वीर नहीं है, इसलिए यह ${y} की तस्वीर है।`,
     shareTitle: (place, since) => `${since} से यूएई में। ${place}, तब और अब`,
     shareDescription: (place, since) => `${place}, ${since} और आज, अंतरिक्ष से। Sand to City पर अपना साल डालें।`,
     theirHeadline: (since) => `${since} से यूएई में`,
@@ -222,10 +216,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "मेरा साल शेयर करें",
     cardLabel: "मेरे साल का कार्ड · JPG",
     searching: "पता खोज रहे हैं…",
-    aboutTitle: "आपके पहले साल में यहाँ क्या था",
     aboutBody: [
       "Google लगभग किसी भी पते की पुरानी सैटेलाइट तस्वीर दिखा सकता है। वह एक संग्रह है। हम एक कहानी चाहते थे: अमीरात एक ही जीवनकाल में रेत से शहर बने, और यहाँ रहने वाले बहुत से लोगों के लिए वह उनका ही जीवन था।",
-      "यहाँ हर किसी का एक साल है: जिस साल वे आए या पैदा हुए। अपना साल और घर या दफ़्तर बताइए, और नक्शा उस सर्दी को आज के बगल में रख देगा। फिर इसे उन लोगों को भेजिए जो आपके साथ यहाँ थे।",
+      "यहाँ हर किसी का एक साल है: जिस साल वे आए या पैदा हुए। अपना साल और घर या दफ़्तर बताइए, और नक्शा उस साल को आज के बगल में रख देगा। फिर इसे उन लोगों को भेजिए जो आपके साथ यहाँ थे।",
     ],
     aboutCta: "मेरा साल खोजें",
   },
@@ -240,8 +233,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     anyYear: "کوئی بھی سال",
     needOne: "کوئی جگہ، سال یا دونوں چنیں۔",
     headline: (since) => `${since} سے یہاں`,
-    body: (n) => (n <= 0 ? "بائیں: اس سردی یہ جگہ۔ دائیں: آج۔" : `بائیں: تب یہ جگہ۔ دائیں: آج۔ درمیان میں ${n} سال۔`),
-    nearest: (y) => `اس سال کی صاف تصویر نہیں، اس لیے یہ ${y} کی سردی ہے۔`,
+    body: (n) => (n <= 0 ? "بائیں: اس سال یہ جگہ۔ دائیں: آج۔" : `بائیں: تب یہ جگہ۔ دائیں: آج۔ درمیان میں ${n} سال۔`),
+    nearest: (y) => `اس سال کی صاف تصویر نہیں، اس لیے یہ ${y} کی تصویر ہے۔`,
     shareTitle: (place, since) => `${since} سے امارات میں۔ ${place}، تب اور اب`,
     shareDescription: (place, since) => `${place}، ${since} اور آج، خلا سے۔ Sand to City پر اپنا سال درج کریں۔`,
     theirHeadline: (since) => `${since} سے امارات میں`,
@@ -250,10 +243,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "میرا سال شیئر کریں",
     cardLabel: "میرے سال کا کارڈ · JPG",
     searching: "پتہ تلاش ہو رہا ہے…",
-    aboutTitle: "آپ کے پہلے سال میں یہاں کیا تھا",
     aboutBody: [
       "Google تقریباً کسی بھی پتے کی پرانی سیٹلائٹ تصویر دکھا سکتا ہے۔ وہ ایک آرکائیو ہے۔ ہم ایک کہانی چاہتے تھے: امارات ایک ہی زندگی میں ریت سے شہر بنے، اور یہاں رہنے والے بہت سے لوگوں کے لیے وہ ان کی اپنی زندگی تھی۔",
-      "یہاں ہر ایک کا ایک سال ہے: جس سال وہ آئے یا پیدا ہوئے۔ اپنا سال اور گھر یا دفتر بتائیں، اور نقشہ اس سردی کو آج کے ساتھ رکھ دے گا۔ پھر اسے ان لوگوں کو بھیجیں جو یہاں آپ کے ساتھ تھے۔",
+      "یہاں ہر ایک کا ایک سال ہے: جس سال وہ آئے یا پیدا ہوئے۔ اپنا سال اور گھر یا دفتر بتائیں، اور نقشہ اس سال کو آج کے ساتھ رکھ دے گا۔ پھر اسے ان لوگوں کو بھیجیں جو یہاں آپ کے ساتھ تھے۔",
     ],
     aboutCta: "میرا سال تلاش کریں",
   },
@@ -268,8 +260,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     anyYear: "任意年份",
     needOne: "请选择地点、年份，或两者都选。",
     headline: (since) => `${since} 年起在这里`,
-    body: (n) => (n <= 0 ? "左边：今年冬天的这里。右边：今天。" : `左边：当年的这里。右边：今天。相隔 ${n} 年。`),
-    nearest: (y) => `那一年没有清晰的影像，这里是 ${y} 年冬季。`,
+    body: (n) => (n <= 0 ? "左边：今年的这里。右边：今天。" : `左边：当年的这里。右边：今天。相隔 ${n} 年。`),
+    nearest: (y) => `那一年没有清晰的影像，这里是 ${y} 年的画面。`,
     shareTitle: (place, since) => `${since} 年起在阿联酋。${place}，当年与现在`,
     shareDescription: (place, since) => `从太空看 ${place}：${since} 年与今天。在 Sand to City 输入你自己的年份。`,
     theirHeadline: (since) => `${since} 年起在阿联酋`,
@@ -278,10 +270,9 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "分享我的年份",
     cardLabel: "我的年份卡片 · JPG",
     searching: "正在查找地址…",
-    aboutTitle: "你在这里的第一年，这里是什么样子",
     aboutBody: [
       "Google 可以显示几乎任何地址的旧卫星图。那是档案。我们想讲一个故事：阿联酋在一代人的时间里从沙漠长成城市，对许多住在这里的人来说，那就是他们的一生。",
-      "这里的每个人都有一个年份：来到这里的那一年，或出生的那一年。告诉我们你的年份和你的家或工作地点，地图会把那年冬天和今天放在一起。然后把它发给当年和你一起在这里的人。",
+      "这里的每个人都有一个年份：来到这里的那一年，或出生的那一年。告诉我们你的年份和你的家或工作地点，地图会把那一年和今天放在一起。然后把它发给当年和你一起在这里的人。",
     ],
     aboutCta: "找到我的年份",
   },

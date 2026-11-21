@@ -10,7 +10,7 @@ import { MESSAGES } from "@/lib/messages";
 import { myYearCopy, ogMine } from "@/lib/my-year";
 import { allPlaces, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
 import { readShareParams } from "@/lib/share-link";
-import { FIRST_YEAR, LAST_YEAR, SITE } from "@/lib/site";
+import { LAST_YEAR, SITE } from "@/lib/site";
 
 /** Metadata reads the share query; the map itself is client-side. Blocking, like the layout. */
 export const instant = false;
@@ -96,17 +96,17 @@ const STRUCTURED = {
       operatingSystem: "Any (web browser)",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description:
-        "Swipe between two winters, play a timelapse of every winter since 1990, or open historical photos pinned where they were taken. All seven emirates of the UAE.",
+        "Swipe between two years, play a timelapse of every year since 1986, or open historical photos pinned where they were taken. All seven emirates of the UAE.",
     },
     {
       "@type": "Dataset",
-      name: "UAE winter satellite composites, 1990–2026",
-      description: `Cloud-free winter (1 Nov – 31 Mar) median composites for ${allPlaces().length} places across all seven emirates of the United Arab Emirates. Landsat 5/7/8 at 30 m for ${FIRST_YEAR}–2015 and Copernicus Sentinel-2 at 10 m for 2016–${LAST_YEAR}.`,
+      name: "UAE yearly satellite composites, 1986–2026",
+      description: `Cloud-free yearly median composites (clear pictures from 1 Nov to 31 Mar) for ${allPlaces().length} places across all seven emirates of the United Arab Emirates. Landsat 4/5/7/8 at 30 m for 1986–2015 and Copernicus Sentinel-2 at 10 m for 2016–${LAST_YEAR}.`,
       url: SITE.url,
       creator: PUBLISHER,
       isAccessibleForFree: true,
       creditText: LICENSE_NOTE,
-      temporalCoverage: `1990/${LAST_YEAR}`,
+      temporalCoverage: `1986/${LAST_YEAR}`,
       spatialCoverage: {
         "@type": "Place",
         name: "United Arab Emirates",

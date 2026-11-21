@@ -104,6 +104,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
 
   return (
     <aside
+      data-photo-card
       className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:max-h-[min(70dvh,var(--card-room))] sm:w-[27rem] ${place}`}
       style={room}
     >
@@ -137,9 +138,8 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
         <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-white/80">
           <span className="sr-only">{t.shotFrom}</span>
           <span>{fromLabel}</span>
-          <span aria-hidden className="text-white/40 rtl:rotate-180">
-            →
-          </span>
+          {/* The legend of the map's dashed line: camera → subject. */}
+          <span aria-hidden title={t.dashed} className="inline-block w-5 border-t-2 border-dashed border-sand/80" />
           <span className="sr-only">{t.lookingAt}</span>
           <span>{atLabel}</span>
         </p>

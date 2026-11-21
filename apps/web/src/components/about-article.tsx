@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { myYearCopy } from "@/lib/my-year";
 import { useI18n } from "./language";
-import PageShell, { MapButton } from "./page-shell";
+import PageShell from "./page-shell";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
 const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
@@ -57,9 +57,9 @@ export default function AboutArticle() {
       <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{page.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
 
-      {/* The answer to "why not just Google Earth": a person's year, not an archive. */}
+      {/* Why: the answer to "why not just Google Earth" — a person's year, not an archive. */}
       <section className="relative mt-10 overflow-hidden rounded-3xl border border-sand/30 bg-gradient-to-br from-sand/[0.12] via-white/[0.03] to-gulf/[0.08] p-6 sm:p-8">
-        <h2 className="relative font-display text-2xl tracking-tight text-sand sm:text-3xl">{myYear.aboutTitle}</h2>
+        <h2 className="relative font-display text-2xl tracking-tight text-sand sm:text-3xl">{page.ideaTitle}</h2>
         {myYear.aboutBody.map((para) => (
           <p key={para} className="relative mt-3 max-w-2xl text-white/85">
             {para}
@@ -74,9 +74,14 @@ export default function AboutArticle() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl tracking-tight">{page.ideaTitle}</h2>
-        <p className="mt-3 text-white/80">{page.idea}</p>
-        <p className="mt-3 text-white/80">{page.languages}</p>
+        <h2 className="font-display text-2xl tracking-tight">{page.sourcesTitle}</h2>
+        <p className="mt-3 max-w-2xl text-white/80">{page.sources}</p>
+        <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-gulf underline underline-offset-2">
+          {t.how}{" "}
+          <span aria-hidden className="inline-block rtl:rotate-180">
+            →
+          </span>
+        </Link>
       </section>
 
       <section className="mt-10 grid items-stretch gap-4 sm:grid-cols-2">
@@ -98,10 +103,7 @@ export default function AboutArticle() {
         />
       </section>
 
-      <div className="mt-10 flex flex-wrap items-center gap-4">
-        <MapButton label={page.open} />
-      </div>
-      <p className="mt-8 text-sm text-mist">{t.notAffiliated}</p>
+      <p className="mt-10 text-sm text-mist">{t.notAffiliated}</p>
     </PageShell>
   );
 }

@@ -94,7 +94,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
             "@type": "DataDownload",
             encodingFormat: "image/jpeg",
             contentUrl: absoluteMedia(f.src),
-            name: `Winter ${f.year} (${f.label}, ${f.metres} m)`,
+            name: `Frame ${f.year} (${f.label}, ${f.metres} m)`,
           })),
         ],
       },

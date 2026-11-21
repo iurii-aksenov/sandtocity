@@ -29,7 +29,9 @@ log = logging.getLogger(__name__)
 UAE_BBOX = (51.5, 22.6, 56.45, 26.15)
 # Dubai from Jebel Ali to the Sharjah line and inland past Al Qudra: a layer for every winter.
 DUBAI_BBOX = (54.85, 24.75, 55.65, 25.37)
-REGIONS = {"uae": UAE_BBOX, "dubai": DUBAI_BBOX}
+# The emirate of Abu Dhabi from the Saudi border to Al Ain, with its islands.
+ABU_DHABI_BBOX = (51.55, 22.6, 56.0, 24.95)
+REGIONS = {"uae": UAE_BBOX, "dubai": DUBAI_BBOX, "abu_dhabi": ABU_DHABI_BBOX}
 CHUNK_Z = 9
 MAX_Z = 12
 MIN_Z = 6
@@ -229,7 +231,8 @@ def use_full_year() -> None:
 def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{x}_{y}.npy"
-    if path.exists():
+    # A stopped run can leave a file with the header and no data: build that one again.
+    if path.exists() and path.stat().st_size >= 3 * CHUNK_PX * CHUNK_PX * 2:
         return path
     bbox = _tile_lonlat(x, y, CHUNK_Z)
     area = Area(f"uae_{x}_{y}", f"UAE chunk {x}/{y}", bbox)
@@ -261,7 +264,10 @@ def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
         comp = np.where(holes, fill, comp)
         holes = ~np.isfinite(comp).all(axis=0)
     log.info("chunk %s/%s: %.1f%% empty", x, y, holes.mean() * 100)
-    np.save(path, comp.astype("float16"))
+    tmp = path.with_name(path.name + ".part")  # not *.npy, so no glob picks it up
+    with tmp.open("wb") as f:
+        np.save(f, comp.astype("float16"))
+    tmp.replace(path)  # whole or not at all
     return path
 
 

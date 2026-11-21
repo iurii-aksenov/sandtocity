@@ -224,6 +224,24 @@ def _frame_ok(path, year: int, skip: set[int]) -> bool:
         return True
 
 
+# Regions with their own layer and look, in the order a place is matched to them.
+REGION_LOOKS = ("dubai", "abu_dhabi")
+
+
+def _region_look(b, looks: dict) -> dict | None:
+    """Dubai if the place's box reaches into it; another region if the box's centre is inside."""
+    for r, lk in looks.items():
+        c = country.REGIONS[r]
+        if r == "dubai":
+            hit = b[0] < c[2] and b[2] > c[0] and b[1] < c[3] and b[3] > c[1]
+        else:
+            x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            hit = c[0] <= x <= c[2] and c[1] <= y <= c[3]
+        if hit:
+            return lk
+    return None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated places to export; the rest keep their files")
@@ -233,10 +251,14 @@ def main() -> None:
     out_root = ROOT.parent / "apps" / "web" / "public" / "samples"
     out_root.mkdir(parents=True, exist_ok=True)
     catalog: list[dict] = []
-    # Places inside Dubai are drawn with the Dubai layer's look, so the frame and the city around
-    # it match (sandtocity/look.py; country_layer.py --compute-look writes it).
-    city_look_path = ROOT.parent / "data" / "dubai" / "look.json"
-    city_look = look.load(city_look_path.parent) if city_look_path.exists() else None
+    # A place inside a regional layer is drawn with that layer's look, so the frame and the land
+    # around it match (sandtocity/look.py; country_layer.py --compute-look writes it). Dubai first:
+    # a place that reaches into it sits on the Dubai layer, which is drawn on top.
+    looks = {
+        r: look.load(ROOT.parent / "data" / r)
+        for r in REGION_LOOKS
+        if (ROOT.parent / "data" / r / "look.json").exists()
+    }
 
     for name in STORY:
         if only is not None and name not in only:
@@ -255,10 +277,7 @@ def main() -> None:
         # Native pixels, no burned-in caption. The page already labels the year,
         # and stretching a 960px upsample of a 137px Landsat frame is what made
         # the swipe look soft. The timelapse video is 720 px wide and captioned.
-        b, c = area.bbox, country.DUBAI_BBOX
-        in_city = (
-            city_look is not None and b[0] < c[2] and b[2] > c[0] and b[1] < c[3] and b[3] > c[1]
-        )
+        place_look = _region_look(area.bbox, looks)
         images = render(
             frames,
             width=None,
@@ -266,7 +285,7 @@ def main() -> None:
             sharpen=True,
             gamma=1.06,
             bbox=area.bbox,
-            look=city_look if in_city else None,
+            look=place_look,
         )
         video_images = render(frames, width=720, bbox=area.bbox)
         dest = out_root / name

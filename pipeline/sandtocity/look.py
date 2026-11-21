@@ -32,9 +32,13 @@ import numpy as np
 
 from . import country as c
 
-# Inland dunes south-east of Dubai and open sea off Jumeirah, unchanged over the 41 years.
-DUNES = (55.42, 24.86, 55.52, 24.94)
-SEA = (54.95, 25.25, 55.0, 25.3)
+# Per region: inland dunes and open sea nobody built on in the 41 years (lon/lat boxes).
+# Dubai: south-east of the city and off Jumeirah. Abu Dhabi: south of the city and 35 km off it
+# (its own years agree with Ruwais and Al Ain within 4 %, with Dubai and the north not: 7-15 %).
+PATCHES = {
+    "dubai": ((55.42, 24.86, 55.52, 24.94), (54.95, 25.25, 55.0, 25.3)),
+    "abu_dhabi": ((54.60, 23.95, 54.70, 24.03), (54.30, 24.80, 54.35, 24.85)),
+}
 SAND_RGB = np.array([222, 196, 160]) / 255
 SEA_RGB = np.array([18, 30, 44]) / 255
 GAMMA = 1.0
@@ -95,11 +99,12 @@ def _patch_median(d: Path, bbox) -> np.ndarray:
 
 
 def compute(region_dir: Path, years=range(1986, 2027)) -> dict:
+    dunes_box, sea_box = PATCHES[region_dir.name]
     dunes, sea = {}, {}
     for y in years:
         d = _layer_dir(region_dir, y)
         if any(d.glob("*.npy")):
-            dunes[y], sea[y] = _patch_median(d, DUNES), _patch_median(d, SEA)
+            dunes[y], sea[y] = _patch_median(d, dunes_box), _patch_median(d, sea_box)
     c.use_landsat()
     dt = np.median(np.stack(list(dunes.values())), axis=0)
     st = np.median(np.stack(list(sea.values())), axis=0)

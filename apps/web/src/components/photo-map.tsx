@@ -47,6 +47,29 @@ function viewCone(photo: ArchivePhoto): GeoJSONFeature | null {
   return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
 }
 
+/**
+ * Room for the camera → subject frame: the header and footer, plus the photo card on whichever
+ * side leaves the most map free (beside it on wide screens, below it on phones).
+ */
+function framePadding(m: maplibregl.Map, inset: { top: number; bottom: number }) {
+  const gap = 40;
+  const box = m.getContainer().getBoundingClientRect();
+  const base = { top: inset.top, bottom: inset.bottom, left: gap, right: gap };
+  const card = document.querySelector("[data-photo-card]")?.getBoundingClientRect();
+  if (!card || card.width === 0) return base;
+  const options = [
+    { ...base, left: Math.max(base.left, card.right - box.left + gap) },
+    { ...base, right: Math.max(base.right, box.right - card.left + gap) },
+    { ...base, top: Math.max(base.top, card.bottom - box.top + gap) },
+    { ...base, bottom: Math.max(base.bottom, box.bottom - card.top + gap) },
+  ];
+  // The side whose free rectangle is the least cramped.
+  const fit = (p: typeof base) => Math.min(box.width - p.left - p.right, box.height - p.top - p.bottom);
+  const best = options.reduce((a, b) => (fit(b) > fit(a) ? b : a));
+  // fitBounds ignores the call when padding leaves no room; then at least clear the header and footer.
+  return fit(best) >= 80 ? best : fit(base) >= 80 ? base : { top: gap, bottom: gap, left: gap, right: gap };
+}
+
 type Props = {
   photos: ArchivePhoto[];
   selectedId: string | null;
@@ -68,6 +91,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   // Today's picture by default, so it is clear where a photo is; the old layer is one tap away.
   const [thenFor, setThenFor] = useState<string | null>(null);
   const inset = useChromeInset();
+  const insetRef = useRef(inset);
   const selected = photos.find((p) => p.id === selectedId) ?? null;
   const thenYear =
     HAS_COUNTRY_THEN && selected && photoMidYear(selected) <= THEN_UNTIL ? countryThenYear(photoMidYear(selected)) : null;
@@ -77,6 +101,10 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   useEffect(() => {
     onSelectRef.current = onSelect;
   }, [onSelect]);
+
+  useEffect(() => {
+    insetRef.current = inset;
+  }, [inset]);
 
   useEffect(() => {
     if (!shell.current) return;
@@ -125,7 +153,22 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
         id: "look-cone",
         type: "fill",
         source: "look-cone",
-        paint: { "fill-color": "#e4c48a", "fill-opacity": 0.22, "fill-outline-color": "#e4c48a" },
+        paint: { "fill-color": "#e4c48a", "fill-opacity": 0.4 },
+      });
+      // A dark halo under a bright edge, so the wedge stays sharp on any satellite picture.
+      m.addLayer({
+        id: "look-cone-halo",
+        type: "line",
+        source: "look-cone",
+        layout: { "line-join": "round" },
+        paint: { "line-color": "#0b0f14", "line-width": 4.5, "line-opacity": 0.6 },
+      });
+      m.addLayer({
+        id: "look-cone-edge",
+        type: "line",
+        source: "look-cone",
+        layout: { "line-join": "round" },
+        paint: { "line-color": "#f3d9a4", "line-width": 2 },
       });
       m.addLayer({
         id: "look-line",
@@ -249,7 +292,8 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
         [photo.shotFrom.lng, photo.shotFrom.lat],
         [photo.subject.lng, photo.subject.lat],
       );
-      m.fitBounds(bounds, { padding: 110, maxZoom: 13.5, duration: 900 });
+      // Wait a frame so the photo card is laid out, then frame the shot beside it, not under it.
+      requestAnimationFrame(() => m.fitBounds(bounds, { padding: framePadding(m, insetRef.current), maxZoom: 13.5, duration: 900 }));
     }
   }, [selectedId, photos, frameUser]);
 

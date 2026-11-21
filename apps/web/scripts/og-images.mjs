@@ -260,7 +260,7 @@ async function siteCard(catalog, out) {
   <text x="48" y="230" font-size="70" font-weight="800" fill="#f4efe6" letter-spacing="-1.5">From sand</text>
   <text x="48" y="306" font-size="70" font-weight="800" fill="#f4efe6" letter-spacing="-1.5">to city</text>
   <text x="48" y="358" font-size="27" fill="#f4efe6" fill-opacity="0.85">All 7 Emirates from space, ${first} to ${last}</text>
-  <text x="48" y="398" font-size="21" fill="#8fa3a8">${catalog.areas.length} places · winter by winter · Landsat and Sentinel-2</text>
+  <text x="48" y="398" font-size="21" fill="#8fa3a8">${catalog.areas.length} places · year by year · Landsat and Sentinel-2</text>
   ${labels}
 </svg>`);
 

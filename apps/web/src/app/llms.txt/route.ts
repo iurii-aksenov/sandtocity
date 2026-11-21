@@ -13,7 +13,7 @@ export function GET() {
 > How the United Arab Emirates grew from sand to city, seen from space, ${places[0]?.first ?? 1990}–${places.reduce((m, p) => Math.max(m, p.last), 0)}. Free before/after comparisons and timelapses of real satellite pictures (Landsat 30 m, Copernicus Sentinel-2 10 m) for ${places.length} places in all seven emirates, plus historical photos pinned where they were taken.
 
 - Every frame is the median of clear pictures from 1 November to 31 March. Frame year Y means November Y-1 to March Y.
-- 1990–2015: Landsat 5, 7 and 8 (NASA / USGS), 30 m per pixel. 2016 onward: Sentinel-2 (ESA), 10 m per pixel.
+- 1986–2015: Landsat 4, 5, 7 and 8 (NASA / USGS), 30 m per pixel. 2016 onward: Sentinel-2 (ESA), 10 m per pixel.
 - The live "Now" layer is ${SATELLITE_NAME} and is not stored on the site.
 - Frames (JPEG) and timelapse videos (MP4) can be downloaded and reposted with the credit: ${ATTRIBUTION}.
 - Made by Yurii Aksenov with Arina Borovik, Dubai. Not affiliated with any government body.
@@ -21,19 +21,19 @@ export function GET() {
 ## Places
 
 ${places
-  .map((p) => `- [${p.title}](${SITE.url}${p.path}): ${p.emirate}. ${p.note} ${p.years.length} winters: ${p.years.join(", ")}.`)
+  .map((p) => `- [${p.title}](${SITE.url}${p.path}): ${p.emirate}. ${p.note} ${p.years.length} yearly frames: ${p.years.join(", ")}.`)
   .join("\n")}
 
 ## Deep links
 
-- Compare two winters: ${SITE.url}/?area=marina_palm&mode=swipe&year=1990&after=2026
-- Play every winter on the compare screen: ${SITE.url}/?area=marina_palm&mode=animate
+- Compare two years: ${SITE.url}/?area=marina_palm&mode=swipe&year=1990&after=2026
+- Play every year on the compare screen: ${SITE.url}/?area=marina_palm&mode=animate
 - Photo map of all seven emirates: ${SITE.url}/?mode=photos
 - Area ids: ${places.map((p) => p.area.id).join(", ")}
 
 ## Pages
 
-- [Map](${SITE.url}/): Swipe, Animate and Photos modes
+- [Map](${SITE.url}/): one place, one timeline: compare two years, play every year, old photos on the map
 - [All places](${SITE.url}/places)
 - [How it works](${SITE.url}/how-it-works): sources, resolution, what a frame year means
 - [About](${SITE.url}/about)

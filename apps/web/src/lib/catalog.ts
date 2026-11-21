@@ -71,33 +71,46 @@ export function countryThenUrl(layerYear: number): string {
 }
 
 /**
- * Dubai has a layer for every winter (`country_layer.py <year> --region dubai`), so around a Dubai
- * frame the old side shows the same year, not the nearest country layer.
+ * Regional layers for every winter (`country_layer.py <year> --region <id>`), drawn with the same
+ * look as the frames inside them, so around a frame the old side shows the same year. Bottom to
+ * top: Dubai is last, so it is drawn over its neighbours where the boxes overlap. `version`: bump
+ * on every rebuild of that region's layers, since browsers keep the files for a day (max-age) and
+ * a cached old layer around new frames looks like a patchwork.
  */
-const CITY_THEN_BBOX = [54.85, 24.75, 55.65, 25.37] as const;
+type CityLayer = { id: string; bbox: readonly [number, number, number, number]; version: string };
+export const CITY_LAYERS: readonly CityLayer[] = [
+  { id: "dubai", bbox: [54.85, 24.75, 55.65, 25.37], version: "2026-11-21" },
+];
 const CITY_THEN_FIRST = 1986;
 const CITY_THEN_LAST = 2026;
 
-/** The Dubai layer's year for a frame year, or null when that winter is not built. */
+/** The regional layers' year for a frame year, or null when that winter is not built. */
 export function cityThenYear(frameYear: number): number | null {
   if (!HAS_COUNTRY_THEN || frameYear < CITY_THEN_FIRST || frameYear > CITY_THEN_LAST) return null;
   return frameYear;
 }
 
-/** Whether a place's box reaches into the Dubai layer (Dubai, Aljada, Sharjah Creek): the caption names it. */
-export function inCityThen(bbox: readonly number[]): boolean {
-  const [x0, y0, x1, y1] = CITY_THEN_BBOX;
-  return bbox[0] < x1 && bbox[2] > x0 && bbox[1] < y1 && bbox[3] > y0;
+/**
+ * The region a place sits on, for the caption: Dubai if the place's box reaches into it (Aljada,
+ * Sharjah Creek), otherwise the region holding the box's centre; null outside every layer.
+ */
+export function cityThenRegion(bbox: readonly number[]): string | null {
+  const top = CITY_LAYERS.at(-1);
+  for (const r of [...CITY_LAYERS].reverse()) {
+    const [x0, y0, x1, y1] = r.bbox;
+    if (r === top) {
+      if (bbox[0] < x1 && bbox[2] > x0 && bbox[1] < y1 && bbox[3] > y0) return r.id;
+      continue;
+    }
+    const x = (bbox[0] + bbox[2]) / 2;
+    const y = (bbox[1] + bbox[3]) / 2;
+    if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return r.id;
+  }
+  return null;
 }
 
-/**
- * Bump on every rebuild of the Dubai layers: browsers keep the files for a day (max-age), and a
- * cached old layer around new frames looks like a patchwork.
- */
-const CITY_THEN_VERSION = "2026-11-21";
-
-export function cityThenUrl(year: number): string {
-  return `${COUNTRY_THEN_BASE}/dubai_${year}.pmtiles?v=${CITY_THEN_VERSION}`;
+export function cityThenUrl(layer: CityLayer, year: number): string {
+  return `${COUNTRY_THEN_BASE}/${layer.id}_${year}.pmtiles?v=${layer.version}`;
 }
 
 /**
