@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -285,7 +286,8 @@ def main() -> None:
             # JPEG: downloads, link previews and search engines. WebP: what the page shows,
             # about 40 % lighter on mobile data.
             rgb.save(dest / f"{year}.jpg", quality=92)
-            rgb.save(dest / f"{year}.webp", "WEBP", quality=80, method=6)
+            # RGBA for frames inside the Dubai layer: their holes are transparent (gif.render).
+            im.save(dest / f"{year}.webp", "WEBP", quality=80, method=6)
             years.append(
                 {
                     "year": year,
@@ -293,6 +295,8 @@ def main() -> None:
                     "metres": f["res"],
                     "src": f"/samples/{name}/{year}.jpg",
                     "webp": f"/samples/{name}/{year}.webp",
+                    # Changes when the picture does, so browsers drop a cached old frame.
+                    "v": hashlib.sha256((dest / f"{year}.webp").read_bytes()).hexdigest()[:8],
                 }
             )
         # One small picture of the newest winter for the card on /places (36 KB, not 0.5 MB).

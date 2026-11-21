@@ -145,9 +145,14 @@ def render(
     groups: dict[tuple, list[int]] = {}
     for i, (f, rgb, _) in enumerate(loaded):
         if look is not None and f["sensor"] != "mss":
+            nodata = ~(np.isfinite(rgb).all(axis=0) & (rgb > 0).all(axis=0))
             if bbox is not None:
                 rgb = look_mod.match_frame(look, f["year"], bbox, rgb)
-            loaded[i][1] = look_mod.to_common(look, f["year"], rgb)
+            # The year's line has an offset: the darkest water can go below zero, which the
+            # validity test below would take for nodata (black blots along the shore).
+            rgb = np.maximum(look_mod.to_common(look, f["year"], rgb), 1e-4)
+            rgb[:, nodata] = np.nan
+            loaded[i][1] = rgb
         elif f["sensor"] != "mss":
             groups.setdefault((_stretch_group(f), rgb.shape), []).append(i)
     for idx in groups.values():
@@ -182,6 +187,9 @@ def render(
         # Unsharp on a 60 m frame rings the swath edge into yellow and blue stripes.
         if sharpen and int(f["res"]) < 60:
             im = _sharpen(im, int(f["res"]))
+        if look is not None and f["sensor"] != "mss":
+            # Inside a city layer a hole shows the layer, not a dark blot (cloudy sea, swath edge).
+            im.putalpha(Image.fromarray((valid * 255).astype("uint8")))
         if width:
             h = round(width * im.height / im.width)
             im = im.resize((width, h), Image.LANCZOS if f["res"] <= 10 else Image.BICUBIC)

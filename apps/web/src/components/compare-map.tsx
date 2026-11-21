@@ -46,6 +46,9 @@ type Props = {
   onCenterPlace?: (id: string | null) => void;
 };
 
+
+/** Dashed outlines of the neighbouring places. Off for now: they read as seams. */
+const SHOW_OUTLINES = false;
 /** `src` is empty when the place has no winter near this year: then only its outline shows. */
 export type Neighbour = { id: string; bbox: Corner; src: string; name: string };
 
@@ -436,6 +439,8 @@ export default function CompareMap({
   const framesKey = neighbours.map((n) => n.src).join(",");
 
   // Outlines of the other places on both sides, like regions on a game map: tap one to open it.
+  // Hidden for now (SHOW_OUTLINES): the dashed boxes read as seams in the old picture. A tap
+  // still opens a place: the fill stays, transparent.
   useEffect(() => {
     const list = neighboursRef.current;
     if (list.length === 0) return;
@@ -460,7 +465,7 @@ export default function CompareMap({
         // Under the open place's own frame, so outlines of overlapping places do not cross it.
         const own = ["before", "after"].find((l) => map.getLayer(l));
         map.addLayer(
-          { id: "nb-fill", type: "fill", source: "nb-outline", paint: { "fill-color": "#e4c48a", "fill-opacity": 0.04 } },
+          { id: "nb-fill", type: "fill", source: "nb-outline", paint: { "fill-color": "#e4c48a", "fill-opacity": SHOW_OUTLINES ? 0.04 : 0 } },
           own,
         );
         // A dark casing under the dashes: sand on desert imagery alone is invisible.
@@ -469,7 +474,7 @@ export default function CompareMap({
             id: "nb-casing",
             type: "line",
             source: "nb-outline",
-            paint: { "line-color": "#0b1418", "line-opacity": 0.55, "line-width": 3.5 },
+            paint: { "line-color": "#0b1418", "line-opacity": SHOW_OUTLINES ? 0.55 : 0, "line-width": 3.5 },
           },
           own,
         );
@@ -478,7 +483,12 @@ export default function CompareMap({
             id: "nb-line",
             type: "line",
             source: "nb-outline",
-            paint: { "line-color": "#f1d9a8", "line-opacity": 0.95, "line-width": 1.5, "line-dasharray": [2, 2] },
+            paint: {
+              "line-color": "#f1d9a8",
+              "line-opacity": SHOW_OUTLINES ? 0.95 : 0,
+              "line-width": 1.5,
+              "line-dasharray": [2, 2],
+            },
           },
           own,
         );

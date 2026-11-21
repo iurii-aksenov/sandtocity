@@ -10,6 +10,8 @@ export type FrameMeta = {
   src: string;
   /** WebP of the same frame, about 40 % lighter: what the page shows. Older exports lack it. */
   webp?: string;
+  /** Short hash of the picture: added to its URL so a browser drops a cached older frame. */
+  v?: string;
 };
 
 export type AreaSample = {
@@ -88,8 +90,14 @@ export function inCityThen(bbox: readonly number[]): boolean {
   return bbox[0] < x1 && bbox[2] > x0 && bbox[1] < y1 && bbox[3] > y0;
 }
 
+/**
+ * Bump on every rebuild of the Dubai layers: browsers keep the files for a day (max-age), and a
+ * cached old layer around new frames looks like a patchwork.
+ */
+const CITY_THEN_VERSION = "2026-11-21";
+
 export function cityThenUrl(year: number): string {
-  return `${COUNTRY_THEN_BASE}/dubai_${year}.pmtiles`;
+  return `${COUNTRY_THEN_BASE}/dubai_${year}.pmtiles?v=${CITY_THEN_VERSION}`;
 }
 
 /**
@@ -108,7 +116,8 @@ export function absoluteMedia(path: string): string {
 
 /** The picture shown on screen: WebP when the export has it. */
 export function viewSrc(frame: FrameMeta): string {
-  return mediaUrl(frame.webp ?? frame.src);
+  const url = mediaUrl(frame.webp ?? frame.src);
+  return frame.v ? `${url}?v=${frame.v}` : url;
 }
 
 /** Places on the site and how many are in Dubai, for the "What it covers" text. */
