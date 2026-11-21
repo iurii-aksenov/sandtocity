@@ -189,3 +189,9 @@ export const NETWORK_BG: Record<string, string> = {
   email: "#3a4a50",
   more: "rgba(255,255,255,0.12)",
 };
+
+export const ExpandIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" />
+  </Stroke>
+);

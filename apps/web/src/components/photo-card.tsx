@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { photoThumb, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
-import { ChevronIcon, CloseIcon } from "./icons";
+import { ChevronIcon, CloseIcon, ExpandIcon } from "./icons";
 import { useI18n } from "./language";
 
 type Props = {
@@ -34,6 +35,9 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
   const note = copy?.note ?? photo.note;
   // Expanded per photo: a new photo opens small again.
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  // Full-screen photo, per photo: picking another photo closes it.
+  const [fullId, setFullId] = useState<string | null>(null);
+  const full = fullId === photo.id;
   const small = compact && expandedId !== photo.id;
   const place = compact
     ? // Physically right in every language: the Swipe map always has the old winter on the left.
@@ -112,8 +116,24 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
     >
       {/* A short picture so the text, the actions and "Nearby" fit without scrolling. */}
       <div className="relative h-[clamp(6.5rem,18dvh,12rem)] shrink-0 bg-black">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo.src} alt={title} className="h-full w-full object-cover" />
+        <button
+          type="button"
+          onClick={() => setFullId(photo.id)}
+          aria-label={t.fullScreen}
+          className="block h-full w-full cursor-zoom-in"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photo.src} alt={title} className="h-full w-full object-cover" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setFullId(photo.id)}
+          className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-full bg-ink/70 text-white hover:bg-ink"
+          aria-label={t.fullScreen}
+          title={t.fullScreen}
+        >
+          <ExpandIcon size={15} />
+        </button>
         <div className="absolute end-2 top-2 flex gap-1.5">
           {onHide && (
             <button
@@ -208,6 +228,47 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           {t.credit}: {photo.credit} · {photo.license}
         </p>
       </div>
+      {full && <PhotoFull src={photo.src} alt={title} closeLabel={t.close} onClose={() => setFullId(null)} />}
     </aside>
+  );
+}
+
+/**
+ * The photo over the whole screen. Portaled to <body>: the card's backdrop-blur
+ * would otherwise trap a fixed overlay inside the card.
+ */
+function PhotoFull({ src, alt, closeLabel, onClose }: { src: string; alt: string; closeLabel: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={alt}
+      onClick={onClose}
+      className="fixed inset-0 z-[100] grid cursor-zoom-out place-items-center bg-black/95 p-3 sm:p-8"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} className="h-full w-full object-contain" />
+      <button
+        type="button"
+        onClick={onClose}
+        autoFocus
+        className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+        aria-label={closeLabel}
+      >
+        <CloseIcon size={18} />
+      </button>
+    </div>,
+    document.body,
   );
 }

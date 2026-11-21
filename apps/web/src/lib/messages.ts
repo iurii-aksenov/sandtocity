@@ -117,6 +117,7 @@ export type Messages = {
   photoThumbs: string;
   /** Hides the photo card; the map keeps the picked spot, its view wedge and thumbnail. */
   hideCard: string;
+  fullScreen: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -305,6 +306,7 @@ const en: Messages = {
   showPanel: "Show panel",
   photoThumbs: "Photo thumbnails",
   hideCard: "Hide card",
+  fullScreen: "Full screen",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -502,6 +504,7 @@ const ru: Messages = {
   showPanel: "Показать панель",
   photoThumbs: "Миниатюры фото",
   hideCard: "Скрыть карточку",
+  fullScreen: "На весь экран",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -700,6 +703,7 @@ const ar: Messages = {
   showPanel: "إظهار اللوحة",
   photoThumbs: "صور مصغّرة",
   hideCard: "إخفاء البطاقة",
+  fullScreen: "ملء الشاشة",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -901,6 +905,7 @@ const es: Messages = {
   showPanel: "Mostrar panel",
   photoThumbs: "Miniaturas de fotos",
   hideCard: "Ocultar ficha",
+  fullScreen: "Pantalla completa",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -1102,6 +1107,7 @@ const fr: Messages = {
   showPanel: "Afficher le panneau",
   photoThumbs: "Vignettes des photos",
   hideCard: "Masquer la fiche",
+  fullScreen: "Plein écran",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1306,6 +1312,7 @@ const hi: Messages = {
   showPanel: "पैनल दिखाएँ",
   photoThumbs: "फ़ोटो थंबनेल",
   hideCard: "कार्ड छिपाएँ",
+  fullScreen: "पूरी स्क्रीन",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1504,6 +1511,7 @@ const ur: Messages = {
   showPanel: "پینل دکھائیں",
   photoThumbs: "تصاویر کے تھمب نیل",
   hideCard: "کارڈ چھپائیں",
+  fullScreen: "پوری اسکرین",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1702,6 +1710,7 @@ const zh: Messages = {
   showPanel: "显示面板",
   photoThumbs: "照片缩略图",
   hideCard: "隐藏卡片",
+  fullScreen: "全屏",
   metreUnit: "米",
   howPage: {
     title: "工作原理",
