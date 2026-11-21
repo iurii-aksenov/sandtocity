@@ -100,18 +100,18 @@ export type Messages = {
   photosNone: string;
   photosAllYears: string;
   yourYear: string;
-  /** Opens the country-wide photo map from the place screen. */
-  allPhotos: (n: number) => string;
-  /** Back from the photo map to the place screen. */
+  /** Panel switch, satellite side: the place screen. */
   toSatellite: string;
+  /** Panel switch, photo side: the country-wide photo map. */
+  photosTab: (n: number) => string;
   /** Opens the full photo card from the small one on the Swipe screen. */
   openPhoto: string;
   hidePhotos: string;
   showPhotos: string;
-  /** Hides the header and the bottom panel, leaving only the map (and its credits). */
+  /** Hides the bottom panel; the header stays. */
   hidePanel: string;
   showPanel: string;
-  /** Map button: photos as thumbnails instead of dots. */
+  /** Panel button on the photo map: photos as thumbnails instead of dots. */
   photoThumbs: string;
   /** Hides the photo card; the map keeps the picked spot, its view wedge and thumbnail. */
   hideCard: string;
@@ -281,8 +281,8 @@ const en: Messages = {
   photosNone: "No photos from these years here.",
   photosAllYears: "Show all years",
   yourYear: "your year",
-  allPhotos: (n) => `All photos · ${n}`,
   toSatellite: "Satellite",
+  photosTab: (n) => `Photos · ${n}`,
   openPhoto: "Open photo",
   hidePhotos: "Hide photos",
   showPhotos: "Show photos",
@@ -466,8 +466,8 @@ const ru: Messages = {
   photosNone: "Здесь нет фото за эти годы.",
   photosAllYears: "Показать все годы",
   yourYear: "ваш год",
-  allPhotos: (n) => `Все фото · ${n}`,
   toSatellite: "Спутник",
+  photosTab: (n) => `Фото · ${n}`,
   openPhoto: "Открыть фото",
   hidePhotos: "Скрыть фото",
   showPhotos: "Показать фото",
@@ -652,8 +652,8 @@ const ar: Messages = {
   photosNone: "لا توجد صور من هذه السنوات هنا.",
   photosAllYears: "اعرض كل السنوات",
   yourYear: "سنتك",
-  allPhotos: (n) => `كل الصور · ${n}`,
-  toSatellite: "عرض الأقمار الصناعية",
+  toSatellite: "القمر الصناعي",
+  photosTab: (n) => `الصور · ${n}`,
   openPhoto: "افتح الصورة",
   hidePhotos: "إخفاء الصور",
   showPhotos: "إظهار الصور",
@@ -841,8 +841,8 @@ const es: Messages = {
   photosNone: "No hay fotos de esos años aquí.",
   photosAllYears: "Ver todos los años",
   yourYear: "tu año",
-  allPhotos: (n) => `Todas las fotos · ${n}`,
   toSatellite: "Satélite",
+  photosTab: (n) => `Fotos · ${n}`,
   openPhoto: "Abrir foto",
   hidePhotos: "Ocultar fotos",
   showPhotos: "Mostrar fotos",
@@ -1030,8 +1030,8 @@ const fr: Messages = {
   photosNone: "Aucune photo de ces années n’est disponible ici.",
   photosAllYears: "Voir toutes les années",
   yourYear: "votre année",
-  allPhotos: (n) => `Toutes les photos · ${n}`,
   toSatellite: "Satellite",
+  photosTab: (n) => `Photos · ${n}`,
   openPhoto: "Ouvrir la photo",
   hidePhotos: "Masquer les photos",
   showPhotos: "Afficher les photos",
@@ -1222,8 +1222,8 @@ const hi: Messages = {
   photosNone: "यहाँ इन वर्षों की कोई तस्वीर नहीं है।",
   photosAllYears: "सभी वर्ष दिखाएँ",
   yourYear: "आपका वर्ष",
-  allPhotos: (n) => `सभी तस्वीरें · ${n}`,
-  toSatellite: "उपग्रह दृश्य",
+  toSatellite: "उपग्रह",
+  photosTab: (n) => `तस्वीरें · ${n}`,
   openPhoto: "फ़ोटो खोलें",
   hidePhotos: "तस्वीरें छिपाएँ",
   showPhotos: "तस्वीरें दिखाएँ",
@@ -1408,8 +1408,8 @@ const ur: Messages = {
   photosNone: "یہاں ان برسوں کی کوئی تصویر نہیں۔",
   photosAllYears: "تمام سال دکھائیں",
   yourYear: "آپ کا سال",
-  allPhotos: (n) => `تمام تصاویر · ${n}`,
-  toSatellite: "سیٹلائٹ منظر",
+  toSatellite: "سیٹلائٹ",
+  photosTab: (n) => `تصاویر · ${n}`,
   openPhoto: "تصویر کھولیں",
   hidePhotos: "تصاویر چھپائیں",
   showPhotos: "تصاویر دکھائیں",
@@ -1594,8 +1594,8 @@ const zh: Messages = {
   photosNone: "这里没有这些年份的照片。",
   photosAllYears: "显示所有年份",
   yourYear: "你的年份",
-  allPhotos: (n) => `全部照片 · ${n}`,
   toSatellite: "卫星图",
+  photosTab: (n) => `照片 · ${n}`,
   openPhoto: "打开照片",
   hidePhotos: "隐藏照片",
   showPhotos: "显示照片",

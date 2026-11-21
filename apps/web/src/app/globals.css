@@ -294,22 +294,6 @@ select option {
   border-color: #fff;
 }
 
-/* The map's "thumbnails" toggle: a light glyph on the glass, sand when on. */
-/* Alone in its group, so MapLibre's `:only-child { border-radius: inherit }` would square it. */
-.maplibregl-ctrl.maplibregl-ctrl-group button:not(:has(.maplibregl-ctrl-icon)) {
-  border-radius: 999px;
-  color: rgba(244, 239, 230, 0.9);
-}
-
-.maplibregl-ctrl-group button[aria-pressed="true"] {
-  color: #0b1215;
-  background-color: rgba(228, 196, 138, 0.95);
-}
-
-.maplibregl-ctrl.maplibregl-ctrl-group button[aria-pressed="true"]:not(:disabled):hover {
-  background-color: #e4c48a;
-}
-
 /* Two range inputs on one track: the period filter on the photo map, over the year colour scale. */
 .dual-range::before {
   content: "";

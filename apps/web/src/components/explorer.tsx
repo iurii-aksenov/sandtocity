@@ -42,6 +42,7 @@ import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, P
 import { LanguageSwitch, useI18n } from "./language";
 import MyYearSheet from "./my-year-sheet";
 import PhotoCard from "./photo-card";
+import type { MarkerStyle } from "./photo-map";
 import type { PlaceHit } from "./place-search";
 import ShareSheet from "./share-sheet";
 import { Uae55Badge, Uae55Line } from "./uae55";
@@ -164,8 +165,27 @@ export default function Explorer() {
   /** A photo opened from its pin or timeline dot on the Swipe screen. */
   const [swipePhotoId, setSwipePhotoId] = useState<string | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
-  /** Just the map: header and bottom panel out of the way, for looking around. */
+  /** The bottom panel out of the way, for looking around; the header stays. */
   const [chromeHidden, setChromeHidden] = useState(false);
+  // Photo map: dots with a direction tick or thumbnails (remembered on this device).
+  const [markerStyle, setMarkerStyle] = useState<MarkerStyle>(() => {
+    try {
+      return typeof window !== "undefined" && window.localStorage.getItem("stc.photoMarkers") === "thumbs" ? "thumbs" : "dots";
+    } catch {
+      return "dots";
+    }
+  });
+  const toggleMarkers = () => {
+    setMarkerStyle((s) => {
+      const next = s === "dots" ? "thumbs" : "dots";
+      try {
+        window.localStorage.setItem("stc.photoMarkers", next);
+      } catch {
+        /* private mode: the choice lasts for this visit only */
+      }
+      return next;
+    });
+  };
   // Photo pins can cover the place on a phone: one tap hides them (remembered on this device).
   const [pinsHidden, setPinsHidden] = useState(() => {
     try {
@@ -801,6 +821,7 @@ export default function Explorer() {
             frameUser={false}
             cardOpen={!cardHidden}
             onOpenCard={() => setCardHidden(false)}
+            markerStyle={markerStyle}
           />
         )}
       </div>
@@ -831,7 +852,7 @@ export default function Explorer() {
         />
       )}
 
-      <header hidden={chromeHidden} className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
           <Link href={href("/")} className="min-w-0 flex-1 lg:flex-none" aria-label={SITE.name}>
             <p className="font-brand flex items-center gap-2 text-2xl leading-none tracking-tight text-sand max-[359px]:text-xl sm:text-[1.75rem]">
@@ -1051,40 +1072,69 @@ export default function Explorer() {
           </div>
         )}
         <div className="pointer-events-auto mx-auto max-w-2xl rounded-[26px] border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
-          <div className="flex items-center justify-between gap-2 short:order-first">
-            {/* One place screen; the country-wide photo map is a catalogue you step into and back out of. */}
-            {mode === "photos" ? (
-              <button
-                type="button"
-                onClick={() => setMode("swipe")}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white/85 transition hover:bg-white/15 sm:py-1.5"
-              >
-                <ChevronIcon size={13} className="rotate-90 rtl:-rotate-90" />
-                {t.toSatellite}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setPlaying(false);
-                  if (swipePhotoId) setPhotoId(swipePhotoId);
-                  setMode("photos");
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white/85 transition hover:bg-white/15 sm:py-1.5"
-              >
-                {t.allPhotos(ARCHIVE.photos.length)}
-              </button>
-            )}
-            {/* Phones: the timeline sets the old side, so only the right side needs a picker here. */}
-            {mode === "swipe" && area && beforeFrame && <div className="min-w-0 max-w-[9rem] flex-1 sm:hidden">{rightSelect}</div>}
+          {/* The same row on both screens: the screen switch, then share, the photo button and hide. */}
+          <div className="flex items-center gap-1.5 short:order-first sm:gap-2">
+            <div role="group" className="inline-flex shrink-0 rounded-full bg-white/[0.07] p-0.5">
+              {(["swipe", "photos"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={mode === m}
+                  onClick={() => {
+                    if (mode === m) return;
+                    if (m === "photos") {
+                      setPlaying(false);
+                      if (swipePhotoId) setPhotoId(swipePhotoId);
+                    }
+                    setMode(m);
+                  }}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition max-[359px]:px-2.5 sm:py-1 ${
+                    mode === m ? "bg-white/90 text-ink" : "text-white/70 hover:text-white"
+                  }`}
+                >
+                  {m === "swipe" ? t.toSatellite : t.photosTab(ARCHIVE.photos.length)}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={openShare}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-white hover:bg-white/15 sm:py-1.5"
+              aria-label={t.share}
+              className="ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-2 text-xs font-medium text-white hover:bg-white/15 sm:px-3.5 sm:py-1.5"
             >
               <ShareIcon size={14} />
-              <span className="max-sm:sr-only">{t.share}</span>
+              <span className="max-sm:hidden">{t.share}</span>
             </button>
+            {/* Satellite: show or hide the photos on the map. Photo map: dots or thumbnails. */}
+            {mode === "photos" ? (
+              <button
+                type="button"
+                onClick={toggleMarkers}
+                aria-pressed={markerStyle === "thumbs"}
+                aria-label={t.photoThumbs}
+                title={t.photoThumbs}
+                className={`grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 sm:size-8 ${
+                  markerStyle === "thumbs" ? "border-sand/45 text-sand hover:bg-sand/10" : "border-white/15 text-white/60 hover:bg-white/10"
+                }`}
+              >
+                <PhotoIcon size={16} />
+              </button>
+            ) : (
+              placePhotos.length > 0 && (
+                <button
+                  type="button"
+                  onClick={togglePins}
+                  aria-pressed={!pinsHidden}
+                  aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
+                  title={pinsHidden ? t.showPhotos : t.hidePhotos}
+                  className={`grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 sm:size-8 ${
+                    pinsHidden ? "border-white/15 text-white/45 hover:bg-white/10" : "border-sand/45 text-sand hover:bg-sand/10"
+                  }`}
+                >
+                  {pinsHidden ? <PhotoOffIcon size={16} /> : <PhotoIcon size={16} />}
+                </button>
+              )
+            )}
             <button
               type="button"
               onClick={() => {
@@ -1093,9 +1143,10 @@ export default function Explorer() {
               }}
               aria-label={t.hidePanel}
               title={t.hidePanel}
-              className="-ms-1 grid size-9 shrink-0 place-items-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white active:scale-95 sm:size-8"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-2 text-xs text-white/60 transition hover:bg-white/10 hover:text-white active:scale-95 sm:px-2.5 sm:py-1.5"
             >
-              <ChevronIcon size={16} />
+              <ChevronIcon size={15} />
+              <span className="max-sm:hidden">{t.hidePanel}</span>
             </button>
           </div>
 
@@ -1133,26 +1184,12 @@ export default function Explorer() {
                   }}
                 />
               </div>
-              {/* Next to the photo dots on the timeline it controls, not among the map's zoom buttons. */}
-              {mode === "swipe" && placePhotos.length > 0 && (
-                <button
-                  type="button"
-                  onClick={togglePins}
-                  aria-pressed={!pinsHidden}
-                  aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
-                  title={pinsHidden ? t.showPhotos : t.hidePhotos}
-                  className={`grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 ${
-                    pinsHidden ? "border-white/15 text-white/45 hover:bg-white/10" : "border-sand/45 text-sand hover:bg-sand/10"
-                  }`}
-                >
-                  {pinsHidden ? <PhotoOffIcon size={16} /> : <PhotoIcon size={16} />}
-                </button>
-              )}
             </div>
           )}
 
           {mode === "swipe" && area && beforeFrame && (
-            <div dir="ltr" className="mt-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-sm:hidden short:mt-0 short:min-w-0 short:flex-1">
+            // Under 360 px the swap button is hidden, so two columns.
+            <div dir="ltr" className="mt-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[359px]:grid-cols-2 short:mt-0 short:min-w-0 short:flex-1">
               <YearSelect
                 dir={dirFor(locale)}
                 label={t.leftSide}

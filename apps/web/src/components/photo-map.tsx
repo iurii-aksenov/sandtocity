@@ -25,16 +25,7 @@ const THEN_UNTIL = 2003;
 type GeoJSONFeature = { type: "Feature"; properties: Record<string, never>; geometry: { type: "Polygon"; coordinates: [number, number][][] } };
 
 /** Photos as small dots with a direction tick (PastVu, Mapillary) or as thumbnails. */
-type MarkerStyle = "dots" | "thumbs";
-const MARKER_KEY = "stc.photoMarkers";
-
-function readMarkerStyle(): MarkerStyle {
-  try {
-    return window.localStorage.getItem(MARKER_KEY) === "thumbs" ? "thumbs" : "dots";
-  } catch {
-    return "dots";
-  }
-}
+export type MarkerStyle = "dots" | "thumbs";
 
 /**
  * Which way the camera looked: the stored bearing, else the direction to the subject.
@@ -111,12 +102,11 @@ type Props = {
   cardOpen?: boolean;
   /** Tapping the selected photo again while its card is hidden brings the card back. */
   onOpenCard?: () => void;
+  /** Dots or thumbnails; the switch is on the bottom panel. */
+  markerStyle?: MarkerStyle;
 };
 
-const PHOTO_GLYPH =
-  '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>';
-
-export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin, frameUser, cardOpen = true, onOpenCard }: Props) {
+export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin, frameUser, cardOpen = true, onOpenCard, markerStyle = "dots" }: Props) {
   const { locale, t } = useI18n();
   const shell = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
@@ -135,8 +125,6 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   const onOpenCardRef = useRef(onOpenCard);
   const selectedRef = useRef(selectedId);
   const cardOpenRef = useRef(cardOpen);
-  const [markerStyle, setMarkerStyle] = useState<MarkerStyle>(readMarkerStyle);
-  const styleButton = useRef<HTMLButtonElement | null>(null);
   /** The selection and card state the camera last framed, so restyling pins does not move it. */
   const framed = useRef<{ id: string | null; open: boolean }>({ id: null, open: false });
 
@@ -177,26 +165,6 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       attributionControl: false,
     });
     m.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
-    // Under +/-: dots or thumbnails for the photos.
-    const styleGroup = document.createElement("div");
-    styleGroup.className = "maplibregl-ctrl maplibregl-ctrl-group";
-    const styleBtn = document.createElement("button");
-    styleBtn.type = "button";
-    styleBtn.innerHTML = PHOTO_GLYPH;
-    styleBtn.addEventListener("click", () => {
-      setMarkerStyle((s) => {
-        const next = s === "dots" ? "thumbs" : "dots";
-        try {
-          window.localStorage.setItem(MARKER_KEY, next);
-        } catch {
-          /* private mode: the choice lasts for this visit only */
-        }
-        return next;
-      });
-    });
-    styleGroup.append(styleBtn);
-    styleButton.current = styleBtn;
-    m.addControl({ onAdd: () => styleGroup, onRemove: () => styleGroup.remove() }, "top-right");
     // Direction ticks on the dots point at the ground, so they turn with the map.
     const container = m.getContainer();
     m.on("rotate", () => container.style.setProperty("--map-bearing", `${m.getBearing()}deg`));
@@ -328,14 +296,6 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
       );
     }
   }, [photos, locale, markerStyle]);
-
-  useEffect(() => {
-    const btn = styleButton.current;
-    if (!btn) return;
-    btn.setAttribute("aria-pressed", String(markerStyle === "thumbs"));
-    btn.setAttribute("aria-label", t.photoThumbs);
-    btn.title = t.photoThumbs;
-  }, [markerStyle, t]);
 
   useEffect(() => {
     const m = map.current;
