@@ -4,10 +4,24 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { LanguageSwitch, useI18n } from "./language";
+import { ThemeSwitch } from "./theme";
 import { Uae55Badge } from "./uae55";
 
-/** Header + footer for the text pages, so About and How it works link to each other and back to the map. */
-export default function PageShell({ current, children }: { current: "how" | "about" | "places" | "photos" | "map"; children: ReactNode }) {
+/**
+ * Header for the text pages: the same sections as the map's header (Places, Photos, About; How it
+ * works is linked from About). `wide` gives the card grids of Places and Photos more room.
+ */
+export default function PageShell({
+  current,
+  wide = false,
+  children,
+}: {
+  /** The section to mark in the nav; none on the "not found" page. */
+  current?: "how" | "about" | "places" | "photos" | "map";
+  wide?: boolean;
+  children: ReactNode;
+}) {
+  const width = wide ? "max-w-6xl" : "max-w-3xl";
   const { t, href: to } = useI18n();
   const link = (href: string, id: "how" | "about" | "places" | "photos" | "map", label: string) => (
     <Link
@@ -23,7 +37,7 @@ export default function PageShell({ current, children }: { current: "how" | "abo
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/8 bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3">
+        <div className={`mx-auto flex ${width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
           <Link href={to("/")} className="font-brand me-auto flex items-center gap-2 text-xl tracking-tight text-sand">
             {SITE.name}
             <Uae55Badge />
@@ -32,13 +46,13 @@ export default function PageShell({ current, children }: { current: "how" | "abo
             {link("/", "map", t.map)}
             {link("/places", "places", t.places)}
             {link("/photos", "photos", t.modes.photos)}
-            {link("/how-it-works", "how", t.how)}
-            {link("/about", "about", t.about)}
+            {link("/about", current === "how" ? "how" : "about", t.about)}
           </nav>
+          <ThemeSwitch />
           <LanguageSwitch />
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-10 leading-relaxed">{children}</main>
+      <main className={`mx-auto ${width} px-4 pb-16 pt-10 leading-relaxed`}>{children}</main>
     </div>
   );
 }

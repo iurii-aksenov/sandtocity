@@ -40,6 +40,7 @@ import {
 } from "@/lib/site";
 import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, PinIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
 import { LanguageSwitch, useI18n } from "./language";
+import { ThemeSwitch } from "./theme";
 import MyYearSheet from "./my-year-sheet";
 import PhotoCard from "./photo-card";
 import type { MarkerStyle } from "./photo-map";
@@ -667,6 +668,8 @@ export default function Explorer() {
   const yearLabel = (f: { year: number; metres: number }) => `${f.year} · ${f.metres} ${unit}`;
 
   const currentEmirate = area ? withEmirate(area).emirate : EMIRATES[0].id;
+  // "Dubai · Dubai Marina" says Dubai twice: the emirate shows only when the name does not start with it.
+  const currentEmirateName = emirateName(locale, currentEmirate, emirateById(currentEmirate).title);
   /** Sand to city: every winter from the first, so something visibly happens (the UAE 55 badge). */
   const watchAll =
     mode === "swipe" && frames.length > 0
@@ -695,10 +698,11 @@ export default function Explorer() {
       aria-expanded={sideOpen}
       aria-controls="side-list"
       className={`min-w-0 max-w-full items-center gap-1.5 rounded-full border px-3 py-2 text-xs backdrop-blur-md transition sm:py-1.5 ${
+        // An open list keeps the glass under the tint, or the map shows through the text in the light theme.
         sideOpen
           ? mode === "photos"
-            ? "border-sand/80 bg-sand/20"
-            : "border-gulf/80 bg-gulf/20"
+            ? "border-sand/80 bg-ink/90 shadow-[inset_0_0_0_999px_color-mix(in_srgb,var(--sand)_14%,transparent)]"
+            : "border-gulf/80 bg-ink/90 shadow-[inset_0_0_0_999px_color-mix(in_srgb,var(--gulf)_14%,transparent)]"
           : `border-white/15 bg-ink/60 ${mode === "photos" ? "hover:border-sand/60" : "hover:border-gulf/60"}`
       } ${className}`}
     >
@@ -711,7 +715,7 @@ export default function Explorer() {
       ) : (
         <>
           <PinIcon size={13} className="shrink-0 text-gulf" />
-          {area && <span className="shrink-0 text-white/55">{emirateName(locale, currentEmirate, emirateById(currentEmirate).title)}</span>}
+          {area && !placeTitle.startsWith(currentEmirateName) && <span className="shrink-0 text-white/55">{currentEmirateName}</span>}
           <span className="truncate font-medium text-gulf">{placeTitle}</span>
         </>
       )}
@@ -975,7 +979,7 @@ export default function Explorer() {
                         style={{ borderColor: yearColor(p.year) }}
                       />
                       <span className="min-w-0 flex-1">
-                        <span dir="ltr" className="block font-mono text-[10px] tabular-nums" style={{ color: yearColor(p.year) }}>
+                        <span dir="ltr" className="block font-mono text-[10px] tabular-nums" style={{ color: `color-mix(in srgb, ${yearColor(p.year)} calc(100% - var(--year-ink)), var(--fg))` }}>
                           {photoYears(p)}
                         </span>
                         <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-sand" : "text-white/85"}`}>
@@ -1073,14 +1077,7 @@ export default function Explorer() {
               {t.about}
             </Link>
           </nav>
-          <button
-            type="button"
-            onClick={() => setMyYearOpen(true)}
-            aria-label={myYear.cta}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md lg:hidden"
-          >
-            <SearchIcon size={16} />
-          </button>
+          <ThemeSwitch />
           <Link
             href={href("/about")}
             aria-label={t.about}
@@ -1091,8 +1088,19 @@ export default function Explorer() {
           <LanguageSwitch />
         </div>
 
-        {/* Narrow screens: the list button gets its own row under the logo. */}
-        <div className="pointer-events-auto mt-2.5 flex short:mt-1.5 sm:mt-3 lg:hidden">{sideButton("flex")}</div>
+        {/* Narrow screens: "where" gets its own row under the logo, the list and the search side by side. */}
+        <div className="pointer-events-auto mt-2.5 flex items-center gap-1.5 short:mt-1.5 sm:mt-3 lg:hidden">
+          {sideButton("flex")}
+          <button
+            type="button"
+            onClick={() => setMyYearOpen(true)}
+            aria-label={myYear.cta}
+            title={myYear.cta}
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md"
+          >
+            <SearchIcon size={16} />
+          </button>
+        </div>
 
 
         {mine != null && beforeFrame && (

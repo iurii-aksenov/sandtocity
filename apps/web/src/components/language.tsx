@@ -91,7 +91,7 @@ const NAMES: Record<Locale, string> = {
 export function LanguageSwitch() {
   const { locale, setLocale } = useI18n();
   return (
-    <label className="relative flex h-10 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-ink/65 px-3 text-xs font-medium text-sand backdrop-blur-md focus-within:border-sand/60 hover:border-white/30 sm:h-9">
+    <label className="relative flex h-9 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-ink/65 px-3 text-xs font-medium text-sand backdrop-blur-md focus-within:border-sand/60 hover:border-white/30">
       <span aria-hidden>{LABELS[locale]}</span>
       <span className="text-[9px] text-white/55" aria-hidden>
         ▾

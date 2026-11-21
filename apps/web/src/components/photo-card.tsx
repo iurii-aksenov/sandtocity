@@ -264,7 +264,8 @@ function PhotoFull({ src, alt, closeLabel, onClose }: { src: string; alt: string
         type="button"
         onClick={onClose}
         autoFocus
-        className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+        // Always white on the black viewer, whatever the theme.
+        className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-[#ffffff1a] text-[#fff] hover:bg-[#ffffff33]"
         aria-label={closeLabel}
       >
         <CloseIcon size={18} />

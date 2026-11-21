@@ -55,7 +55,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
     })),
   };
   return (
-    <PageShell current="photos">
+    <PageShell current="photos" wide>
       <JsonLd data={structured} />
       <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{description}</p>
@@ -88,7 +88,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
           <h2 className="font-display text-2xl tracking-tight">
             {g.name} <span className="text-white/40">· {g.photos.length}</span>
           </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {g.photos.map((p) => {
               const c = photoCopy(locale, p.id);
               const name = c?.title ?? p.title;

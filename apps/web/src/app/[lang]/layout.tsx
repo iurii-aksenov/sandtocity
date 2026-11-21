@@ -12,6 +12,7 @@ import {
 } from "next/font/google";
 import "../globals.css";
 import { LanguageProvider } from "@/components/language";
+import { THEME_SCRIPT } from "@/components/theme";
 import { dirFor, isLocale, LOCALES } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { KEYWORDS, pageMeta, SITE_OG } from "@/lib/seo";
@@ -107,7 +108,11 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Draw under the notch / home indicator; header and panel pad themselves with env(safe-area-inset-*).
   viewportFit: "cover",
-  themeColor: "#0b1215",
+  // The browser bar follows the system theme; a theme picked on the site is not known to the server.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4efe6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1215" },
+  ],
 };
 
 /**
@@ -134,9 +139,15 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={locale}
       dir={dirFor(locale)}
+      // The head script sets data-theme before React hydrates.
+      suppressHydrationWarning
       className={`h-full antialiased ${display.variable} ${body.variable} ${mono.variable} ${cyr.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
     >
       <body className="flex min-h-full flex-col font-sans">
+        {/* Before the first paint (Next puts it in <head>): the stored or system theme, so the page never flashes the other one. */}
+        <Script id="theme" strategy="beforeInteractive">
+          {THEME_SCRIPT}
+        </Script>
         {/* React hoists these into <head>. */}
         {PRECONNECT.map((origin) => (
           <link key={origin} rel="preconnect" href={origin} crossOrigin="anonymous" />

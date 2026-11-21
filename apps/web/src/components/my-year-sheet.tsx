@@ -73,28 +73,7 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
           </button>
         </div>
 
-        <label className="mt-4 block">
-          <span className="text-xs text-white/60">{copy.yearLabel}</span>
-          <span className="relative mt-1.5 block">
-            <select
-              value={year ?? ""}
-              onChange={(e) => {
-                setNeedOne(false);
-                setYear(e.target.value ? Number(e.target.value) : null);
-              }}
-              className="w-full cursor-pointer appearance-none rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 font-display text-3xl tabular-nums text-sand outline-none focus-visible:border-sand/60"
-            >
-              <option value="">{copy.anyYear}</option>
-              {MY_YEAR_OPTIONS.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-            <ChevronIcon size={16} className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-white/50" />
-          </span>
-        </label>
-
+        {/* Same order as the title: where first, then since when; both fields the same height. */}
         <div className="mt-4">
           <span className="text-xs text-white/60">{copy.placeLabel}</span>
           <div className="mt-1.5">
@@ -114,6 +93,29 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
           </div>
           {place && <p className="mt-1.5 truncate text-[11px] text-white/45">✓ {place.label}</p>}
         </div>
+
+
+        <label className="mt-4 block">
+          <span className="text-xs text-white/60">{copy.yearLabel}</span>
+          <span className="relative mt-1.5 block">
+            <select
+              value={year ?? ""}
+              onChange={(e) => {
+                setNeedOne(false);
+                setYear(e.target.value ? Number(e.target.value) : null);
+              }}
+              className="w-full cursor-pointer appearance-none rounded-full border border-white/15 bg-ink/70 py-2.5 ps-4 pe-10 text-base font-medium tabular-nums text-sand outline-none focus-visible:border-sand/60 sm:text-sm"
+            >
+              <option value="">{copy.anyYear}</option>
+              {MY_YEAR_OPTIONS.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+            <ChevronIcon size={16} className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-white/50" />
+          </span>
+        </label>
 
         {needOne && (
           <p role="alert" className="mt-3 text-xs text-sand">

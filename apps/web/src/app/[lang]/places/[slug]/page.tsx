@@ -133,9 +133,9 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
               src={viewSrc(f)}
               decoding="async"
               alt={page.frameAlt(info.name, info.emirate, f.year, f.label, f.metres)}
-              className="aspect-[3/4] w-full object-cover"
+              className="aspect-square w-full object-cover sm:aspect-[3/4]"
             />
-            <figcaption className="flex items-baseline justify-between px-3 py-2 text-sm">
+            <figcaption className="flex flex-col px-3 py-2 text-sm sm:flex-row sm:items-baseline sm:justify-between">
               <span className="font-display text-xl text-sand">{f.year}</span>
               <span className="text-xs text-white/55">
                 {f.label} · {page.metres(f.metres)}
@@ -171,7 +171,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         <h2 className="font-display text-2xl tracking-tight text-white">{page.everyWinter}</h2>
         <p className="mt-2 text-sm text-white/65">{page.compareWith(info.last)}</p>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {info.years.map((year) => (
+          {/* Every year but the newest: that one is what they are compared with. */}
+          {info.years.filter((year) => year !== info.last).map((year) => (
             <li key={year}>
               <Link
                 href={mapHref({ mode: "swipe", year, after: info.last })}

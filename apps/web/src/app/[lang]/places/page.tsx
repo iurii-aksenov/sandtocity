@@ -53,7 +53,7 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
     })),
   };
   return (
-    <PageShell current="places">
+    <PageShell current="places" wide>
       <JsonLd data={structured} />
       <h1 className="font-display text-4xl tracking-tight sm:text-5xl">{title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{description}</p>
@@ -70,7 +70,7 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
           <h2 className="font-display text-2xl tracking-tight">
             {g.name} <span className="text-white/40">· {g.places.length}</span>
           </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-3 sm:gap-4">
+          <ul className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {g.places.map((p) => {
               const last = frameFor(p.area, p.last)!;
               return (

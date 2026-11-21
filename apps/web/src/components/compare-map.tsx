@@ -734,7 +734,7 @@ export default function CompareMap({
           setPct((p) => Math.min(96, Math.max(4, p + step)));
         }}
       >
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_18px_rgba(0,0,0,0.55)]" />
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-[#fff] shadow-[0_0_18px_rgba(0,0,0,0.55)]" />
         <div
           className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
           style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2)` }}
@@ -742,7 +742,7 @@ export default function CompareMap({
           <YearLabel pick={beforePick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-mono text-xs font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
             {beforeLabel}
           </YearLabel>
-          <span className="knob grid size-11 place-items-center rounded-full border-2 border-white bg-ink/80 text-white shadow-xl backdrop-blur-md">
+          <span className="knob grid size-11 place-items-center rounded-full border-2 border-[#fff] bg-ink/80 text-white shadow-xl backdrop-blur-md">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
             </svg>
