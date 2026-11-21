@@ -171,8 +171,9 @@ def write_mp4(images, path: Path) -> None:
         raise RuntimeError(f"ffmpeg failed for {path}")
 
 
-# Longest side of the card thumbnails on /places (two columns on a phone, 2x screens).
-THUMB_PX = 480
+# Longest side of the card thumbnails on /places: three columns of ~370 px on wide screens,
+# so 800 keeps them sharp on 2x screens (frames smaller than that stay at their own size).
+THUMB_PX = 800
 
 # Landsat 7 after May 2003 loses ~22% of each scene to scan-line gaps. The gaps move
 # from pass to pass, so a median of 8+ winter scenes fills them; fewer leaves stripes.
@@ -318,10 +319,10 @@ def main() -> None:
                     "v": hashlib.sha256((dest / f"{year}.webp").read_bytes()).hexdigest()[:8],
                 }
             )
-        # One small picture of the newest winter for the card on /places (36 KB, not 0.5 MB).
+        # One small picture of the newest winter for the card on /places (about 100 KB, not 0.5 MB).
         thumb = images[-1].convert("RGB")
         thumb.thumbnail((THUMB_PX, THUMB_PX))
-        thumb.save(dest / "thumb.webp", "WEBP", quality=72, method=6)
+        thumb.save(dest / "thumb.webp", "WEBP", quality=76, method=6)
         video_name = f"timelapse_{years[0]['year']}_{years[-1]['year']}.mp4"
         write_mp4(video_images, dest / video_name)
         meta = {
