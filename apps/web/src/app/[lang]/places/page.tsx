@@ -63,7 +63,7 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
       {/* Grouped by emirate: one long list of 25 cards was hard to scan, on a phone above all. */}
       <nav aria-label={t.emiratePicker} className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {groups.map((g) => (
-          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-full border border-white/12 px-3 py-1.5 text-xs text-white/80 hover:border-white/35 hover:text-white">
+          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-full border border-white/12 px-3 py-1.5 caps text-white/80 hover:border-white/35 hover:text-white">
             {g.name} · {g.places.length}
           </a>
         ))}

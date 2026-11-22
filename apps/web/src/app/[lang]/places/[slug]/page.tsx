@@ -149,20 +149,20 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
           href={mapHref({ mode: "swipe", year: info.first, after: info.last })}
-          className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink hover:brightness-105"
+          className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2.5 caps text-ink hover:brightness-105"
         >
           {page.swipe(info.first, info.last)}
         </Link>
         <Link
           href={mapHref({ mode: "animate", year: info.first })}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/90 hover:bg-white/10"
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 caps text-white/90 hover:bg-white/10"
         >
           {page.play}
         </Link>
         <a
           href={mediaUrl(area.video)}
           download={`${area.id}-${info.first}-${info.last}.mp4`}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/90 hover:bg-white/10"
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 caps text-white/90 hover:bg-white/10"
         >
           {page.downloadVideo}
         </a>
@@ -177,7 +177,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
             <li key={year}>
               <Link
                 href={mapHref({ mode: "swipe", year, after: info.last })}
-                className="inline-block rounded-full border border-white/12 px-3 py-1 font-mono text-xs text-white/80 hover:bg-white/10 hover:text-white"
+                className="inline-block rounded-full border border-white/12 px-3 py-1 font-num text-xs text-white/80 hover:bg-white/10 hover:text-white"
               >
                 {year}
               </Link>
@@ -192,7 +192,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           <dt className="text-white/50">{page.emirate}</dt>
           <dd>{info.emirate}</dd>
           <dt className="text-white/50">{page.centre}</dt>
-          <dd className="font-mono" dir="ltr">
+          <dd className="font-num" dir="ltr">
             {lat}, {lng}
           </dd>
           <dt className="text-white/50">{page.years}</dt>

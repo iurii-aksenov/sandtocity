@@ -21,7 +21,7 @@ export default function NotFoundView() {
   const copy = COPY[locale];
   return (
     <PageShell>
-      <p className="font-mono text-sm text-sand">404</p>
+      <p className="font-num text-sm text-sand">404</p>
       <h1 className="mt-2 font-display text-[2.6rem] leading-[1] sm:text-6xl">{copy.title}</h1>
       <p className="mt-4 max-w-xl text-lg text-mist">{copy.body}</p>
       <div className="mt-8">

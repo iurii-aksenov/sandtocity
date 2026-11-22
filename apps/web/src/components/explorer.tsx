@@ -938,7 +938,7 @@ export default function Explorer() {
           style={{ top: inset.top - 4, bottom: inset.bottom }}
         >
           <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
-            <p className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+            <p className="min-w-0 flex-1 truncate caps text-white/55">
               {t.photosCount(archivePhotos.length)}
             </p>
             <button
@@ -1000,7 +1000,7 @@ export default function Explorer() {
                         style={{ borderColor: yearColor(p.year) }}
                       />
                       <span className="min-w-0 flex-1">
-                        <span dir="ltr" className="block font-mono text-[10px] tabular-nums" style={{ color: `color-mix(in srgb, ${yearColor(p.year)} calc(100% - var(--year-ink)), var(--fg))` }}>
+                        <span dir="ltr" className="block font-num text-[10px] tabular-nums" style={{ color: `color-mix(in srgb, ${yearColor(p.year)} calc(100% - var(--year-ink)), var(--fg))` }}>
                           {photoYears(p)}
                         </span>
                         <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-sand" : "text-white/85"}`}>
@@ -1025,7 +1025,7 @@ export default function Explorer() {
           style={{ top: inset.top - 4, bottom: inset.bottom }}
         >
           <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
-            <Link href={href("/places")} className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.14em] text-white/55 hover:text-sand">
+            <Link href={href("/places")} className="min-w-0 flex-1 truncate caps text-white/55 hover:text-sand">
               {t.places} · {CATALOG.areas.length}
             </Link>
             <button
@@ -1061,7 +1061,7 @@ export default function Explorer() {
               .map((e) => (
                 <section key={e.id} className="mb-1.5 last:mb-0">
                   {placeFilter === "all" && (
-                    <p className="px-2 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">{emirateName(locale, e.id, e.title)}</p>
+                    <p className="px-2 pb-1 pt-2 caps text-white/45">{emirateName(locale, e.id, e.title)}</p>
                   )}
                   <ul className="space-y-0.5">
                     {areasForEmirate(e.id).map((a) => {
@@ -1085,7 +1085,7 @@ export default function Explorer() {
                               className={`h-12 w-16 shrink-0 rounded-lg border-2 bg-ink object-cover ${active ? "border-gulf" : "border-white/10"}`}
                             />
                             <span className="min-w-0 flex-1">
-                              <span dir="ltr" className="block font-mono text-[10px] tabular-nums text-white/50">
+                              <span dir="ltr" className="block font-num text-[10px] tabular-nums text-white/50">
                                 {a.frames[0]?.year}–{a.frames.at(-1)?.year} · {t.winters(a.frames.length)}
                               </span>
                               <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-gulf" : "text-white/85"}`}>
@@ -1176,7 +1176,7 @@ export default function Explorer() {
               <button
                 type="button"
                 onClick={sinceOwn ? openShare : () => setMyYearOpen(true)}
-                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-medium text-ink shadow-[0_0_24px_rgba(211,185,138,0.3)] hover:brightness-105"
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 caps text-ink shadow-[0_0_24px_rgba(211,185,138,0.3)] hover:brightness-105"
               >
                 {sinceOwn && <ShareIcon size={13} />}
                 {sinceOwn ? myYear.shareMine : myYear.invite}
@@ -1218,7 +1218,7 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => setChromeHidden(false)}
-              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/75 px-3.5 py-2 text-xs font-medium text-white/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-ink/90 hover:text-white sm:py-1.5"
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/75 px-3.5 py-2 caps text-white/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-ink/90 hover:text-white sm:py-1.5"
             >
               <ChevronIcon size={13} className="rotate-180" />
               {t.showPanel}
@@ -1233,7 +1233,7 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => setMyYearOpen(true)}
-              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-3.5 py-1.5 text-xs text-sand shadow-[0_0_28px_rgba(211,185,138,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2 sm:text-sm"
+              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-3.5 py-1.5 caps text-sand shadow-[0_0_28px_rgba(211,185,138,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2"
             >
               {myYear.cta}
             </button>
@@ -1345,7 +1345,7 @@ export default function Explorer() {
             <div className="mt-2.5 short:order-2 short:mt-1 short:w-full">
               {/* Years run left to right in every language, like the winter timeline. */}
               <div dir="ltr" className="flex min-h-9 items-center gap-2.5">
-                <span className="font-mono text-[11px] tabular-nums text-white/70">{yearFrom}</span>
+                <span className="font-num text-[11px] tabular-nums text-white/70">{yearFrom}</span>
                 <div
                   className="dual-range relative h-5 flex-1"
                   style={{
@@ -1371,7 +1371,7 @@ export default function Explorer() {
                     onChange={(e) => setThumbB(Number(e.target.value))}
                   />
                 </div>
-                <span className="font-mono text-[11px] tabular-nums text-white/70">{yearTo}</span>
+                <span className="font-num text-[11px] tabular-nums text-white/70">{yearTo}</span>
               </div>
             </div>
           )}

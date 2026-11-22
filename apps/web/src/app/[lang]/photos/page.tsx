@@ -72,7 +72,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
           href={CONTACT_URL}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-sand px-4 py-2 text-sm font-medium text-ink hover:brightness-105 sm:self-auto"
+          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-sand px-4 py-2 caps text-ink hover:brightness-105 sm:self-auto"
         >
           {page.addCta} ↗
         </a>
@@ -80,7 +80,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
 
       <nav aria-label={t.emiratePicker} className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {groups.map((g) => (
-          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-full border border-white/12 px-3 py-1.5 text-xs text-white/80 hover:border-white/35 hover:text-white">
+          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-full border border-white/12 px-3 py-1.5 caps text-white/80 hover:border-white/35 hover:text-white">
             {g.name} · {g.photos.length}
           </a>
         ))}
@@ -115,7 +115,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
                       />
                       <span
                         dir="ltr"
-                        className="absolute bottom-1.5 start-1.5 rounded-full px-2 py-0.5 font-mono text-[11px] font-medium text-ink"
+                        className="absolute bottom-1.5 start-1.5 rounded-full px-2 py-0.5 font-num text-[11px] font-medium text-ink"
                         style={{ background: yearColor(p.year) }}
                       >
                         {photoYears(p)}

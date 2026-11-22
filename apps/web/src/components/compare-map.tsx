@@ -560,7 +560,7 @@ export default function CompareMap({
             id: "nb-casing",
             type: "line",
             source: "nb-outline",
-            paint: { "line-color": "#0b1418", "line-opacity": SHOW_OUTLINES ? 0.55 : 0, "line-width": 3.5 },
+            paint: { "line-color": "#07100b", "line-opacity": SHOW_OUTLINES ? 0.55 : 0, "line-width": 3.5 },
           },
           own,
         );
@@ -570,7 +570,7 @@ export default function CompareMap({
             type: "line",
             source: "nb-outline",
             paint: {
-              "line-color": "#f1d9a8",
+              "line-color": "#efebe2",
               "line-opacity": SHOW_OUTLINES ? 0.95 : 0,
               "line-width": 1.5,
               "line-dasharray": [2, 2],
@@ -775,7 +775,7 @@ export default function CompareMap({
           className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
           style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2)` }}
         >
-          <YearLabel pick={beforePick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-mono text-xs font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
+          <YearLabel pick={beforePick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
             {beforeLabel}
           </YearLabel>
           <span className="knob grid size-11 place-items-center rounded-full border-2 border-[#fff] bg-ink/80 text-white shadow-xl backdrop-blur-md">
@@ -783,7 +783,7 @@ export default function CompareMap({
               <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
             </svg>
           </span>
-          <YearLabel pick={afterPick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-mono text-xs font-medium uppercase tabular-nums text-gulf shadow-lg backdrop-blur-md">
+          <YearLabel pick={afterPick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium uppercase tabular-nums text-gulf shadow-lg backdrop-blur-md">
             {sharpNow ? t.now : afterLabel}
           </YearLabel>
         </div>

@@ -45,7 +45,7 @@ function Figure({ title, body, tag, children }: { title: string; body: string; t
     <figure className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
       <div className="flex items-baseline gap-3">
         <h3 className="min-w-0 flex-1 font-display text-lg leading-tight text-white">{title}</h3>
-        {tag && <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">{tag}</span>}
+        {tag && <span className="shrink-0 caps text-white/40">{tag}</span>}
       </div>
       <div className="mt-3">{children}</div>
       <figcaption className="mt-3 text-sm leading-relaxed text-white/65">{body}</figcaption>
@@ -106,7 +106,7 @@ export function PipelineSteps({ compact = false }: { compact?: boolean }) {
                 {STEP_ICONS[i]}
               </svg>
             </span>
-            <span dir="ltr" className="font-mono text-[10px] tabular-nums text-white/40">
+            <span dir="ltr" className="font-num text-[10px] tabular-nums text-white/40">
               {String(i + 1).padStart(2, "0")}
             </span>
           </div>
@@ -162,7 +162,7 @@ export function ScenesChart() {
           {[0, 20, 40, 60].map((v) => (
             <g key={v}>
               <line x1={m.l} x2={width - m.r} y1={y(v)} y2={y(v)} stroke="currentColor" className={v === 0 ? "text-white/25" : "text-white/8"} />
-              <text x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/45 font-mono text-[10px]">
+              <text x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/45 font-num text-[10px]">
                 {v}
               </text>
             </g>
@@ -191,7 +191,7 @@ export function ScenesChart() {
               x={m.l + SCENE_YEARS.indexOf(year) * step + step / 2}
               y={height - 6}
               textAnchor="middle"
-              className="fill-white/45 font-mono text-[10px]"
+              className="fill-white/45 font-num text-[10px]"
             >
               {year}
             </text>
@@ -214,7 +214,7 @@ export function ScenesChart() {
             className="pointer-events-none absolute top-0 z-10 w-max -translate-x-1/2 rounded-xl border border-white/12 bg-ink/95 px-2.5 py-1.5 text-[11px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
             style={{ left: Math.min(Math.max(hoverX, 70), width - 70) }}
           >
-            <p className="font-mono font-medium text-white">{hover}</p>
+            <p className="font-num font-medium text-white">{hover}</p>
             {c.series.map((label, s) =>
               hovered[s] ? (
                 <p key={label} className="flex items-center gap-1.5 text-white/75">
@@ -302,7 +302,7 @@ export function MedianChart() {
         <svg width={width} height={height} className="block overflow-visible" role="img" aria-label={c.medianTitle}>
           <line x1={m.l} x2={width - m.r} y1={y(0)} y2={y(0)} stroke="currentColor" className="text-white/25" />
           {[0, 30, 61, 92, 120].map((day, i) => (
-            <text key={day} x={x(day) + 2} y={height - 6} className="fill-white/45 font-mono text-[10px]">
+            <text key={day} x={x(day) + 2} y={height - 6} className="fill-white/45 font-num text-[10px]">
               {c.months[i]}
             </text>
           ))}
@@ -373,13 +373,13 @@ export function ColorMatchChart() {
           {[0.1, 0.2, 0.3, 0.4].map((v) => (
             <g key={v}>
               <line x1={x(v)} x2={x(v)} y1={m.t} y2={m.t + plotH} stroke="currentColor" className="text-white/8" />
-              <text x={x(v)} y={m.t + plotH + 14} textAnchor="middle" className="fill-white/45 font-mono text-[10px]">
+              <text x={x(v)} y={m.t + plotH + 14} textAnchor="middle" className="fill-white/45 font-num text-[10px]">
                 {v.toFixed(1)}
               </text>
             </g>
           ))}
           {[0, 128, 255].map((v) => (
-            <text key={v} x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/45 font-mono text-[10px]">
+            <text key={v} x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/45 font-num text-[10px]">
               {v}
             </text>
           ))}
@@ -396,7 +396,7 @@ export function ColorMatchChart() {
                 x={g.end ? width - m.r : m.l + 6}
                 y={y(g.v) - 5}
                 textAnchor={g.end ? "end" : "start"}
-                className="fill-sand font-mono text-[10px]"
+                className="fill-sand font-num text-[10px]"
               >
                 {g.label} · {g.v}
               </text>
@@ -435,7 +435,7 @@ export function ColorMatchChart() {
           </text>
         </svg>
         {hover != null && (
-          <div className="pointer-events-none absolute end-2 bottom-12 z-10 rounded-xl border border-white/12 bg-ink/95 px-2.5 py-1.5 font-mono text-[11px] text-white/80 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+          <div className="pointer-events-none absolute end-2 bottom-12 z-10 rounded-xl border border-white/12 bg-ink/95 px-2.5 py-1.5 font-num text-[11px] text-white/80 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
             <p className="flex items-center gap-1.5 font-sans font-medium text-white">
               <span className="size-2 rounded-[2px]" style={{ background: SERIES[hover] }} />
               {c.series[hover]}

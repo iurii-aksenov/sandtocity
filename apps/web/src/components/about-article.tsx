@@ -73,7 +73,7 @@ export default function AboutArticle() {
         ))}
         <Link
           href={href("/?my=1")}
-          className="relative mt-5 inline-flex rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] hover:brightness-105"
+          className="relative mt-5 inline-flex rounded-full bg-sand px-5 py-2.5 caps text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] hover:brightness-105"
         >
           {myYear.aboutCta}
         </Link>

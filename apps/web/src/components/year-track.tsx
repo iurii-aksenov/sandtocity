@@ -115,7 +115,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           {shownMarks.map((y, i) => (
             <span
               key={y}
-              className={`absolute top-6 font-mono text-[10px] tabular-nums text-white/40 ${
+              className={`absolute top-6 font-num text-[10px] tabular-nums text-white/40 ${
                 i === 0 ? "" : i === shownMarks.length - 1 ? "-translate-x-full" : "-translate-x-1/2"
               }`}
               style={{ left: `${pos(y)}%` }}
@@ -125,7 +125,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           ))}
           {marker && (
             <span
-              className={`absolute top-6 whitespace-nowrap font-mono text-[10px] text-gulf ${
+              className={`absolute top-6 whitespace-nowrap font-num text-[10px] text-gulf ${
                 pos(marker.year) < 10 ? "" : pos(marker.year) > 90 ? "-translate-x-full" : "-translate-x-1/2"
               }`}
               style={{ left: `${pos(marker.year)}%` }}
@@ -151,7 +151,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
               aria-hidden
               className="absolute end-0.5 top-3.5 size-2.5 -translate-y-1/2 rounded-full border border-sand/70 bg-ink transition group-hover:bg-sand/40"
             />
-            <span className="absolute end-0 top-6 whitespace-nowrap font-mono text-[10px] text-sand/75 group-hover:text-sand">
+            <span className="absolute end-0 top-6 whitespace-nowrap font-num text-[10px] text-sand/75 group-hover:text-sand">
               {future.label}
             </span>
           </button>

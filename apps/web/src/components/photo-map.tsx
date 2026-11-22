@@ -215,14 +215,14 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
         type: "line",
         source: "look-cone",
         layout: { "line-join": "round" },
-        paint: { "line-color": "#0b0f14", "line-width": 4.5, "line-opacity": 0.6 },
+        paint: { "line-color": "#07100b", "line-width": 4.5, "line-opacity": 0.6 },
       });
       m.addLayer({
         id: "look-cone-edge",
         type: "line",
         source: "look-cone",
         layout: { "line-join": "round" },
-        paint: { "line-color": "#f3d9a4", "line-width": 2 },
+        paint: { "line-color": "#efebe2", "line-width": 2 },
       });
       m.addLayer({
         id: "look-line",

@@ -61,7 +61,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photoThumb(photo)} alt={title} className="h-full w-full object-cover" />
-            <span dir="ltr" className="absolute bottom-1 start-1 rounded-full bg-sand px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink">
+            <span dir="ltr" className="absolute bottom-1 start-1 rounded-full bg-sand px-1.5 py-0.5 font-num text-[10px] font-medium text-ink">
               {photoYears(photo)}
             </span>
           </button>
@@ -140,7 +140,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             type="button"
             onClick={onList.onClick}
             title={t.photoListShow}
-            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/75 py-1.5 ps-2 pe-3 text-xs font-medium text-white backdrop-blur-md hover:bg-ink"
+            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/75 py-1.5 ps-2 pe-3 caps text-white backdrop-blur-md hover:bg-ink"
           >
             <ChevronIcon size={14} className="rotate-90 rtl:-rotate-90" />
             {onList.label}
@@ -157,11 +157,11 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           </button>
         </div>
         <div className="absolute bottom-2 start-2 flex gap-1.5">
-          <span dir="ltr" className="rounded-full bg-sand px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
+          <span dir="ltr" className="rounded-full bg-sand px-2.5 py-1 font-num text-[11px] font-medium text-ink">
             {photoYears(photo)}
           </span>
           {photo.kind === "video" && (
-            <span className="rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[11px] text-sand">
+            <span className="rounded-full bg-ink/80 px-2.5 py-1 font-num text-[11px] text-sand">
               {t.video}
             </span>
           )}
@@ -184,7 +184,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             <button
               type="button"
               onClick={space.onShow}
-              className="rounded-full border border-gulf/40 bg-gulf/10 px-3 py-1.5 text-xs font-medium text-gulf hover:bg-gulf/20"
+              className="rounded-full border border-gulf/40 bg-gulf/10 px-3 py-1.5 caps text-gulf hover:bg-gulf/20"
             >
               {t.fromSpace(space.year)}
             </button>
@@ -193,14 +193,14 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             href={photo.sourcePage}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white"
+            className="rounded-full border border-white/15 px-3 py-1.5 caps text-white/80 hover:bg-white/10 hover:text-white"
           >
             {sourceLabel} ↗
           </a>
         </div>
         {nearby.length > 0 && onPick && (
           <div>
-            <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">{t.nearby}</p>
+            <p className="mb-1 caps text-white/45">{t.nearby}</p>
             <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {nearby.map((p) => {
                 const name = photoCopy(locale, p.id)?.title ?? p.title;
@@ -216,7 +216,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={photoThumb(p)} alt="" className="h-11 w-[3.75rem] object-cover" />
-                    <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-mono text-[9px] text-sand">
+                    <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-num text-[9px] text-sand">
                       {photoYears(p)}
                     </span>
                   </button>

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import {
   Cormorant_Garamond,
-  IBM_Plex_Mono,
   IBM_Plex_Sans_Arabic,
   Instrument_Serif,
   Inter_Tight,
@@ -30,12 +29,6 @@ const serif = Instrument_Serif({
   variable: "--font-serif",
   weight: "400",
   style: ["normal", "italic"],
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
 });
 
 // Russian subtitles: Instrument Serif has no Cyrillic. Loaded only on Russian pages.
@@ -146,7 +139,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={dirFor(locale)}
       // The head script sets data-theme before React hydrates.
       suppressHydrationWarning
-      className={`h-full antialiased ${body.variable} ${serif.variable} ${serifCyr.variable} ${mono.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
+      className={`h-full antialiased ${body.variable} ${serif.variable} ${serifCyr.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
     >
       <body className="flex min-h-full flex-col font-sans">
         {/* Before the first paint (Next puts it in <head>): the stored or system theme, so the page never flashes the other one. */}

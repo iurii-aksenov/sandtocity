@@ -123,7 +123,7 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
           </p>
         )}
         {/* Not a form: the address search inside is its own form. */}
-        <button type="button" disabled={busy} onClick={() => void show()} className="mt-5 w-full rounded-full bg-sand py-3 text-sm font-medium text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] hover:brightness-105">
+        <button type="button" disabled={busy} onClick={() => void show()} className="mt-5 w-full rounded-full bg-sand py-3 caps text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] hover:brightness-105">
           {busy ? copy.searching : copy.show}
         </button>
       </div>

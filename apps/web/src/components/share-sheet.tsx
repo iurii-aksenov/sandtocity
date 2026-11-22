@@ -221,7 +221,7 @@ export default function ShareSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-title"
-        className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-auto overscroll-contain rounded-t-[28px] border border-white/12 bg-[#101a1e] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-[28px] sm:p-5"
+        className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-auto overscroll-contain rounded-t-[28px] border border-white/12 bg-ink p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-[28px] sm:p-5"
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20 sm:hidden" aria-hidden />
         <div className="flex items-center justify-between gap-3">
@@ -248,7 +248,7 @@ export default function ShareSheet({
           <div className="min-w-0">
             <p className="text-sm font-medium leading-snug text-sand">{title}</p>
             {coords && (
-              <p className="mt-1 flex items-center gap-1 font-mono text-[11px] text-white/50" dir="ltr">
+              <p className="mt-1 flex items-center gap-1 font-num text-[11px] text-white/50" dir="ltr">
                 <PinIcon size={12} />
                 {coords}
               </p>
@@ -260,7 +260,7 @@ export default function ShareSheet({
           <button
             type="button"
             onClick={() => void systemShare()}
-            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-sand text-sm font-medium text-ink hover:brightness-105"
+            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-sand caps text-ink hover:brightness-105"
           >
             <ShareIcon size={17} />
             {t.shareVia}
@@ -268,13 +268,13 @@ export default function ShareSheet({
         )}
 
         <div className="mt-3 flex items-center gap-2 rounded-full border border-white/12 bg-black/25 p-1 ps-4">
-          <span className="min-w-0 flex-1 truncate font-mono text-xs text-white/70" dir="ltr">
+          <span className="min-w-0 flex-1 truncate font-num text-xs text-white/70" dir="ltr">
             {url.replace(/^https?:\/\//, "")}
           </span>
           <button
             type="button"
             onClick={() => void copyLink()}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 caps transition ${
               copiedLink ? "bg-gulf text-ink" : canSystemShare ? "bg-white/12 text-white hover:bg-white/20" : "bg-sand text-ink hover:brightness-105"
             }`}
           >
@@ -312,12 +312,12 @@ export default function ShareSheet({
 
         {(still || video) && (
           <div className="mt-5">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/40">{t.shareDownload}</p>
+            <p className="caps text-white/40">{t.shareDownload}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {still && (
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gulf px-3 py-2.5 text-sm font-medium text-ink hover:brightness-110"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gulf px-3 py-2.5 caps text-ink hover:brightness-110"
                   onClick={() => downloadHref(still.href, still.filename)}
                 >
                   <DownloadIcon size={16} />
@@ -327,7 +327,7 @@ export default function ShareSheet({
               {video && (
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 px-3 py-2.5 text-sm text-white/90 hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 px-3 py-2.5 caps text-white/90 hover:bg-white/10"
                   onClick={() => downloadHref(video.href, video.filename)}
                 >
                   <DownloadIcon size={16} />
