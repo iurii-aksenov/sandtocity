@@ -77,11 +77,14 @@ export function countryThenUrl(layerYear: number): string {
  * on every rebuild of that region's layers, since browsers keep the files for a day (max-age) and
  * a cached old layer around new frames looks like a patchwork.
  */
-type CityLayer = { id: string; bbox: readonly [number, number, number, number]; version: string };
+/** `last`: the last winter built for that region, when it stops before CITY_THEN_LAST. */
+type CityLayer = { id: string; bbox: readonly [number, number, number, number]; version: string; last?: number };
 export const CITY_LAYERS: readonly CityLayer[] = [
+  // Landsat winters only for now; Sentinel-2 2016-2026 is still to be built.
+  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-22", last: 2015 },
   { id: "east", bbox: [56.0, 24.95, 56.45, 25.65], version: "2026-11-22" },
   { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-11-22" },
-  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-21b" },
+  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-22" },
 ];
 const CITY_THEN_FIRST = 1986;
 const CITY_THEN_LAST = 2026;

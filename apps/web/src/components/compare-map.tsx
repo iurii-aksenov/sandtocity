@@ -183,7 +183,7 @@ function putCity(map: maplibregl.Map, year: number | null) {
     const drop = (keep?: string) => {
       for (const id of old) if (id !== keep) remove(id);
     };
-    if (year == null) {
+    if (year == null || (layer.last != null && year > layer.last)) {
       drop();
       continue;
     }

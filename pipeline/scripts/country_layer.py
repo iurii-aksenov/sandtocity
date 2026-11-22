@@ -120,6 +120,7 @@ def main() -> None:
         limits_from=shared,
         sea=not args.no_sea,
         look=look,
+        feather=country.FEATHER.get(args.region, 0.0),
     )
 
 

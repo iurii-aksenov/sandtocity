@@ -44,6 +44,9 @@ REGIONS = {
     "north": NORTH_BBOX,
     "east": EAST_BBOX,
 }
+# Degrees over which a layer fades out at its outer edge. Dubai is drawn over its neighbours and
+# its look differs from theirs by a few per cent, so a hard edge shows as a straight seam.
+FEATHER = {"dubai": 0.06}
 CHUNK_Z = 9
 MAX_Z = 12
 MIN_Z = 6
@@ -356,6 +359,19 @@ def _rgba(comp: np.ndarray, lo, hi, gamma: float) -> np.ndarray:
     return np.concatenate([rgb, alpha], axis=-1)
 
 
+def _fade(cx: int, cy: int, px: int, edge, width: float) -> np.ndarray:
+    """0 at the layer's outer edge to 1 ``width`` degrees inside, smoothstep, per chunk pixel."""
+    lon0, lat0, lon1, lat1 = _tile_lonlat(cx, cy, CHUNK_Z)
+    t = (np.arange(px) + 0.5) / px
+    lon = lon0 + (lon1 - lon0) * t
+    lat = lat1 + (lat0 - lat1) * t  # top row first; linear in latitude is close enough here
+    dx = np.minimum(lon - edge[0], edge[2] - lon)
+    dy = np.minimum(lat - edge[1], edge[3] - lat)
+    d = np.minimum(dx[None, :], dy[:, None]) / width
+    d = np.clip(d, 0, 1)
+    return d * d * (3 - 2 * d)
+
+
 def _half(rgba: np.ndarray) -> np.ndarray:
     img = Image.fromarray(rgba, "RGBA")
     return np.asarray(img.resize((img.width // 2, img.height // 2), Image.Resampling.BOX))
@@ -396,6 +412,7 @@ def write_pmtiles(
     limits_from: list[Path] | None = None,
     sea: bool = False,
     look: dict | None = None,
+    feather: float = 0.0,
 ) -> int:
     """``look``: the city's look (look.py), shared with the place frames drawn inside it: the
     year's line onto the common scale, its stretch and the frames' unsharp mask, instead of this
@@ -421,10 +438,16 @@ def write_pmtiles(
         if data:
             tiles[zxy_to_tileid(z, x, y)] = data
 
-    for cx, cy in chunks(bbox):
+    present = [(cx, cy) for cx, cy in chunks(bbox) if (out_dir / f"{cx}_{cy}.npy").exists()]
+    # The layer's outer edge: the chunks it is cut from, not the region's box.
+    edge = (
+        _tile_lonlat(min(c[0] for c in present), 0, CHUNK_Z)[0],
+        _tile_lonlat(0, max(c[1] for c in present), CHUNK_Z)[1],
+        _tile_lonlat(max(c[0] for c in present), 0, CHUNK_Z)[2],
+        _tile_lonlat(0, min(c[1] for c in present), CHUNK_Z)[3],
+    )
+    for cx, cy in present:
         p = out_dir / f"{cx}_{cy}.npy"
-        if not p.exists():
-            continue
         comp = _fill_from_years(np.load(p).astype("float32"), out_dir, year, p.name)
         comp = smooth_sea(comp) if sea else comp
         if look:
@@ -434,6 +457,8 @@ def write_pmtiles(
             rgb = Image.fromarray(np.ascontiguousarray(img[..., :3]))
             rgb = _sharpen(rgb, 10 if SENSOR == "s2" else 30)
             img = np.concatenate([np.asarray(rgb), img[..., 3:]], axis=-1)
+        if feather:
+            img[..., 3] = (img[..., 3] * _fade(cx, cy, img.shape[0], edge, feather)).astype("uint8")
         for z in range(MAX_Z, CHUNK_Z - 1, -1):
             n = img.shape[0] // 256
             k = 2 ** (z - CHUNK_Z)
