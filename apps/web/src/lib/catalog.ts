@@ -92,33 +92,6 @@ export function cityThenYear(frameYear: number): number | null {
   return frameYear;
 }
 
-/**
- * The emirate to name in the caption, or null when the place is outside every regional layer.
- * The Dubai layer reaches Sharjah and Ajman, so the caption names the place's own emirate.
- */
-export function cityThenRegion(bbox: readonly number[]): string | null {
-  const layer = cityLayerAt(bbox);
-  if (!layer) return null;
-  const area = CATALOG.areas.find((a) => a.bbox.every((v, i) => v === bbox[i]));
-  return area?.emirate ?? layer;
-}
-
-/** Dubai if the place's box reaches into it, otherwise the region holding the box's centre. */
-function cityLayerAt(bbox: readonly number[]): string | null {
-  const top = CITY_LAYERS.at(-1);
-  for (const r of [...CITY_LAYERS].reverse()) {
-    const [x0, y0, x1, y1] = r.bbox;
-    if (r === top) {
-      if (bbox[0] < x1 && bbox[2] > x0 && bbox[1] < y1 && bbox[3] > y0) return r.id;
-      continue;
-    }
-    const x = (bbox[0] + bbox[2]) / 2;
-    const y = (bbox[1] + bbox[3]) / 2;
-    if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return r.id;
-  }
-  return null;
-}
-
 export function cityThenUrl(layer: CityLayer, year: number): string {
   return `${COUNTRY_THEN_BASE}/${layer.id}_${year}.pmtiles?v=${layer.version}`;
 }

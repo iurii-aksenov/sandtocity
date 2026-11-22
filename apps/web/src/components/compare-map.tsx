@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { CITY_LAYERS, COUNTRY_AROUND, HAS_COUNTRY_THEN, cityThenRegion, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear } from "@/lib/catalog";
-import { emirateById } from "@/lib/emirates";
+import { CITY_LAYERS, COUNTRY_AROUND, HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
-import { emirateName } from "@/lib/messages";
+import Compass from "./compass";
 import { useI18n } from "./language";
 
 let workerUrlSet = false;
@@ -76,8 +75,8 @@ type Props = {
   neighbours?: Neighbour[];
   /** A neighbour's outline was tapped: make it the main place. */
   onPickPlace?: (id: string) => void;
-  /** The map centre moved over another place (or back to none). */
-  onCenterPlace?: (id: string | null) => void;
+  /** The map centre moved over another place: it becomes the open one, the view stays where it is. */
+  onEnterPlace?: (id: string) => void;
 };
 
 
@@ -242,13 +241,12 @@ export default function CompareMap({
   onPhoto,
   neighbours = [],
   onPickPlace,
-  onCenterPlace,
+  onEnterPlace,
 }: Props) {
   const countryYear = countryThenYear(beforeYear);
-  // Drawn wherever it has tiles, whatever the place; only the caption depends on the place.
+  // Drawn wherever it has tiles, whatever the place.
   const cityYear = cityThenYear(beforeYear);
-  const cityRegion = cityYear != null ? cityThenRegion(bbox) : null;
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const inset = useChromeInset();
   const backRef = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
@@ -262,13 +260,18 @@ export default function CompareMap({
   // Set once the first idle has put the then-layers; year changes before that wait for it.
   const thenReady = useRef(false);
   const bboxKey = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
-  const [pctKey, setPctKey] = useState(bboxKey);
+  const bboxRef = useRef(bbox);
+  // The swipe line stays where it is when another place opens: panning onto a place opens it.
   const [pct, setPct] = useState(50);
   const [touched, setTouched] = useState(false);
-  if (pctKey !== bboxKey) {
-    setPctKey(bboxKey);
-    setPct(50);
-  }
+  /** The back map, for the compass (it takes the pointer events and leads the front one). */
+  const [lead, setLead] = useState<maplibregl.Map | null>(null);
+  /** Frames the open place; set by the map effect. */
+  const fitRef = useRef<() => void>(() => {});
+  /** The place last framed, so a new place is framed once. */
+  const framedKey = useRef(bboxKey);
+  /** A place opened by panning onto it: the view stays, no framing. */
+  const enteredKey = useRef<string | null>(null);
   const dragging = useRef(false);
   const holdView = useRef(false);
 
@@ -298,6 +301,8 @@ export default function CompareMap({
     holdView.current = false;
     thenReady.current = false;
 
+    const bbox = bboxRef.current;
+    framedKey.current = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
     const center: [number, number] = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2];
     const shared = {
       center,
@@ -341,7 +346,7 @@ export default function CompareMap({
     const placeImage = (map: maplibregl.Map, id: string, url: string) => {
       const add = () => {
         if (map.getSource(id)) return;
-        map.addSource(id, { type: "image", url, coordinates: corners(bbox) });
+        map.addSource(id, { type: "image", url, coordinates: corners(bboxRef.current) });
         map.addLayer({ id, type: "raster", source: id });
       };
       if (map.isStyleLoaded()) add();
@@ -368,7 +373,8 @@ export default function CompareMap({
       const inset = readChromeInset();
       const h = backMap.getContainer().clientHeight || 800;
       const narrow = (backMap.getContainer().clientWidth || 1024) < 640;
-      const box = new maplibregl.LngLatBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
+      const b = bboxRef.current;
+      const box = new maplibregl.LngLatBounds([b[0], b[1]], [b[2], b[3]]);
       backMap.fitBounds(box, {
         padding: {
           top: Math.min(inset.top, h * 0.42),
@@ -380,6 +386,7 @@ export default function CompareMap({
       });
       sync();
     };
+    fitRef.current = fit;
     if (backMap.isStyleLoaded()) fit();
     else backMap.once("load", fit);
     frontMap.once("load", sync);
@@ -403,6 +410,7 @@ export default function CompareMap({
       frontMap.resize();
       sync();
     });
+    setLead(backMap);
 
     return () => {
       ro.disconnect();
@@ -410,10 +418,26 @@ export default function CompareMap({
       frontMap.remove();
       back.current = null;
       front.current = null;
+      setLead(null);
     };
-    // bbox identity changes with the area; src swaps are handled below
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bbox[0], bbox[1], bbox[2], bbox[3]]);
+    // Built once: another place moves the frames (effects below) instead of rebuilding both maps,
+    // so panning onto a neighbour can open it without a blink.
+  }, []);
+
+  // Another place: frame it, unless the visitor panned onto it, then the view stays.
+  useEffect(() => {
+    bboxRef.current = bbox;
+    if (framedKey.current === bboxKey) return;
+    framedKey.current = bboxKey;
+    if (enteredKey.current === bboxKey) {
+      enteredKey.current = null;
+      return;
+    }
+    holdView.current = false;
+    const map = back.current;
+    if (map) whenLoaded(map, () => fitRef.current());
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- bboxKey stands for bbox
+  }, [bboxKey]);
 
   useEffect(() => {
     const map = back.current;
@@ -422,8 +446,7 @@ export default function CompareMap({
     // Zoom 15: a 30 m winter pixel is still readable. The point sits above the handle,
     // so the knob does not cover it.
     const go = () => map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 });
-    if (map.isStyleLoaded()) go();
-    else map.once("load", go);
+    whenLoaded(map, go);
   }, [lookAt]);
 
   useEffect(() => {
@@ -449,11 +472,11 @@ export default function CompareMap({
     const apply = () => {
       const src = map.getSource("before") as maplibregl.ImageSource | undefined;
       if (!src) return;
-      src.updateImage({ url: beforeSrc, coordinates: corners(bbox) });
+      src.updateImage({ url: beforeSrc, coordinates: corners(bboxRef.current) });
     };
     if (map.isStyleLoaded() && map.getSource("before")) apply();
     else map.once("idle", apply);
-  }, [beforeSrc, bbox]);
+  }, [beforeSrc, bboxKey]);
 
   useEffect(() => {
     const map = back.current;
@@ -466,12 +489,13 @@ export default function CompareMap({
         map.setPaintProperty("satellite", key, paint[key]);
       }
       if (sharpNow) return;
-      map.addSource("after", { type: "image", url: afterSrc, coordinates: corners(bbox) });
-      map.addLayer({ id: "after", type: "raster", source: "after" });
+      map.addSource("after", { type: "image", url: afterSrc, coordinates: corners(bboxRef.current) });
+      // Under the photo pins and outlines, over the live picture.
+      map.addLayer({ id: "after", type: "raster", source: "after" }, ["nb-fill"].find((l) => map.getLayer(l)));
     };
-    if (map.isStyleLoaded()) apply();
-    else map.once("load", apply);
-  }, [afterSrc, sharpNow, bbox]);
+    // The map outlives places now: "load" has fired long ago, and isStyleLoaded() is false while tiles load.
+    whenLoaded(map, apply);
+  }, [afterSrc, sharpNow, bboxKey]);
 
   useEffect(() => {
     if (!pin) return;
@@ -489,14 +513,12 @@ export default function CompareMap({
     };
   }, [pin]);
 
-  const bboxRef = useRef(bbox);
   const onPickRef = useRef(onPickPlace);
-  const onCenterRef = useRef(onCenterPlace);
+  const onEnterRef = useRef(onEnterPlace);
   const neighboursRef = useRef(neighbours);
   useEffect(() => {
-    bboxRef.current = bbox;
     onPickRef.current = onPickPlace;
-    onCenterRef.current = onCenterPlace;
+    onEnterRef.current = onEnterPlace;
     neighboursRef.current = neighbours;
   });
   const outlineKey = neighbours.map((n) => n.id).join(",");
@@ -592,6 +614,13 @@ export default function CompareMap({
       if (!loadedMaps.has(map)) return;
       const bounds = map.getBounds();
       const close = map.getZoom() >= NEIGHBOUR_MIN_ZOOM;
+      // The place that just opened is no neighbour now: its own frame takes over.
+      const ids = new Set(neighboursRef.current.map((n) => `nbimg-${n.id}`));
+      for (const layer of map.getStyle().layers) {
+        if (!layer.id.startsWith("nbimg-") || ids.has(layer.id)) continue;
+        map.removeLayer(layer.id);
+        if (map.getSource(layer.id)) map.removeSource(layer.id);
+      }
       for (const n of neighboursRef.current) {
         const id = `nbimg-${n.id}`;
         const src = map.getSource(id) as maplibregl.ImageSource | undefined;
@@ -616,21 +645,26 @@ export default function CompareMap({
     };
   }, [framesKey, bboxKey]);
 
-  // Which other place the centre of the view is over: the page offers to open it.
+  // Panned onto another place: it becomes the open one (the header shows it), the view stays.
+  // Places overlap; while the centre is still inside the open one, that one stays.
   useEffect(() => {
-    const map = back.current;
+    const map = lead;
     if (!map) return;
     const report = () => {
       const c = map.getCenter();
       const inside = (b: Corner) => c.lng >= b[0] && c.lng <= b[2] && c.lat >= b[1] && c.lat <= b[3];
-      const other = inside(bboxRef.current) ? undefined : neighboursRef.current.find((n) => inside(n.bbox));
-      onCenterRef.current?.(other?.id ?? null);
+      if (inside(bboxRef.current)) return;
+      const other = neighboursRef.current.find((n) => inside(n.bbox));
+      if (!other) return;
+      enteredKey.current = `${other.bbox[0]}:${other.bbox[1]}:${other.bbox[2]}:${other.bbox[3]}`;
+      holdView.current = true;
+      onEnterRef.current?.(other.id);
     };
     map.on("moveend", report);
     return () => {
       map.off("moveend", report);
     };
-  }, [bboxKey]);
+  }, [lead]);
 
   const onPhotoRef = useRef(onPhoto);
   useEffect(() => {
@@ -689,6 +723,8 @@ export default function CompareMap({
 
   return (
     <div dir="ltr" className="compare-map absolute inset-0" aria-label={t.compare}>
+      {/* Right edge, above the zoom buttons (phones have none: they pinch). */}
+      <Compass map={lead} label={t.north} style={{ right: "0.75rem", top: "calc(46% - 5.25rem)" }} />
       <div className="absolute inset-0">
         <div ref={backRef} className="h-full w-full" />
       </div>
@@ -751,16 +787,6 @@ export default function CompareMap({
             {sharpNow ? t.now : afterLabel}
           </YearLabel>
         </div>
-        <span
-          className="pointer-events-none absolute right-full mr-3 max-w-[40vw] truncate rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md"
-          style={{ bottom: `calc(${inset.bottom}px + 12px)` }}
-        >
-          {cityRegion
-            ? t.cityThen(beforeYear, emirateName(locale, cityRegion, emirateById(cityRegion).title))
-            : COUNTRY_AROUND && HAS_COUNTRY_THEN
-              ? t.countryThen(countryYear)
-              : t.aroundToday}
-        </span>
         {!touched && (
           <span
             className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md motion-safe:animate-pulse"

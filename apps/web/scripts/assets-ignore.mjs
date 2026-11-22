@@ -30,9 +30,9 @@ const url = mediaUrl();
 // it always lives in R2 only.
 if (url) {
   // Link previews (public/og, one JPEG per year pair, hundreds of MB) live in R2 with the frames.
-  writeFileSync(ignore, "samples/\ntiles/\nog/\n");
+  writeFileSync(ignore, "samples/\ntiles/\nog/\n.DS_Store\n");
   console.log(`assets-ignore: frames and previews come from ${url}, public/samples and public/og are not uploaded to the Worker`);
 } else {
-  writeFileSync(ignore, "tiles/\n");
+  writeFileSync(ignore, "tiles/\n.DS_Store\n");
   console.log("assets-ignore: no NEXT_PUBLIC_MEDIA_URL, the Worker serves /samples");
 }

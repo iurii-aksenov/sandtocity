@@ -3,17 +3,11 @@
 import { useRef, useState } from "react";
 import type { FrameMeta } from "@/lib/catalog";
 
-/** A photo of this place on the timeline: a dot at its year, tap to open it. */
-export type TrackDot = { key: string; year: number; label: string; color: string; onPick: () => void };
-
 type Props = {
   frames: FrameMeta[];
   index: number;
   onPick: (index: number) => void;
   label: string;
-  /** Start the scale earlier than the first winter, e.g. at the oldest photo of the place. */
-  min?: number;
-  dots?: TrackDot[];
   /** The visitor's own year ("My year"), drawn as a teal tick with a caption. */
   marker?: { year: number; label: string } | null;
   /** A dashed end after the newest winter: what comes next. Tap shows the hint. */
@@ -24,12 +18,12 @@ type Props = {
  * A timeline drawn to scale: each winter is a tick at its real year, so the
  * years with no clean picture show up as gaps instead of being hidden.
  */
-export default function YearTrack({ frames, index, onPick, label, min, dots = [], marker = null, future }: Props) {
+export default function YearTrack({ frames, index, onPick, label, marker = null, future }: Props) {
   const [hintOpen, setHintOpen] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const firstFrame = frames[0]?.year ?? 0;
-  const first = Math.min(firstFrame, min ?? firstFrame, marker?.year ?? firstFrame);
+  const first = Math.min(firstFrame, marker?.year ?? firstFrame);
   const last = frames.at(-1)?.year ?? first + 1;
   const span = Math.max(1, last - first);
   const pos = (year: number) => ((Math.min(last, Math.max(first, year)) - first) / span) * 100;
@@ -58,23 +52,8 @@ export default function YearTrack({ frames, index, onPick, label, min, dots = []
   const shownMarks = marker ? marks.filter((y, i) => i === 0 || i === marks.length - 1 || Math.abs(y - marker.year) > span * 0.08) : marks;
 
   return (
-    <div className={`flex ${dots.length ? "pt-2.5" : ""}`}>
+    <div className="flex">
       <div className="relative min-w-0 flex-1">
-        {dots.length > 0 && (
-          <div className="pointer-events-none absolute inset-x-0 -top-2.5 h-2.5">
-            {dots.map((d) => (
-              <button
-                key={d.key}
-                type="button"
-                title={d.label}
-                aria-label={d.label}
-                onClick={d.onPick}
-                className="pointer-events-auto absolute top-0 size-2.5 -translate-x-1/2 rounded-full border border-ink/70 transition hover:scale-125 focus-visible:outline-2 focus-visible:outline-gulf"
-                style={{ left: `${pos(d.year)}%`, background: d.color }}
-              />
-            ))}
-          </div>
-        )}
         <div
           ref={track}
           role="slider"

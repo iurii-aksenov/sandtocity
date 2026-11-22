@@ -2,8 +2,10 @@
 
 import type { ReactNode } from "react";
 import { COVERAGE } from "@/lib/catalog";
+import { howCopy } from "@/lib/how-copy";
 import { ATTRIBUTION, withSatelliteName } from "@/lib/site";
 import { useI18n } from "./language";
+import { ColorMatchChart, MedianChart, PipelineSteps, ScenesChart } from "./how-visuals";
 import PageShell, { MapButton } from "./page-shell";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -37,11 +39,15 @@ function Lead({ text }: { text: string }) {
 }
 
 export default function HowArticle() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const page = t.howPage;
+  const visuals = howCopy(locale);
   return (
     <PageShell current="how">
-      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">{page.title}</h1>
+      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">
+        {page.title}
+        <span className="font-sub mt-1 block text-[0.85em] leading-[1.05] text-sand">{visuals.howSubtitle}</span>
+      </h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
       <div className="mt-6">
         <MapButton label={page.open} />
@@ -61,6 +67,20 @@ export default function HowArticle() {
       <Section title={page.coverageTitle}>
         <p>{page.coverageBody(COVERAGE.places, COVERAGE.dubai)}</p>
       </Section>
+
+      {/* The pipeline, step by step, then the three pictures that explain its choices. */}
+      <section className="mt-12">
+        <h2 className="font-display text-2xl tracking-tight text-white">{visuals.pipelineTitle}</h2>
+        <p className="mt-3 max-w-2xl text-white/80">{visuals.pipelineLede}</p>
+        <div className="mt-5">
+          <PipelineSteps />
+        </div>
+        <div className="mt-4 space-y-4">
+          <ScenesChart />
+          <MedianChart />
+          <ColorMatchChart />
+        </div>
+      </section>
 
       <Section title={page.reuseTitle}>
         <p>{withSatelliteName(page.reuseBody)}</p>

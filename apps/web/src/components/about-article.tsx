@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { howCopy } from "@/lib/how-copy";
 import { myYearCopy } from "@/lib/my-year";
 import { useI18n } from "./language";
+import { PipelineSteps, ScenesChart } from "./how-visuals";
 import PageShell from "./page-shell";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
@@ -52,9 +54,13 @@ export default function AboutArticle() {
   const { t, locale, href } = useI18n();
   const page = t.aboutPage;
   const myYear = myYearCopy(locale);
+  const visuals = howCopy(locale);
   return (
     <PageShell current="about">
-      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">{page.title}</h1>
+      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">
+        {page.title}
+        <span className="font-sub mt-1 block text-[0.85em] leading-[1.05] text-sand">{visuals.aboutSubtitle}</span>
+      </h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
 
       {/* Why: the answer to "why not just Google Earth" — a person's year, not an archive. */}
@@ -76,7 +82,19 @@ export default function AboutArticle() {
       <section className="mt-10">
         <h2 className="font-display text-2xl tracking-tight">{page.sourcesTitle}</h2>
         <p className="mt-3 max-w-2xl text-white/80">{page.sources}</p>
-        <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-gulf underline underline-offset-2">
+      </section>
+
+      {/* How it works, in short: the six steps and where the pictures come from; the rest on its page. */}
+      <section className="mt-10">
+        <h2 className="font-display text-2xl tracking-tight">{visuals.pipelineTitle}</h2>
+        <p className="mt-3 max-w-2xl text-white/80">{visuals.pipelineLede}</p>
+        <div className="mt-5">
+          <PipelineSteps compact />
+        </div>
+        <div className="mt-4">
+          <ScenesChart />
+        </div>
+        <Link href={href("/how-it-works")} className="mt-4 inline-block text-sm text-gulf underline underline-offset-2">
           {t.how}{" "}
           <span aria-hidden className="inline-block rtl:rotate-180">
             →

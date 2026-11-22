@@ -18,7 +18,7 @@ import {
   yearColor,
   type ArchivePhoto,
 } from "@/lib/archive";
-import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate } from "@/lib/catalog";
+import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
 import { EMIRATES, emirateById } from "@/lib/emirates";
 import { dirFor } from "@/lib/locale";
@@ -167,6 +167,8 @@ export default function Explorer() {
   }, [chromeHidden]);
   /** The list of places in the left column: the map stays clear until it is asked for. */
   const [placesOpen, setPlacesOpen] = useState(false);
+  /** The emirate chips over the place list, as over the photo list. */
+  const [placeFilter, setPlaceFilter] = useState<string | "all">("all");
   const togglePins = () => {
     setPinsHidden((hidden) => {
       try {
@@ -225,11 +227,17 @@ export default function Explorer() {
     setListOpen(false);
   };
   const listRef = useRef<HTMLUListElement>(null);
+  const placeListRef = useRef<HTMLDivElement>(null);
   // The picked photo stays in sight in the list, also when it was picked on the map.
   useEffect(() => {
     if (mode !== "photos" || !listOpen || !photoId) return;
     listRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(photoId)}"]`)?.scrollIntoView({ block: "nearest" });
   }, [mode, listOpen, photoId]);
+  // The open place too, also when the map was panned onto it.
+  useEffect(() => {
+    if (mode === "photos" || !placesOpen) return;
+    placeListRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(areaId)}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [mode, placesOpen, areaId, placeFilter]);
   const [place, setPlace] = useState<PlaceHit | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
@@ -249,6 +257,9 @@ export default function Explorer() {
   }, [photoFilter]);
 
   if (yearArea !== areaId) {
+    const nextEmirate = CATALOG.areas.find((a) => a.id === areaId)?.emirate;
+    // The open place stays in the list: a pan into another emirate moves the chip with it.
+    if (placeFilter !== "all" && nextEmirate && nextEmirate !== placeFilter) setPlaceFilter(nextEmirate);
     const shared = queuedShare;
     const next = yearsForArea(areaId, shared, since);
     setYearArea(areaId);
@@ -511,15 +522,17 @@ export default function Explorer() {
               name: areaName(locale, a.id, a.title),
             };
           });
-  const [centerPlaceId, setCenterPlaceId] = useState<string | null>(null);
-  const centerPlace = centerPlaceId && centerPlaceId !== areaId ? neighbours.find((n) => n.id === centerPlaceId) : undefined;
-  /** Make another place the open one, keeping the year on the old side. */
+  /** Make another place the open one, keeping both years. */
   const pickPlace = (id: string) => {
     if (id === areaId) return;
     setPlaying(false);
     clearPlace();
-    if (beforeYear != null) setQueuedShare({ year: beforeYear });
-    setCenterPlaceId(null);
+    enterPlace(id);
+  };
+  /** The map was panned onto another place: it becomes the open one in the header, the view and pin stay. */
+  const enterPlace = (id: string) => {
+    if (id === areaId) return;
+    if (beforeYear != null) setQueuedShare({ year: beforeYear, after: sharpNow ? undefined : afterFrame?.year });
     setAreaId(id);
   };
   /** Open a photo on the Swipe screen: its place, and the winter nearest to when it was taken. */
@@ -605,7 +618,7 @@ export default function Explorer() {
     const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
     row.scrollTo({ left, behavior: chipsPlaced.current ? "smooth" : "instant" });
     chipsPlaced.current = true;
-  }, [areaId, mode, photoFilter, booted]);
+  }, [areaId, mode, photoFilter, placeFilter, placesOpen, listOpen, booted]);
 
   // The server sets the tab title for the address it was asked for. Choosing another place,
   // year or photo on the map changes the view, so the title follows it (same wording).
@@ -727,6 +740,13 @@ export default function Explorer() {
     `grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 sm:size-8 ${
       on ? "border-sand/45 text-sand hover:bg-sand/10" : "border-white/15 text-white/75 hover:bg-white/10 hover:text-white"
     }`;
+  /** Emirates that have places, in the order of the photo chips. */
+  const placeEmirates = EMIRATES.filter((e) => areasForEmirate(e.id).length);
+  /** The newest winter, small: the place's card picture on /places. */
+  const placeThumb = (a: AreaSample) => {
+    const last = a.frames.at(-1);
+    return a.thumb ? mediaUrl(a.thumb) : last ? viewSrc(last) : "";
+  };
   /** The left column: places, photos or a photo card, always the same box under the header. */
   const sideColumn =
     "pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/90 shadow-2xl backdrop-blur-xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[24rem]";
@@ -855,7 +875,7 @@ export default function Explorer() {
             onPhoto={openSwipePhoto}
             neighbours={neighbours}
             onPickPlace={pickPlace}
-            onCenterPlace={setCenterPlaceId}
+            onEnterPlace={enterPlace}
           />
         )}
         {mode === "photos" && (
@@ -1018,40 +1038,80 @@ export default function Explorer() {
               <CloseIcon size={14} />
             </button>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto p-1.5 [scrollbar-width:thin]">
-            {EMIRATES.filter((e) => areasForEmirate(e.id).length).map((e) => (
-              <section key={e.id} className="mb-1.5 last:mb-0">
-                <p className="px-2 pb-1 pt-2 text-[11px] font-medium text-sand/80">{emirateName(locale, e.id, e.title)}</p>
-                <ul className="space-y-0.5">
-                  {areasForEmirate(e.id).map((a) => (
-                    <li key={a.id}>
-                      <button
-                        type="button"
-                        aria-pressed={a.id === areaId}
-                        onClick={() => pickArea(a.id)}
-                        className={`w-full rounded-xl px-2.5 py-2 text-start text-xs transition sm:py-1.5 ${
-                          a.id === areaId ? "bg-gulf/15 text-gulf ring-1 ring-gulf/60" : "text-white/80 hover:bg-white/[0.06] hover:text-white"
-                        }`}
-                      >
-                        {areaName(locale, a.id, a.title)}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+          <div
+            ref={chipRow}
+            className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-white/8 px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {[{ id: "all", title: t.allUae }, ...placeEmirates.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map((e) => (
+              <button
+                key={e.id}
+                type="button"
+                onClick={() => setPlaceFilter(e.id)}
+                aria-pressed={placeFilter === e.id}
+                className={chip(placeFilter === e.id, "gulf")}
+                title={`${e.title} · ${e.id === "all" ? CATALOG.areas.length : areasForEmirate(e.id).length}`}
+              >
+                {e.title}
+              </button>
             ))}
+          </div>
+          <div ref={placeListRef} className="min-h-0 flex-1 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+            {placeEmirates
+              .filter((e) => placeFilter === "all" || e.id === placeFilter)
+              .map((e) => (
+                <section key={e.id} className="mb-1.5 last:mb-0">
+                  {placeFilter === "all" && (
+                    <p className="px-2 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">{emirateName(locale, e.id, e.title)}</p>
+                  )}
+                  <ul className="space-y-0.5">
+                    {areasForEmirate(e.id).map((a) => {
+                      const active = a.id === areaId;
+                      return (
+                        <li key={a.id}>
+                          <button
+                            type="button"
+                            data-id={a.id}
+                            aria-pressed={active}
+                            onClick={() => pickArea(a.id)}
+                            className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-start transition ${
+                              active ? "bg-gulf/15 ring-1 ring-gulf/60" : "hover:bg-white/[0.06]"
+                            }`}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={placeThumb(a)}
+                              alt=""
+                              loading="lazy"
+                              className={`h-12 w-16 shrink-0 rounded-lg border-2 bg-ink object-cover ${active ? "border-gulf" : "border-white/10"}`}
+                            />
+                            <span className="min-w-0 flex-1">
+                              <span dir="ltr" className="block font-mono text-[10px] tabular-nums text-white/50">
+                                {a.frames[0]?.year}–{a.frames.at(-1)?.year} · {t.winters(a.frames.length)}
+                              </span>
+                              <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-gulf" : "text-white/85"}`}>
+                                {areaName(locale, a.id, a.title)}
+                              </span>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
           </div>
         </aside>
       )}
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/90 via-ink/45 to-transparent pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-4">
           <div className="min-w-0 flex-1 lg:flex-none">
             <div className="flex items-center gap-2">
               <Link
                 href={href("/")}
                 aria-label={SITE.title}
-                className="min-w-0 truncate text-xl leading-none text-white max-[359px]:text-lg sm:text-[1.75rem]"
+                // No dark band behind the header any more: a soft shadow keeps the name readable on bright sand.
+                className="min-w-0 truncate text-xl leading-none text-white [filter:drop-shadow(0_1px_6px_color-mix(in_srgb,var(--ink)_85%,transparent))] max-[359px]:text-lg sm:text-[1.75rem]"
               >
                 <Wordmark />
               </Link>
@@ -1168,18 +1228,7 @@ export default function Explorer() {
           </div>
         ) : (
           <>
-        {booted && mode === "swipe" && centerPlace && (
-          <div className="mb-2 flex justify-center animate-fade">
-            <button
-              type="button"
-              onClick={() => pickPlace(centerPlace.id)}
-              className="pointer-events-auto max-w-[90vw] truncate rounded-full bg-sand px-4 py-1.5 text-xs font-medium text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] transition hover:brightness-105 sm:py-2 sm:text-sm"
-            >
-              {t.openPlace}: {centerPlace.name}
-            </button>
-          </div>
-        )}
-        {booted && mode === "swipe" && since == null && !swipePhoto && !centerPlace && (
+        {booted && mode === "swipe" && since == null && !swipePhoto && (
           <div className="mb-2 flex justify-center short:hidden lg:hidden">
             <button
               type="button"
@@ -1262,28 +1311,24 @@ export default function Explorer() {
           {mode === "swipe" && area && beforeFrame && (
             // One timeline for the place: winters, its photos and "My year"; play steps the old side.
             // Also in landscape on phones: it holds the only play button.
-            <div dir="ltr" className="mt-2.5 flex items-center gap-2.5 short:order-2 short:mt-1 short:w-full">
+            // Play is the one filled button of the row, set apart from the scale by a rule, so a tap
+            // at the start of the timeline never hits it (and the reverse).
+            <div dir="ltr" className="mt-2.5 flex items-center short:order-2 short:mt-1 short:w-full">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={playing ? t.pause : t.play}
-                className="grid size-9 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 active:scale-95"
+                title={playing ? t.pause : t.play}
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-sand text-ink shadow-[0_0_20px_rgba(211,185,138,0.25)] transition hover:brightness-110 active:scale-95"
               >
                 {playing ? <PauseIcon size={16} /> : <PlayIcon size={16} />}
               </button>
+              <span aria-hidden className="mx-3.5 h-7 w-px shrink-0 bg-white/12 sm:mx-4" />
               <div className="min-w-0 flex-1">
                 <YearTrack
                   frames={frames}
                   index={Math.max(0, beforeIdx)}
                   label={t.leftSide}
-                  min={placePhotos[0]?.year}
-                  dots={placePhotos.map((p) => ({
-                    key: p.id,
-                    year: p.year,
-                    label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", "),
-                    color: yearColor(p.year),
-                    onPick: () => openSwipePhoto(p.id),
-                  }))}
                   marker={markYear != null ? { year: markYear, label: t.yourYear } : null}
                   future={{ label: future.future, hint: future.futureHint }}
                   onPick={(i) => {

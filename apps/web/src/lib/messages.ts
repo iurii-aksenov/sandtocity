@@ -61,8 +61,6 @@ export type Messages = {
   yourPlace: string;
   outsideTile: string;
   openNearest: string;
-  /** Chip when the map centre is over another place: "Open: Al Barsha". */
-  openPlace: string;
   share: string;
   shareTitle: string;
   shareVia: string;
@@ -87,11 +85,6 @@ export type Messages = {
   leftSide: string;
   rightSide: string;
   dragHint: string;
-  /** Caption for the whole-country Landsat layer around the place's frame. */
-  countryThen: (year: number) => string;
-  /** The same caption when Dubai's own layer of that year is shown. */
-  cityThen: (year: number, emirate: string) => string;
-  aroundToday: string;
   fromSpace: (year: number) => string;
   photoMapThen: (year: number) => string;
   /** The photo map shows today; this offers the whole-UAE layer of the photo's time. */
@@ -118,6 +111,8 @@ export type Messages = {
   /** Hides the photo card; the map keeps the picked spot, its view wedge and thumbnail. */
   hideCard: string;
   fullScreen: string;
+  /** The compass on a turned map: turns it back to north up. */
+  north: string;
   /** Short unit after a pixel size: "m", "м", "米". */
   metreUnit: string;
   howPage: {
@@ -235,8 +230,8 @@ const en: Messages = {
   openOriginal: "Open original",
   how: "How it works",
   about: "About",
-  places: "Places",
   map: "Map",
+  places: "Places",
   photoCredit: "Photos © their authors",
   close: "Close",
   shotFrom: "Shot from",
@@ -260,7 +255,6 @@ const en: Messages = {
   yourPlace: "Your place on this frame",
   outsideTile: "No satellite frames here yet. The live picture still shows this address.",
   openNearest: "Nearest frames",
-  openPlace: "Open",
   share: "Share",
   shareTitle: "Share or download",
   shareVia: "Share via…",
@@ -285,9 +279,6 @@ const en: Messages = {
   leftSide: "Left side",
   rightSide: "Right side",
   dragHint: "drag the line",
-  countryThen: (y) => `Around the frame: whole UAE in ${y}`,
-  cityThen: (y, e) => `Around the frame: ${e} in ${y}`,
-  aroundToday: "Around the frames: today",
   fromSpace: (y) => `This place from space in ${y}`,
   photoMapThen: (y) => `Map: whole UAE in ${y} · show today`,
   photoMapToday: (y) => `Show the map of ${y}`,
@@ -307,6 +298,7 @@ const en: Messages = {
   photoThumbs: "Photo thumbnails",
   hideCard: "Hide card",
   fullScreen: "Full screen",
+  north: "Reset to north",
   metreUnit: "m",
   howPage: {
     title: "How it works",
@@ -314,8 +306,8 @@ const en: Messages = {
     modesTitle: "One place, one timeline",
     swipe: "Compare. The left side is an old year, the right side is today or any year you pick. Drag the line across the picture, or move along the timeline under it to change the old year.",
     animate: "Play. The play button next to the timeline steps the old side through every year from 1986 to 2026. A gap on the timeline is a year with no clean picture.",
-    photos: "Photos. Old photos are pinned where they were taken and marked as dots on the timeline. Tap one to see it next to the satellite picture of its year. The “Photos” tab opens the map of every photo in the seven emirates.",
-    around: "Neighbours. Other places are outlined on the map and change year with the timeline: tap an outline to open that place. Around places in Dubai the whole city is shown in the same year.",
+    photos: "Photos. Old photos are pinned where they were taken. Tap one to see it next to the satellite picture of its year. The “Photos” tab opens the map of every photo in the seven emirates.",
+    around: "Neighbours. Every place changes year with the timeline. Pan the map onto another place and it becomes the open one, in the same year. Around places in Dubai the whole city is shown in the same year.",
     search: "“Where and since when?” takes a tower, community, Makani number or coordinates and, if you like, the year you have lived in the UAE since, and shows that place then and now.",
     coverageTitle: "What it covers",
     coverageBody: (places, dubai) =>
@@ -433,9 +425,9 @@ const ru: Messages = {
   openOriginal: "Оригинал",
   how: "Как это устроено",
   about: "О проекте",
+  map: "Карта",
   places: "Места",
   photoCredit: "Фото © авторов",
-  map: "Карта",
   close: "Закрыть",
   shotFrom: "Откуда",
   lookingAt: "Куда",
@@ -458,7 +450,6 @@ const ru: Messages = {
   yourPlace: "Ваше место на этом кадре",
   outsideTile: "Спутниковых кадров здесь пока нет. Живой снимок это место показывает.",
   openNearest: "Ближайшие кадры",
-  openPlace: "Открыть",
   share: "Поделиться",
   shareTitle: "Поделиться или скачать",
   shareVia: "Отправить через…",
@@ -483,9 +474,6 @@ const ru: Messages = {
   leftSide: "Слева",
   rightSide: "Справа",
   dragHint: "тяните линию",
-  countryThen: (y) => `Вокруг рамки: вся страна в ${y} году`,
-  cityThen: (y, e) => `Вокруг рамки: ${e} в ${y} году`,
-  aroundToday: "Вокруг рамок: сегодня",
   fromSpace: (y) => `Это место из космоса, ${y} год`,
   photoMapThen: (y) => `Карта: вся страна в ${y} году · показать сегодня`,
   photoMapToday: (y) => `Показать карту ${y} года`,
@@ -505,6 +493,7 @@ const ru: Messages = {
   photoThumbs: "Миниатюры фото",
   hideCard: "Скрыть карточку",
   fullScreen: "На весь экран",
+  north: "Север вверху",
   metreUnit: "м",
   howPage: {
     title: "Как это устроено",
@@ -512,8 +501,8 @@ const ru: Messages = {
     modesTitle: "Одно место, одна шкала",
     swipe: "Сравнение. Слева старый год, справа сегодняшний день или любой выбранный год. Тяните линию по снимку или ведите по шкале под ним, чтобы сменить старый год.",
     animate: "Проигрывание. Кнопка ▶ рядом со шкалой проводит старую сторону через все годы, с 1986 по 2026. Пропуск на шкале — год без чистого снимка.",
-    photos: "Фото. Старые фото приколоты там, где их сняли, и отмечены точками на шкале. Нажмите на фото — рядом встанет спутниковый снимок того же года. Вкладка «Фото» открывает карту всех снимков семи эмиратов.",
-    around: "Соседи. Другие места обведены на карте и меняют год вместе со шкалой: нажмите на контур, чтобы открыть место. Вокруг мест в Дубае показан весь город в том же году.",
+    photos: "Фото. Старые фото приколоты там, где их сняли. Нажмите на фото — рядом встанет спутниковый снимок того же года. Вкладка «Фото» открывает карту всех снимков семи эмиратов.",
+    around: "Соседи. Все места меняют год вместе со шкалой. Сдвиньте карту на другое место — оно станет открытым, в том же году. Вокруг мест в Дубае показан весь город в том же году.",
     search: "«Где и с какого года?» понимает башню, район, номер Makani или координаты, а по желанию и год, с которого вы живёте в ОАЭ, и показывает это место тогда и сейчас.",
     coverageTitle: "Что покрыто",
     coverageBody: (places, dubai) =>
@@ -632,10 +621,10 @@ const ar: Messages = {
   openOriginal: "عرض الصورة الأصلية",
   how: "كيف يعمل",
   about: "عن المشروع",
+  map: "الخريطة",
   places: "الأماكن",
   photoCredit: "الصور © لأصحاب حقوقها",
   close: "إغلاق",
-  map: "الخريطة",
   shotFrom: "موقع التصوير",
   lookingAt: "الموقع المصوَّر",
   credit: "حقوق الصورة",
@@ -657,7 +646,6 @@ const ar: Messages = {
   yourPlace: "مكانك على هذا الإطار",
   outsideTile: "لا تتوفر إطارات فضائية لهذا الموقع بعد. لا يزال هذا العنوان ظاهرًا في الصورة الحالية.",
   openNearest: "أقرب إطارات",
-  openPlace: "افتح",
   share: "شارك",
   shareTitle: "شارك أو نزّل",
   shareVia: "شارك عبر…",
@@ -682,9 +670,6 @@ const ar: Messages = {
   leftSide: "اليسار",
   rightSide: "اليمين",
   dragHint: "اسحب الخط",
-  countryThen: (y) => `محيط الإطار: الإمارات كلها عام ${y}`,
-  cityThen: (y, e) => `محيط الإطار: ${e} عام ${y}`,
-  aroundToday: "حول الإطارات: اليوم",
   fromSpace: (y) => `هذا المكان من الفضاء، عام ${y}`,
   photoMapThen: (y) => `الخريطة: الإمارات كلها في ${y} · اعرض خريطة اليوم`,
   photoMapToday: (y) => `اعرض خريطة عام ${y}`,
@@ -704,6 +689,7 @@ const ar: Messages = {
   photoThumbs: "صور مصغّرة",
   hideCard: "إخفاء البطاقة",
   fullScreen: "ملء الشاشة",
+  north: "الشمال إلى الأعلى",
   metreUnit: "م",
   howPage: {
     title: "كيف يعمل",
@@ -711,8 +697,8 @@ const ar: Messages = {
     modesTitle: "مكان واحد وخط زمني واحد",
     swipe: "مقارنة. على اليسار سنة مضت، وعلى اليمين صورة اليوم أو أي سنة تختارها. اسحب الخط الفاصل عبر الصورة، أو تحرّك على الخط الزمني أسفلها لاختيار سنة قديمة أخرى.",
     animate: "تشغيل. يعرض زر التشغيل بجوار الخط الزمني على الجانب القديم كل السنوات من 1986 إلى 2026. وتشير الفجوة في الخط الزمني إلى سنة لا تتوفر لها صورة فضائية صالحة للاستخدام.",
-    photos: "الصور. تظهر الصور التاريخية بدبابيس على الخريطة عند مواقع التقاطها، وبنقاط على الخط الزمني. اضغط على إحداها لعرضها بجوار صورة الأقمار الصناعية للسنة نفسها. يفتح تبويب «الصور» خريطة جميع الصور في الإمارات السبع.",
-    around: "الجوار. الأماكن المجاورة محددة بخط على الخريطة وتتغير سنتها مع الخط الزمني: اضغط على حدود أي مكان لفتحه. وحول أماكن دبي تظهر المدينة كلها في السنة نفسها.",
+    photos: "الصور. تظهر الصور التاريخية بدبابيس على الخريطة عند مواقع التقاطها. اضغط على إحداها لعرضها بجوار صورة الأقمار الصناعية للسنة نفسها. يفتح تبويب «الصور» خريطة جميع الصور في الإمارات السبع.",
+    around: "الجوار. تتغير سنة كل الأماكن مع الخط الزمني. حرّك الخريطة إلى مكان آخر فيصبح هو المكان المفتوح، في السنة نفسها. وحول أماكن دبي تظهر المدينة كلها في السنة نفسها.",
     search: "يتيح لك خيار «أين ومنذ متى؟» إدخال برج أو منطقة أو رقم مكاني أو إحداثيات، وإن شئت سنة بدء إقامتك في الإمارات، ثم يعرض المكان آنذاك واليوم.",
     coverageTitle: "ما الذي يغطيه",
     coverageBody: (places, dubai) =>
@@ -834,11 +820,11 @@ const es: Messages = {
   openOriginal: "Ver original",
   how: "Cómo funciona",
   about: "Acerca de",
+  map: "Mapa",
   places: "Lugares",
   photoCredit: "Fotos © sus autores",
   close: "Cerrar",
   shotFrom: "Tomada desde",
-  map: "Mapa",
   lookingAt: "Hacia",
   credit: "Créditos",
   video: "Vídeo",
@@ -859,7 +845,6 @@ const es: Messages = {
   yourPlace: "Tu lugar en esta imagen",
   outsideTile: "Aquí todavía no hay imágenes de satélite. La imagen actual sí muestra esta dirección.",
   openNearest: "Imágenes más cercanas",
-  openPlace: "Abrir",
   share: "Compartir",
   shareTitle: "Compartir o descargar",
   shareVia: "Compartir con…",
@@ -884,9 +869,6 @@ const es: Messages = {
   leftSide: "Lado izquierdo",
   rightSide: "Lado derecho",
   dragHint: "arrastra la línea",
-  countryThen: (y) => `Alrededor del recuadro: los EAU completos en ${y}`,
-  cityThen: (y, e) => `Alrededor del recuadro: ${e} en ${y}`,
-  aroundToday: "Alrededor de los recuadros: hoy",
   fromSpace: (y) => `Este lugar visto desde el espacio en ${y}`,
   photoMapThen: (y) => `Mapa: todo el territorio de los EAU en ${y} · ver el mapa actual`,
   photoMapToday: (y) => `Ver el mapa de ${y}`,
@@ -906,6 +888,7 @@ const es: Messages = {
   photoThumbs: "Miniaturas de fotos",
   hideCard: "Ocultar ficha",
   fullScreen: "Pantalla completa",
+  north: "Norte arriba",
   metreUnit: "m",
   howPage: {
     title: "Cómo funciona",
@@ -913,8 +896,8 @@ const es: Messages = {
     modesTitle: "Un lugar, una línea de tiempo",
     swipe: "Comparar. A la izquierda se ve un año pasado; a la derecha, la imagen actual o el año que elijas. Arrastra la línea divisoria sobre la imagen o desplázate por la línea de tiempo inferior para elegir otro año del pasado.",
     animate: "Reproducir. El botón situado junto a la línea de tiempo hace avanzar el lado izquierdo por todos los años de 1986 a 2026. Un hueco en la línea indica que no hay una imagen de satélite utilizable de ese año.",
-    photos: "Fotos. Las fotos antiguas aparecen marcadas en el mapa donde se tomaron y como puntos en la línea de tiempo. Toca una para verla junto a la imagen de satélite de ese año. La pestaña «Fotos» abre el mapa con las fotos de los siete emiratos.",
-    around: "Alrededor. Los lugares vecinos aparecen contorneados en el mapa y cambian de año con la línea de tiempo: toca un contorno para abrir ese lugar. Alrededor de los lugares de Dubái se muestra toda la ciudad en el mismo año.",
+    photos: "Fotos. Las fotos antiguas aparecen marcadas en el mapa donde se tomaron. Toca una para verla junto a la imagen de satélite de ese año. La pestaña «Fotos» abre el mapa con las fotos de los siete emiratos.",
+    around: "Alrededor. Todos los lugares cambian de año con la línea de tiempo. Desplaza el mapa hasta otro lugar y se abrirá, en el mismo año. Alrededor de los lugares de Dubái se muestra toda la ciudad en el mismo año.",
     search: "«¿Dónde y desde cuándo?» permite introducir una torre, un barrio, un número Makani o unas coordenadas y, si quieres, el año desde el que vives en los EAU, y muestra ese lugar entonces y ahora.",
     coverageTitle: "Qué incluye",
     coverageBody: (places, dubai) =>
@@ -1035,12 +1018,12 @@ const fr: Messages = {
   openOriginal: "Voir l’original",
   how: "Comment ça marche",
   about: "À propos",
+  map: "Carte",
   places: "Lieux",
   photoCredit: "Photos © leurs auteurs",
   close: "Fermer",
   shotFrom: "Prise depuis",
   lookingAt: "Vers",
-  map: "Carte",
   credit: "Crédits",
   video: "Vidéo",
   watch: "Voir sur Wikimedia Commons",
@@ -1060,7 +1043,6 @@ const fr: Messages = {
   yourPlace: "Votre lieu sur cette image",
   outsideTile: "Pas encore d’images satellite ici. L’image actuelle montre tout de même cette adresse.",
   openNearest: "Images les plus proches",
-  openPlace: "Ouvrir",
   share: "Partager",
   shareTitle: "Partager ou télécharger",
   shareVia: "Partager via…",
@@ -1086,9 +1068,6 @@ const fr: Messages = {
   leftSide: "Côté gauche",
   rightSide: "Côté droit",
   dragHint: "faites glisser la ligne",
-  countryThen: (y) => `Autour de la zone affichée\u00a0: l’ensemble des EAU en ${y}`,
-  cityThen: (y, e) => `Autour de la zone affichée\u00a0: ${e} en ${y}`,
-  aroundToday: "Autour des zones affichées\u00a0: aujourd’hui",
   fromSpace: (y) => `Ce lieu vu de l’espace en ${y}`,
   photoMapThen: (y) => `Carte : l’ensemble des EAU en ${y} · voir la carte actuelle`,
   photoMapToday: (y) => `Voir la carte de ${y}`,
@@ -1108,6 +1087,7 @@ const fr: Messages = {
   photoThumbs: "Vignettes des photos",
   hideCard: "Masquer la fiche",
   fullScreen: "Plein écran",
+  north: "Nord en haut",
   metreUnit: "m",
   howPage: {
     title: "Comment ça marche",
@@ -1115,8 +1095,8 @@ const fr: Messages = {
     modesTitle: "Un lieu, une frise",
     swipe: "Comparer. À gauche, une année passée\u00a0; à droite, l’image actuelle ou l’année de votre choix. Faites glisser la ligne de séparation sur l’image, ou parcourez la frise chronologique en dessous pour choisir une autre année passée.",
     animate: "Lecture. Le bouton près de la frise chronologique fait défiler, dans la moitié gauche, toutes les années de 1986 à 2026. Une interruption sur la frise indique une année sans image satellite exploitable.",
-    photos: "Photos. Les photos anciennes sont épinglées sur la carte à l’endroit où elles ont été prises, et signalées par des points sur la frise. Touchez-en une pour l’afficher à côté de l’image satellite de la même année. L’onglet «\u00a0Photos\u00a0» ouvre la carte de toutes les photos des sept émirats.",
-    around: "Alentours. Les lieux voisins sont entourés sur la carte et changent d’année avec la frise\u00a0: touchez un contour pour ouvrir ce lieu. Autour des lieux de Dubaï, toute la ville est affichée à la même année.",
+    photos: "Photos. Les photos anciennes sont épinglées sur la carte à l’endroit où elles ont été prises. Touchez-en une pour l’afficher à côté de l’image satellite de la même année. L’onglet «\u00a0Photos\u00a0» ouvre la carte de toutes les photos des sept émirats.",
+    around: "Alentours. Tous les lieux changent d’année avec la frise. Déplacez la carte jusqu’à un autre lieu et il s’ouvre, à la même année. Autour des lieux de Dubaï, toute la ville est affichée à la même année.",
     search: "Dans «\u00a0Où et depuis quand\u00a0?\u00a0», indiquez une tour, un quartier, un numéro Makani ou des coordonnées et, si vous le souhaitez, l’année depuis laquelle vous vivez aux EAU. La carte montre ce lieu autrefois et aujourd’hui.",
     coverageTitle: "Ce qui est couvert",
     coverageBody: (places, dubai) =>
@@ -1241,13 +1221,13 @@ const hi: Messages = {
   openOriginal: "मूल देखें",
   how: "यह कैसे काम करता है",
   about: "हमारे बारे में",
+  map: "नक्शा",
   places: "जगहें",
   photoCredit: "तस्वीरें © संबंधित फ़ोटोग्राफ़र",
   close: "बंद करें",
   shotFrom: "कहाँ से ली गई",
   lookingAt: "किस ओर",
   credit: "श्रेय",
-  map: "नक्शा",
   video: "वीडियो",
   watch: "Wikimedia Commons पर देखें",
   source: "Wikimedia Commons पर स्रोत",
@@ -1266,7 +1246,6 @@ const hi: Messages = {
   yourPlace: "इस फ़्रेम पर आपकी जगह",
   outsideTile: "यहाँ अभी सैटेलाइट फ़्रेम उपलब्ध नहीं हैं। मौजूदा बेसमैप पर यह पता फिर भी दिखाई देता है।",
   openNearest: "सबसे पास के फ़्रेम",
-  openPlace: "खोलें",
   share: "शेयर करें",
   shareTitle: "शेयर करें या डाउनलोड करें",
   shareVia: "इसके ज़रिए शेयर करें…",
@@ -1291,9 +1270,6 @@ const hi: Messages = {
   leftSide: "बायाँ हिस्सा",
   rightSide: "दायाँ हिस्सा",
   dragHint: "विभाजक रेखा को खिसकाएँ",
-  countryThen: (y) => `चुने गए फ़्रेम के आसपास: ${y} में पूरा यूएई`,
-  cityThen: (y, e) => `चुने गए फ़्रेम के आसपास: ${y} में ${e}`,
-  aroundToday: "फ़्रेमों के आसपास: आज",
   fromSpace: (y) => `अंतरिक्ष से यह जगह — ${y}`,
   photoMapThen: (y) => `नक्शा: ${y} में पूरा यूएई · आज का नक्शा दिखाएँ`,
   photoMapToday: (y) => `${y} का नक्शा दिखाएँ`,
@@ -1313,6 +1289,7 @@ const hi: Messages = {
   photoThumbs: "फ़ोटो थंबनेल",
   hideCard: "कार्ड छिपाएँ",
   fullScreen: "पूरी स्क्रीन",
+  north: "उत्तर ऊपर करें",
   metreUnit: "मी",
   howPage: {
     title: "यह कैसे काम करता है",
@@ -1320,8 +1297,8 @@ const hi: Messages = {
     modesTitle: "एक जगह, एक टाइमलाइन",
     swipe: "तुलना। बाईं ओर पुराने साल का दृश्य है और दाईं ओर आज का या आपका चुना हुआ कोई भी साल। तस्वीर के बीच की रेखा खिसकाएँ या पुराना साल बदलने के लिए नीचे की टाइमलाइन पर आगे-पीछे जाएँ।",
     animate: "प्ले। टाइमलाइन के पास वाला बटन बाईं ओर के पुराने दृश्य को 1986 से 2026 तक हर साल से गुज़ारता है। टाइमलाइन में खाली जगह का मतलब है कि उस साल की साफ़ उपग्रह तस्वीर उपलब्ध नहीं है।",
-    photos: "तस्वीरें। पुरानी फ़ोटो नक्शे पर उसी जगह चिह्नित हैं जहाँ वे ली गई थीं और टाइमलाइन पर बिंदुओं से भी दिखाई गई हैं। किसी फ़ोटो पर टैप करें ताकि वह उसी साल के उपग्रह दृश्य के साथ दिखे। “तस्वीरें” टैब सातों अमीरात की तस्वीरों का नक्शा खोलता है।",
-    around: "आसपास। पड़ोसी जगहें नक्शे पर रेखा से घिरी हैं और टाइमलाइन के साथ उनका साल भी बदलता है: किसी जगह को खोलने के लिए उसकी रेखा पर टैप करें। दुबई की जगहों के आसपास पूरा शहर उसी साल का दिखता है।",
+    photos: "तस्वीरें। पुरानी फ़ोटो नक्शे पर उसी जगह चिह्नित हैं जहाँ वे ली गई थीं। किसी फ़ोटो पर टैप करें ताकि वह उसी साल के उपग्रह दृश्य के साथ दिखे। “तस्वीरें” टैब सातों अमीरात की तस्वीरों का नक्शा खोलता है।",
+    around: "आसपास। सभी जगहें टाइमलाइन के साथ साल बदलती हैं। नक्शे को किसी दूसरी जगह पर ले जाएँ, वही जगह उसी साल में खुल जाएगी। दुबई की जगहों के आसपास पूरा शहर उसी साल का दिखता है।",
     search: "“कहाँ और कब से?” में टावर, इलाका, Makani नंबर या निर्देशांक और चाहें तो वह साल लिखें जब से आप यूएई में रहते हैं; वह जगह तब और अब दिखेगी।",
     coverageTitle: "क्या शामिल है",
     coverageBody: (places, dubai) =>
@@ -1440,6 +1417,7 @@ const ur: Messages = {
   openOriginal: "اصل دیکھیں",
   how: "یہ کیسے کام کرتا ہے",
   about: "ہمارے بارے میں",
+  map: "نقشہ",
   places: "مقامات",
   photoCredit: "تصاویر © متعلقہ فوٹوگرافرز",
   close: "بند کریں",
@@ -1447,7 +1425,6 @@ const ur: Messages = {
   lookingAt: "کس طرف",
   credit: "کریڈٹ",
   video: "ویڈیو",
-  map: "نقشہ",
   watch: "Wikimedia Commons پر دیکھیں",
   source: "Wikimedia Commons پر ماخذ",
   back: "نقشے پر واپس",
@@ -1465,7 +1442,6 @@ const ur: Messages = {
   yourPlace: "اس فریم پر آپ کی جگہ",
   outsideTile: "یہاں اس مقام کے سیٹلائٹ فریم ابھی دستیاب نہیں۔ موجودہ نقشے کی تصویر میں یہ پتہ پھر بھی نظر آتا ہے۔",
   openNearest: "قریب ترین فریم",
-  openPlace: "کھولیں",
   share: "شیئر کریں",
   shareTitle: "شیئر کریں یا ڈاؤن لوڈ کریں",
   shareVia: "اس کے ذریعے شیئر کریں…",
@@ -1490,9 +1466,6 @@ const ur: Messages = {
   leftSide: "بائیں طرف",
   rightSide: "دائیں طرف",
   dragHint: "تقسیمی لکیر کو گھسیٹیں",
-  countryThen: (y) => `منتخب فریم کے اردگرد: ${y} میں پورا متحدہ عرب امارات`,
-  cityThen: (y, e) => `منتخب فریم کے اردگرد: ${y} میں ${e}`,
-  aroundToday: "فریموں کے اردگرد: آج",
   fromSpace: (y) => `خلا سے یہ مقام — ${y}`,
   photoMapThen: (y) => `نقشہ: ${y} میں پورا متحدہ عرب امارات · آج کا نقشہ دکھائیں`,
   photoMapToday: (y) => `${y} کا نقشہ دکھائیں`,
@@ -1512,6 +1485,7 @@ const ur: Messages = {
   photoThumbs: "تصاویر کے تھمب نیل",
   hideCard: "کارڈ چھپائیں",
   fullScreen: "پوری اسکرین",
+  north: "شمال اوپر کریں",
   metreUnit: "میٹر",
   howPage: {
     title: "یہ کیسے کام کرتا ہے",
@@ -1519,8 +1493,8 @@ const ur: Messages = {
     modesTitle: "ایک جگہ، ایک ٹائم لائن",
     swipe: "موازنہ۔ بائیں جانب کسی پرانے سال کا منظر ہے اور دائیں جانب آج کا یا آپ کا منتخب کردہ کوئی بھی سال۔ تصویر پر لکیر گھسیٹیں یا پرانا سال بدلنے کے لیے نیچے دی گئی ٹائم لائن پر آگے پیچھے جائیں۔",
     animate: "پلے۔ ٹائم لائن کے پاس موجود بٹن بائیں طرف کے پرانے منظر کو 1986 سے 2026 تک ہر سال سے گزارتا ہے۔ ٹائم لائن میں خالی جگہ کا مطلب ہے کہ اس سال کی صاف سیٹلائٹ تصویر دستیاب نہیں۔",
-    photos: "تصاویر۔ پرانی تصاویر نقشے پر اسی مقام پر نشان زد ہیں جہاں وہ لی گئی تھیں اور ٹائم لائن پر نقطوں سے بھی دکھائی گئی ہیں۔ کسی تصویر پر ٹیپ کرنے سے وہ اسی سال کے سیٹلائٹ منظر کے ساتھ دکھائی دے گی۔ «تصاویر» ٹیب ساتوں امارات کی تمام تصاویر کا نقشہ کھولتا ہے۔",
-    around: "اردگرد۔ پڑوسی مقامات نقشے پر لکیر سے گھیرے ہوئے ہیں اور ٹائم لائن کے ساتھ ان کا سال بھی بدلتا ہے: کسی مقام کو کھولنے کے لیے اس کی لکیر پر ٹیپ کریں۔ دبئی کے مقامات کے اردگرد پورا شہر اسی سال کا دکھائی دیتا ہے۔",
+    photos: "تصاویر۔ پرانی تصاویر نقشے پر اسی مقام پر نشان زد ہیں جہاں وہ لی گئی تھیں۔ کسی تصویر پر ٹیپ کرنے سے وہ اسی سال کے سیٹلائٹ منظر کے ساتھ دکھائی دے گی۔ «تصاویر» ٹیب ساتوں امارات کی تمام تصاویر کا نقشہ کھولتا ہے۔",
+    around: "اردگرد۔ تمام مقامات ٹائم لائن کے ساتھ سال بدلتے ہیں۔ نقشے کو کسی دوسرے مقام پر لے جائیں، وہی مقام اسی سال میں کھل جائے گا۔ دبئی کے مقامات کے اردگرد پورا شہر اسی سال کا دکھائی دیتا ہے۔",
     search: "“کہاں اور کب سے؟” میں ٹاور، علاقہ، Makani نمبر یا کوآرڈینیٹس اور چاہیں تو وہ سال لکھیں جب سے آپ امارات میں رہتے ہیں؛ وہ جگہ تب اور اب دکھائی دے گی۔",
     coverageTitle: "کیا شامل ہے",
     coverageBody: (places, dubai) =>
@@ -1639,6 +1613,7 @@ const zh: Messages = {
   openOriginal: "查看原图",
   how: "工作原理",
   about: "关于",
+  map: "地图",
   places: "地点",
   photoCredit: "照片 © 原作者",
   close: "关闭",
@@ -1647,7 +1622,6 @@ const zh: Messages = {
   credit: "署名信息",
   video: "视频",
   watch: "在维基共享资源上观看",
-  map: "地图",
   source: "维基共享资源上的来源",
   back: "返回地图",
   notAffiliated: "与任何政府机构无关。",
@@ -1664,7 +1638,6 @@ const zh: Messages = {
   yourPlace: "您在这一画面中的位置",
   outsideTile: "这里暂时没有对应的卫星画面，但当前底图仍能显示这个地址。",
   openNearest: "最近的画面",
-  openPlace: "打开",
   share: "分享",
   shareTitle: "分享或下载",
   shareVia: "分享至…",
@@ -1689,9 +1662,6 @@ const zh: Messages = {
   leftSide: "左侧",
   rightSide: "右侧",
   dragHint: "拖动分割线",
-  countryThen: (y) => `所选画面周边：${y} 年的阿联酋全境`,
-  cityThen: (y, e) => `所选画面周边：${y} 年的${e}`,
-  aroundToday: "画面周边：今天",
   fromSpace: (y) => `从太空看这里：${y} 年`,
   photoMapThen: (y) => `地图：${y} 年的阿联酋全境 · 查看当前地图`,
   photoMapToday: (y) => `查看 ${y} 年的地图`,
@@ -1711,6 +1681,7 @@ const zh: Messages = {
   photoThumbs: "照片缩略图",
   hideCard: "隐藏卡片",
   fullScreen: "全屏",
+  north: "恢复正北朝上",
   metreUnit: "米",
   howPage: {
     title: "工作原理",
@@ -1718,8 +1689,8 @@ const zh: Messages = {
     modesTitle: "一个地点，一条时间轴",
     swipe: "对比：左侧是过去某一年的影像，右侧是今天或您选择的任意年份。拖动图片上的分界线，或移动下方时间轴来切换左侧的历史年份。",
     animate: "播放：点击时间轴旁的播放按钮，左侧会依次播放 1986 年至 2026 年每一年的画面。时间轴上的空缺表示该年没有可用的清晰卫星影像。",
-    photos: "照片：老照片在地图上标注了拍摄地点，也在时间轴上以圆点标出。点击一张照片，即可将它与同一年的卫星影像并排查看。“照片”标签会打开涵盖七个酋长国所有照片的地图。",
-    around: "周边：相邻地点在地图上以轮廓标出，并随时间轴切换年份，点击轮廓即可打开该地点。迪拜的地点周围会显示同一年的整个城市。",
+    photos: "照片：老照片在地图上标注了拍摄地点。点击一张照片，即可将它与同一年的卫星影像并排查看。“照片”标签会打开涵盖七个酋长国所有照片的地图。",
+    around: "周边：所有地点都随时间轴切换年份。把地图移到另一个地点，它就会以同一年份打开。迪拜的地点周围会显示同一年的整个城市。",
     search: "“在哪里？从哪一年开始？”支持输入楼宇、社区、Makani 编号或坐标，也可以填写您开始在阿联酋居住的年份，然后显示该地点的过去与现在。",
     coverageTitle: "覆盖范围",
     coverageBody: (places, dubai) =>

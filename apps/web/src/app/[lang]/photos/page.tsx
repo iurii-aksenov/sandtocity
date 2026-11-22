@@ -99,7 +99,8 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
                 <li key={p.id}>
                   <Link
                     href={localePath(locale, `/?mode=photos&photo=${encodeURIComponent(p.id)}`)}
-                    className="group block h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"
+                    title={name}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"
                   >
                     <div className="relative">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -120,9 +121,10 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
                         {photoYears(p)}
                       </span>
                     </div>
+                    {/* Every card the same height: two lines for the title, one for the place, whatever their length. */}
                     <div className="p-2.5 sm:p-3">
-                      <p className="font-display text-[15px] leading-snug text-white group-hover:text-sand">{name}</p>
-                      <p className="mt-1 line-clamp-1 text-xs text-white/55">{c?.at ?? p.subject.label}</p>
+                      <p className="line-clamp-2 h-[2.75em] font-display text-[15px] leading-snug text-white group-hover:text-sand">{name}</p>
+                      <p className="mt-1 line-clamp-1 h-[1.5em] text-xs leading-[1.5] text-white/55">{c?.at ?? p.subject.label}</p>
                       <p className="mt-1.5 text-xs text-gulf">
                         {page.onMap}{" "}
                         <span aria-hidden className="inline-block rtl:rotate-180">

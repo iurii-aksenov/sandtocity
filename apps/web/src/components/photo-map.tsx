@@ -6,8 +6,10 @@ import { Protocol } from "pmtiles";
 import { photoMidYear, photoThumb, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { HAS_COUNTRY_THEN, countryThenUrl, countryThenYear } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
+import { dirFor } from "@/lib/locale";
 import { photoCopy } from "@/lib/photo-copy";
 import { SATELLITE_STYLE, UAE_BOUNDS, UAE_CENTER } from "@/lib/site";
+import Compass from "./compass";
 import { useI18n } from "./language";
 
 let protocolAdded = false;
@@ -116,6 +118,8 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   const { locale, t } = useI18n();
   const shell = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
+  /** The same map as state, for the compass. */
+  const [mapState, setMapState] = useState<maplibregl.Map | null>(null);
   const markers = useRef<maplibregl.Marker[]>([]);
   const userMarker = useRef<maplibregl.Marker | null>(null);
   const lineReady = useRef(false);
@@ -235,7 +239,9 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
     });
 
     requestAnimationFrame(() => m.resize());
+    setMapState(m);
     return () => {
+      setMapState(null);
       markers.current.forEach((mk) => mk.remove());
       markers.current = [];
       userMarker.current?.remove();
@@ -401,6 +407,12 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   return (
     <div className="photo-map absolute inset-0" aria-label={t.mapLabel}>
       <div ref={shell} className="h-full w-full" />
+      {/* Above the zoom buttons, which move aside for the photo list in left-to-right languages. */}
+      <Compass
+        map={mapState}
+        label={t.north}
+        style={{ top: "calc(46% - 5.25rem)", right: dirFor(locale) === "rtl" ? "0.75rem" : "calc(0.75rem + var(--photo-list-room, 0px))" }}
+      />
       {thenYear != null && selectedId && (
         <button
           type="button"
