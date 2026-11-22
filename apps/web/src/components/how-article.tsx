@@ -1,9 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { COVERAGE } from "@/lib/catalog";
+import { areaById, COVERAGE, frameFor, mediaUrl } from "@/lib/catalog";
 import { howCopy } from "@/lib/how-copy";
 import { ATTRIBUTION, DATA_LICENSE, withSatelliteName } from "@/lib/site";
+import { areaName, emirateName } from "@/lib/messages";
+import { Cover, CoverTitle, StripCover } from "./cover";
 import { useI18n } from "./language";
 import { ColorMatchChart, MedianChart, PipelineSteps, ScenesChart } from "./how-visuals";
 import PageShell, { MapButton } from "./page-shell";
@@ -38,17 +40,34 @@ function Lead({ text }: { text: string }) {
   );
 }
 
+const COVER_YEARS = [1990, 2000, 2003, 2005, 2010, 2026];
+
 export default function HowArticle() {
   const { t, locale } = useI18n();
   const page = t.howPage;
   const visuals = howCopy(locale);
-  return (
-    <PageShell current="how">
-      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">
+  // The cover: the Palm and the Marina in six winters, 1990 sea to 2026 city, side by side.
+  const area = areaById("marina_palm");
+  const frames = COVER_YEARS.map((year) => frameFor(area, year))
+    .filter((f) => f !== undefined)
+    .map((f) => ({ src: mediaUrl(f.src), year: f.year }));
+  const name = areaName(locale, area.id, area.title);
+  const cover = (
+    <Cover className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">
+      <StripCover
+        frames={frames}
+        position="54% 34%"
+        label={t.placesPage.cardAlt(name, emirateName(locale, area.emirate ?? "dubai", "Dubai"), frames[0].year)}
+      />
+      <CoverTitle kicker={name}>
         {page.title}
         <span className="font-sub mt-1 block text-[0.85em] leading-[1.05] text-sand">{visuals.howSubtitle}</span>
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
+      </CoverTitle>
+    </Cover>
+  );
+  return (
+    <PageShell current="how" cover={cover}>
+      <p className="max-w-2xl font-display text-xl leading-snug text-white/85 sm:text-2xl">{page.lede}</p>
       <div className="mt-6">
         <MapButton label={page.open} />
       </div>

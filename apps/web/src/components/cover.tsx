@@ -87,3 +87,43 @@ export function SectionHead({ index, title, count }: { index: number; title: str
     </div>
   );
 }
+
+/**
+ * The same place in several years side by side, each year a vertical band of one shared frame,
+ * like a contact sheet: how a place is put together winter by winter. Bands open left to right.
+ */
+export function StripCover({ frames, label, position }: { frames: { src: string; year: number }[]; label: string; position?: string }) {
+  const n = frames.length;
+  return (
+    <div dir="ltr" role="img" aria-label={label} className="absolute inset-0">
+      {frames.map((f, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={f.year}
+          src={f.src}
+          alt=""
+          fetchPriority="high"
+          className="strip-band absolute inset-0 size-full object-cover"
+          style={{
+            objectPosition: position,
+            clipPath: `inset(0 ${((n - i - 1) * 100) / n}% 0 ${(i * 100) / n}%)`,
+            animationDelay: `${i * 140}ms`,
+          }}
+        />
+      ))}
+      {frames.slice(1).map((f, i) => (
+        <span key={f.year} aria-hidden className="absolute inset-y-0 z-[1] w-px bg-black/50" style={{ left: `${((i + 1) * 100) / n}%` }} />
+      ))}
+      {frames.map((f, i) => (
+        <span
+          key={f.year}
+          aria-hidden
+          className={`font-num absolute top-3 z-[1] text-sm [text-shadow:0_1px_10px_rgba(0,0,0,0.7)] sm:top-6 sm:text-2xl ${i === n - 1 ? "text-[#d3b98a]" : "text-white"}`}
+          style={{ left: `calc(${(i * 100) / n}% + 0.6rem)` }}
+        >
+          {f.year}
+        </span>
+      ))}
+    </div>
+  );
+}
