@@ -47,7 +47,7 @@ export function photoThumb(photo: Pick<ArchivePhoto, "id">): string {
   return `/archive/thumb/${photo.id}.webp`;
 }
 
-/** Up to 1600 px WebP of the same photo, for the page covers (scripts/archive-thumbs.mjs). */
+/** Up to 1200 px WebP of the same photo, for the page covers (scripts/archive-thumbs.mjs). */
 export function photoLarge(photo: Pick<ArchivePhoto, "id">): string {
   return `/archive/large/${photo.id}.webp`;
 }

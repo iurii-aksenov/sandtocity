@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { areaById, COVERAGE, frameFor, mediaUrl } from "@/lib/catalog";
+import { areaById, COVERAGE, frameFor, viewSrc } from "@/lib/catalog";
 import { howCopy } from "@/lib/how-copy";
 import { ATTRIBUTION, DATA_LICENSE, withSatelliteName } from "@/lib/site";
 import { areaName, emirateName } from "@/lib/messages";
@@ -50,7 +50,7 @@ export default function HowArticle() {
   const area = areaById("marina_palm");
   const frames = COVER_YEARS.map((year) => frameFor(area, year))
     .filter((f) => f !== undefined)
-    .map((f) => ({ src: mediaUrl(f.src), year: f.year }));
+    .map((f) => ({ src: viewSrc(f), year: f.year }));
   const name = areaName(locale, area.id, area.title);
   const cover = (
     <Cover className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">

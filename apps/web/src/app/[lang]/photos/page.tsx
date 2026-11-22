@@ -99,7 +99,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
             <img
               src={photoLarge(p)}
               // A phone shows these as a 90 px strip: the 240 px thumbnail is plenty there.
-              srcSet={`${photoThumb(p)} 240w, ${photoLarge(p)} 1600w`}
+              srcSet={`${photoThumb(p)} 240w, ${photoLarge(p)} 1200w`}
               sizes="(min-width: 640px) 28vw, 80px"
               alt={titleWithYears(nameOf(p), p, ", ", rtl)}
               decoding="async"
@@ -160,7 +160,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
               const c = photoCopy(locale, p.id);
               const name = c?.title ?? p.title;
               return (
-                <li key={p.id} className="reveal">
+                <li key={p.id}>
                   <Link href={onMap(p)} title={name} className="group flex h-full flex-col">
                     <div className="relative overflow-hidden rounded-2xl bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

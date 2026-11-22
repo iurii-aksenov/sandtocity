@@ -1,0 +1,6 @@
+# Cloudflare static assets (Workers): files in public/ otherwise go out with max-age=0, so every
+# visit revalidates every photo. Archive photos and their thumbnails change rarely; a day is safe.
+/archive/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/about/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

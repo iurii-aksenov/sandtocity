@@ -21,7 +21,7 @@ export function Cover({ children, credit, className = "" }: { children: ReactNod
 export function CoverTitle({ kicker, children }: { kicker?: ReactNode; children: ReactNode }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-5 pb-6 pt-28 sm:px-10 sm:pb-10">
-      {kicker && <p className="caps mb-3 text-white/75">{kicker}</p>}
+      {kicker && <div className="caps pointer-events-auto mb-3 text-white/75">{kicker}</div>}
       <h1 className="max-w-4xl font-display text-[2.7rem] leading-[0.95] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] sm:text-7xl">{children}</h1>
     </div>
   );
@@ -56,16 +56,22 @@ export function SwipeCover({
   position?: string;
 }) {
   const style: CSSProperties = position ? { objectPosition: position } : {};
+  // Only transforms move: the earlier year sits in a sliding window with a counter-slide inside it,
+  // so the browser composites each frame instead of repainting the picture (a clip-path redraws it).
   return (
-    <div dir="ltr" className="swipe absolute inset-0">
+    <div dir="ltr" className="absolute inset-0 overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={after.src} alt={after.alt} fetchPriority="high" className="absolute inset-0 size-full object-cover" style={style} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={before.src} alt={before.alt} fetchPriority="high" className="swipe-before absolute inset-0 size-full object-cover" style={style} />
-      <div aria-hidden className="swipe-line absolute inset-y-0 z-[1] w-px bg-[#d3b98a] shadow-[0_0_18px_rgba(211,185,138,0.8)]">
-        <span className="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full border border-[#d3b98a] bg-black/40 text-xs text-[#d3b98a] backdrop-blur">
-          ‹›
-        </span>
+      <div className="swipe-clip absolute inset-0 overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={before.src} alt={before.alt} fetchPriority="high" className="swipe-unclip absolute inset-0 size-full object-cover" style={style} />
+      </div>
+      <div aria-hidden className="swipe-track pointer-events-none absolute inset-0 z-[1]">
+        <div className="absolute inset-y-0 left-0 w-px bg-[#d3b98a] shadow-[0_0_18px_rgba(211,185,138,0.8)]">
+          <span className="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full border border-[#d3b98a] bg-black/55 text-xs text-[#d3b98a]">
+            ‹›
+          </span>
+        </div>
       </div>
       <span aria-hidden className="font-num absolute start-4 top-4 z-[1] text-4xl leading-none [text-shadow:0_2px_16px_rgba(0,0,0,0.6)] sm:start-8 sm:top-7 sm:text-6xl">
         {before.year}

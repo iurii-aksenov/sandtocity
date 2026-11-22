@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Cover, CoverTitle, SwipeCover } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
 import { SplitTitle } from "@/components/split-title";
@@ -111,41 +112,44 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
     ],
   };
 
-  return (
-    <PageShell current="places">
-      <JsonLd data={structured} />
-      <nav aria-label="Breadcrumb" className="text-xs text-mist">
-        <Link href={localePath(locale, "/places")} className="hover:text-white">
-          {t.places}
-        </Link>{" "}
-        / {info.emirate}
-      </nav>
-      <h1 className="font-display mt-3 text-[2.6rem] leading-[1] sm:text-6xl">
+  // The cover: this place in its first and last winter, cut by the drifting swipe line.
+  const cover = (
+    <Cover className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">
+      <SwipeCover
+        before={{ src: viewSrc(firstFrame), year: info.first, alt: page.frameAlt(info.name, info.emirate, info.first, firstFrame.label, firstFrame.metres) }}
+        after={{ src: viewSrc(lastFrame), year: info.last, alt: page.frameAlt(info.name, info.emirate, info.last, lastFrame.label, lastFrame.metres) }}
+      />
+      <CoverTitle
+        kicker={
+          <nav aria-label="Breadcrumb">
+            <Link href={localePath(locale, "/places")} className="hover:text-white">
+              {t.places}
+            </Link>{" "}
+            / {info.emirate}
+          </nav>
+        }
+      >
         <SplitTitle text={page.h1(info.name, info.first, info.last)} />
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-mist">
+      </CoverTitle>
+    </Cover>
+  );
+
+  return (
+    <PageShell current="places" cover={cover}>
+      <JsonLd data={structured} />
+      <p className="max-w-2xl font-display text-xl leading-snug text-white/85 sm:text-2xl">
         {info.note} {page.lede(area.frames.length, info.emirate)}
       </p>
-
-      <div className="mt-6 grid grid-cols-2 gap-2 sm:gap-3">
+      <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
         {[firstFrame, lastFrame].map((f) => (
-          <figure key={f.year} className="overflow-hidden rounded-2xl border border-white/10 bg-ink">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={viewSrc(f)}
-              decoding="async"
-              alt={page.frameAlt(info.name, info.emirate, f.year, f.label, f.metres)}
-              className="aspect-square w-full object-cover sm:aspect-[3/4]"
-            />
-            <figcaption className="flex flex-col px-3 py-2 text-sm sm:flex-row sm:items-baseline sm:justify-between">
-              <span className="font-display text-xl text-sand">{f.year}</span>
-              <span className="text-xs text-white/55">
-                {f.label} · {page.metres(f.metres)}
-              </span>
-            </figcaption>
-          </figure>
+          <div key={f.year} className="flex items-baseline gap-2">
+            <dt className="font-num text-lg text-sand">{f.year}</dt>
+            <dd className="text-white/55">
+              {f.label} · {page.metres(f.metres)}
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
 
       <div className="mt-6 flex flex-wrap gap-3">
         <Link

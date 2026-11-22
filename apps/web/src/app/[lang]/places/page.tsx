@@ -62,8 +62,8 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
     <Cover className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">
       <SwipeCover
         position="54% 39%"
-        before={{ src: mediaUrl(heroBefore.src), year: hero.first, alt: t.placesPage.cardAlt(hero.name, hero.emirate, hero.first) }}
-        after={{ src: mediaUrl(heroAfter.src), year: hero.last, alt: t.placesPage.cardAlt(hero.name, hero.emirate, hero.last) }}
+        before={{ src: viewSrc(heroBefore), year: hero.first, alt: t.placesPage.cardAlt(hero.name, hero.emirate, hero.first) }}
+        after={{ src: viewSrc(heroAfter), year: hero.last, alt: t.placesPage.cardAlt(hero.name, hero.emirate, hero.last) }}
       />
       <CoverTitle kicker={hero.name}>
         <SplitTitle text={title} />
@@ -91,7 +91,7 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
               // A magazine spread, not a spreadsheet: the first place of each emirate runs wide.
               const lead = i === 0 && g.places.length > 2;
               return (
-                <li key={p.slug} className={`reveal ${lead ? "col-span-2" : ""}`}>
+                <li key={p.slug} className={lead ? "col-span-2" : undefined}>
                   <Link href={p.href} className="group block h-full">
                     <div className="overflow-hidden rounded-2xl bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

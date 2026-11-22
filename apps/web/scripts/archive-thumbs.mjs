@@ -9,7 +9,7 @@ import sharp from "sharp";
 
 const PUBLIC = path.resolve(import.meta.dirname, "..", "public");
 const OUT = path.join(PUBLIC, "archive", "thumb");
-// The magazine covers of Photos and About: the originals weigh up to 2.7 MB, a 1600 px WebP ~200 KB.
+// The magazine covers of Photos and About: the originals weigh up to 2.7 MB, a 1200 px WebP ~100 KB.
 const LARGE = path.join(PUBLIC, "archive", "large");
 
 const mtime = async (p) => {
@@ -35,7 +35,7 @@ for (const photo of manifest.photos) {
   }
   const large = path.join(LARGE, `${photo.id}.webp`);
   if ((await mtime(large)) <= t) {
-    await sharp(src).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).webp({ quality: 74 }).toFile(large);
+    await sharp(src).rotate().resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true }).webp({ quality: 74 }).toFile(large);
   }
   if ((await mtime(out)) > t) continue;
   await sharp(src).rotate().resize(240, 180, { fit: "cover", position: "attention" }).webp({ quality: 70 }).toFile(out);

@@ -30,7 +30,7 @@ function Person({
 }) {
   return (
     // Both cards share one shape and stretch to the same height: two equal authors, side by side.
-    <article className="reveal group flex h-full flex-col">
+    <article className="group flex h-full flex-col">
       <a href={href} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl bg-ink" tabIndex={-1} aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
