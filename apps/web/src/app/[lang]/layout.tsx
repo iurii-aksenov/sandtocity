@@ -141,11 +141,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       suppressHydrationWarning
       className={`h-full antialiased ${body.variable} ${serif.variable} ${serifCyr.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
     >
+      <head>
+        {/* Inline and blocking, before the first paint: the stored or system theme, so the page never flashes the other one.
+            next/script beforeInteractive is not enough here: Next 16 queues it until its runtime loads. */}
+        <script id="theme" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
-        {/* Before the first paint (Next puts it in <head>): the stored or system theme, so the page never flashes the other one. */}
-        <Script id="theme" strategy="beforeInteractive">
-          {THEME_SCRIPT}
-        </Script>
         {/* React hoists these into <head>. */}
         {PRECONNECT.map((origin) => (
           <link key={origin} rel="preconnect" href={origin} crossOrigin="anonymous" />

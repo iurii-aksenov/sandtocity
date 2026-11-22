@@ -752,7 +752,7 @@ export default function Explorer() {
     "pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/90 shadow-2xl backdrop-blur-xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[24rem]";
 
   const chip = (active: boolean, tone: "sand" | "gulf") =>
-    `shrink-0 rounded-full border px-3 py-2 text-xs transition backdrop-blur-md sm:py-1.5 ${
+    `caps shrink-0 rounded-full border px-3 py-2 transition backdrop-blur-md sm:py-1.5 ${
       active
         ? tone === "sand"
           ? "border-sand/80 bg-sand/20 text-sand"
@@ -1110,8 +1110,8 @@ export default function Explorer() {
               <Link
                 href={href("/")}
                 aria-label={SITE.title}
-                // No dark band behind the header any more: a soft shadow keeps the name readable on bright sand.
-                className="min-w-0 truncate text-xl leading-none text-white [filter:drop-shadow(0_1px_6px_color-mix(in_srgb,var(--ink)_85%,transparent))] max-[359px]:text-lg sm:text-[1.75rem]"
+                // Over the satellite picture, which looks the same in both themes: light type on a dark shadow, never the theme ink.
+                className="min-w-0 truncate text-base leading-none text-[#f4f1e8] [filter:drop-shadow(0_1px_6px_rgba(7,16,11,0.85))] min-[375px]:text-lg sm:text-[1.75rem]"
               >
                 <Wordmark />
               </Link>
@@ -1129,13 +1129,13 @@ export default function Explorer() {
           </button>
           {/* Two sections and About; how it works is linked from About. */}
           <nav className="hidden shrink-0 items-center gap-1 sm:flex lg:ms-auto">
-            <Link href={href("/places")} className="caps rounded-full border border-transparent px-3 py-1.5 text-white/80 transition hover:border-white/25 hover:text-white">
+            <Link href={href("/places")} className="caps rounded-full border border-white/15 bg-ink/60 px-3 py-1.5 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white">
               {t.places}
             </Link>
-            <Link href={href("/photos")} className="caps rounded-full border border-transparent px-3 py-1.5 text-white/80 transition hover:border-white/25 hover:text-white">
+            <Link href={href("/photos")} className="caps rounded-full border border-white/15 bg-ink/60 px-3 py-1.5 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white">
               {t.modes.photos}
             </Link>
-            <Link href={href("/about")} className="caps rounded-full border border-transparent px-3 py-1.5 text-white/80 transition hover:border-white/25 hover:text-white">
+            <Link href={href("/about")} className="caps rounded-full border border-white/15 bg-ink/60 px-3 py-1.5 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white">
               {t.about}
             </Link>
           </nav>
