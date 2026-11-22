@@ -103,3 +103,9 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] Share on real devices: the iOS share sheet with picture + link already works in the simulator; still check Android Chrome / Samsung Internet, Copy, and Instagram via the share sheet.
 - [x] Per-place share picture: `apps/web/scripts/og-images.mjs` draws one per place and year pair before every build (about 400 for 25 places; previews of years taken off the site are deleted), so a shared link previews the frame itself.
 - [x] **Translations reviewed** (19 Nov 2026): all 342 texts in Arabic, Hindi, Urdu, Chinese, Spanish and French went through a review spreadsheet; 195 fixes applied (`messages.ts`, `my-year.ts`, `photo-copy.ts`), and Arabic now counts winters and years with correct agreement. Re-export the spreadsheet the same way when texts change.
+
+## Regional layers (22 Nov 2026)
+
+- [x] **North, east, Abu Dhabi 1986–2015** on the site. The Dubai layer fades out over 0.06° at its edge (`country.FEATHER`), so it meets its neighbours without a seam.
+- [ ] **Abu Dhabi Sentinel-2 2016–2026, the whole emirate** — start on a fast connection. 390 chunks a year, about 6.5 h and 10 GB each, ~3 days in all. Disk: delete each year's chunks after its tiles, keeping the two years either side (`_fill_from_years`). Before tiling, give `abu_dhabi` a feather (gaps to the grey basemap) and drop `last: 2015` from `CITY_LAYERS`. Upload with retries: on a slow link `media.sh r2` drops 33 MB files, and a run started before an export finishes misses its frames.
+- [ ] The Landsat chunks of Abu Dhabi (`data/abu_dhabi/then_*`, 19 GB) are not on Drive. Copy them or delete them (they can be rebuilt, ~20 h).
