@@ -256,10 +256,11 @@ function PhotoFull({ src, alt, closeLabel, onClose }: { src: string; alt: string
       aria-modal="true"
       aria-label={alt}
       onClick={onClose}
-      className="fixed inset-0 z-[100] grid cursor-zoom-out place-items-center bg-black/95 p-3 sm:p-8"
+      className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/95 p-3 sm:p-8"
     >
+      {/* Flex, not grid: in an auto grid row h-full took the photo's own height and pushed it off the bottom. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} className="h-full w-full object-contain" />
+      <img src={src} alt={alt} className="max-h-full max-w-full object-contain" />
       <button
         type="button"
         onClick={onClose}

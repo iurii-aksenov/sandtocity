@@ -201,6 +201,87 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
   animation: fade-in 480ms ease-out both;
 }
 
+/*
+ * Magazine covers (cover.tsx). The text sits on photographs, so it keeps the dark theme's colours
+ * in the light theme too.
+ */
+.on-photo {
+  --fg: #f4f1e8;
+  --sand: #d3b98a;
+  --gulf: #c5dbb4;
+  --mist: #8b9a8e;
+}
+
+/* A slow push-in on the cover photo, as in a film title. */
+@keyframes cover-drift {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.cover-drift {
+  animation: cover-drift 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* The swipe cover: the earlier year clipped to the left of --split, which drifts between 28 % and 72 %. */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@keyframes swipe {
+  from {
+    --split: 28%;
+  }
+  to {
+    --split: 72%;
+  }
+}
+
+.swipe {
+  animation: swipe 9s ease-in-out infinite alternate;
+}
+
+.swipe-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.swipe-line {
+  left: var(--split);
+}
+
+/* Cards rise into place as they scroll in, where the browser ties animations to scrolling. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-drift,
+  .swipe,
+  .reveal {
+    animation: none;
+  }
+}
+
 select option {
   background: var(--ink);
   color: var(--foreground);

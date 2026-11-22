@@ -47,6 +47,11 @@ export function photoThumb(photo: Pick<ArchivePhoto, "id">): string {
   return `/archive/thumb/${photo.id}.webp`;
 }
 
+/** Up to 1600 px WebP of the same photo, for the page covers (scripts/archive-thumbs.mjs). */
+export function photoLarge(photo: Pick<ArchivePhoto, "id">): string {
+  return `/archive/large/${photo.id}.webp`;
+}
+
 /** "1964", or a range like "1991–96" (PastVu style) when the exact year is unknown. */
 export function photoYears(photo: Pick<ArchivePhoto, "year" | "yearTo">): string {
   const { year, yearTo } = photo;

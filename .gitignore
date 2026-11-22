@@ -38,6 +38,7 @@ apps/web/public/archive/*.jpg
 apps/web/public/archive/*.png
 # Pin and strip thumbnails, drawn by apps/web/scripts/archive-thumbs.mjs before dev and build.
 apps/web/public/archive/thumb/
+apps/web/public/archive/large/
 apps/web/public/about/*.jpg
 # Pipeline run logs
 pipeline/*.log

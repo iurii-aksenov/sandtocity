@@ -15,11 +15,14 @@ import { Uae55Badge } from "./uae55";
 export default function PageShell({
   current,
   wide = false,
+  cover,
   children,
 }: {
   /** The section to mark in the nav; none on the "not found" page. */
   current?: "how" | "about" | "places" | "photos" | "map";
   wide?: boolean;
+  /** A magazine cover (cover.tsx) above the text: edge to edge on a phone, as wide as the grids on a desktop. */
+  cover?: ReactNode;
   children: ReactNode;
 }) {
   const width = wide ? "max-w-6xl" : "max-w-3xl";
@@ -38,7 +41,7 @@ export default function PageShell({
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/8 bg-background/85 backdrop-blur-md">
-        <div className={`mx-auto flex ${width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
+        <div className={`mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
           <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-2 text-xl text-foreground">
             <Wordmark />
             <Uae55Badge />
@@ -53,7 +56,8 @@ export default function PageShell({
           <LanguageSwitch />
         </div>
       </header>
-      <main className={`mx-auto ${width} px-4 pb-10 pt-10 leading-relaxed`}>{children}</main>
+      {cover && <div className="mx-auto max-w-6xl sm:px-4 sm:pt-4">{cover}</div>}
+      <main className={`mx-auto ${width} px-4 pb-10 ${cover ? "pt-8 sm:pt-12" : "pt-10"} leading-relaxed`}>{children}</main>
       <footer className={`mx-auto ${width} border-t border-white/8 px-4 pb-10 pt-6`}>
         <Copyright className="text-sm text-mist" />
       </footer>

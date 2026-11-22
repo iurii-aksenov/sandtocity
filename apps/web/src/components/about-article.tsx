@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { photoById, photoLarge } from "@/lib/archive";
 import { howCopy } from "@/lib/how-copy";
+import { photoCopy } from "@/lib/photo-copy";
 import { myYearCopy } from "@/lib/my-year";
 import { useI18n } from "./language";
 import { PipelineSteps, ScenesChart } from "./how-visuals";
+import { Cover, CoverImage, CoverTitle } from "./cover";
 import PageShell from "./page-shell";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
@@ -27,22 +30,25 @@ function Person({
 }) {
   return (
     // Both cards share one shape and stretch to the same height: two equal authors, side by side.
-    <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-      <div className="flex items-center gap-4">
-        <a href={href} target="_blank" rel="noreferrer" className="shrink-0" tabIndex={-1} aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo} alt="" width={96} height={96} className="size-20 rounded-2xl object-cover sm:size-24" />
+    <article className="reveal group flex h-full flex-col">
+      <a href={href} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl bg-ink" tabIndex={-1} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photo}
+          alt=""
+          width={400}
+          height={400}
+          loading="lazy"
+          className="aspect-[4/5] w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+        />
+      </a>
+      <p className="caps mt-4 text-sand">{role}</p>
+      <h3 className="mt-1 font-display text-3xl text-white">
+        <a href={href} target="_blank" rel="noreferrer" className="hover:text-sand">
+          {name}
         </a>
-        <div className="min-w-0">
-          <h3 className="font-display text-xl text-white">
-            <a href={href} target="_blank" rel="noreferrer" className="hover:underline">
-              {name}
-            </a>
-          </h3>
-          <p className="mt-0.5 text-sm text-sand">{role}</p>
-        </div>
-      </div>
-      <p className="mt-4 text-sm leading-relaxed text-white/75">{bio}</p>
+      </h3>
+      <p className="mt-3 text-sm leading-relaxed text-white/75">{bio}</p>
       <a href={href} target="_blank" rel="noreferrer" className="mt-auto self-start pt-3 text-sm text-gulf underline underline-offset-2">
         {linkLabel}
       </a>
@@ -55,13 +61,20 @@ export default function AboutArticle() {
   const page = t.aboutPage;
   const myYear = myYearCopy(locale);
   const visuals = howCopy(locale);
-  return (
-    <PageShell current="about">
-      <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">
+  // The cover: Dubai from the ISS in 2019, both Palms and The World, the city the map follows.
+  const shot = photoById("dubai_iss_2019");
+  const cover = shot && (
+    <Cover credit={`${shot.credit} · ${shot.license}`} className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">
+      <CoverImage src={photoLarge(shot)} alt={photoCopy(locale, shot.id)?.title ?? shot.title} position="40% 55%" />
+      <CoverTitle>
         {page.title}
         <span className="font-sub mt-1 block text-[0.85em] leading-[1.05] text-sand">{visuals.aboutSubtitle}</span>
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-mist">{page.lede}</p>
+      </CoverTitle>
+    </Cover>
+  );
+  return (
+    <PageShell current="about" cover={cover}>
+      <p className="max-w-2xl font-display text-xl leading-snug text-white/85 sm:text-2xl">{page.lede}</p>
 
       {/* Why: the answer to "why not just Google Earth" — a person's year, not an archive. */}
       <section className="relative mt-10 overflow-hidden rounded-3xl border border-sand/30 bg-gradient-to-br from-sand/[0.12] via-white/[0.03] to-gulf/[0.08] p-6 sm:p-8">
