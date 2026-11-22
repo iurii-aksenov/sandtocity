@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { CATALOG, mediaUrl, nearestFrame, withEmirate, type AreaSample } from "./catalog";
 import { languageAlternates, localePath, LOCALES, OG_LOCALE, type Locale } from "./locale";
 import { areaName, emirateName, MESSAGES, placeNote } from "./messages";
-import { SITE } from "./site";
+import { DATA_LICENSE, SITE } from "./site";
+
+export { DATA_LICENSE };
 
 /**
  * Search, AI-answer and link-preview helpers. Every page exists in English (no prefix) and

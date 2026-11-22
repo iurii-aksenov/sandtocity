@@ -7,7 +7,7 @@ import { SplitTitle } from "@/components/split-title";
 import { absoluteMedia, frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
 import { localePath, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { allPlaces, areaBySlug, LICENSE_NOTE, ogImage, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
+import { allPlaces, areaBySlug, DATA_LICENSE, LICENSE_NOTE, ogImage, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
 import { ATTRIBUTION, SITE } from "@/lib/site";
 
 /**
@@ -80,6 +80,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         inLanguage: locale,
         isPartOf: { "@id": `${SITE.url}/#website` },
         creator: PUBLISHER,
+        license: DATA_LICENSE,
         isAccessibleForFree: true,
         creditText: LICENSE_NOTE,
         temporalCoverage: `${info.first}/${info.last}`,

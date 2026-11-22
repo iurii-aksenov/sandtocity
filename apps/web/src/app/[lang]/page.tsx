@@ -8,7 +8,7 @@ import { CATALOG, withEmirate } from "@/lib/catalog";
 import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { myYearCopy, ogMine } from "@/lib/my-year";
-import { allPlaces, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
+import { allPlaces, DATA_LICENSE, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
 import { readShareParams } from "@/lib/share-link";
 import { LAST_YEAR, SITE } from "@/lib/site";
 
@@ -104,6 +104,7 @@ const STRUCTURED = {
       description: `Cloud-free yearly median composites (clear pictures from 1 Nov to 31 Mar) for ${allPlaces().length} places across all seven emirates of the United Arab Emirates. Landsat 4/5/7/8 at 30 m for 1986–2015 and Copernicus Sentinel-2 at 10 m for 2016–${LAST_YEAR}.`,
       url: SITE.url,
       creator: PUBLISHER,
+      license: DATA_LICENSE,
       isAccessibleForFree: true,
       creditText: LICENSE_NOTE,
       temporalCoverage: `1986/${LAST_YEAR}`,
@@ -115,9 +116,17 @@ const STRUCTURED = {
       keywords: ["satellite imagery", "Landsat", "Sentinel-2", "urban growth", "UAE", "Dubai", "timelapse"],
       hasPart: allPlaces().map((area) => {
         const info = placeInfo(area);
-        // Google rejects a Dataset without a description, even a nested one.
+        // Google checks nested Datasets on their own: each needs description, creator and license.
         const url = `${SITE.url}${info.path}`;
-        return { "@type": "Dataset", "@id": `${url}#dataset`, name: info.title, description: info.description, url };
+        return {
+          "@type": "Dataset",
+          "@id": `${url}#dataset`,
+          name: info.title,
+          description: info.description,
+          url,
+          creator: PUBLISHER,
+          license: DATA_LICENSE,
+        };
       }),
     },
   ],

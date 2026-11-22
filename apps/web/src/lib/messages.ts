@@ -47,6 +47,8 @@ export type Messages = {
   source: string;
   back: string;
   notAffiliated: string;
+  /** Copyright line after "© <year> Sand to City.", followed by the "CC BY 4.0" link. */
+  rightsReserved: string;
   photosCount: (n: number) => string;
   /** Count of yearly frames: "35 frames". The key name is older than the wording. */
   winters: (n: number) => string;
@@ -141,6 +143,8 @@ export type Messages = {
     coverageBody: (places: number, dubai: number) => string;
     reuseTitle: string;
     reuseBody: string;
+    /** Sentence before the "CC BY 4.0" link in the reuse section (anchor #license). */
+    licenseLead: string;
     open: string;
   };
   /** Titles, descriptions and alt text for search and link previews. */
@@ -242,6 +246,7 @@ const en: Messages = {
   source: "Source on Wikimedia Commons",
   back: "Back to the map",
   notAffiliated: "Not affiliated with any government body.",
+  rightsReserved: "All rights reserved, except the satellite imagery:",
   photosCount: (n) => `${n} photos`,
   winters: (n) => (n === 1 ? "1 frame" : `${n} frames`),
   searchPlaceholder: "Tower, community, Makani, or coordinates",
@@ -315,6 +320,7 @@ const en: Messages = {
     reuseTitle: "Using the pictures",
     reuseBody:
       "Download any frame, the before | after comparison or the timelapse, or share a link with its preview. Keep the credit line with it: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. The “Now” picture belongs to Esri and its partners: link to it, do not copy it.",
+    licenseLead: "Licence: the frames, comparisons and timelapses made on this site are shared under",
     techTitle: "Technical details",
     sourcesTitle: "Where the pictures come from",
     srcLandsat: "1986–2015: Landsat 4, 5, 7 and 8 (NASA / USGS), 30 m per pixel.",
@@ -437,6 +443,7 @@ const ru: Messages = {
   source: "Источник на Wikimedia Commons",
   back: "К карте",
   notAffiliated: "Не связано ни с одним государственным органом.",
+  rightsReserved: "Все права защищены, кроме спутниковых снимков:",
   photosCount: (n) => `${n} фото`,
   winters: ruFrames,
   searchPlaceholder: "Башня, район, Makani или координаты",
@@ -510,6 +517,7 @@ const ru: Messages = {
     reuseTitle: "Как использовать снимки",
     reuseBody:
       "Любой кадр, сравнение «до и после» и ролик можно скачать и выложить или поделиться ссылкой с превью. Оставьте рядом подпись: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. Снимок «Сейчас» принадлежит Esri и партнёрам: на него можно дать ссылку, копировать нельзя.",
+    licenseLead: "Лицензия: кадры, сравнения и ролики, сделанные на этом сайте, распространяются по лицензии",
     techTitle: "Технические детали",
     sourcesTitle: "Откуда снимки",
     srcLandsat: "1986–2015: Landsat 4, 5, 7 и 8 (NASA / USGS), 30 м на пиксель.",
@@ -633,6 +641,7 @@ const ar: Messages = {
   source: "المصدر على ويكيميديا كومنز",
   back: "العودة إلى الخريطة",
   notAffiliated: "غير تابع لأي جهة حكومية.",
+  rightsReserved: "جميع الحقوق محفوظة، باستثناء صور الأقمار الصناعية:",
   photosCount: (n) => `${n} صور`,
   winters: arFrames,
   searchPlaceholder: "برج أو منطقة أو مكاني أو إحداثيات",
@@ -706,6 +715,7 @@ const ar: Messages = {
     reuseTitle: "استخدام الصور",
     reuseBody:
       "يمكنك تنزيل أي إطار أو مقارنة «قبل وبعد» أو فيديو زمني متسارع ونشره، أو مشاركة رابط مع معاينته، مع الاحتفاظ بنص نسب المصدر: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. الصورة الحالية مملوكة لـEsri وشركائها: شارك رابطها ولا تنسخها.",
+    licenseLead: "الترخيص: الإطارات والمقارنات والفيديوهات الزمنية المصنوعة على هذا الموقع متاحة بموجب ترخيص",
     techTitle: "تفاصيل تقنية",
     sourcesTitle: "من أين تأتي الصور",
     srcLandsat: "1986–2015: لاندسات 4 و5 و7 و8 (ناسا / هيئة المسح الجيولوجي الأمريكية)، 30 مترًا لكل بكسل.",
@@ -832,6 +842,7 @@ const es: Messages = {
   source: "Fuente en Wikimedia Commons",
   back: "Volver al mapa",
   notAffiliated: "Sin relación con ningún organismo gubernamental.",
+  rightsReserved: "Todos los derechos reservados, salvo las imágenes de satélite:",
   photosCount: (n) => (n === 1 ? "1 foto" : `${n} fotos`),
   winters: esFrames,
   searchPlaceholder: "Torre, barrio, Makani o coordenadas",
@@ -905,6 +916,7 @@ const es: Messages = {
     reuseTitle: "Cómo usar las imágenes",
     reuseBody:
       "Descarga y publica cualquier imagen, la comparación antes | después o el timelapse, o comparte un enlace con su vista previa. Conserva esta mención de autoría: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. La imagen actual pertenece a Esri y sus socios: comparte un enlace, no la copies.",
+    licenseLead: "Licencia: las imágenes, comparaciones y timelapses creados en este sitio se publican bajo la licencia",
     techTitle: "Detalles técnicos",
     sourcesTitle: "De dónde salen las imágenes",
     srcLandsat: "1986–2015: Landsat 4, 5, 7 y 8 (NASA / USGS), 30 m por píxel.",
@@ -1030,6 +1042,7 @@ const fr: Messages = {
   source: "Source sur Wikimedia Commons",
   back: "Retour à la carte",
   notAffiliated: "Aucun lien avec un organisme gouvernemental.",
+  rightsReserved: "Tous droits réservés, sauf les images satellite\u00a0:",
   photosCount: (n) => (n <= 1 ? `${n} photo` : `${n} photos`),
   winters: frFrames,
   searchPlaceholder: "Tour, quartier, Makani ou coordonnées",
@@ -1104,6 +1117,7 @@ const fr: Messages = {
     reuseTitle: "Réutiliser les images",
     reuseBody:
       "Vous pouvez télécharger et publier n’importe quelle image, la comparaison avant | après ou le timelapse, ou partager un lien avec son aperçu. Conservez cette mention de crédit\u00a0: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. L’image actuelle appartient à Esri et à ses partenaires\u00a0: partagez un lien, ne la copiez pas.",
+    licenseLead: "Licence\u00a0: les images, comparaisons et timelapses réalisés sur ce site sont diffusés sous licence",
     techTitle: "Détails techniques",
     sourcesTitle: "D’où viennent les images",
     srcLandsat: "1986–2015\u00a0: Landsat 4, 5, 7 et 8 (NASA / USGS), 30\u00a0m par pixel.",
@@ -1233,6 +1247,7 @@ const hi: Messages = {
   source: "Wikimedia Commons पर स्रोत",
   back: "नक्शे पर वापस",
   notAffiliated: "किसी भी सरकारी संस्था से संबद्ध नहीं।",
+  rightsReserved: "सर्वाधिकार सुरक्षित, उपग्रह तस्वीरों को छोड़कर:",
   photosCount: (n) => (n === 1 ? "1 तस्वीर" : `${n} तस्वीरें`),
   winters: hiFrames,
   searchPlaceholder: "टावर, इलाका, Makani या निर्देशांक",
@@ -1306,6 +1321,7 @@ const hi: Messages = {
     reuseTitle: "तस्वीरों का इस्तेमाल",
     reuseBody:
       "कोई भी फ़्रेम, पहले | बाद की तुलना या टाइमलैप्स डाउनलोड करके पोस्ट करें, या प्रीव्यू वाला लिंक शेयर करें। उसके साथ यह श्रेय ज़रूर रखें: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. वर्तमान बेसमैप Esri और उसके भागीदारों का है: उसका लिंक शेयर करें, तस्वीर कॉपी न करें।",
+    licenseLead: "लाइसेंस: इस साइट पर बने फ़्रेम, तुलनाएँ और टाइमलैप्स इस लाइसेंस के तहत उपलब्ध हैं:",
     techTitle: "तकनीकी जानकारी",
     sourcesTitle: "तस्वीरें कहाँ से आती हैं",
     srcLandsat: "1986–2015: Landsat 4, 5, 7 और 8 (NASA / USGS), 30 मीटर प्रति पिक्सेल।",
@@ -1429,6 +1445,7 @@ const ur: Messages = {
   source: "Wikimedia Commons پر ماخذ",
   back: "نقشے پر واپس",
   notAffiliated: "کسی سرکاری ادارے سے وابستہ نہیں۔",
+  rightsReserved: "جملہ حقوق محفوظ ہیں، سوائے سیٹلائٹ تصاویر کے:",
   photosCount: (n) => (n === 1 ? "1 تصویر" : `${n} تصاویر`),
   winters: urFrames,
   searchPlaceholder: "ٹاور، علاقہ، Makani یا کوآرڈینیٹس",
@@ -1502,6 +1519,7 @@ const ur: Messages = {
     reuseTitle: "تصاویر کا استعمال",
     reuseBody:
       "کوئی بھی فریم، پہلے | بعد کا موازنہ یا ٹائم لیپس ڈاؤن لوڈ کر کے پوسٹ کریں، یا پیش منظر والا لنک شیئر کریں۔ اس کے ساتھ یہ کریڈٹ ضرور رکھیں: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. موجودہ نقشے کی تصویر Esri اور اس کے شراکت داروں کی ملکیت ہے: اس کا لنک شیئر کریں، تصویر نقل نہ کریں۔",
+    licenseLead: "لائسنس: اس سائٹ پر بنے فریم، موازنے اور ٹائم لیپس اس لائسنس کے تحت دستیاب ہیں:",
     techTitle: "تکنیکی تفصیلات",
     sourcesTitle: "تصاویر کہاں سے آتی ہیں",
     srcLandsat: "1986–2015: Landsat 4، 5، 7 اور 8 (NASA / USGS)، 30 میٹر فی پکسل۔",
@@ -1625,6 +1643,7 @@ const zh: Messages = {
   source: "维基共享资源上的来源",
   back: "返回地图",
   notAffiliated: "与任何政府机构无关。",
+  rightsReserved: "保留所有权利，卫星影像除外：",
   photosCount: (n) => `${n} 张照片`,
   winters: zhFrames,
   searchPlaceholder: "楼宇、社区、Makani 编号或坐标",
@@ -1698,6 +1717,7 @@ const zh: Messages = {
     reuseTitle: "如何使用这些影像",
     reuseBody:
       "您可以下载并发布任何画面、前后对比图或延时动画，也可以分享带预览的链接，但请保留来源署名：Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data。当前底图版权归 Esri 及其合作伙伴所有：可以分享链接，但不要复制影像。",
+    licenseLead: "许可：本站制作的画面、对比图和延时动画以以下许可发布：",
     techTitle: "技术细节",
     sourcesTitle: "影像来源",
     srcLandsat: "1986–2015 年：Landsat 4、5、7、8（NASA / USGS），每像素 30 米。",

@@ -121,3 +121,10 @@ export const SATELLITE_STYLE = {
 
 /** Landsat Explorer / Wayback naming: swipe + animate + photo map. */
 export type ViewMode = "swipe" | "animate" | "photos";
+
+/**
+ * License of the derived composites (Google's Dataset rich result wants a URL). The site already lets
+ * anyone download and republish frames as long as the credit line stays, which is CC BY 4.0;
+ * shown at /how-it-works#license. The sources allow it: Landsat is public domain, Copernicus Sentinel data is free and open.
+ */
+export const DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/";

@@ -116,4 +116,6 @@ Not affiliated with any government body.
 
 ## License
 
-[MIT](LICENSE) © Iurii Aksenov
+Code: [MIT](LICENSE) © Iurii Aksenov
+
+Imagery (composites, comparisons, timelapses): [CC BY 4.0](DATA-LICENSE.md), keep the credit line.

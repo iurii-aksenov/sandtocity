@@ -38,6 +38,7 @@ import {
   SITE,
   type ViewMode,
 } from "@/lib/site";
+import { CopyrightShort } from "./copyright";
 import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, PinIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
 import { LanguageSwitch, useI18n } from "./language";
 import { ThemeSwitch } from "./theme";
@@ -782,6 +783,12 @@ export default function Explorer() {
         {showsEsri && SATELLITE_PROVIDER === "esri" ? `${creditsOpen ? SATELLITE_ATTRIBUTION : SATELLITE_ATTRIBUTION_SHORT} · ` : ""}
         {creditsOpen ? ATTRIBUTION : ATTRIBUTION_SHORT}
         {mode === "photos" ? ` · ${t.photoCredit}` : ""}
+        {creditsOpen ? (
+          <>
+            {" · "}
+            <CopyrightShort />
+          </>
+        ) : null}
       </p>
       <button
         type="button"

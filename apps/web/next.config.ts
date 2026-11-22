@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   // Serve image files as stored. The optimizer recompresses JPEGs and leaves black blocks.
   images: { unoptimized: true },
+  // Year of the build for the copyright line in prerendered HTML; the browser updates it after load.
+  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) },
   cacheComponents: true,
   partialPrefetching: true,
   // Put <head> tags in the first bytes for every client. Telegram, Snapchat, Viber and AI crawlers

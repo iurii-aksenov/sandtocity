@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { COVERAGE } from "@/lib/catalog";
 import { howCopy } from "@/lib/how-copy";
-import { ATTRIBUTION, withSatelliteName } from "@/lib/site";
+import { ATTRIBUTION, DATA_LICENSE, withSatelliteName } from "@/lib/site";
 import { useI18n } from "./language";
 import { ColorMatchChart, MedianChart, PipelineSteps, ScenesChart } from "./how-visuals";
 import PageShell, { MapButton } from "./page-shell";
@@ -84,6 +84,13 @@ export default function HowArticle() {
 
       <Section title={page.reuseTitle}>
         <p>{withSatelliteName(page.reuseBody)}</p>
+        <p id="license" className="scroll-mt-24">
+          {page.licenseLead}{" "}
+          <a href={DATA_LICENSE} rel="license" className="text-sand underline underline-offset-2">
+            CC BY 4.0
+          </a>
+          .
+        </p>
       </Section>
 
       <section className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-sm text-white/70">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
+import Copyright from "./copyright";
 import { LanguageSwitch, useI18n } from "./language";
 import { ThemeSwitch } from "./theme";
 import { Uae55Badge } from "./uae55";
@@ -52,7 +53,10 @@ export default function PageShell({
           <LanguageSwitch />
         </div>
       </header>
-      <main className={`mx-auto ${width} px-4 pb-16 pt-10 leading-relaxed`}>{children}</main>
+      <main className={`mx-auto ${width} px-4 pb-10 pt-10 leading-relaxed`}>{children}</main>
+      <footer className={`mx-auto ${width} border-t border-white/8 px-4 pb-10 pt-6`}>
+        <Copyright className="text-sm text-mist" />
+      </footer>
     </div>
   );
 }
