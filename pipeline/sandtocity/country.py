@@ -33,7 +33,17 @@ UAE_BBOX = (51.5, 22.6, 56.45, 26.15)
 DUBAI_BBOX = (54.85, 24.75, 56.05, 25.45)
 # The emirate of Abu Dhabi from the Saudi border to Al Ain, with its islands.
 ABU_DHABI_BBOX = (51.55, 22.6, 56.0, 24.95)
-REGIONS = {"uae": UAE_BBOX, "dubai": DUBAI_BBOX, "abu_dhabi": ABU_DHABI_BBOX}
+# Umm Al Quwain and Ras Al Khaimah up to the Musandam border.
+NORTH_BBOX = (55.45, 25.45, 56.2, 26.1)
+# The east coast: Fujairah, Kalba, Khor Fakkan and Dibba.
+EAST_BBOX = (56.0, 24.95, 56.45, 25.65)
+REGIONS = {
+    "uae": UAE_BBOX,
+    "dubai": DUBAI_BBOX,
+    "abu_dhabi": ABU_DHABI_BBOX,
+    "north": NORTH_BBOX,
+    "east": EAST_BBOX,
+}
 CHUNK_Z = 9
 MAX_Z = 12
 MIN_Z = 6

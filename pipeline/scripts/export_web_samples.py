@@ -226,7 +226,7 @@ def _frame_ok(path, year: int, skip: set[int]) -> bool:
 
 
 # Regions with their own layer and look, in the order a place is matched to them.
-REGION_LOOKS = ("dubai", "abu_dhabi")
+REGION_LOOKS = ("dubai", "abu_dhabi", "north", "east")
 
 
 def _region_look(b, looks: dict) -> dict | None:

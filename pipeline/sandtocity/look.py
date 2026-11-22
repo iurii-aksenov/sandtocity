@@ -38,6 +38,10 @@ from . import country as c
 PATCHES = {
     "dubai": ((55.42, 24.86, 55.52, 24.94), (54.95, 25.25, 55.0, 25.3)),
     "abu_dhabi": ((54.60, 23.95, 54.70, 24.03), (54.30, 24.80, 54.35, 24.85)),
+    # Inland Ras Al Khaimah and off its coast (Umm Al Quwain is within 5 %).
+    "north": ((55.78, 25.45, 55.88, 25.53), (55.70, 25.90, 55.75, 25.95)),
+    # The gravel plain behind the mountains and the Gulf of Oman off Fujairah.
+    "east": ((55.95, 24.90, 56.03, 24.98), (56.40, 25.15, 56.45, 25.20)),
 }
 SAND_RGB = np.array([222, 196, 160]) / 255
 SEA_RGB = np.array([18, 30, 44]) / 255
