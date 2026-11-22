@@ -52,23 +52,6 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: light) {
-  html:not([data-theme]) {
-    --background: #efebe2;
-    --foreground: #0c140f;
-    --ink: #f7f4ec;
-    --sand: #8a6a2e;
-    --gulf: #2f5a3c;
-    --mist: #5c6b60;
-    --fg: #0c140f;
-    --year-ink: 45%;
-    --viz-1: #a8741c;
-    --viz-2: #c2477a;
-    --viz-3: #2a78b6;
-    color-scheme: light;
-  }
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

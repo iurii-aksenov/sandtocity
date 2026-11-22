@@ -7,14 +7,14 @@ import { useI18n } from "./language";
 
 export type Theme = "light" | "dark";
 
-/** Where the choice is kept; without one the system theme decides (see THEME_SCRIPT). */
+/** Where the choice is kept; without one the site is dark, whatever the system theme. */
 const KEY = "stc.theme";
 
 /**
- * Runs in <head> before the first paint, so a light-theme visitor never sees the dark page flash.
- * A stored choice wins; otherwise the system preference.
+ * Runs in <head> before the first paint, so a visitor who chose light never sees the dark page flash.
+ * A stored choice wins; otherwise dark.
  */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("${KEY}");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}`;
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("${KEY}");if(t!=="light")t="dark";document.documentElement.dataset.theme=t}catch(e){}`;
 
 /** The button names the theme it switches to. Texts other than en and ru were written without a native speaker. */
 const LABELS: Record<Locale, Record<Theme, string>> = {
@@ -36,10 +36,9 @@ function ensureTheme() {
   if (document.documentElement.dataset.theme) return;
   try {
     const stored = localStorage.getItem(KEY);
-    document.documentElement.dataset.theme =
-      stored === "light" || stored === "dark" ? stored : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
   } catch {
-    // Storage blocked: the CSS follows the system theme on its own.
+    // Storage blocked: the page stays on the dark :root default.
   }
   listeners.forEach((fn) => fn());
 }

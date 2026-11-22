@@ -106,11 +106,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Draw under the notch / home indicator; header and panel pad themselves with env(safe-area-inset-*).
   viewportFit: "cover",
-  // The browser bar follows the system theme; a theme picked on the site is not known to the server.
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efebe2" },
-    { media: "(prefers-color-scheme: dark)", color: "#07100b" },
-  ],
+  // The site is dark unless the visitor picks light; the server does not know that choice.
+  themeColor: "#07100b",
 };
 
 /**

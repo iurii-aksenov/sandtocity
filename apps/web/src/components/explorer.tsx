@@ -1276,9 +1276,10 @@ export default function Explorer() {
                 aria-pressed={markerStyle === "thumbs"}
                 aria-label={t.photoThumbs}
                 title={t.photoThumbs}
-                className={roundButton(markerStyle === "thumbs")}
+                className={roundButton(false)}
               >
-                <PhotoIcon size={16} />
+                {/* Same as the satellite button: crossed out when the pictures are off, never tinted. */}
+                {markerStyle === "thumbs" ? <PhotoIcon size={16} /> : <PhotoOffIcon size={16} />}
               </button>
             ) : (
               placePhotos.length > 0 && (
@@ -1288,7 +1289,7 @@ export default function Explorer() {
                   aria-pressed={!pinsHidden}
                   aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
                   title={pinsHidden ? t.showPhotos : t.hidePhotos}
-                  className={roundButton(!pinsHidden)}
+                  className={roundButton(false)}
                 >
                   {pinsHidden ? <PhotoOffIcon size={16} /> : <PhotoIcon size={16} />}
                 </button>
