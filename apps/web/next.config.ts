@@ -1,15 +1,22 @@
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 import { LOCALE_COOKIE, LOCALES, type Locale } from "./src/lib/locale";
 
 /** Any path that does not already start with a locale segment. */
 const UNPREFIXED = "/:path((?!(?:en|ru|ar|es|fr|hi|ur|zh)(?:/|$)).+)";
 
+// Version of the site link-preview card (public/og/site.jpg, drawn by prebuild). Its URL never
+// changes otherwise, so messengers keep showing the old picture after it is redrawn.
+const SITE_OG_FILE = "public/og/site.jpg";
+const ogSiteVersion = existsSync(SITE_OG_FILE) ? createHash("md5").update(readFileSync(SITE_OG_FILE)).digest("hex").slice(0, 8) : "";
+
 const nextConfig: NextConfig = {
   /* config options here */
   // Serve image files as stored. The optimizer recompresses JPEGs and leaves black blocks.
   images: { unoptimized: true },
   // Year of the build for the copyright line in prerendered HTML; the browser updates it after load.
-  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) },
+  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()), NEXT_PUBLIC_OG_SITE_V: ogSiteVersion },
   cacheComponents: true,
   partialPrefetching: true,
   // Put <head> tags in the first bytes for every client. Telegram, Snapchat, Viber and AI crawlers

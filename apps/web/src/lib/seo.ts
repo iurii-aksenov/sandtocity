@@ -112,7 +112,9 @@ export function ogPair(areaId: string = DEFAULT_OG_AREA, before?: number): { pat
 }
 
 /** Card for pages that are not one place (home, /places, /about, /how-it-works); drawn by scripts/og-images.mjs. */
-export const SITE_OG = mediaUrl("/og/site.jpg");
+// ?v= is the card's content hash (next.config.ts): a redrawn card gets a new URL, so messengers fetch it again.
+const SITE_OG_V = process.env.NEXT_PUBLIC_OG_SITE_V;
+export const SITE_OG = mediaUrl("/og/site.jpg") + (SITE_OG_V ? `?v=${SITE_OG_V}` : "");
 
 export function ogImage(areaId?: string, before?: number): string {
   return ogPair(areaId, before).path;
