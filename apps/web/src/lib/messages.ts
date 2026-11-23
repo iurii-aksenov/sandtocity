@@ -99,8 +99,6 @@ export type Messages = {
   yourYear: string;
   /** Panel switch, satellite side: the place screen. */
   toSatellite: string;
-  /** Panel switch, photo side: the country-wide photo map. */
-  photosTab: (n: number) => string;
   /** Opens the full photo card from the small one on the Swipe screen. */
   openPhoto: string;
   hidePhotos: string;
@@ -296,7 +294,6 @@ const en: Messages = {
   photosAllYears: "Show all years",
   yourYear: "your year",
   toSatellite: "Satellite",
-  photosTab: (n) => `Photos · ${n}`,
   openPhoto: "Open photo",
   hidePhotos: "Hide photos",
   showPhotos: "Show photos",
@@ -494,7 +491,6 @@ const ru: Messages = {
   photosAllYears: "Показать все годы",
   yourYear: "ваш год",
   toSatellite: "Спутник",
-  photosTab: (n) => `Фото · ${n}`,
   openPhoto: "Открыть фото",
   hidePhotos: "Скрыть фото",
   showPhotos: "Показать фото",
@@ -615,7 +611,7 @@ const ru: Messages = {
 
 const ar: Messages = {
   srTitle: "Sand to City — الإمارات السبع من الفضاء، بين الماضي والحاضر",
-  modes: { swipe: "مقارنة", animate: "عرض زمني متحرك", photos: "صور" },
+  modes: { swipe: "مقارنة", animate: "عرض زمني متحرك", photos: "الصور" },
   allUae: "كل الإمارات",
   emiratePicker: "الإمارة",
   uae: "الإمارات العربية المتحدة",
@@ -693,7 +689,6 @@ const ar: Messages = {
   photosAllYears: "اعرض كل السنوات",
   yourYear: "سنتك",
   toSatellite: "القمر الصناعي",
-  photosTab: (n) => `الصور · ${n}`,
   openPhoto: "افتح الصورة",
   hidePhotos: "إخفاء الصور",
   showPhotos: "إظهار الصور",
@@ -895,7 +890,6 @@ const es: Messages = {
   photosAllYears: "Ver todos los años",
   yourYear: "tu año",
   toSatellite: "Satélite",
-  photosTab: (n) => `Fotos · ${n}`,
   openPhoto: "Abrir foto",
   hidePhotos: "Ocultar fotos",
   showPhotos: "Mostrar fotos",
@@ -1097,7 +1091,6 @@ const fr: Messages = {
   photosAllYears: "Voir toutes les années",
   yourYear: "votre année",
   toSatellite: "Satellite",
-  photosTab: (n) => `Photos · ${n}`,
   openPhoto: "Ouvrir la photo",
   hidePhotos: "Masquer les photos",
   showPhotos: "Afficher les photos",
@@ -1302,7 +1295,6 @@ const hi: Messages = {
   photosAllYears: "सभी वर्ष दिखाएँ",
   yourYear: "आपका वर्ष",
   toSatellite: "उपग्रह",
-  photosTab: (n) => `तस्वीरें · ${n}`,
   openPhoto: "फ़ोटो खोलें",
   hidePhotos: "तस्वीरें छिपाएँ",
   showPhotos: "तस्वीरें दिखाएँ",
@@ -1501,7 +1493,6 @@ const ur: Messages = {
   photosAllYears: "تمام سال دکھائیں",
   yourYear: "آپ کا سال",
   toSatellite: "سیٹلائٹ",
-  photosTab: (n) => `تصاویر · ${n}`,
   openPhoto: "تصویر کھولیں",
   hidePhotos: "تصاویر چھپائیں",
   showPhotos: "تصاویر دکھائیں",
@@ -1700,7 +1691,6 @@ const zh: Messages = {
   photosAllYears: "显示所有年份",
   yourYear: "你的年份",
   toSatellite: "卫星图",
-  photosTab: (n) => `照片 · ${n}`,
   openPhoto: "打开照片",
   hidePhotos: "隐藏照片",
   showPhotos: "显示照片",

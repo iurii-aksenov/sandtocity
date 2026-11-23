@@ -1304,7 +1304,7 @@ export default function Explorer() {
                     mode === m ? "bg-gulf text-ink" : "text-white/70 hover:text-white"
                   }`}
                 >
-                  {m === "swipe" ? t.toSatellite : t.photosTab(ARCHIVE.photos.length)}
+                  {m === "swipe" ? t.toSatellite : t.modes.photos}
                 </button>
               ))}
             </div>
