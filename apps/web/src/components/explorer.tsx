@@ -590,7 +590,8 @@ export default function Explorer() {
     typeof window === "undefined"
       ? SITE.url
       : buildShareUrl(`${window.location.origin}${pathname}`, {
-          areaId,
+          // The photo map with no photo is the whole UAE: a place here would open its photo instead.
+          areaId: mode === "photos" && !photoId ? "" : areaId,
           mode,
           year: mode === "photos" ? selectedPhoto?.year : shareYear,
           after: mode === "swipe" && !sharpNow ? afterFrame?.year : undefined,
