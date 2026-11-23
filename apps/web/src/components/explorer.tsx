@@ -748,8 +748,7 @@ export default function Explorer() {
       {mode === "photos" ? (
         <>
           <PhotoIcon size={HEADER_ICON} className="shrink-0" />
-          <span className="shrink-0 text-white/55">{photoFilterTitle}</span>
-          <span className="truncate">{t.photosCount(archivePhotos.length)}</span>
+          <span className="truncate">{photoFilterTitle}</span>
         </>
       ) : (
         <>
@@ -944,7 +943,7 @@ export default function Explorer() {
           photo={selectedPhoto}
           onClose={() => setPhotoId(null)}
           onList={{
-            label: t.photosCount(archivePhotos.length),
+            label: t.modes.photos,
             onClick: () => {
               setCardHidden(true);
               setListOpen(true);
@@ -964,13 +963,13 @@ export default function Explorer() {
         <aside
           id="side-list"
           data-photo-list
-          aria-label={t.photosCount(archivePhotos.length)}
+          aria-label={t.modes.photos}
           className={sideColumn}
           style={{ top: inset.top - 4, bottom: inset.bottom }}
         >
           <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
             <p className="min-w-0 flex-1 truncate caps text-white/55">
-              {t.photosCount(archivePhotos.length)}
+              {t.modes.photos}
             </p>
             <button
               type="button"
