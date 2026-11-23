@@ -299,9 +299,25 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
   animation: develop 0.7s ease-out both;
 }
 
+/* The Photos collage: two copies of the row slide left by one copy's width, then start again unseen. */
+@keyframes collage-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.collage-loop {
+  animation: collage-loop 90s linear infinite;
+}
+
+.collage-loop:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cover-drift,
   .strip-band,
+  .collage-loop,
   .swipe-clip,
   .swipe-unclip,
   .swipe-track {

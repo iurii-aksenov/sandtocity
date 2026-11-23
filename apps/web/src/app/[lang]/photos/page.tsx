@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
-import { Carousel } from "@/components/carousel";
-import { Department, Lede, RHYTHM } from "@/components/cover";
+import { CollageLoop, Department, Lede, RHYTHM } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
 import {
   ARCHIVE,
@@ -43,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/photos">):
   });
 }
 
-/** The cover carousel, oldest first: the 1959 Creek works to the Al Ain oasis. */
+/** The cover collage, oldest first: the 1959 Creek works to the Al Ain oasis, then round again. */
 const COLLAGE = [
   "creek_works_1959",
   "creek_spit_1960",
@@ -91,10 +90,8 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
     .filter((p) => p !== undefined)
     .sort((a, b) => a.year - b.year);
   const cover = (
-    <Carousel
+    <CollageLoop
       title={<SplitTitle text={title} />}
-      prev={page.prev}
-      next={page.next}
       items={collage.map((p) => ({
         id: p.id,
         href: onMap(p),

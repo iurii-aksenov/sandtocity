@@ -171,9 +171,6 @@ export type Messages = {
     addTitle: string;
     addBody: string;
     addCta: string;
-    /** The cover carousel's arrows, for screen readers. */
-    prev: string;
-    next: string;
   };
   placesPage: {
     title: (places: number, first: number, last: number) => string;
@@ -366,8 +363,6 @@ const en: Messages = {
     addTitle: "Have an old photo of the UAE?",
     addBody: "Want to share a photo or add one to the map? Write to us.",
     addCta: "Write on LinkedIn",
-    prev: "Previous photo",
-    next: "Next photo",
   },
   placesPage: {
     title: (places, first, last) => `UAE from space: ${places} places, ${first} to ${last}`,
@@ -565,8 +560,6 @@ const ru: Messages = {
     addTitle: "Есть старые фото ОАЭ?",
     addBody: "Хотите поделиться фотографией или добавить её на карту? Напишите нам.",
     addCta: "Написать в LinkedIn",
-    prev: "Предыдущее фото",
-    next: "Следующее фото",
   },
   placesPage: {
     title: (places, first, last) => `ОАЭ из космоса: ${places} ${ruPlural(places, "место", "места", "мест")}, ${first}–${last}`,
@@ -764,8 +757,6 @@ const ar: Messages = {
     addTitle: "هل لديك صورة قديمة للإمارات؟",
     addBody: "تريد مشاركة صورة أو إضافتها إلى الخريطة؟ راسلنا.",
     addCta: "راسلنا على LinkedIn",
-    prev: "الصورة السابقة",
-    next: "الصورة التالية",
   },
   placesPage: {
     title: (places, first, last) => `الإمارات من الفضاء: ${places} مكانًا، من ${first} إلى ${last}`,
@@ -966,8 +957,6 @@ const es: Messages = {
     addTitle: "¿Tienes una foto antigua de los EAU?",
     addBody: "¿Quieres compartirla o añadirla al mapa? Escríbenos.",
     addCta: "Escríbenos en LinkedIn",
-    prev: "Foto anterior",
-    next: "Foto siguiente",
   },
   placesPage: {
     title: (places, first, last) => `Los EAU desde el espacio: ${places} lugares, ${first}–${last}`,
@@ -1169,8 +1158,6 @@ const fr: Messages = {
     addTitle: "Vous avez une photo ancienne des EAU ?",
     addBody: "Envie de la partager ou de l’ajouter à la carte ? Écrivez-nous.",
     addCta: "Nous écrire sur LinkedIn",
-    prev: "Photo précédente",
-    next: "Photo suivante",
   },
   placesPage: {
     title: (places, first, last) => `Les EAU depuis l’espace\u00a0: ${places} lieux, ${first}–${last}`,
@@ -1373,8 +1360,6 @@ const hi: Messages = {
     addTitle: "क्या आपके पास यूएई की कोई पुरानी तस्वीर है?",
     addBody: "उसे साझा करना या नक्शे पर जोड़ना चाहते हैं? हमें लिखें।",
     addCta: "LinkedIn पर लिखें",
-    prev: "पिछली तस्वीर",
-    next: "अगली तस्वीर",
   },
   placesPage: {
     title: (places, first, last) => `अंतरिक्ष से यूएई: ${places} जगहें, ${first}–${last}`,
@@ -1572,8 +1557,6 @@ const ur: Messages = {
     addTitle: "کیا آپ کے پاس یو اے ای کی کوئی پرانی تصویر ہے؟",
     addBody: "اسے شیئر کرنا یا نقشے پر شامل کرنا چاہتے ہیں؟ ہمیں لکھیں۔",
     addCta: "LinkedIn پر لکھیں",
-    prev: "پچھلی تصویر",
-    next: "اگلی تصویر",
   },
   placesPage: {
     title: (places, first, last) => `خلا سے یو اے ای: ${places} مقامات، ${first}–${last}`,
@@ -1771,8 +1754,6 @@ const zh: Messages = {
     addTitle: "你有阿联酋的老照片吗？",
     addBody: "想分享照片或把它加到地图上？请联系我们。",
     addCta: "在 LinkedIn 上联系我们",
-    prev: "上一张",
-    next: "下一张",
   },
   placesPage: {
     title: (places, first, last) => `从太空看阿联酋：${places} 个地点，${first}–${last}`,
