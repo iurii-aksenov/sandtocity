@@ -6,12 +6,14 @@ import { howCopy } from "@/lib/how-copy";
 import { photoCopy } from "@/lib/photo-copy";
 import { myYearCopy } from "@/lib/my-year";
 import { useI18n } from "./language";
-import { PipelineSteps, ScenesChart } from "./how-visuals";
 import { Cover, CoverImage, CoverTitle } from "./cover";
 import PageShell from "./page-shell";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
 const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
+
+/** One heading style for every section and both names, so the page reads as one voice. */
+const H2 = "font-display text-2xl tracking-tight text-white";
 
 function Person({
   name,
@@ -39,16 +41,16 @@ function Person({
           width={400}
           height={400}
           loading="lazy"
-          className="aspect-[4/5] w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+          className="aspect-square w-full object-cover object-[50%_30%] grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
         />
       </a>
       <p className="caps mt-4 text-sand">{role}</p>
-      <h3 className="mt-1 font-display text-3xl text-white">
+      <h3 className={`mt-1 ${H2}`}>
         <a href={href} target="_blank" rel="noreferrer" className="hover:text-sand">
           {name}
         </a>
       </h3>
-      <p className="mt-3 text-sm leading-relaxed text-white/75">{bio}</p>
+      <p className="mt-2 text-sm leading-relaxed text-white/75">{bio}</p>
       <a href={href} target="_blank" rel="noreferrer" className="mt-auto self-start pt-3 text-sm text-gulf underline underline-offset-2">
         {linkLabel}
       </a>
@@ -74,48 +76,9 @@ export default function AboutArticle() {
   );
   return (
     <PageShell current="about" cover={cover}>
-      <p className="max-w-2xl font-display text-xl leading-snug text-white/85 sm:text-2xl">{page.lede}</p>
-
-      {/* Why: the answer to "why not just Google Earth" — a person's year, not an archive. */}
-      <section className="relative mt-10 overflow-hidden rounded-3xl border border-sand/30 bg-gradient-to-br from-sand/[0.12] via-white/[0.03] to-gulf/[0.08] p-6 sm:p-8">
-        <h2 className="relative font-display text-2xl tracking-tight text-sand sm:text-3xl">{page.ideaTitle}</h2>
-        {myYear.aboutBody.map((para) => (
-          <p key={para} className="relative mt-3 max-w-2xl text-white/85">
-            {para}
-          </p>
-        ))}
-        <Link
-          href={href("/?my=1")}
-          className="relative mt-5 inline-flex rounded-full bg-sand px-5 py-2.5 caps text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] hover:brightness-105"
-        >
-          {myYear.aboutCta}
-        </Link>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-display text-2xl tracking-tight">{page.sourcesTitle}</h2>
-        <p className="mt-3 max-w-2xl text-white/80">{page.sources}</p>
-      </section>
-
-      {/* How it works, in short: the six steps and where the pictures come from; the rest on its page. */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl tracking-tight">{visuals.pipelineTitle}</h2>
-        <p className="mt-3 max-w-2xl text-white/80">{visuals.pipelineLede}</p>
-        <div className="mt-5">
-          <PipelineSteps compact />
-        </div>
-        <div className="mt-4">
-          <ScenesChart />
-        </div>
-        <Link href={href("/how-it-works")} className="mt-4 inline-block text-sm text-gulf underline underline-offset-2">
-          {t.how}{" "}
-          <span aria-hidden className="inline-block rtl:rotate-180">
-            →
-          </span>
-        </Link>
-      </section>
-
-      <section className="mt-10 grid items-stretch gap-4 sm:grid-cols-2">
+      {/* Who first: the cover promises "two people", so the two people come straight after it. */}
+      <p className="max-w-2xl text-lg leading-snug text-white/85 sm:text-xl">{page.lede}</p>
+      <section className="mt-6 grid items-stretch gap-6 sm:grid-cols-2 sm:gap-4">
         <Person
           name={page.yuriiName}
           role={page.yuriiRole}
@@ -134,7 +97,25 @@ export default function AboutArticle() {
         />
       </section>
 
-      <p className="mt-10 text-sm text-mist">{t.notAffiliated}</p>
+      {/* Why: the answer to "why not just Google Earth" — a story, not an archive. */}
+      <section className="mt-12">
+        <h2 className={H2}>{page.ideaTitle}</h2>
+        <p className="mt-3 max-w-2xl text-white/80">{myYear.aboutWhy}</p>
+      </section>
+
+      {/* What it is made of; the pipeline itself lives on How it works. */}
+      <section className="mt-10">
+        <h2 className={H2}>{page.sourcesTitle}</h2>
+        <p className="mt-3 max-w-2xl text-white/80">{page.sources}</p>
+        <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-gulf underline underline-offset-2">
+          {t.how}{" "}
+          <span aria-hidden className="inline-block rtl:rotate-180">
+            →
+          </span>
+        </Link>
+      </section>
+
+      <p className="mt-12 text-sm text-mist">{t.notAffiliated}</p>
     </PageShell>
   );
 }

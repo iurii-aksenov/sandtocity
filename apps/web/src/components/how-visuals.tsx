@@ -92,12 +92,12 @@ const STEP_ICONS: ReactNode[] = [
   </>,
 ];
 
-/** The pipeline in six numbered steps. `compact`: two columns on About. */
-export function PipelineSteps({ compact = false }: { compact?: boolean }) {
+/** The pipeline in six numbered steps. */
+export function PipelineSteps() {
   const { locale } = useI18n();
   const c = howCopy(locale);
   return (
-    <ol className={`grid gap-2.5 sm:grid-cols-2 ${compact ? "" : "lg:grid-cols-3"}`}>
+    <ol className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
       {c.steps.map(([title, body], i) => (
         <li key={title} className="relative flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
           <div className="flex shrink-0 flex-col items-center gap-1.5">

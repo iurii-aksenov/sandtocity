@@ -40,9 +40,8 @@ export type MyYearCopy = {
   /** Download button for the "My year" card. */
   cardLabel: string;
   searching: string;
-  /** About page: why the project exists. */
-  aboutBody: string[];
-  aboutCta: string;
+  /** About page: why the project exists, in one paragraph. */
+  aboutWhy: string;
 };
 
 const ruYears = (n: number) => {
@@ -76,11 +75,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Share my year",
     cardLabel: "My year card · JPG",
     searching: "Finding the address…",
-    aboutBody: [
+    aboutWhy:
       "Google can show you an old satellite picture of almost any address. That is an archive. We wanted a story: the Emirates grew from sand into cities within one lifetime, and for most people who live here it was their lifetime.",
-      "Everyone here has a year: the year they landed, or the year they were born. Tell us yours and your home or office, and the map puts that year next to today. Then send it to the people who were here with you.",
-    ],
-    aboutCta: "Find my year",
   },
   ru: {
     cta: "Где и с какого года?",
@@ -104,11 +100,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Поделиться своим годом",
     cardLabel: "Карточка «Мой год» · JPG",
     searching: "Ищем адрес…",
-    aboutBody: [
+    aboutWhy:
       "В Google можно найти старый спутниковый снимок почти любого адреса. Это архив. Нам хотелось истории: Эмираты выросли из песка в города за одну человеческую жизнь, и для многих, кто здесь живёт, это была их жизнь.",
-      "У каждого здесь есть свой год: год приезда или год рождения. Назовите свой и укажите дом или работу, и карта поставит тот год рядом с сегодняшним днём. А потом отправьте это тем, кто был здесь с вами.",
-    ],
-    aboutCta: "Найти мой год",
   },
   ar: {
     cta: "أين ومنذ متى؟",
@@ -131,11 +124,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "شارك سنتي",
     cardLabel: "بطاقة سنتي · JPG",
     searching: "جارٍ البحث عن العنوان…",
-    aboutBody: [
+    aboutWhy:
       "يمكن لـGoogle أن يعرض صورة قمر صناعي قديمة لأي عنوان تقريبًا. هذا أرشيف. أردنا قصة: نمت الإمارات من الرمل إلى مدن خلال عمر إنسان واحد، ولكثير ممن يعيشون هنا كان ذلك عمرهم.",
-      "لكل من هنا سنة: سنة وصوله أو سنة ولادته. أخبرنا بسنتك وبمنزلك أو عملك، فتضع الخريطة تلك السنة بجانب اليوم. ثم أرسلها لمن كانوا هنا معك.",
-    ],
-    aboutCta: "اعثر على سنتي",
   },
   es: {
     cta: "¿Dónde y desde cuándo?",
@@ -159,11 +149,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Compartir mi año",
     cardLabel: "Tarjeta de mi año · JPG",
     searching: "Buscando la dirección…",
-    aboutBody: [
+    aboutWhy:
       "Google puede mostrar una foto satelital antigua de casi cualquier dirección. Eso es un archivo. Queríamos una historia: los Emiratos pasaron de arena a ciudades en una sola vida, y para muchos de los que viven aquí fue su vida.",
-      "Aquí todos tienen un año: el año en que llegaron o en que nacieron. Dinos el tuyo y tu casa o trabajo, y el mapa pone ese año junto a hoy. Luego envíalo a quienes estuvieron aquí contigo.",
-    ],
-    aboutCta: "Buscar mi año",
   },
   fr: {
     cta: "Où et depuis quand ?",
@@ -189,11 +176,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "Partager mon année",
     cardLabel: "Carte de mon année · JPG",
     searching: "Recherche de l’adresse…",
-    aboutBody: [
+    aboutWhy:
       "Google peut montrer une ancienne image satellite de presque n’importe quelle adresse. C’est une archive. Nous voulions une histoire\u00a0: les Émirats sont passés du sable aux villes en une seule vie, et pour beaucoup de ceux qui vivent ici, c’était la leur.",
-      "Ici, chacun a son année\u00a0: celle de son arrivée ou de sa naissance. Indiquez la vôtre et votre domicile ou travail, et la carte place cette année à côté d’aujourd’hui. Puis envoyez-la à ceux qui étaient là avec vous.",
-    ],
-    aboutCta: "Trouver mon année",
   },
   hi: {
     cta: "कहाँ और कब से?",
@@ -216,11 +200,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "मेरा साल शेयर करें",
     cardLabel: "मेरे साल का कार्ड · JPG",
     searching: "पता खोज रहे हैं…",
-    aboutBody: [
+    aboutWhy:
       "Google लगभग किसी भी पते की पुरानी सैटेलाइट तस्वीर दिखा सकता है। वह एक संग्रह है। हम एक कहानी चाहते थे: अमीरात एक ही जीवनकाल में रेत से शहर बने, और यहाँ रहने वाले बहुत से लोगों के लिए वह उनका ही जीवन था।",
-      "यहाँ हर किसी का एक साल है: जिस साल वे आए या पैदा हुए। अपना साल और घर या दफ़्तर बताइए, और नक्शा उस साल को आज के बगल में रख देगा। फिर इसे उन लोगों को भेजिए जो आपके साथ यहाँ थे।",
-    ],
-    aboutCta: "मेरा साल खोजें",
   },
   ur: {
     cta: "کہاں اور کب سے؟",
@@ -243,11 +224,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "میرا سال شیئر کریں",
     cardLabel: "میرے سال کا کارڈ · JPG",
     searching: "پتہ تلاش ہو رہا ہے…",
-    aboutBody: [
+    aboutWhy:
       "Google تقریباً کسی بھی پتے کی پرانی سیٹلائٹ تصویر دکھا سکتا ہے۔ وہ ایک آرکائیو ہے۔ ہم ایک کہانی چاہتے تھے: امارات ایک ہی زندگی میں ریت سے شہر بنے، اور یہاں رہنے والے بہت سے لوگوں کے لیے وہ ان کی اپنی زندگی تھی۔",
-      "یہاں ہر ایک کا ایک سال ہے: جس سال وہ آئے یا پیدا ہوئے۔ اپنا سال اور گھر یا دفتر بتائیں، اور نقشہ اس سال کو آج کے ساتھ رکھ دے گا۔ پھر اسے ان لوگوں کو بھیجیں جو یہاں آپ کے ساتھ تھے۔",
-    ],
-    aboutCta: "میرا سال تلاش کریں",
   },
   zh: {
     cta: "在哪里？从哪一年开始？",
@@ -270,11 +248,8 @@ const COPY: Record<Locale, MyYearCopy> = {
     shareMine: "分享我的年份",
     cardLabel: "我的年份卡片 · JPG",
     searching: "正在查找地址…",
-    aboutBody: [
+    aboutWhy:
       "Google 可以显示几乎任何地址的旧卫星图。那是档案。我们想讲一个故事：阿联酋在一代人的时间里从沙漠长成城市，对许多住在这里的人来说，那就是他们的一生。",
-      "这里的每个人都有一个年份：来到这里的那一年，或出生的那一年。告诉我们你的年份和你的家或工作地点，地图会把那一年和今天放在一起。然后把它发给当年和你一起在这里的人。",
-    ],
-    aboutCta: "找到我的年份",
   },
 };
 
