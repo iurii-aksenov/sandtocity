@@ -359,8 +359,10 @@ def main() -> None:
                     "metres": f["res"],
                     "src": f"/samples/{name}/{year}.jpg",
                     "webp": f"/samples/{name}/{year}.webp",
-                    # Changes when the picture does, so browsers drop a cached old frame.
-                    "v": hashlib.sha256((dest / f"{year}.webp").read_bytes()).hexdigest()[:8],
+                    # Changes when either picture does, so browsers drop a cached old frame.
+                    "v": hashlib.sha256(
+                        (dest / f"{year}.jpg").read_bytes() + (dest / f"{year}.webp").read_bytes()
+                    ).hexdigest()[:8],
                 }
             )
         # One small picture of the newest winter for the card on /places (about 100 KB, not 0.5 MB).

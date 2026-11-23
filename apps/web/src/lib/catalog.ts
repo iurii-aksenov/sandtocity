@@ -82,7 +82,7 @@ type CityLayer = { id: string; bbox: readonly [number, number, number, number]; 
 export const CITY_LAYERS: readonly CityLayer[] = [
   // Abu Dhabi: Sentinel-2 years are rolling out as they finish building.
   { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-23b", last: 2018 },
-  { id: "east", bbox: [56.0, 24.95, 56.45, 25.65], version: "2026-11-22" },
+  { id: "east", bbox: [56.0, 24.65, 56.45, 25.65], version: "2026-11-23" },
   { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-11-22" },
   { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-22" },
 ];
