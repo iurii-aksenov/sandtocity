@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { photoThumb, photoYears, titleWithYears, type ArchivePhoto } from "@/lib/archive";
+import { photoThumb, titleWithYears, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
-import { ChevronIcon, CloseIcon, ExpandIcon } from "./icons";
+import { CloseIcon, ExpandIcon } from "./icons";
 import { useI18n } from "./language";
 
 type Props = {
@@ -19,89 +19,19 @@ type Props = {
   /** Other photos of the same spot, nearest first (PastVu's "nearby images"). */
   nearby?: ArchivePhoto[];
   onPick?: (id: string) => void;
-  /**
-   * On the Swipe screen: a small card on the "now" side that leaves the old winter visible.
-   * Tapping the thumbnail opens the full card.
-   */
-  compact?: boolean;
-  /** Back to the photo list in the left column (the card and the list share it). */
-  onList?: { label: string; onClick: () => void };
 };
 
-export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick, compact = false, onList }: Props) {
+export default function PhotoCard({ photo, onClose, bottom, top = 0, space, nearby = [], onPick }: Props) {
   const { locale, t } = useI18n();
   const copy = photoCopy(locale, photo.id);
   const title = copy?.title ?? photo.title;
   const note = copy?.note ?? photo.note;
-  // Expanded per photo: a new photo opens small again.
-  const [expandedId, setExpandedId] = useState<string | null>(null);
   // Full-screen photo, per photo: picking another photo closes it.
   const [fullId, setFullId] = useState<string | null>(null);
   const full = fullId === photo.id;
-  const small = compact && expandedId !== photo.id;
-  const place = compact
-    ? // Physically right in every language: the Swipe map always has the old winter on the left.
-      "left-3 right-3 mx-auto max-w-md sm:left-auto sm:right-6 sm:mx-0 sm:w-[22rem]"
-    : // The left column, the same box as the places and photo lists.
-      "start-3 end-3 mx-auto max-w-md sm:start-5 sm:end-auto sm:mx-0";
+  // The left column, the same box as the places and photo lists.
+  const place = "start-3 end-3 mx-auto max-w-md sm:start-5 sm:end-auto sm:mx-0";
   const room = { bottom, ["--card-room" as string]: `calc(100dvh - ${bottom + top}px)` };
-
-  if (small) {
-    return (
-      <aside
-        className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] overflow-auto border border-white/12 bg-ink p-2.5 shadow-[0_18px_48px_rgba(0,0,0,0.3)] ${place}`}
-        style={room}
-      >
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={() => setExpandedId(photo.id)}
-            aria-label={t.openPhoto}
-            className="relative size-[4.5rem] shrink-0 overflow-hidden bg-black"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photoThumb(photo)} alt={title} className="h-full w-full object-cover" />
-            <span dir="ltr" className="absolute bottom-0 start-0 bg-black/70 px-1 py-px font-num text-[10px] text-[#fff]">
-              {photoYears(photo)}
-            </span>
-          </button>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-start gap-2">
-              <h2 className="line-clamp-2 min-w-0 flex-1 font-display text-[15px] leading-snug text-sand">{title}</h2>
-              <button
-                type="button"
-                onClick={onClose}
-                className="-me-1 -mt-1 grid size-7 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white"
-                aria-label={t.close}
-              >
-                <CloseIcon size={14} />
-              </button>
-            </div>
-            <p className="mt-0.5 line-clamp-2 text-xs text-white/60">{note}</p>
-            <button type="button" onClick={() => setExpandedId(photo.id)} className="mt-1 text-[11px] text-gulf underline underline-offset-2 hover:text-sand">
-              {t.openPhoto}
-            </button>
-          </div>
-        </div>
-        {nearby.length > 0 && onPick && (
-          <div className="mt-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {nearby.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onPick(p.id)}
-                aria-label={titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", true)}
-                className="shrink-0 transition hover:opacity-80"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photoThumb(p)} alt="" className="size-10 object-cover" />
-              </button>
-            ))}
-          </div>
-        )}
-      </aside>
-    );
-  }
 
   const fromLabel = copy?.from ?? photo.shotFrom.label;
   const atLabel = copy?.at ?? photo.subject.label;
@@ -134,17 +64,6 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
         >
           <ExpandIcon size={15} />
         </button>
-        {onList && (
-          <button
-            type="button"
-            onClick={onList.onClick}
-            title={t.photoListShow}
-            className="absolute start-2 top-2 inline-flex h-8 items-center gap-1 bg-ink ps-1.5 pe-2.5 caps text-white"
-          >
-            <ChevronIcon size={14} className="rotate-90 rtl:-rotate-90" />
-            {onList.label}
-          </button>
-        )}
         <div className="absolute end-2 top-2 flex gap-1.5">
           <button
             type="button"
@@ -155,16 +74,9 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             <CloseIcon size={15} />
           </button>
         </div>
-        <div className="absolute bottom-0 start-0 flex">
-          <span dir="ltr" className="bg-black/70 px-1.5 py-0.5 font-num text-[11px] text-[#fff]">
-            {photoYears(photo)}
-          </span>
-          {photo.kind === "video" && (
-            <span className="bg-black/70 px-1.5 py-0.5 font-num text-[11px] text-[#fff]">
-              {t.video}
-            </span>
-          )}
-        </div>
+        {photo.kind === "video" && (
+          <span className="absolute bottom-0 start-0 bg-black/70 px-1.5 py-0.5 font-num text-[11px] text-[#fff]">{t.video}</span>
+        )}
       </div>
       <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-4">
         <h2 className="font-display text-[17px] leading-snug text-sand">{title}</h2>
@@ -214,9 +126,6 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={photoThumb(p)} alt="" className="size-14 object-cover" />
-                    <span dir="ltr" className="absolute bottom-0 start-0 bg-black/70 px-1 font-num text-[9px] text-[#fff]">
-                      {photoYears(p)}
-                    </span>
                   </button>
                 );
               })}

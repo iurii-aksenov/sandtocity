@@ -3,20 +3,19 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ARCHIVE,
   nearbyPhotos,
   photoById,
   photoMidYear,
   photoThumb,
-  photoYears,
   titleWithYears,
-  type ArchivePhoto,
+  yearColor,
 } from "@/lib/archive";
 import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
 import { BAR, barLink, HEADER_ICON, ICON_BUTTON, useChromeInset } from "@/lib/chrome";
-import { EMIRATES, emirateById } from "@/lib/emirates";
+import { EMIRATES } from "@/lib/emirates";
 import { dirFor, type Locale } from "@/lib/locale";
 import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
@@ -35,22 +34,16 @@ import {
   type ViewMode,
 } from "@/lib/site";
 import { CopyrightShort } from "./copyright";
-import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PhotoIcon, PhotoOffIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
+import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PlayIcon, SearchIcon, ShareIcon } from "./icons";
 import { useI18n } from "./language";
 import MyYearSheet from "./my-year-sheet";
 import { Wordmark } from "./page-shell";
 import PhotoCard from "./photo-card";
-import type { MarkerStyle } from "./photo-map";
 import type { PlaceHit } from "./place-search";
 import ShareSheet from "./share-sheet";
 import SiteMenu from "./site-menu";
 import { Uae55Badge } from "./uae55";
 import YearTrack from "./year-track";
-
-const PhotoMap = dynamic(() => import("./photo-map"), {
-  ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-[#0a0a0a]" />,
-});
 
 const CompareMap = dynamic(() => import("./compare-map"), {
   ssr: false,
@@ -58,11 +51,6 @@ const CompareMap = dynamic(() => import("./compare-map"), {
 });
 
 const PLAY_MS = 650;
-
-// Narrow window (small phone, resizable scene on a foldable) or a phone in landscape,
-// where the panel is a single row: the year pickers drop the resolution.
-// Phones up to 439 px (every iPhone): the year pickers show the year alone, "1990 · 30 m" does not fit.
-const NARROW = "(max-width: 439px), (max-height: 520px)";
 
 /** The satellite tab of the map panel. Texts other than en and ru were written without a native speaker. */
 const AREA_LABEL: Record<Locale, string> = {
@@ -76,11 +64,17 @@ const AREA_LABEL: Record<Locale, string> = {
   zh: "区域",
 };
 
-function subscribeNarrow(onChange: () => void) {
-  const query = window.matchMedia(NARROW);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
+/** The panel's third tab: the list of what the open tab shows (places or photos). Same caveat on the languages. */
+const LIST_LABEL: Record<Locale, string> = {
+  en: "List",
+  ru: "Список",
+  ar: "القائمة",
+  es: "Lista",
+  fr: "Liste",
+  hi: "सूची",
+  ur: "فہرست",
+  zh: "列表",
+};
 
 /** `since` ("My year") puts the nearest frame to the visitor's year on the left. */
 function yearsForArea(id: string, shared: ShareParams | null, since: number | null = null) {
@@ -101,30 +95,6 @@ function yearsForArea(id: string, shared: ShareParams | null, since: number | nu
   };
 }
 
-/** The photo's subject lies inside a place's lon/lat frame. */
-function inBox(photo: ArchivePhoto, bbox: number[]) {
-  const [x0, y0, x1, y1] = bbox;
-  return photo.subject.lng >= x0 && photo.subject.lng <= x1 && photo.subject.lat >= y0 && photo.subject.lat <= y1;
-}
-
-/** The photo whose subject is closest to the middle of a place's frame. */
-function photoNearest(photos: ArchivePhoto[], bbox: number[]): ArchivePhoto | undefined {
-  const lng = (bbox[0] + bbox[2]) / 2;
-  const lat = (bbox[1] + bbox[3]) / 2;
-  const kx = Math.cos((lat * Math.PI) / 180);
-  let best: ArchivePhoto | undefined;
-  let bestD = Infinity;
-  for (const p of photos) {
-    const d = Math.hypot((p.subject.lng - lng) * kx, p.subject.lat - lat);
-    if (d < bestD) {
-      bestD = d;
-      best = p;
-    }
-  }
-  return best;
-}
-
-
 export default function Explorer() {
   const { locale, t, href } = useI18n();
   const inset = useChromeInset();
@@ -132,7 +102,7 @@ export default function Explorer() {
   const [areaId, setAreaId] = useState(firstArea?.id ?? "marina_palm");
   const [mode, setMode] = useState<ViewMode>("swipe");
   const [sharpNow, setSharpNow] = useState(true);
-  const [lookAt, setLookAt] = useState<{ lng: number; lat: number } | null>(null);
+  const [lookAt, setLookAt] = useState<{ lng: number; lat: number; soft?: boolean } | null>(null);
   const [photoFilter, setPhotoFilter] = useState<string | "all">("all");
   const [since, setSince] = useState<number | null>(null);
   // false: the year came with someone else's link, so the card speaks about them, not the viewer.
@@ -151,40 +121,7 @@ export default function Explorer() {
   const [before, setBefore] = useState(area?.defaultBefore ?? 1990);
   const [after, setAfter] = useState(area?.defaultAfter ?? 2026);
   const [playing, setPlaying] = useState(false);
-  /** A photo opened from its pin or timeline dot on the Swipe screen. */
-  const [swipePhotoId, setSwipePhotoId] = useState<string | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
-  /** The bottom panel out of the way, for looking around; the header stays. */
-  const [chromeHidden, setChromeHidden] = useState(false);
-  // Photo map: dots with a direction tick or thumbnails (remembered on this device).
-  const [markerStyle, setMarkerStyle] = useState<MarkerStyle>(() => {
-    try {
-      return typeof window !== "undefined" && window.localStorage.getItem("stc.photoMarkers") === "thumbs" ? "thumbs" : "dots";
-    } catch {
-      return "dots";
-    }
-  });
-  const toggleMarkers = () => {
-    setMarkerStyle((s) => {
-      const next = s === "dots" ? "thumbs" : "dots";
-      try {
-        window.localStorage.setItem("stc.photoMarkers", next);
-      } catch {
-        /* private mode: the choice lasts for this visit only */
-      }
-      return next;
-    });
-  };
-  useEffect(() => {
-    if (!chromeHidden) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setChromeHidden(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [chromeHidden]);
-  /** The list of places in the left column: the map stays clear until it is asked for. */
-  const [placesOpen, setPlacesOpen] = useState(false);
   /** The emirate chips over the place list, as over the photo list. */
   const [placeFilter, setPlaceFilter] = useState<string | "all">("all");
   /** An old `mode=animate` link to another place: start playing once that place has loaded. */
@@ -204,41 +141,41 @@ export default function Explorer() {
       })).filter((g) => g.photos.length > 0),
     [archivePhotos, locale],
   );
-  const [photoId, setPhotoId] = useState<string | null>(ARCHIVE.photos[0]?.id ?? null);
-  /** The photo card tucked away: the picked spot keeps its view wedge and thumbnail on the map. */
-  const [cardHidden, setCardHidden] = useState(false);
+  /** The photo whose card is open in Photos; none until one is picked on the map, the strip or the list. */
+  const [photoId, setPhotoId] = useState<string | null>(null);
   /**
-   * The photo list: opened from the header button into the left column, like the places. The list
-   * and the photo card share that column: a pick shows the card, the card's back button the list.
+   * The list of the open tab in the left column: places in Area, the contact sheet in Photos. One
+   * switch for both, so the two tabs behave alike; the photo card takes the same column.
    */
   const [listOpen, setListOpen] = useState(false);
   useEffect(() => {
-    if (!placesOpen && !listOpen) return;
+    if (!listOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setPlacesOpen(false);
-      setListOpen(false);
+      if (e.key === "Escape") setListOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [placesOpen, listOpen]);
-  const showCard = (id: string) => {
-    setPhotoId(id);
-    setCardHidden(false);
-    setListOpen(false);
-  };
+  }, [listOpen]);
   const listRef = useRef<HTMLDivElement>(null);
   const placeListRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   // The picked photo stays in sight in the list, also when it was picked on the map.
   useEffect(() => {
     if (mode !== "photos" || !listOpen || !photoId) return;
     listRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(photoId)}"]`)?.scrollIntoView({ block: "nearest" });
   }, [mode, listOpen, photoId]);
+  // And in the strip on the panel, centred by scrolling the strip alone (scrollIntoView nudges the page).
+  useEffect(() => {
+    const strip = stripRef.current;
+    const item = photoId ? strip?.querySelector<HTMLElement>(`[data-id="${CSS.escape(photoId)}"]`) : null;
+    if (!strip || !item) return;
+    strip.scrollTo({ left: item.offsetLeft - (strip.clientWidth - item.offsetWidth) / 2, behavior: "smooth" });
+  }, [mode, photoId]);
   // The open place too, also when the map was panned onto it.
   useEffect(() => {
-    if (mode === "photos" || !placesOpen) return;
+    if (mode === "photos" || !listOpen) return;
     placeListRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(areaId)}"]`)?.scrollIntoView({ block: "nearest" });
-  }, [mode, placesOpen, areaId, placeFilter]);
+  }, [mode, listOpen, areaId, placeFilter]);
   const [place, setPlace] = useState<PlaceHit | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
@@ -248,13 +185,6 @@ export default function Explorer() {
   // still shows the previous page while this renders, so never build URLs from it here.
   const pathname = usePathname();
   const [booted, setBooted] = useState(false);
-  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
-
-  const mapFocus = useMemo(() => {
-    if (photoFilter === "all") return { center: [54.5, 24.4] as [number, number], zoom: 7.2 };
-    const e = emirateById(photoFilter);
-    return { center: e.center, zoom: e.zoom };
-  }, [photoFilter]);
 
   if (yearArea !== areaId) {
     const nextEmirate = CATALOG.areas.find((a) => a.id === areaId)?.emirate;
@@ -263,12 +193,6 @@ export default function Explorer() {
     const shared = queuedShare;
     const next = yearsForArea(areaId, shared, since);
     setYearArea(areaId);
-    // A photo opened from another place's card stays open if it shows this place.
-    setSwipePhotoId((cur) => {
-      const p = cur ? photoById(cur) : undefined;
-      const next = CATALOG.areas.find((a) => a.id === areaId);
-      return p && next && inBox(p, next.bbox) ? cur : null;
-    });
     if (shared) setQueuedShare(null);
     if (next) {
       setBefore(next.before);
@@ -285,6 +209,7 @@ export default function Explorer() {
     setUrlReady(true);
     if (search) {
       const shared = readShareParams(search);
+      const photo = shared.photo ? photoById(shared.photo) : undefined;
       const tile = (() => {
         if (shared.area) {
           try {
@@ -293,7 +218,9 @@ export default function Explorer() {
             return undefined;
           }
         }
-        return shared.lat != null && shared.lng != null ? areaAt(shared.lng, shared.lat) : undefined;
+        if (shared.lat != null && shared.lng != null) return areaAt(shared.lng, shared.lat);
+        // An older photo link carries no place: open the one the photo shows.
+        return photo ? areaAt(photo.subject.lng, photo.subject.lat) : undefined;
       })();
       setSince(shared.since ?? null);
       setMarkYear(shared.since ?? null);
@@ -319,18 +246,11 @@ export default function Explorer() {
         if (tile && tile.id !== areaId) setQueuedPlay(true);
         else setPlaying(true);
       } else if (shared.mode) setMode(shared.mode);
-      if (shared.photo) {
-        const photo = photoById(shared.photo);
-        if (photo) {
-          setPhotoId(photo.id);
-          setPhotoFilter(photo.emirate ?? "all");
-          setMode("photos");
-        }
-      } else if (shared.mode === "photos") {
-        // No photo in the link: the one nearest to its pin or place, else the whole map, no card.
-        const near =
-          shared.lat != null && shared.lng != null ? [shared.lng, shared.lat, shared.lng, shared.lat] : tile?.bbox;
-        setPhotoId(near ? (photoNearest(ARCHIVE.photos, near)?.id ?? null) : null);
+      // A photo link opens its card on the same map; Photos without a photo shows the pins, no card.
+      setPhotoId(photo?.id ?? null);
+      if (photo) {
+        setPhotoFilter(photo.emirate ?? "all");
+        setMode("photos");
       }
       if (shared.lat != null && shared.lng != null) {
         setPlace({ lat: shared.lat, lng: shared.lng, label: shared.label || "" });
@@ -339,7 +259,7 @@ export default function Explorer() {
       } else {
         // A link into the map without a pin: drop the pin of an earlier address search.
         setPlace(null);
-        setLookAt(null);
+        setLookAt(photo ? { lng: photo.subject.lng, lat: photo.subject.lat, soft: true } : null);
       }
     }
   };
@@ -463,20 +383,24 @@ export default function Explorer() {
   /** The place in the photo on the Swipe map: its nearest winter on the left, today on the right. */
   const spaceArea = selectedPhoto ? areaAt(selectedPhoto.subject.lng, selectedPhoto.subject.lat) : undefined;
   const spaceYear = spaceArea && selectedPhoto ? nearestFrame(spaceArea, photoMidYear(selectedPhoto)).year : null;
+  /** Open a photo's card and glide the map over to what it shows; the years stay as they are. */
   const pickPhoto = (id: string) => {
     const next = photoById(id);
     if (!next) return;
-    showCard(id);
+    setPhotoId(id);
+    setListOpen(false);
+    setPlaying(false);
+    setLookAt({ lng: next.subject.lng, lat: next.subject.lat, soft: true });
   };
+  /** The old side jumps to the photo's time, on the same map; the card stays open. */
   const showFromSpace = () => {
     if (!selectedPhoto || !spaceArea || spaceYear == null) return;
-    setMode("swipe");
     setPlaying(false);
     setSince(null);
     setSinceOwn(false);
     setSharpNow(true);
-    // Orbital shots show the whole frame; a street photo zooms to what it shows.
-    setLookAt(selectedPhoto.kind === "orbital" ? null : { lng: selectedPhoto.subject.lng, lat: selectedPhoto.subject.lat });
+    // Orbital shots show the whole frame; a street photo glides to what it shows, beside its card.
+    setLookAt(selectedPhoto.kind === "orbital" ? null : { lng: selectedPhoto.subject.lng, lat: selectedPhoto.subject.lat, soft: true });
     if (spaceArea.id !== areaId) {
       setQueuedShare({ year: spaceYear });
       setAreaId(spaceArea.id);
@@ -485,7 +409,19 @@ export default function Explorer() {
     }
   };
 
-  const swipePhoto = mode === "swipe" && swipePhotoId ? photoById(swipePhotoId) : undefined;
+  /** Every photo as a thumbnail pin on the map in Photos, where it shows (not where it was shot from). */
+  const photoPins = useMemo(
+    () =>
+      archivePhotos.map((p) => ({
+        id: p.id,
+        lng: p.subject.lng,
+        lat: p.subject.lat,
+        src: photoThumb(p),
+        label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", true),
+        color: yearColor(p.year),
+      })),
+    [archivePhotos, locale],
+  );
   // The other places, like regions on a game map: outlined, and on the old side their winter of the
   // same year, so changing the year moves the whole visible map, not one rectangle.
   const beforeYear = beforeFrame?.year;
@@ -517,21 +453,6 @@ export default function Explorer() {
     if (beforeYear != null) setQueuedShare({ year: beforeYear, after: sharpNow ? undefined : afterFrame?.year });
     setAreaId(id);
   };
-  /** Open a photo on the Swipe screen: its place, and the winter nearest to when it was taken. */
-  const openSwipePhoto = (id: string) => {
-    const photo = photoById(id);
-    if (!photo) return;
-    setPlaying(false);
-    setSince(null);
-    setSwipePhotoId(id);
-    const tile = areaAt(photo.subject.lng, photo.subject.lat);
-    if (tile && tile.id !== areaId) {
-      setQueuedShare({ year: photoMidYear(photo) });
-      setAreaId(tile.id);
-    } else if (area) {
-      setBefore(nearestFrame(area, photoMidYear(photo)).year);
-    }
-  };
   const togglePlay = () => {
     if (playing) {
       setPlaying(false);
@@ -540,7 +461,6 @@ export default function Explorer() {
     // From the last winter, start again at the first.
     if (beforeIdx >= frames.length - 1 && frames[0]) setBefore(frames[0].year);
     setSince(null);
-    setSwipePhotoId(null);
     setPlaying(true);
   };
 
@@ -549,11 +469,11 @@ export default function Explorer() {
     typeof window === "undefined"
       ? SITE.url
       : buildShareUrl(`${window.location.origin}${pathname}`, {
-          // The photo map with no photo is the whole UAE: a place here would open its photo instead.
-          areaId: mode === "photos" && !photoId ? "" : areaId,
+          // Both tabs are the same map: the place and its years always go with the link.
+          areaId,
           mode,
-          year: mode === "photos" ? selectedPhoto?.year : shareYear,
-          after: mode === "swipe" && !sharpNow ? afterFrame?.year : undefined,
+          year: shareYear,
+          after: !sharpNow ? afterFrame?.year : undefined,
           photoId: mode === "photos" ? photoId : null,
           place,
           since: mode === "swipe" ? since : null,
@@ -590,7 +510,7 @@ export default function Explorer() {
       ? myYear.shareTitle(placeTitle, mine)
       : mode === "photos" && selectedPhoto
       ? titleWithYears(photoTitle, selectedPhoto, " · ", dirFor(locale) === "rtl")
-      : mode === "swipe" && beforeFrame
+      : beforeFrame
         ? `${placeTitle} · ${beforeFrame.year} → ${sharpNow ? t.now : (afterFrame?.year ?? "")}`
         : placeTitle;
   // A link can open any of the 25 places; the chip row starts at the first one. Bring the
@@ -607,7 +527,7 @@ export default function Explorer() {
     const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
     row.scrollTo({ left, behavior: chipsPlaced.current ? "smooth" : "instant" });
     chipsPlaced.current = true;
-  }, [areaId, mode, photoFilter, placeFilter, placesOpen, listOpen, booted]);
+  }, [areaId, mode, photoFilter, placeFilter, listOpen, booted]);
 
   // The server sets the tab title for the address it was asked for. Choosing another place,
   // year or photo on the map changes the view, so the title follows it (same wording).
@@ -616,10 +536,7 @@ export default function Explorer() {
       ? shareTitleText
       : mode === "photos" && selectedPhoto
       ? titleWithYears(photoTitle, selectedPhoto, " · ", dirFor(locale) === "rtl")
-      : mode === "photos"
-      ? // No photo picked (card closed, or none in the chosen years): not the Swipe place title.
-        t.seo.siteTitle
-      : area && beforeFrame && frames.length && mode === "swipe"
+      : area && beforeFrame && frames.length
         ? // Against "Now" the pair is the chosen year and the newest winter, as in the server title.
           t.seo.placeTitle(placeTitle, beforeFrame.year, (sharpNow ? undefined : afterFrame?.year) ?? frames.at(-1)!.year)
         : area && frames.length
@@ -637,7 +554,7 @@ export default function Explorer() {
         ? { lat: (area.bbox[1] + area.bbox[3]) / 2, lng: (area.bbox[0] + area.bbox[2]) / 2 }
         : null;
   const coords = geo ? `${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)}` : null;
-  const showsEsri = mode === "photos" || (mode === "swipe" && sharpNow);
+  const showsEsri = sharpNow;
   const notice = [
     mode === "photos" && selectedPhoto ? `${selectedPhoto.credit}. ${selectedPhoto.license}` : "",
     ATTRIBUTION,
@@ -672,10 +589,12 @@ export default function Explorer() {
 
   /** Sand to city: every winter from the first, so something visibly happens (the UAE 55 badge). */
   const watchAll =
-    mode === "swipe" && frames.length > 0
+    frames.length > 0
       ? () => {
+          // From Photos too: the same map, back on the timeline.
+          setMode("swipe");
+          setPhotoId(null);
           setSince(null);
-          setSwipePhotoId(null);
           setBefore(frames[0].year);
           setPlaying(true);
         }
@@ -686,22 +605,16 @@ export default function Explorer() {
       setAreaId(id);
     }
     // Wide screens keep the list beside the map, as the photo list stays; on phones it covers the map.
-    if (!window.matchMedia("(min-width: 1024px)").matches) setPlacesOpen(false);
+    if (!window.matchMedia("(min-width: 1024px)").matches) setListOpen(false);
   };
-  /** The open list beside the map: places on the satellite, the contact sheet on the photo map. */
-  const sideOpen = mode === "photos" ? listOpen : placesOpen;
-  const toggleSide = () => (mode === "photos" ? setListOpen((open) => !open) : setPlacesOpen((open) => !open));
+  /**
+   * Area and Photos are one map with the swipe line: the view stays exactly where it is, only what
+   * sits on it changes (the timeline or the photo strip, no pins or photo pins). No card opens by itself.
+   */
   const switchMode = (m: ViewMode) => {
     if (mode === m) return;
-    if (m === "photos") {
-      setPlaying(false);
-      // The photo open on the satellite, else the one nearest to this place.
-      const id = swipePhotoId ?? (area ? photoNearest(archivePhotos, area.bbox)?.id : undefined);
-      if (id) {
-        setPhotoId(id);
-        setCardHidden(false);
-      }
-    }
+    setPlaying(false);
+    setPhotoId(null);
     setMode(m);
   };
   /** Emirates that have places, in the order of the photo chips. */
@@ -813,7 +726,7 @@ export default function Explorer() {
       <div className="atmosphere" aria-hidden />
 
       <div className="absolute inset-0 z-0">
-        {booted && mode === "swipe" && area && beforeFrame && afterFrame && (
+        {booted && area && beforeFrame && afterFrame && (
           <CompareMap
             beforeSrc={viewSrc(beforeFrame)}
             afterSrc={viewSrc(afterFrame)}
@@ -826,57 +739,24 @@ export default function Explorer() {
             afterPick={afterPick}
             lookAt={lookAt}
             pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
-            activePhoto={swipePhotoId}
-            onPhoto={openSwipePhoto}
+            photos={mode === "photos" ? photoPins : []}
+            activePhoto={mode === "photos" ? photoId : null}
+            onPhoto={pickPhoto}
             neighbours={neighbours}
             onPickPlace={pickPlace}
             onEnterPlace={enterPlace}
           />
         )}
-        {mode === "photos" && (
-          <PhotoMap
-            photos={archivePhotos}
-            selectedId={photoId}
-            onSelect={showCard}
-            focus={mapFocus}
-            userPin={place}
-            frameUser={false}
-            cardOpen={!cardHidden}
-            onOpenCard={() => {
-              setCardHidden(false);
-              setListOpen(false);
-            }}
-            markerStyle={markerStyle}
-          />
-        )}
       </div>
 
-      {swipePhoto && (
-        <PhotoCard
-          photo={swipePhoto}
-          onClose={() => setSwipePhotoId(null)}
-          bottom={inset.bottom}
-          top={inset.top + 8}
-          nearby={nearbyPhotos(swipePhoto)}
-          onPick={openSwipePhoto}
-          compact
-        />
-      )}
-
-      {mode === "photos" && selectedPhoto && !cardHidden && !listOpen && !chromeHidden && (
+      {/* A photo's card: closed with its cross, like the lists; the list button on the panel brings the list. */}
+      {mode === "photos" && selectedPhoto && !listOpen && (
         <PhotoCard
           photo={selectedPhoto}
           onClose={() => setPhotoId(null)}
-          onList={{
-            label: t.modes.photos,
-            onClick: () => {
-              setCardHidden(true);
-              setListOpen(true);
-            },
-          }}
           bottom={inset.bottom}
-          // On phones the card spans the width and must clear the old-map button under the header.
-          top={narrow ? inset.top + 32 : inset.top + 8}
+          // Under the year menus in the top corners.
+          top={inset.top + 32}
           space={spaceYear != null ? { year: spaceYear, onShow: showFromSpace } : null}
           nearby={nearbyPhotos(selectedPhoto)}
           onPick={pickPhoto}
@@ -887,7 +767,7 @@ export default function Explorer() {
         The left column in Photos: every photo of the period as a contact sheet, by emirate. The emirate
         buttons only scroll the sheet and move the map; no photo is ever hidden.
       */}
-      {mode === "photos" && listOpen && !chromeHidden && (
+      {mode === "photos" && listOpen && (
         <aside
           id="side-list"
           data-photo-list
@@ -942,7 +822,7 @@ export default function Explorer() {
                       const active = photoId === p.id;
                       return (
                         <li key={p.id}>
-                          <button type="button" data-id={p.id} onClick={() => showCard(p.id)} aria-pressed={active} className="group block w-full text-start">
+                          <button type="button" data-id={p.id} onClick={() => pickPhoto(p.id)} aria-pressed={active} className="group block w-full text-start">
                             <span className={`relative block overflow-hidden bg-black ${active ? "outline-2 outline-offset-2 outline-white" : ""}`}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
@@ -951,9 +831,6 @@ export default function Explorer() {
                                 loading="lazy"
                                 className="aspect-[4/3] w-full object-cover grayscale transition duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
                               />
-                              <span dir="ltr" className="font-num absolute bottom-0 start-0 bg-black/70 px-1 py-px text-[10px] text-[#ffffff]">
-                                {photoYears(p)}
-                              </span>
                             </span>
                             <span className={`mt-1.5 line-clamp-2 font-display text-[15px] leading-tight ${active ? "text-white underline decoration-1 underline-offset-2" : "text-white/85"}`}>
                               {c?.title ?? p.title}
@@ -970,7 +847,7 @@ export default function Explorer() {
       )}
 
       {/* Every place, by emirate, beside the map: shown and hidden like the photo list. */}
-      {mode !== "photos" && placesOpen && !chromeHidden && (
+      {mode !== "photos" && listOpen && (
         <aside
           id="side-list"
           aria-label={t.places}
@@ -983,7 +860,7 @@ export default function Explorer() {
             </Link>
             <button
               type="button"
-              onClick={() => setPlacesOpen(false)}
+              onClick={() => setListOpen(false)}
               aria-label={t.close}
               title={t.close}
               className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white"
@@ -1061,11 +938,12 @@ export default function Explorer() {
         <div
           className={`pointer-events-auto relative flex items-center gap-3 border-b border-white/12 pb-1 pt-[max(0.25rem,env(safe-area-inset-top))] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:pb-1.5 sm:pt-[max(0.375rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-3 ${BAR}`}
         >
-          <div className="flex min-w-0 items-center gap-3 text-base leading-none min-[375px]:text-lg sm:text-xl">
+          <div className="flex min-w-0 items-center gap-2 text-base leading-none min-[375px]:text-lg sm:text-xl">
+            {/* One name, no mark: SAND TO CITY / UAE 55. */}
             <Link href={href("/")} aria-label={SITE.title} className="min-w-0 truncate text-white">
-              <Wordmark />
+              <Wordmark mark={false} />
             </Link>
-            <Uae55Badge onWatch={watchAll} className="h-9" />
+            <Uae55Badge onWatch={watchAll} slash className="h-9" />
           </div>
           <nav className="ms-auto hidden items-center gap-6 pe-3 sm:flex">
             {sections.map((l) => (
@@ -1131,133 +1009,118 @@ export default function Explorer() {
         </div>
       </header>
 
-      <footer
-        data-panel-hidden={chromeHidden ? "" : undefined}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20"
-      >
-        {chromeHidden ? (
-          <div className="flex flex-col items-center gap-1.5 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] animate-fade">
-            <button
-              type="button"
-              onClick={() => setChromeHidden(false)}
-              className="pointer-events-auto inline-flex items-center gap-1.5 border border-white/12 bg-ink px-3.5 py-2 caps text-white/70 transition hover:text-white sm:py-1.5"
-            >
-              <ChevronIcon size={13} className="rotate-180" />
-              {t.showPanel}
-            </button>
-            {/* The imagery credit stays on the map even with the panel away. */}
-            {creditRow("pointer-events-auto w-full max-w-2xl bg-ink px-3 py-1")}
-          </div>
-        ) : (
-          <>
-          {/* The imagery credit sits on the map just above the bar, as wide as its text. */}
-          <div className="flex ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:ps-3">
-            {creditRow("pointer-events-auto w-fit max-w-full bg-ink px-2 py-0.5")}
-          </div>
-          {/* One solid bar edge to edge. Phones: play and the timeline, then the tabs and buttons under them.
-              Wide screens and phones on their side: all of it in one row. */}
-          <div
-            className={`pointer-events-auto border-t border-white/12 pt-1 pb-[max(0.375rem,env(safe-area-inset-bottom))] ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:ps-5 sm:pe-3 ${BAR}`}
-          >
-            <div className="flex flex-wrap items-center gap-x-4">
-              {/* Area and Photos: a tap switches the map; a tap on the open one shows or hides its list. */}
-              <div role="group" className="order-1 flex shrink-0 items-center gap-4">
-                {(["swipe", "photos"] as const).map((m) => {
-                  const on = mode === m;
+      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
+        {/* One solid bar edge to edge. Phones: the timeline (Area) or the photo strip (Photos), then the
+            tabs and share, then the credit line. Wide screens and phones on their side: tabs, timeline
+            and share in one row, the credit line under it. */}
+        <div
+          className={`pointer-events-auto border-t border-white/12 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:ps-5 sm:pe-3 ${BAR}`}
+        >
+          <div className="flex flex-wrap items-center gap-x-4">
+            {/* Area / Photos / List: the two tabs switch what sits on the same map, List opens the open tab's list. */}
+            <div role="group" className="order-1 flex shrink-0 items-center gap-2.5">
+              {(["swipe", "photos"] as const).map((m) => {
+                const on = mode === m;
+                return (
+                  <span key={m} className="flex items-center gap-2.5">
+                    <button type="button" aria-pressed={on} onClick={() => switchMode(m)} className={`flex h-9 items-center ${barLink(on)}`}>
+                      {m === "swipe" ? AREA_LABEL[locale] : t.modes.photos}
+                    </button>
+                    <span aria-hidden className="text-[11px] text-white/25">
+                      /
+                    </span>
+                  </span>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setListOpen((open) => !open)}
+                aria-expanded={listOpen}
+                aria-controls="side-list"
+                title={mode === "photos" ? t.photosCount(archivePhotos.length) : `${t.places} · ${CATALOG.areas.length}`}
+                className={`flex h-9 items-center gap-1 ${barLink(listOpen)}`}
+              >
+                {LIST_LABEL[locale]}
+                <ChevronIcon size={12} className={`shrink-0 transition ${listOpen ? "" : "rotate-180"}`} />
+              </button>
+            </div>
+
+            {mode === "swipe" && area && beforeFrame && (
+              // One timeline for the place: winters and "My year"; play steps the old side. On phones
+              // it is the top row, the tabs under it within the thumb's reach. Play is the one filled
+              // button of the bar, a step away from the scale, so a tap at the start of the timeline
+              // never hits it (and the reverse).
+              <div dir="ltr" className="order-first flex basis-full items-center gap-3 lg:order-2 lg:basis-0 lg:flex-1 lg:gap-4 short:order-2 short:basis-0 short:flex-1">
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  aria-label={playing ? t.pause : t.play}
+                  title={playing ? t.pause : t.play}
+                  className="grid size-8 shrink-0 place-items-center rounded-none bg-sand text-ink transition hover:opacity-85 active:scale-95"
+                >
+                  {playing ? <PauseIcon size={12} /> : <PlayIcon size={12} />}
+                </button>
+                <div className="min-w-0 flex-1">
+                  <YearTrack
+                    frames={frames}
+                    index={Math.max(0, beforeIdx)}
+                    label={t.leftSide}
+                    marker={markYear != null ? { year: markYear, label: t.yourYear } : null}
+                    future={{ label: future.future, hint: future.futureHint }}
+                    onPick={(i) => {
+                      setPlaying(false);
+                      setSince(null);
+                      setBefore(frames[i].year);
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Photos: the timeline's place holds a strip of every photo, oldest first; a tap opens its card. */}
+            {mode === "photos" && (
+              <div
+                ref={stripRef}
+                dir="ltr"
+                className="order-first flex basis-full gap-1 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:order-2 lg:basis-0 lg:flex-1 short:order-2 short:basis-0 short:flex-1"
+              >
+                {archivePhotos.map((p) => {
+                  const active = p.id === photoId;
+                  const name = titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", true);
                   return (
                     <button
-                      key={m}
+                      key={p.id}
                       type="button"
-                      aria-pressed={on}
-                      onClick={() => (on ? toggleSide() : switchMode(m))}
-                      className={`flex h-9 items-center gap-1 ${barLink(on)}`}
+                      data-id={p.id}
+                      onClick={() => pickPhoto(p.id)}
+                      aria-pressed={active}
+                      aria-label={name}
+                      title={name}
+                      className="group relative size-9 shrink-0 overflow-hidden bg-black"
                     >
-                      {m === "swipe" ? AREA_LABEL[locale] : t.modes.photos}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photoThumb(p)}
+                        alt=""
+                        loading="lazy"
+                        className={`size-full object-cover transition ${active ? "" : "grayscale group-hover:grayscale-0"}`}
+                      />
+                      {active && <span aria-hidden className="absolute inset-0 border-2 border-white" />}
                     </button>
                   );
                 })}
               </div>
-              {/* What the open tab shows, and its list: the place on the satellite, every photo on the photo map. */}
-              <button
-                type="button"
-                onClick={toggleSide}
-                aria-expanded={sideOpen}
-                aria-controls="side-list"
-                className={`order-2 flex min-w-0 flex-1 items-center gap-1 text-start text-xs text-white/50 transition hover:text-white ${
-                  mode === "swipe" && area && beforeFrame ? "lg:max-w-[16rem] lg:flex-none short:max-w-[12rem] short:flex-none" : ""
-                }`}
-              >
-                <span className="truncate">{mode === "swipe" ? placeTitle : t.photosCount(archivePhotos.length)}</span>
-                <ChevronIcon size={12} className={`shrink-0 transition ${sideOpen ? "" : "rotate-180"}`} />
+            )}
+
+            <div className="order-3 ms-auto flex shrink-0 items-center">
+              <button type="button" onClick={openShare} aria-label={t.share} title={t.share} className={ICON_BUTTON}>
+                <ShareIcon size={HEADER_ICON} />
               </button>
-
-              {mode === "swipe" && area && beforeFrame && (
-                // One timeline for the place: winters and "My year"; play steps the old side. On phones
-                // it is the top row, the tabs under it within the thumb's reach. Play is the one filled
-                // button of the bar, a step away from the scale, so a tap at the start of the timeline
-                // never hits it (and the reverse).
-                <div dir="ltr" className="order-first flex basis-full items-center gap-3 lg:order-3 lg:basis-0 lg:flex-1 lg:gap-4 short:order-3 short:basis-0 short:flex-1">
-                  <button
-                    type="button"
-                    onClick={togglePlay}
-                    aria-label={playing ? t.pause : t.play}
-                    title={playing ? t.pause : t.play}
-                    className="grid size-8 shrink-0 place-items-center rounded-none bg-sand text-ink transition hover:opacity-85 active:scale-95"
-                  >
-                    {playing ? <PauseIcon size={12} /> : <PlayIcon size={12} />}
-                  </button>
-                  <div className="min-w-0 flex-1">
-                    <YearTrack
-                      frames={frames}
-                      index={Math.max(0, beforeIdx)}
-                      label={t.leftSide}
-                      marker={markYear != null ? { year: markYear, label: t.yourYear } : null}
-                      future={{ label: future.future, hint: future.futureHint }}
-                      onPick={(i) => {
-                        setPlaying(false);
-                        setSince(null);
-                        setBefore(frames[i].year);
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Share, dots or thumbnails on the photo map, hide: bare icons, one size. */}
-              <div className="order-3 flex shrink-0 items-center lg:order-5 short:order-5">
-                <button type="button" onClick={openShare} aria-label={t.share} title={t.share} className={ICON_BUTTON}>
-                  <ShareIcon size={HEADER_ICON} />
-                </button>
-                {/* The photo map: dots or thumbnails. The satellite shows no photo pins: they covered the place. */}
-                {mode === "photos" && (
-                  <button
-                    type="button"
-                    onClick={toggleMarkers}
-                    aria-pressed={markerStyle === "thumbs"}
-                    aria-label={t.photoThumbs}
-                    title={t.photoThumbs}
-                    className={ICON_BUTTON}
-                  >
-                    {markerStyle === "thumbs" ? <PhotoIcon size={HEADER_ICON} /> : <PhotoOffIcon size={HEADER_ICON} />}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCreditsOpen(false);
-                    setChromeHidden(true);
-                  }}
-                  aria-label={t.hidePanel}
-                  title={t.hidePanel}
-                  className={ICON_BUTTON}
-                >
-                  <ChevronIcon size={HEADER_ICON} />
-                </button>
-              </div>
             </div>
           </div>
-          </>
-        )}
+          {/* The imagery credit, grey, at the very bottom of the panel. */}
+          {creditRow("pb-0.5")}
+        </div>
       </footer>
     </div>
   );

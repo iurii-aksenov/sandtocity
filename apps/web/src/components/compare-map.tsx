@@ -65,8 +65,11 @@ type Props = {
   beforePick?: SidePick;
   afterPick?: SidePick;
   pin?: { lng: number; lat: number; label: string } | null;
-  /** Fly here on the live layer, including addresses with no winter frame. */
-  lookAt?: { lng: number; lat: number } | null;
+  /**
+   * Fly here on the live layer, including addresses with no winter frame. `soft`: a photo just
+   * picked, glided to beside its card without zooming out from where the visitor was.
+   */
+  lookAt?: { lng: number; lat: number; soft?: boolean } | null;
   /** Archive photos of this place, pinned where they were taken. */
   photos?: SwipePhoto[];
   activePhoto?: string | null;
@@ -85,7 +88,7 @@ const SHOW_OUTLINES = false;
 /** `src` is empty when the place has no winter near this year: then only its outline shows. */
 export type Neighbour = { id: string; bbox: Corner; src: string; name: string };
 
-export type SwipePhoto = { id: string; lng: number; lat: number; src: string; years: string; label: string; color: string };
+export type SwipePhoto = { id: string; lng: number; lat: number; src: string; label: string; color: string };
 
 function corners(bbox: Corner): [[number, number], [number, number], [number, number], [number, number]] {
   const [minLng, minLat, maxLng, maxLat] = bbox;
@@ -445,7 +448,19 @@ export default function CompareMap({
     holdView.current = true;
     // Zoom 15: a 30 m winter pixel is still readable. The point sits above the handle,
     // so the knob does not cover it.
-    const go = () => map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 });
+    const go = () => {
+      if (!lookAt.soft) return void map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 });
+      // The photo card covers the start side on wide screens and the lower part on phones.
+      const wide = window.matchMedia("(min-width: 640px)").matches;
+      const rtl = document.documentElement.dir === "rtl";
+      const h = map.getContainer().clientHeight;
+      map.flyTo({
+        center: [lookAt.lng, lookAt.lat],
+        zoom: Math.max(map.getZoom(), 13),
+        offset: wide ? [rtl ? -200 : 200, 0] : [0, -h * 0.22],
+        duration: 900,
+      });
+    };
     whenLoaded(map, go);
   }, [lookAt]);
 
@@ -688,10 +703,7 @@ export default function CompareMap({
         img.src = p.src;
         img.alt = "";
         img.draggable = false;
-        const span = document.createElement("span");
-        span.dir = "ltr";
-        span.textContent = p.years;
-        el.append(img, span);
+        el.append(img);
         el.addEventListener("click", (e) => {
           e.stopPropagation();
           onPhotoRef.current?.(p.id);
@@ -743,7 +755,8 @@ export default function CompareMap({
         aria-valuemax={100}
         aria-valuenow={Math.round(pct)}
         aria-valuetext={`${beforeLabel} | ${sharpNow ? t.now : afterLabel}`}
-        className="absolute inset-y-0 z-10 w-14 -translate-x-1/2 cursor-col-resize touch-none outline-none [&:focus-visible_.knob]:ring-2 [&:focus-visible_.knob]:ring-sand"
+        // A narrow strip along the line, so photo pins beside it stay tappable; the ball is the big grip.
+        className="absolute inset-y-0 z-10 w-5 -translate-x-1/2 cursor-col-resize touch-none outline-none [&:focus-visible_.knob]:ring-2 [&:focus-visible_.knob]:ring-sand"
         style={{ left: `${pct}%` }}
         onPointerDown={(e) => {
           dragging.current = true;
@@ -771,22 +784,15 @@ export default function CompareMap({
         }}
       >
         <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#fff] shadow-[0_0_6px_rgba(0,0,0,0.45)]" />
-        <div
-          className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-stretch bg-ink shadow-[0_4px_16px_rgba(0,0,0,0.25)]"
+        {/* A plain white ball on the line; the years sit in the top corners, one per side. */}
+        <span
+          className="knob absolute left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#fff] text-[#0a0a0a] shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
           style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2)` }}
         >
-          <YearLabel pick={beforePick} className="px-2.5 font-num text-[11px] font-medium tabular-nums text-white">
-            {beforeLabel}
-          </YearLabel>
-          <span className="knob grid size-8 place-items-center border-x border-white/12 text-white">
-            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
-            </svg>
-          </span>
-          <YearLabel pick={afterPick} className="px-2.5 font-num text-[11px] font-medium uppercase tabular-nums text-white">
-            {sharpNow ? t.now : afterLabel}
-          </YearLabel>
-        </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
+          </svg>
+        </span>
         {!touched && (
           <span
             className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-px text-[10px] text-white/60"
@@ -795,6 +801,15 @@ export default function CompareMap({
             {t.dragHint}
           </span>
         )}
+      </div>
+      {/* The year of each side in its top corner, under the header: each one is that side's year menu. */}
+      <div className="pointer-events-none absolute inset-x-0 z-10 flex justify-between gap-3 px-3 sm:px-5" style={{ top: inset.top - 4 }}>
+        <YearLabel pick={beforePick} className="bg-ink px-2.5 py-1 font-num text-[13px] font-medium tabular-nums text-white">
+          {beforeLabel}
+        </YearLabel>
+        <YearLabel pick={afterPick} className="bg-ink px-2.5 py-1 font-num text-[13px] font-medium uppercase tabular-nums text-white">
+          {sharpNow ? t.now : afterLabel}
+        </YearLabel>
       </div>
     </div>
   );

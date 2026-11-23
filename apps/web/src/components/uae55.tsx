@@ -21,15 +21,17 @@ function Flag({ className = "" }: { className?: string }) {
  * button that plays every winter from the first one ("55 years, and a city rose from the sand"),
  * marked by a small play glyph; without, a label.
  */
-export function Uae55Badge({ onWatch, className = "" }: { onWatch?: () => void; className?: string }) {
+export function Uae55Badge({ onWatch, className = "", slash = false }: { onWatch?: () => void; className?: string; slash?: boolean }) {
   const { locale } = useI18n();
   if (!useUae55()) return null;
   const copy = uae55Copy(locale);
   const base = `inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-white/55 ${className}`;
+  // `slash`: set right after the wordmark as one name, "SAND TO CITY / UAE 55", a slash in place of the flag.
+  const lead = slash ? <span aria-hidden className="text-white/35">/</span> : <Flag className="h-[6px] w-3" />;
   if (!onWatch) {
     return (
       <span className={base} title={copy.line}>
-        <Flag className="h-[6px] w-3" />
+        {lead}
         {copy.badge}
       </span>
     );
@@ -42,7 +44,7 @@ export function Uae55Badge({ onWatch, className = "" }: { onWatch?: () => void; 
       aria-label={`${copy.show}: ${copy.line}`}
       className={`${base} group transition hover:text-white`}
     >
-      <Flag className="h-[6px] w-3" />
+      {lead}
       {copy.badge}
       <span className="opacity-70 transition group-hover:translate-x-px group-hover:opacity-100 rtl:-scale-x-100">
         <PlayIcon size={9} />

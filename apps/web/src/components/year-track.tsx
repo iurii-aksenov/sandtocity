@@ -104,13 +104,15 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           {current && (
             <div className="absolute start-0 top-2 h-0.5 rounded-full bg-sand/70" style={{ width: `${pos(current.year)}%` }} />
           )}
-          {frames.map((f, i) => (
+          {/* No tick per winter: a small dot under each year label, the line stays clean. */}
+          {shownMarks.map((y) => (
             <span
-              key={f.year}
-              className={`absolute top-2.5 h-2.5 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${
-                i <= index ? "bg-sand" : "bg-white/50"
+              key={y}
+              aria-hidden
+              className={`absolute top-2.5 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${
+                current && y <= current.year ? "bg-sand" : "bg-white/40"
               }`}
-              style={{ left: `${pos(f.year)}%` }}
+              style={{ left: `${pos(y)}%` }}
             />
           ))}
           {marker && (
@@ -151,22 +153,34 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
       </div>
       {future && (
         // Off the scale on purpose: the years after the newest winter are not drawn yet.
-        <div className="relative h-8 w-14 shrink-0">
+        // A dashed line on to an arrowhead, ∞ under it: no word, the sign says it.
+        <div className="relative h-8 w-12 shrink-0">
           <button
             type="button"
             onClick={() => setHintOpen((v) => !v)}
             onBlur={() => setHintOpen(false)}
             aria-expanded={hintOpen}
             aria-label={`${future.label}: ${future.hint}`}
+            title={future.label}
             className="group absolute inset-0 rounded outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
           >
-            <span aria-hidden className="absolute inset-x-0 top-2 border-t-2 border-dashed border-sand/35" />
-            <span
+            <span aria-hidden className="absolute start-1 end-1.5 top-2 border-t-2 border-dashed border-sand/35" />
+            <svg
               aria-hidden
-              className="absolute end-0.5 top-2.5 size-2.5 -translate-y-1/2 rounded-full border border-sand/70 bg-ink transition group-hover:bg-sand/40"
-            />
-            <span className="absolute end-0 top-5 whitespace-nowrap font-num text-[10px] leading-none text-sand/75 group-hover:text-sand">
-              {future.label}
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="absolute end-0 top-2.5 -translate-y-1/2 text-sand/70 transition group-hover:text-sand"
+            >
+              <path d="M3.5 1.5 7 5l-3.5 3.5" />
+            </svg>
+            <span aria-hidden className="absolute end-0 top-[17px] font-num text-[15px] leading-none text-sand/75 group-hover:text-sand">
+              ∞
             </span>
           </button>
           {hintOpen && (
