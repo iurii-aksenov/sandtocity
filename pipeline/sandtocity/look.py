@@ -43,6 +43,9 @@ PATCHES = {
     # The gravel plain behind the mountains and the Gulf of Oman off Fujairah.
     "east": ((55.95, 24.90, 56.03, 24.98), (56.40, 25.15, 56.45, 25.20)),
 }
+# Stretch borrowed from a neighbour. The east has no dunes: its land patch is gravel, darker than
+# sand, and mapping it onto SAND_RGB clipped a quarter of every east frame to white.
+STRETCH_FROM = {"east": "north"}
 SAND_RGB = np.array([222, 196, 160]) / 255
 SEA_RGB = np.array([18, 30, 44]) / 255
 GAMMA = 1.0
@@ -119,9 +122,15 @@ def compute(region_dir: Path, years=range(1986, 2027)) -> dict:
     # (x - lo) / (hi - lo): the sea patch on SEA_RGB, the dunes on SAND_RGB (gamma 1).
     span = (dt - st) / (SAND_RGB - SEA_RGB)
     lo = st - SEA_RGB * span
+    lo, hi = lo.round(4).tolist(), (lo + span).round(4).tolist()
+    if region_dir.name in STRETCH_FROM:
+        other = json.loads(
+            (region_dir.parent / STRETCH_FROM[region_dir.name] / "look.json").read_text()
+        )
+        lo, hi = other["lo"], other["hi"]
     look = {
-        "lo": lo.round(4).tolist(),
-        "hi": (lo + span).round(4).tolist(),
+        "lo": lo,
+        "hi": hi,
         "gamma": GAMMA,
         "years": lines,
     }

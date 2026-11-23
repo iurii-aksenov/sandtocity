@@ -13,6 +13,9 @@ sys.path.insert(0, str(ROOT))
 
 import argparse  # noqa: E402
 
+import numpy as np  # noqa: E402
+from PIL import Image  # noqa: E402
+
 from sandtocity import country, look  # noqa: E402
 from sandtocity.config import AREA_EMIRATE, Settings, get_area  # noqa: E402
 from sandtocity.gif import collect_frames, render  # noqa: E402
@@ -231,6 +234,37 @@ def _frame_ok(path, year: int, skip: set[int]) -> bool:
 REGION_LOOKS = ("dubai", "abu_dhabi", "north", "east")
 
 
+def _holes(im) -> np.ndarray:
+    """Transparent pixels of a frame (gif.render leaves holes see-through inside a layer)."""
+    if im.mode != "RGBA":
+        return np.zeros((im.height, im.width), bool)
+    return np.asarray(im)[..., 3] < 128
+
+
+def _fill_holes(ims: list, holes: list[np.ndarray]) -> list:
+    """RGB frames with holes (cloud-masked sea, swath edges) filled from the nearest years.
+
+    On the map a hole shows the layer, but the JPEG, the card and the video have none behind
+    them and showed a dark blot. The layers fill their holes from neighbouring years too. Only
+    frames of the same size count: Landsat and Sentinel-2 frames are on different pixel grids."""
+    arrs = [np.asarray(im.convert("RGB")) for im in ims]
+    out = []
+    for i, a in enumerate(arrs):
+        a, h = a.copy(), holes[i].copy()
+        near = sorted(
+            (j for j in range(len(arrs)) if j != i and arrs[j].shape == a.shape),
+            key=lambda j: abs(j - i),
+        )
+        for j in near:
+            if not h.any():
+                break
+            m = h & ~holes[j]
+            a[m] = arrs[j][m]
+            h &= ~m
+        out.append(Image.fromarray(a))
+    return out
+
+
 def _region_look(b, looks: dict) -> dict | None:
     """Dubai if the place's box reaches into it; another region if the box's centre is inside."""
     for r, lk in looks.items():
@@ -291,6 +325,15 @@ def main() -> None:
             look=place_look,
         )
         video_images = render(frames, width=720, bbox=area.bbox)
+        holes = [_holes(im) for im in images]
+        filled = _fill_holes(images, holes)
+        video_images = _fill_holes(
+            video_images,
+            [
+                np.asarray(Image.fromarray(h).resize(v.size, Image.NEAREST))
+                for h, v in zip(holes, video_images, strict=True)
+            ],
+        )
         dest = out_root / name
         dest.mkdir(parents=True, exist_ok=True)
         # A rerun with a different year range leaves the old video and frames behind.
@@ -302,8 +345,7 @@ def main() -> None:
         ]:
             stale.unlink()
         years: list[dict] = []
-        for f, im in zip(frames, images, strict=True):
-            rgb = im.convert("RGB")
+        for f, im, rgb in zip(frames, images, filled, strict=True):
             year = f["year"]
             # JPEG: downloads, link previews and search engines. WebP: what the page shows,
             # about 40 % lighter on mobile data.
@@ -322,7 +364,7 @@ def main() -> None:
                 }
             )
         # One small picture of the newest winter for the card on /places (about 100 KB, not 0.5 MB).
-        thumb = images[-1].convert("RGB")
+        thumb = filled[-1].copy()
         thumb.thumbnail((THUMB_PX, THUMB_PX))
         thumb.save(dest / "thumb.webp", "WEBP", quality=76, method=6)
         video_name = f"timelapse_{years[0]['year']}_{years[-1]['year']}.mp4"
