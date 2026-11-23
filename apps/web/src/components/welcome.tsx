@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { areaById, frameFor, viewSrc } from "@/lib/catalog";
 import { ENTERED_KEY } from "@/lib/welcome";
-import { BrandMark } from "./page-shell";
 
 /** The winters the welcome runs through: sea and sand, the Palm, the Marina, the city. */
 const YEARS = [1986, 1990, 1994, 1998, 2001, 2003, 2004, 2005, 2007, 2010, 2013, 2016, 2019, 2022, 2026];
@@ -114,7 +113,6 @@ export default function Welcome() {
         <span translate="no" className="caps absolute start-4 top-[1.15rem] sm:start-7 sm:top-[1.6rem]">
           Sand to City
         </span>
-        <BrandMark className="absolute top-4 left-1/2 size-6 -translate-x-1/2 sm:top-5 sm:size-7" />
         <span className="caps absolute end-4 top-[1.15rem] sm:end-7 sm:top-[1.6rem]">
           Vol. {first}–{last}
         </span>

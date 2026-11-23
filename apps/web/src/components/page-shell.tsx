@@ -45,10 +45,10 @@ export default function PageShell({
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/20 bg-background/90 backdrop-blur-md">
         <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
-          {/* The wordmark and UAE 55 after it, in one row. */}
-          <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-3 text-xl leading-none text-foreground">
+          {/* One name, no mark: SAND TO CITY / UAE 55, as on the map. */}
+          <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-2 text-xl leading-none text-foreground">
             <Wordmark />
-            <Uae55Badge />
+            <Uae55Badge slash />
           </Link>
           <nav className="order-last -ms-3 flex w-full items-center gap-0.5 sm:order-none sm:ms-0 sm:w-auto">
             {link("/", "map", t.map)}
@@ -88,11 +88,13 @@ export function BrandMark({ className = "" }: { className?: string }) {
   );
 }
 
-/** SAND TO CITY: the mark, then the name in Inter Tight capitals, both in the colour of the text around them. Never translated. */
-export function Wordmark({ className = "", mark = true }: { className?: string; mark?: boolean }) {
+/**
+ * SAND TO CITY: the name alone in Inter Tight capitals, in the colour of the text around it. No mark
+ * beside it on the pages (the mark stays the favicon and app icon). Never translated.
+ */
+export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span dir="ltr" translate="no" className={`font-brand inline-flex items-center gap-[0.5em] whitespace-nowrap leading-none ${className}`}>
-      {mark && <BrandMark className="size-[1.15em]" />}
       <span className="uppercase">Sand to City</span>
     </span>
   );

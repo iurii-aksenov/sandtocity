@@ -5,6 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
 import { CITY_LAYERS, COUNTRY_AROUND, HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
+import type { ViewFeature } from "@/lib/photo-view";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import Compass from "./compass";
 import { useI18n } from "./language";
@@ -73,6 +74,8 @@ type Props = {
   /** Archive photos of this place, pinned where they were taken. */
   photos?: SwipePhoto[];
   activePhoto?: string | null;
+  /** The active photo's wedge and camera → subject line, drawn on both sides. */
+  photoView?: PhotoView;
   onPhoto?: (id: string) => void;
   /** The other places: outlined on both sides, their winter of the same year on the old side. */
   neighbours?: Neighbour[];
@@ -88,7 +91,23 @@ const SHOW_OUTLINES = false;
 /** `src` is empty when the place has no winter near this year: then only its outline shows. */
 export type Neighbour = { id: string; bbox: Corner; src: string; name: string };
 
-export type SwipePhoto = { id: string; lng: number; lat: number; src: string; label: string; color: string };
+/**
+ * A photo as a dot on the camera spot (PastVu, Mapillary): a tick for the way it looked, its thumbnail
+ * on hover. `peekBelow`: the thumbnail goes on the side away from the view wedge.
+ */
+export type SwipePhoto = {
+  id: string;
+  lng: number;
+  lat: number;
+  src: string;
+  label: string;
+  color: string;
+  bearing: number | null;
+  peekBelow: boolean;
+};
+
+/** The open photo's view: a wedge from the camera and a dashed line to what it shows. */
+export type PhotoView = { cone: ViewFeature | null; line: ViewFeature } | null;
 
 function corners(bbox: Corner): [[number, number], [number, number], [number, number], [number, number]] {
   const [minLng, minLat, maxLng, maxLat] = bbox;
@@ -241,6 +260,7 @@ export default function CompareMap({
   lookAt,
   photos = [],
   activePhoto = null,
+  photoView = null,
   onPhoto,
   neighbours = [],
   onPickPlace,
@@ -687,28 +707,60 @@ export default function CompareMap({
   }, [onPhoto]);
   const photosKey = photos.map((p) => p.id).join(",");
 
-  // Same pins as on the Photos map, one set per map for the same reason as the place pin.
+  // Photo dots, one set per map for the same reason as the place pin. Only the back map takes the
+  // pointer: hovering a dot there shows the thumbnail on its twin on the front map too, which is the
+  // one seen on the old side.
   useEffect(() => {
     if (photos.length === 0) return;
+    const frontEl = front.current?.getContainer();
+    const twin = (id: string) => frontEl?.querySelector<HTMLElement>(`.photo-dot[data-id="${CSS.escape(id)}"]`);
     const markers = [back.current, front.current].flatMap((map) => {
       if (!map) return [];
       return photos.map((p) => {
         const el = document.createElement("button");
         el.type = "button";
-        el.className = "photo-pin";
+        el.className = "photo-dot";
+        if (p.peekBelow) el.classList.add("peek-below");
         el.dataset.id = p.id;
         el.setAttribute("aria-label", p.label);
         el.style.setProperty("--pin", p.color);
+        if (p.bearing != null) {
+          el.style.setProperty("--bearing", `${p.bearing}deg`);
+          const tick = document.createElement("i");
+          tick.className = "photo-dot-tick";
+          el.append(tick);
+        }
+        const core = document.createElement("b");
+        core.className = "photo-dot-core";
+        const peek = document.createElement("span");
+        peek.className = "photo-dot-peek";
         const img = document.createElement("img");
-        img.src = p.src;
         img.alt = "";
         img.draggable = false;
-        el.append(img);
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          onPhotoRef.current?.(p.id);
-        });
-        return new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([p.lng, p.lat]).addTo(map);
+        // The thumbnail loads once someone looks at it: 42 pictures for one hover is waste.
+        img.dataset.src = p.src;
+        peek.append(img);
+        el.append(core, peek);
+        const load = (node: HTMLElement | null | undefined) => {
+          const pic = node?.querySelector<HTMLImageElement>("img[data-src]");
+          if (pic?.dataset.src) {
+            pic.src = pic.dataset.src;
+            pic.removeAttribute("data-src");
+          }
+        };
+        if (map === back.current) {
+          el.addEventListener("pointerenter", () => {
+            load(el);
+            load(twin(p.id));
+            twin(p.id)?.classList.add("is-hover");
+          });
+          el.addEventListener("pointerleave", () => twin(p.id)?.classList.remove("is-hover"));
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            onPhotoRef.current?.(p.id);
+          });
+        }
+        return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([p.lng, p.lat]).addTo(map);
       });
     });
     return () => {
@@ -716,15 +768,59 @@ export default function CompareMap({
     };
     // photosKey stands for the list; the objects are rebuilt on every render
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [photosKey, bboxKey]);
+  }, [photosKey]);
 
   useEffect(() => {
     for (const map of [back.current, front.current]) {
-      map?.getContainer().querySelectorAll<HTMLElement>(".photo-pin").forEach((el) => {
+      map?.getContainer().querySelectorAll<HTMLElement>(".photo-dot").forEach((el) => {
         el.classList.toggle("is-active", el.dataset.id === activePhoto);
       });
     }
-  }, [activePhoto, photosKey, bboxKey]);
+  }, [activePhoto, photosKey]);
+
+  // The open photo's view on both sides: a white wedge from the camera and a dashed line to the subject.
+  useEffect(() => {
+    const cone = photoView?.cone;
+    const line = photoView?.line;
+    for (const map of [back.current, front.current]) {
+      if (!map) continue;
+      whenLoaded(map, () => {
+        const coneData = { type: "FeatureCollection" as const, features: cone ? [cone] : [] };
+        const lineData = { type: "FeatureCollection" as const, features: line ? [line] : [] };
+        const coneSrc = map.getSource("look-cone") as maplibregl.GeoJSONSource | undefined;
+        if (coneSrc) {
+          coneSrc.setData(coneData);
+          (map.getSource("look-line") as maplibregl.GeoJSONSource | undefined)?.setData(lineData);
+          return;
+        }
+        if (!cone && !line) return;
+        map.addSource("look-cone", { type: "geojson", data: coneData });
+        map.addSource("look-line", { type: "geojson", data: lineData });
+        map.addLayer({ id: "look-cone", type: "fill", source: "look-cone", paint: { "fill-color": "#ffffff", "fill-opacity": 0.4 } });
+        // A dark halo under a bright edge, so the wedge stays sharp on any picture.
+        map.addLayer({
+          id: "look-cone-halo",
+          type: "line",
+          source: "look-cone",
+          layout: { "line-join": "round" },
+          paint: { "line-color": "#0a0a0a", "line-width": 4.5, "line-opacity": 0.6 },
+        });
+        map.addLayer({
+          id: "look-cone-edge",
+          type: "line",
+          source: "look-cone",
+          layout: { "line-join": "round" },
+          paint: { "line-color": "#ffffff", "line-width": 2 },
+        });
+        map.addLayer({
+          id: "look-line",
+          type: "line",
+          source: "look-line",
+          paint: { "line-color": "#ffffff", "line-width": 2, "line-dasharray": [2, 2], "line-opacity": 0.85 },
+        });
+      });
+    }
+  }, [photoView]);
 
   const setFromClientX = (clientX: number) => {
     const el = backRef.current?.parentElement;

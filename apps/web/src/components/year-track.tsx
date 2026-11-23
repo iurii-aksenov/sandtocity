@@ -51,19 +51,23 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
   };
 
   const marks: number[] = [first];
-  // Every decade, minus any that would touch the end labels. The first label hangs
-  // right of its year and the last one left, a decade label is centred on its year.
+  // Every decade whose label clears its neighbours. Every label, the first and last too, is centred
+  // under its dot; the track keeps a margin at both ends for the half label that hangs over.
   const LABEL = 26; // px, a four-digit year at 10px
-  const GAP = 8;
+  const GAP = 14;
   for (let y = Math.ceil((first + 1) / 10) * 10; y < last; y += 10) {
     const fits = width
-      ? ((y - first) / span) * width > LABEL * 1.5 + GAP && ((last - y) / span) * width > LABEL * 1.5 + GAP
-      : y - first > span * 0.12 && last - y > span * 0.2; // before the first measure (SSR)
+      ? ((y - first) / span) * width > LABEL + GAP && ((last - y) / span) * width > LABEL + GAP
+      : y - first > span * 0.12 && last - y > span * 0.12; // before the first measure (SSR)
     if (fits) marks.push(y);
   }
   marks.push(last);
   // The "your year" caption sits on the label row: drop decade labels it would cover.
   const shownMarks = marker ? marks.filter((y, i) => i === 0 || i === marks.length - 1 || Math.abs(y - marker.year) > span * 0.08) : marks;
+
+  // One geometry for the whole element: the line through the middle of the 36 px play button
+  // (18 px), the dots and the knob centred on it, the years on one row under it.
+  const onLine = "absolute top-[18px] -translate-x-1/2 -translate-y-1/2";
 
   return (
     <div className="flex">
@@ -76,7 +80,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           aria-valuemin={firstFrame}
           aria-valuemax={last}
           aria-valuenow={current?.year}
-          className="relative h-8 cursor-pointer touch-none select-none rounded outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+          className="relative mx-3.5 h-9 cursor-pointer touch-none select-none rounded outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
           onPointerDown={(e) => {
             dragging.current = true;
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -100,40 +104,27 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
             else if (e.key === "End") onPick(frames.length - 1);
           }}
         >
-          <div className="absolute inset-x-0 top-2 h-0.5 rounded-full bg-white/15" />
+          <div className="absolute inset-x-0 top-[17px] h-0.5 rounded-full bg-white/15" />
           {current && (
-            <div className="absolute start-0 top-2 h-0.5 rounded-full bg-sand/70" style={{ width: `${pos(current.year)}%` }} />
+            <div className="absolute start-0 top-[17px] h-0.5 rounded-full bg-sand/70" style={{ width: `${pos(current.year)}%` }} />
           )}
-          {/* No tick per winter: a small dot under each year label, the line stays clean. */}
+          {/* A solid dot over each year label: an ink disc under the colour, so the line never shows through. */}
           {shownMarks.map((y) => (
-            <span
-              key={y}
-              aria-hidden
-              className={`absolute top-2.5 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${
-                current && y <= current.year ? "bg-sand" : "bg-white/40"
-              }`}
-              style={{ left: `${pos(y)}%` }}
-            />
+            <span key={y} aria-hidden className={`${onLine} size-2 rounded-full bg-ink`} style={{ left: `${pos(y)}%` }}>
+              <span className={`block size-full rounded-full ${current && y <= current.year ? "bg-sand" : "bg-white/45"}`} />
+            </span>
           ))}
-          {marker && (
-            <span
-              aria-hidden
-              className="absolute top-2.5 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gulf"
-              style={{ left: `${pos(marker.year)}%` }}
-            />
-          )}
+          {marker && <span aria-hidden className={`${onLine} h-4 w-0.5 rounded-full bg-gulf`} style={{ left: `${pos(marker.year)}%` }} />}
           {current && (
             <span
-              className="absolute top-2.5 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(255,255,255,0.25)] transition-[left] duration-200"
+              className={`${onLine} size-4 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(255,255,255,0.25)] transition-[left] duration-200`}
               style={{ left: `${pos(current.year)}%` }}
             />
           )}
-          {shownMarks.map((y, i) => (
+          {shownMarks.map((y) => (
             <span
               key={y}
-              className={`absolute top-5 font-num text-[10px] leading-none tabular-nums text-white/40 ${
-                i === 0 ? "" : i === shownMarks.length - 1 ? "-translate-x-full" : "-translate-x-1/2"
-              }`}
+              className="absolute top-[26px] -translate-x-1/2 font-num text-[10px] leading-none tabular-nums text-white/40"
               style={{ left: `${pos(y)}%` }}
             >
               {y}
@@ -141,7 +132,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           ))}
           {marker && (
             <span
-              className={`absolute top-5 whitespace-nowrap font-num text-[10px] leading-none text-gulf ${
+              className={`absolute top-[26px] whitespace-nowrap font-num text-[10px] leading-none text-gulf ${
                 pos(marker.year) < 10 ? "" : pos(marker.year) > 90 ? "-translate-x-full" : "-translate-x-1/2"
               }`}
               style={{ left: `${pos(marker.year)}%` }}
@@ -154,7 +145,8 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
       {future && (
         // Off the scale on purpose: the years after the newest winter are not drawn yet.
         // A dashed line on to an arrowhead, ∞ under it: no word, the sign says it.
-        <div className="relative h-8 w-12 shrink-0">
+        // It starts at the newest winter's dot, across the track's end margin.
+        <div className="relative h-9 w-12 shrink-0">
           <button
             type="button"
             onClick={() => setHintOpen((v) => !v)}
@@ -164,7 +156,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
             title={future.label}
             className="group absolute inset-0 rounded outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
           >
-            <span aria-hidden className="absolute start-1 end-1.5 top-2 border-t-2 border-dashed border-sand/35" />
+            <span aria-hidden className="absolute -start-2.5 end-1.5 top-[17px] border-t-2 border-dashed border-sand/35" />
             <svg
               aria-hidden
               width="10"
@@ -175,11 +167,11 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="absolute end-0 top-2.5 -translate-y-1/2 text-sand/70 transition group-hover:text-sand"
+              className="absolute end-0 top-[18px] -translate-y-1/2 text-sand/70 transition group-hover:text-sand"
             >
               <path d="M3.5 1.5 7 5l-3.5 3.5" />
             </svg>
-            <span aria-hidden className="absolute end-0 top-[17px] font-num text-[15px] leading-none text-sand/75 group-hover:text-sand">
+            <span aria-hidden className="absolute end-0 top-[23px] font-num text-[14px] leading-none text-sand/75 group-hover:text-sand">
               ∞
             </span>
           </button>

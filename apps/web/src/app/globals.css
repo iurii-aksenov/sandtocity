@@ -374,6 +374,7 @@ select option {
 
 .photo-pin:hover img,
 .photo-pin.is-active img,
+.photo-dot.is-hover .photo-dot-peek img,
 .photo-dot.is-peek .photo-dot-peek img {
   filter: none;
 }
@@ -513,6 +514,12 @@ select option {
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4), 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
+/* On the swipe map the old side is a second map that takes no pointer: its dot copies the hover. */
+.photo-dot.is-hover {
+  z-index: 3;
+}
+
+.photo-dot.is-hover .photo-dot-peek,
 .photo-dot.is-peek .photo-dot-peek {
   display: block;
   border-color: #fff;

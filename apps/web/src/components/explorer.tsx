@@ -19,6 +19,7 @@ import { EMIRATES } from "@/lib/emirates";
 import { dirFor, type Locale } from "@/lib/locale";
 import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
+import { lookDirection, viewCone, viewLine } from "@/lib/photo-view";
 import { ogPair } from "@/lib/seo";
 import { uae55Copy } from "@/lib/uae55";
 import { areaName, emirateName } from "@/lib/messages";
@@ -390,7 +391,8 @@ export default function Explorer() {
     setPhotoId(id);
     setListOpen(false);
     setPlaying(false);
-    setLookAt({ lng: next.subject.lng, lat: next.subject.lat, soft: true });
+    // Halfway between the camera and what it shows: the dot and its wedge both in view.
+    setLookAt({ lng: (next.shotFrom.lng + next.subject.lng) / 2, lat: (next.shotFrom.lat + next.subject.lat) / 2, soft: true });
   };
   /** The old side jumps to the photo's time, on the same map; the card stays open. */
   const showFromSpace = () => {
@@ -409,19 +411,30 @@ export default function Explorer() {
     }
   };
 
-  /** Every photo as a thumbnail pin on the map in Photos, where it shows (not where it was shot from). */
+  /** Every photo as a dot on the camera spot in Photos, with a tick for the way it looked. */
   const photoPins = useMemo(
     () =>
-      archivePhotos.map((p) => ({
-        id: p.id,
-        lng: p.subject.lng,
-        lat: p.subject.lat,
-        src: photoThumb(p),
-        label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", true),
-        color: yearColor(p.year),
-      })),
+      archivePhotos.map((p) => {
+        const look = lookDirection(p);
+        return {
+          id: p.id,
+          lng: p.shotFrom.lng,
+          lat: p.shotFrom.lat,
+          src: photoThumb(p),
+          label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", true),
+          color: yearColor(p.year),
+          bearing: look?.bearing ?? null,
+          // The thumbnail goes on the side away from the view wedge, so it does not hide where it starts.
+          peekBelow: look != null && Math.cos((look.bearing * Math.PI) / 180) > 0,
+        };
+      }),
     [archivePhotos, locale],
   );
+  /** The open photo's wedge and camera → subject line. */
+  const photoView = useMemo(() => {
+    const p = mode === "photos" && photoId ? photoById(photoId) : undefined;
+    return p ? { cone: viewCone(p), line: viewLine(p) } : null;
+  }, [mode, photoId]);
   // The other places, like regions on a game map: outlined, and on the old side their winter of the
   // same year, so changing the year moves the whole visible map, not one rectangle.
   const beforeYear = beforeFrame?.year;
@@ -741,6 +754,7 @@ export default function Explorer() {
             pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
             photos={mode === "photos" ? photoPins : []}
             activePhoto={mode === "photos" ? photoId : null}
+            photoView={photoView}
             onPhoto={pickPhoto}
             neighbours={neighbours}
             onPickPlace={pickPlace}
@@ -941,7 +955,7 @@ export default function Explorer() {
           <div className="flex min-w-0 items-center gap-2 text-base leading-none min-[375px]:text-lg sm:text-xl">
             {/* One name, no mark: SAND TO CITY / UAE 55. */}
             <Link href={href("/")} aria-label={SITE.title} className="min-w-0 truncate text-white">
-              <Wordmark mark={false} />
+              <Wordmark />
             </Link>
             <Uae55Badge onWatch={watchAll} slash className="h-9" />
           </div>
@@ -1056,9 +1070,9 @@ export default function Explorer() {
                   onClick={togglePlay}
                   aria-label={playing ? t.pause : t.play}
                   title={playing ? t.pause : t.play}
-                  className="grid size-8 shrink-0 place-items-center rounded-none bg-sand text-ink transition hover:opacity-85 active:scale-95"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-sand text-ink transition hover:opacity-85 active:scale-95"
                 >
-                  {playing ? <PauseIcon size={12} /> : <PlayIcon size={12} />}
+                  {playing ? <PauseIcon size={13} /> : <PlayIcon size={13} />}
                 </button>
                 <div className="min-w-0 flex-1">
                   <YearTrack
@@ -1113,8 +1127,9 @@ export default function Explorer() {
             )}
 
             <div className="order-3 ms-auto flex shrink-0 items-center">
-              <button type="button" onClick={openShare} aria-label={t.share} title={t.share} className={ICON_BUTTON}>
-                <ShareIcon size={HEADER_ICON} />
+              {/* A word, like the tabs beside it. */}
+              <button type="button" onClick={openShare} className={`flex h-9 items-center px-1 ${barLink(false)}`}>
+                {t.share}
               </button>
             </div>
           </div>
