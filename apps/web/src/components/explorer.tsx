@@ -14,7 +14,6 @@ import {
   photoThumb,
   photoYears,
   titleWithYears,
-  photosForEmirate,
   yearColor,
   type ArchivePhoto,
 } from "@/lib/archive";
@@ -216,10 +215,21 @@ export default function Explorer() {
   const inRange = (p: ArchivePhoto) => p.year <= yearTo && (p.yearTo ?? p.year) >= yearFrom;
   const archivePhotos = useMemo(
     () =>
-      photosForEmirate(photoFilter)
+      // Every photo of the period, all emirates: an emirate is where the map looks, never a filter.
+      ARCHIVE.photos
         .filter((p) => p.year <= yearTo && (p.yearTo ?? p.year) >= yearFrom)
         .sort((a, b) => a.year - b.year),
-    [photoFilter, yearFrom, yearTo],
+    [yearFrom, yearTo],
+  );
+  /** The contact sheet's sections: every emirate that has a photo in the period, in the map's order. */
+  const photoGroups = useMemo(
+    () =>
+      EMIRATES.map((e) => ({
+        id: e.id,
+        title: emirateName(locale, e.id, e.title),
+        photos: archivePhotos.filter((p) => (p.emirate ?? "dubai") === e.id),
+      })).filter((g) => g.photos.length > 0),
+    [archivePhotos, locale],
   );
   const [photoId, setPhotoId] = useState<string | null>(ARCHIVE.photos[0]?.id ?? null);
   /** The photo card tucked away: the picked spot keeps its view wedge and thumbnail on the map. */
@@ -244,7 +254,7 @@ export default function Explorer() {
     setCardHidden(false);
     setListOpen(false);
   };
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const placeListRef = useRef<HTMLDivElement>(null);
   // The picked photo stays in sight in the list, also when it was picked on the map.
   useEffect(() => {
@@ -261,7 +271,6 @@ export default function Explorer() {
   const [urlReady, setUrlReady] = useState(false);
   const [queuedShare, setQueuedShare] = useState<ShareParams | null>(null);
   const [yearArea, setYearArea] = useState(firstArea?.id ?? "marina_palm");
-  const [seenFilter, setSeenFilter] = useState<string | "all">("all");
   // The path of the page being rendered. During a client-side navigation the address bar
   // still shows the previous page while this renders, so never build URLs from it here.
   const pathname = usePathname();
@@ -299,10 +308,9 @@ export default function Explorer() {
 
   const rangeKey = `${yearFrom}-${yearTo}`;
   const [seenRange, setSeenRange] = useState(rangeKey);
-  if (seenFilter !== photoFilter || seenRange !== rangeKey) {
-    setSeenFilter(photoFilter);
+  if (seenRange !== rangeKey) {
     setSeenRange(rangeKey);
-    const list = photosForEmirate(photoFilter).filter(inRange).sort((a, b) => a.year - b.year);
+    const list = ARCHIVE.photos.filter(inRange).sort((a, b) => a.year - b.year);
     setPhotoId((current) => {
       if (list.length === 0) return null;
       return current && list.some((p) => p.id === current) ? current : list[0].id;
@@ -354,7 +362,6 @@ export default function Explorer() {
         if (photo) {
           setPhotoId(photo.id);
           setPhotoFilter(photo.emirate ?? "all");
-          setSeenFilter(photo.emirate ?? "all");
           setMode("photos");
         }
       } else if (shared.mode === "photos") {
@@ -728,7 +735,6 @@ export default function Explorer() {
   };
   /** One header button per screen, the same shape: it opens that screen's list in the left column. */
   const sideOpen = mode === "photos" ? listOpen : placesOpen;
-  const photoFilterTitle = photoFilter === "all" ? t.allUae : emirateName(locale, photoFilter, emirateById(photoFilter).title);
   const sideButton = (className: string) => (
     <button
       type="button"
@@ -748,7 +754,7 @@ export default function Explorer() {
       {mode === "photos" ? (
         <>
           <PhotoIcon size={HEADER_ICON} className="shrink-0" />
-          <span className="truncate">{photoFilterTitle}</span>
+          <span className="truncate">{t.modes.photos}</span>
         </>
       ) : (
         <>
@@ -958,7 +964,10 @@ export default function Explorer() {
         />
       )}
 
-      {/* The left column in Photos: the emirate filter, then every photo of the filter and period. */}
+      {/*
+        The left column in Photos: every photo of the period as a contact sheet, by emirate. The emirate
+        buttons only scroll the sheet and move the map; no photo is ever hidden.
+      */}
       {mode === "photos" && listOpen && !chromeHidden && (
         <aside
           id="side-list"
@@ -967,10 +976,8 @@ export default function Explorer() {
           className={sideColumn}
           style={{ top: inset.top - 4, bottom: inset.bottom }}
         >
-          <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
-            <p className="min-w-0 flex-1 truncate caps text-white/55">
-              {t.modes.photos}
-            </p>
+          <div className="flex items-center gap-2 border-b border-white/12 py-2 ps-3.5 pe-2">
+            <p className="min-w-0 flex-1 truncate caps text-white/55">{t.modes.photos}</p>
             <button
               type="button"
               onClick={() => setListOpen(false)}
@@ -983,16 +990,21 @@ export default function Explorer() {
           </div>
           <div
             ref={chipRow}
-            className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-white/8 px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-white/12 px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {[{ id: "all", title: t.allUae }, ...EMIRATES.map((e) => ({ id: e.id, title: emirateName(locale, e.id, e.title) }))].map((e) => (
+            {[{ id: "all", title: t.allUae }, ...photoGroups.map((g) => ({ id: g.id, title: g.title }))].map((e) => (
               <button
                 key={e.id}
                 type="button"
-                onClick={() => setPhotoFilter(e.id)}
+                onClick={() => {
+                  setPhotoFilter(e.id);
+                  const sheet = listRef.current;
+                  if (!sheet) return;
+                  if (e.id === "all") sheet.scrollTo({ top: 0, behavior: "smooth" });
+                  else sheet.querySelector<HTMLElement>(`[data-emirate="${e.id}"]`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+                }}
                 aria-pressed={photoFilter === e.id}
                 className={chip(photoFilter === e.id, "sand")}
-                title={t.photosCount(e.id === "all" ? ARCHIVE.photos.length : photosForEmirate(e.id).length)}
               >
                 {e.title}
               </button>
@@ -1001,47 +1013,48 @@ export default function Explorer() {
           {archivePhotos.length === 0 ? (
             <p className="p-3.5 text-xs text-white/60">
               {t.photosNone}{" "}
-              <button type="button" onClick={resetPeriod} className="text-gulf underline underline-offset-2 hover:text-sand">
+              <button type="button" onClick={resetPeriod} className="underline underline-offset-2">
                 {t.photosAllYears}
               </button>
             </p>
           ) : (
-            <ul ref={listRef} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5 [scrollbar-width:thin]">
-              {archivePhotos.map((p) => {
-                const c = photoCopy(locale, p.id);
-                const active = photoId === p.id;
-                return (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      data-id={p.id}
-                      onClick={() => showCard(p.id)}
-                      aria-pressed={active}
-                      className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-start transition ${
-                        active ? "bg-sand/15 ring-1 ring-sand/60" : "hover:bg-white/[0.06]"
-                      }`}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={photoThumb(p)}
-                        alt=""
-                        loading="lazy"
-                        className="size-12 shrink-0 border-2 object-cover"
-                        style={{ borderColor: yearColor(p.year) }}
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span dir="ltr" className="block font-num text-[10px] tabular-nums" style={{ color: `color-mix(in srgb, ${yearColor(p.year)} calc(100% - var(--year-ink)), var(--fg))` }}>
-                          {photoYears(p)}
-                        </span>
-                        <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-sand" : "text-white/85"}`}>
-                          {c?.title ?? p.title}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 [scrollbar-width:thin]">
+              {photoGroups.map((g, gi) => (
+                <section key={g.id} data-emirate={g.id} className="scroll-mt-1 pt-4">
+                  <h3 className="flex items-baseline gap-2 border-b border-white/20 pb-2">
+                    <span className="font-num text-[11px] text-white/45">{String(gi + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-2xl leading-none text-white">{g.title}</span>
+                  </h3>
+                  <ul className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-4">
+                    {g.photos.map((p) => {
+                      const c = photoCopy(locale, p.id);
+                      const active = photoId === p.id;
+                      return (
+                        <li key={p.id}>
+                          <button type="button" data-id={p.id} onClick={() => showCard(p.id)} aria-pressed={active} className="group block w-full text-start">
+                            <span className={`relative block overflow-hidden bg-black ${active ? "outline-2 outline-offset-2 outline-white" : ""}`}>
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={photoThumb(p)}
+                                alt=""
+                                loading="lazy"
+                                className="aspect-[4/3] w-full object-cover grayscale transition duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
+                              />
+                              <span dir="ltr" className="font-num absolute bottom-0 start-0 bg-black/70 px-1 py-px text-[10px] text-[#f2f0eb]">
+                                {photoYears(p)}
+                              </span>
+                            </span>
+                            <span className={`mt-1.5 line-clamp-2 font-display text-[15px] leading-tight ${active ? "text-white underline decoration-1 underline-offset-2" : "text-white/85"}`}>
+                              {c?.title ?? p.title}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
+            </div>
           )}
         </aside>
       )}
@@ -1056,7 +1069,7 @@ export default function Explorer() {
         >
           <div className="flex items-center gap-2 border-b border-white/8 py-2 ps-3.5 pe-2">
             <Link href={href("/places")} className="min-w-0 flex-1 truncate caps text-white/55 hover:text-sand">
-              {t.places} · {CATALOG.areas.length}
+              {t.places}
             </Link>
             <button
               type="button"
@@ -1134,8 +1147,9 @@ export default function Explorer() {
       )}
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 pb-5 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-5 sm:pt-4">
-        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-4">
-          <div className="min-w-0 flex-1 lg:flex-none">
+        {/* One step between every control: the brand group on the left, sections, theme and language on the right. */}
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+          <div className="min-w-0 flex-1 lg:me-2 lg:flex-none">
             <div className="flex items-center gap-2">
               <Link
                 href={href("/")}
@@ -1164,7 +1178,7 @@ export default function Explorer() {
             </button>
           </span>
           {/* Two sections and About; how it works is linked from About. */}
-          <nav className="hidden shrink-0 items-center gap-1.5 sm:flex lg:ms-auto">
+          <nav className="hidden shrink-0 items-center gap-1.5 sm:flex sm:gap-2 lg:ms-auto">
             <Link href={href("/places")} className={`flex shrink-0 ${HEADER_PILL}`}>
               {t.places}
             </Link>
@@ -1231,7 +1245,7 @@ export default function Explorer() {
         )}
 
         {place && mode === "swipe" && !(mine != null && located) && (
-          <div className="pointer-events-auto mt-2 flex max-w-md items-center gap-2 rounded-2xl border border-white/12 bg-ink/80 px-3 py-2 text-xs text-white/80 backdrop-blur-md">
+          <div className="pointer-events-auto mt-2 flex max-w-md items-center gap-2 border border-white/12 bg-ink/80 px-3 py-2 text-xs text-white/80 backdrop-blur-md">
             <div className="min-w-0 flex-1">
               <p>{located ? t.yourPlace : t.outsideTile}</p>
               {place.label && <p className="mt-0.5 truncate text-white/45">{place.label}</p>}
