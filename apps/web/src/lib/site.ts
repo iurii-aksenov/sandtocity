@@ -1,6 +1,6 @@
 export const SITE = {
   name: "sandtocity",
-  title: "Sand to City — all 7 Emirates from space",
+  title: "SANDTOCITY — all 7 Emirates from space",
   description:
     "Watch the UAE grow from desert to city, year by year since 1986. Swipe between then and now, play the timelapse, and find old photos on the map where they were taken.",
   domain: "sandtocity.ae",

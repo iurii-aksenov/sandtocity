@@ -27,7 +27,7 @@ function structured(locale: Locale) {
     "@type": "AboutPage",
     url: `${SITE.url}${localePath(locale, "/about")}`,
     inLanguage: locale,
-    name: `${page.title} · Sand to City`,
+    name: `${page.title} · SANDTOCITY`,
     description: page.lede,
     isPartOf: { "@id": `${SITE.url}/#website` },
     mainEntity: [

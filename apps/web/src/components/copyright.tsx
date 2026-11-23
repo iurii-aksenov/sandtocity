@@ -21,7 +21,7 @@ function useYears() {
 }
 
 /**
- * "© 2026 Sand to City. All rights reserved, except the satellite imagery: CC BY 4.0."
+ * "© 2026 SANDTOCITY. All rights reserved, except the satellite imagery: CC BY 4.0."
  * The exception matters: the imagery is licensed CC BY 4.0 (see /how-it-works#license).
  */
 export default function Copyright({ className = "" }: { className?: string }) {
@@ -30,7 +30,7 @@ export default function Copyright({ className = "" }: { className?: string }) {
   return (
     <p className={className}>
       <span dir="ltr">
-        © {years} Sand to City.
+        © {years} SANDTOCITY.
       </span>{" "}
       {t.rightsReserved}{" "}
       <Link href={`${href("/how-it-works")}#license`} className="underline underline-offset-2 hover:text-foreground">
@@ -41,13 +41,13 @@ export default function Copyright({ className = "" }: { className?: string }) {
   );
 }
 
-/** Short form for the map's expanded credits line: "© 2026 Sand to City · CC BY 4.0". */
+/** Short form for the map's expanded credits line: "© 2026 SANDTOCITY · CC BY 4.0". */
 export function CopyrightShort() {
   const { href } = useI18n();
   const years = useYears();
   return (
     <>
-      <span dir="ltr" className="whitespace-nowrap">© {years} Sand to City</span>
+      <span dir="ltr" className="whitespace-nowrap">© {years} SANDTOCITY</span>
       {" · "}
       <Link href={`${href("/how-it-works")}#license`} className="underline-offset-2 hover:underline">
         CC BY 4.0

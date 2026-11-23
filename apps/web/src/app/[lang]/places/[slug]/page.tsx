@@ -104,7 +104,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Sand to City", item: SITE.url },
+          { "@type": "ListItem", position: 1, name: "SANDTOCITY", item: SITE.url },
           { "@type": "ListItem", position: 2, name: t.places, item: `${SITE.url}${localePath(locale, "/places")}` },
           { "@type": "ListItem", position: 3, name: info.name, item: url },
         ],

@@ -144,14 +144,14 @@ export function pageMeta({
 }): Metadata {
   const images = [{ url: image, width: 1200, height: 630, alt: imageAlt }];
   // <title> gets the "· sandtocity" template; link previews need the brand spelled out too.
-  const shareTitle = absoluteTitle ? title : `${title} · Sand to City`;
+  const shareTitle = absoluteTitle ? title : `${title} · SANDTOCITY`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: localePath(locale, path), languages: languageAlternates(path) },
     openGraph: {
       type: "website",
-      siteName: "Sand to City",
+      siteName: "SANDTOCITY",
       locale: OG_LOCALE[locale],
       alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       url: localePath(locale, path),
@@ -176,7 +176,7 @@ export const PUBLISHER = {
 export const ORGANIZATION = {
   "@type": "Organization",
   "@id": `${SITE.url}/#organization`,
-  name: "Sand to City",
+  name: "SANDTOCITY",
   alternateName: SITE.name,
   url: SITE.url,
   logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },

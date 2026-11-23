@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     metadataBase: new URL(SITE.url),
     description: seo.siteDescription,
-    applicationName: "Sand to City",
+    applicationName: "SANDTOCITY",
     keywords: KEYWORDS,
     authors: [{ name: "Yurii Aksenov", url: "/about" }, { name: "Arina Borovik", url: "/about" }],
     creator: "Yurii Aksenov",

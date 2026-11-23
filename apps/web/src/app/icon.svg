@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Sand to City, mark "Meet" (brand book v1): two arcs back to back, desert and city, touching at the swipe line. -->
+  <!-- SANDTOCITY, mark "Meet" (brand book v1): two arcs back to back, desert and city, touching at the swipe line. -->
   <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
   <g transform="translate(32 32) scale(0.78) translate(-32 -32)" fill="#ffffff">
     <path d="M10 10A22 22 0 0 1 10 54V44A12 12 0 0 0 10 20Z"/>

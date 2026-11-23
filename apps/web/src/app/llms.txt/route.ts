@@ -8,7 +8,7 @@ import { ATTRIBUTION, SATELLITE_NAME, SITE } from "@/lib/site";
 
 export function GET() {
   const places = allPlaces().map((area) => placeInfo(area));
-  const body = `# Sand to City
+  const body = `# SANDTOCITY
 
 > How the United Arab Emirates grew from sand to city, seen from space, ${places[0]?.first ?? 1990}–${places.reduce((m, p) => Math.max(m, p.last), 0)}. Free before/after comparisons and timelapses of real satellite pictures (Landsat 30 m, Copernicus Sentinel-2 10 m) for ${places.length} places in all seven emirates, plus historical photos pinned where they were taken.
 

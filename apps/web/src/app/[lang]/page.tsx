@@ -81,7 +81,7 @@ const STRUCTURED = {
     {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
-      name: "Sand to City",
+      name: "SANDTOCITY",
       alternateName: SITE.name,
       url: SITE.url,
       description: SITE.description,
@@ -91,7 +91,7 @@ const STRUCTURED = {
     ORGANIZATION,
     {
       "@type": "WebApplication",
-      name: "Sand to City",
+      name: "SANDTOCITY",
       url: SITE.url,
       applicationCategory: "ReferenceApplication",
       operatingSystem: "Any (web browser)",

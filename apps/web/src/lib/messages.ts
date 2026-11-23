@@ -47,7 +47,7 @@ export type Messages = {
   source: string;
   back: string;
   notAffiliated: string;
-  /** Copyright line after "© <year> Sand to City.", followed by the "CC BY 4.0" link. */
+  /** Copyright line after "© <year> SANDTOCITY.", followed by the "CC BY 4.0" link. */
   rightsReserved: string;
   photosCount: (n: number) => string;
   /** Count of yearly frames: "35 frames". The key name is older than the wording. */
@@ -214,7 +214,7 @@ export type Messages = {
 };
 
 const en: Messages = {
-  srTitle: "Sand to City — all seven Emirates from space, then and now",
+  srTitle: "SANDTOCITY — all seven Emirates from space, then and now",
   modes: { swipe: "Swipe", animate: "Animate", photos: "Photos" },
   allUae: "All UAE",
   emiratePicker: "Emirate",
@@ -338,13 +338,13 @@ const en: Messages = {
     siteTitle: SITE.title,
     siteDescription: SITE.description,
     ogAlt: "Dubai Marina and Palm Jumeirah from space, then and now side by side",
-    aboutDescription: "Who made Sand to City and why: Yurii Aksenov and Arina Borovik, Dubai.",
-    howDescription: "Coverage, resolution and what Sand to City can show across the UAE.",
+    aboutDescription: "Who made SANDTOCITY and why: Yurii Aksenov and Arina Borovik, Dubai.",
+    howDescription: "Coverage, resolution and what SANDTOCITY can show across the UAE.",
     faq: [
       "Where do the satellite pictures come from?",
       "What does a frame year mean?",
       "Why do the old years look blurry?",
-      "Which places in the UAE does Sand to City cover?",
+      "Which places in the UAE does SANDTOCITY cover?",
       "Can I reuse the pictures?",
     ],
     placeTitle: (name, first, last) => `${name} from space, ${first} vs ${last}`,
@@ -392,7 +392,7 @@ const en: Messages = {
   },
   aboutPage: {
     title: "About",
-    lede: "Sand to City was made by Yurii Aksenov and Arina Borovik, a programmer and an architect who live in Dubai.",
+    lede: "SANDTOCITY was made by Yurii Aksenov and Arina Borovik, a programmer and an architect who live in Dubai.",
     ideaTitle: "Why we made it",
     sourcesTitle: "What it's made of",
     sources:
@@ -410,7 +410,7 @@ const en: Messages = {
 };
 
 const ru: Messages = {
-  srTitle: "Sand to City — все семь эмиратов из космоса, тогда и сейчас",
+  srTitle: "SANDTOCITY — все семь эмиратов из космоса, тогда и сейчас",
   modes: { swipe: "Сравнение", animate: "Ролик", photos: "Фото" },
   allUae: "Все ОАЭ",
   emiratePicker: "Эмират",
@@ -531,17 +531,17 @@ const ru: Messages = {
     open: "Открыть карту",
   },
   seo: {
-    siteTitle: "Sand to City — все 7 эмиратов из космоса",
+    siteTitle: "SANDTOCITY — все 7 эмиратов из космоса",
     siteDescription:
       "Посмотрите, как ОАЭ выросли из пустыни в города, год за годом с 1986-го. Сравните «тогда» и «сейчас», включите таймлапс и найдите старые фото на карте там, где их сняли.",
     ogAlt: "Дубай Марина и Палм-Джумейра из космоса: тогда и сейчас рядом",
-    aboutDescription: "Кто и зачем сделал Sand to City: Юрий Аксёнов и Арина Боровик, Дубай.",
-    howDescription: "Покрытие, разрешение и что Sand to City может показать по всем ОАЭ.",
+    aboutDescription: "Кто и зачем сделал SANDTOCITY: Юрий Аксёнов и Арина Боровик, Дубай.",
+    howDescription: "Покрытие, разрешение и что SANDTOCITY может показать по всем ОАЭ.",
     faq: [
       "Откуда берутся спутниковые снимки?",
       "Что значит год кадра?",
       "Почему старые годы выглядят размыто?",
-      "Какие места в ОАЭ есть на Sand to City?",
+      "Какие места в ОАЭ есть на SANDTOCITY?",
       "Можно ли использовать снимки?",
     ],
     placeTitle: (name, first, last) => `${name} из космоса, ${first} и ${last}`,
@@ -589,7 +589,7 @@ const ru: Messages = {
   },
   aboutPage: {
     title: "О проекте",
-    lede: "Sand to City сделали Юрий Аксёнов и Арина Боровик, программист и архитектор из Дубая.",
+    lede: "SANDTOCITY сделали Юрий Аксёнов и Арина Боровик, программист и архитектор из Дубая.",
     ideaTitle: "Зачем",
     sourcesTitle: "Из чего сделано",
     sources:
@@ -607,7 +607,7 @@ const ru: Messages = {
 };
 
 const ar: Messages = {
-  srTitle: "Sand to City — الإمارات السبع من الفضاء، بين الماضي والحاضر",
+  srTitle: "SANDTOCITY — الإمارات السبع من الفضاء، بين الماضي والحاضر",
   modes: { swipe: "مقارنة", animate: "عرض زمني متحرك", photos: "الصور" },
   allUae: "كل الإمارات",
   emiratePicker: "الإمارة",
@@ -728,12 +728,12 @@ const ar: Messages = {
     open: "افتح الخريطة",
   },
   seo: {
-    siteTitle: "Sand to City — الإمارات السبع من الفضاء",
+    siteTitle: "SANDTOCITY — الإمارات السبع من الفضاء",
     siteDescription:
       "شاهد كيف تحوّلت الإمارات من صحراء إلى مدن، عامًا بعد عام منذ 1986. قارن بين الماضي والحاضر، وشغّل العرض الزمني، وتصفّح الصور القديمة على الخريطة في أماكن التقاطها.",
     ogAlt: "دبي مارينا ونخلة جميرا من الفضاء، آنذاك والآن جنبًا إلى جنب",
-    aboutDescription: "من أنشأ Sand to City ولماذا: يوري أكسيونوف وأرينا بوروفيك، دبي.",
-    howDescription: "نطاق التغطية والدقة وما يمكن أن يعرضه Sand to City في أنحاء الإمارات.",
+    aboutDescription: "من أنشأ SANDTOCITY ولماذا: يوري أكسيونوف وأرينا بوروفيك، دبي.",
+    howDescription: "نطاق التغطية والدقة وما يمكن أن يعرضه SANDTOCITY في أنحاء الإمارات.",
     faq: [
       "من أين تأتي صور الأقمار الصناعية؟",
       "ماذا تعني سنة الإطار؟",
@@ -786,7 +786,7 @@ const ar: Messages = {
   },
   aboutPage: {
     title: "عن المشروع",
-    lede: "صنع Sand to City يوري أكسيونوف وأرينا بوروفيك، مبرمج ومهندسة معمارية يعيشان في دبي.",
+    lede: "صنع SANDTOCITY يوري أكسيونوف وأرينا بوروفيك، مبرمج ومهندسة معمارية يعيشان في دبي.",
     ideaTitle: "لماذا صنعناه",
     sourcesTitle: "مما صُنع",
     sources:
@@ -807,7 +807,7 @@ const esFrames = (n: number) => (n === 1 ? "1 imagen" : `${n} imágenes`);
 const frFrames = (n: number) => (n <= 1 ? `${n} image` : `${n} images`);
 
 const es: Messages = {
-  srTitle: "Sand to City — los siete emiratos desde el espacio, antes y ahora",
+  srTitle: "SANDTOCITY — los siete emiratos desde el espacio, antes y ahora",
   modes: { swipe: "Comparar", animate: "Animación", photos: "Fotos" },
   allUae: "Todo el país",
   emiratePicker: "Emirato",
@@ -928,17 +928,17 @@ const es: Messages = {
     open: "Abrir el mapa",
   },
   seo: {
-    siteTitle: "Sand to City — los 7 emiratos desde el espacio",
+    siteTitle: "SANDTOCITY — los 7 emiratos desde el espacio",
     siteDescription:
       "Mira cómo los EAU pasaron del desierto a la ciudad, año tras año desde 1986. Compara antes y ahora, reproduce el timelapse y encuentra fotos antiguas en el mapa, donde se tomaron.",
     ogAlt: "Dubai Marina y Palm Jumeirah desde el espacio: antes y ahora, en paralelo",
-    aboutDescription: "Quién hizo Sand to City y por qué: Yurii Aksenov y Arina Borovik, Dubái.",
-    howDescription: "Cobertura, resolución y qué puede mostrar Sand to City en todos los EAU.",
+    aboutDescription: "Quién hizo SANDTOCITY y por qué: Yurii Aksenov y Arina Borovik, Dubái.",
+    howDescription: "Cobertura, resolución y qué puede mostrar SANDTOCITY en todos los EAU.",
     faq: [
       "¿De dónde salen las imágenes de satélite?",
       "¿Qué significa el año de una imagen?",
       "¿Por qué las imágenes antiguas se ven borrosas?",
-      "¿Qué lugares de los EAU incluye Sand to City?",
+      "¿Qué lugares de los EAU incluye SANDTOCITY?",
       "¿Puedo reutilizar las imágenes?",
     ],
     placeTitle: (name, first, last) => `${name} desde el espacio, ${first} y ${last}`,
@@ -987,7 +987,7 @@ const es: Messages = {
   },
   aboutPage: {
     title: "Acerca de",
-    lede: "Sand to City lo hicieron Yurii Aksenov y Arina Borovik, un programador y una arquitecta que viven en Dubái.",
+    lede: "SANDTOCITY lo hicieron Yurii Aksenov y Arina Borovik, un programador y una arquitecta que viven en Dubái.",
     ideaTitle: "Por qué lo hicimos",
     sourcesTitle: "De qué está hecho",
     sources:
@@ -1006,7 +1006,7 @@ const es: Messages = {
 
 // French typography: no-break space before ":" and «», narrow no-break space before ; ? !
 const fr: Messages = {
-  srTitle: "Sand to City — les sept émirats vus de l’espace, hier et aujourd’hui",
+  srTitle: "SANDTOCITY — les sept émirats vus de l’espace, hier et aujourd’hui",
   modes: { swipe: "Comparer", animate: "Animation", photos: "Photos" },
   allUae: "Tout le pays",
   emiratePicker: "Émirat",
@@ -1129,17 +1129,17 @@ const fr: Messages = {
     open: "Ouvrir la carte",
   },
   seo: {
-    siteTitle: "Sand to City — les 7 émirats vus de l’espace",
+    siteTitle: "SANDTOCITY — les 7 émirats vus de l’espace",
     siteDescription:
       "Voyez les EAU passer du désert à la ville, année après année depuis 1986. Comparez hier et aujourd’hui, lancez le timelapse et retrouvez de vieilles photos sur la carte, là où elles ont été prises.",
     ogAlt: "Dubai Marina et Palm Jumeirah vus de l’espace, hier et aujourd’hui côte à côte",
-    aboutDescription: "Qui a fait Sand to City et pourquoi\u00a0: Yurii Aksenov et Arina Borovik, Dubaï.",
-    howDescription: "Couverture, résolution et ce que Sand to City peut montrer sur tous les EAU.",
+    aboutDescription: "Qui a fait SANDTOCITY et pourquoi\u00a0: Yurii Aksenov et Arina Borovik, Dubaï.",
+    howDescription: "Couverture, résolution et ce que SANDTOCITY peut montrer sur tous les EAU.",
     faq: [
       "D’où viennent les images satellite\u202f?",
       "Que signifie l’année d’une image\u202f?",
       "Pourquoi les anciennes images sont-elles floues\u202f?",
-      "Quels lieux des EAU Sand to City couvre-t-il\u202f?",
+      "Quels lieux des EAU SANDTOCITY couvre-t-il\u202f?",
       "Puis-je réutiliser les images\u202f?",
     ],
     placeTitle: (name, first, last) => `${name} depuis l’espace, ${first} et ${last}`,
@@ -1188,7 +1188,7 @@ const fr: Messages = {
   },
   aboutPage: {
     title: "À propos",
-    lede: "Sand to City a été fait par Yurii Aksenov et Arina Borovik, un développeur et une architecte qui vivent à Dubaï.",
+    lede: "SANDTOCITY a été fait par Yurii Aksenov et Arina Borovik, un développeur et une architecte qui vivent à Dubaï.",
     ideaTitle: "Pourquoi ce projet",
     sourcesTitle: "De quoi c’est fait",
     sources:
@@ -1210,7 +1210,7 @@ const urFrames = (n: number) => `${n} فریم`;
 const zhFrames = (n: number) => `${n} 帧画面`;
 
 const hi: Messages = {
-  srTitle: "Sand to City — अंतरिक्ष से सातों अमीरात, तब और अब",
+  srTitle: "SANDTOCITY — अंतरिक्ष से सातों अमीरात, तब और अब",
   modes: { swipe: "तुलना", animate: "टाइमलैप्स", photos: "तस्वीरें" },
   allUae: "पूरा यूएई",
   emiratePicker: "अमीरात",
@@ -1331,17 +1331,17 @@ const hi: Messages = {
     open: "नक्शा खोलें",
   },
   seo: {
-    siteTitle: "Sand to City — अंतरिक्ष से सभी 7 अमीरात",
+    siteTitle: "SANDTOCITY — अंतरिक्ष से सभी 7 अमीरात",
     siteDescription:
       "देखिए कैसे यूएई 1986 से साल-दर-साल रेगिस्तान से शहर बना। तब और अब की तुलना करें, टाइमलैप्स चलाएँ और पुरानी तस्वीरें नक्शे पर उसी जगह देखें जहाँ वे ली गईं।",
     ogAlt: "अंतरिक्ष से दुबई मरीना और पाम जुमेराह, तब और अब साथ-साथ",
-    aboutDescription: "Sand to City किसने और क्यों बनाया: यूरी अक्सेनोव और अरीना बोरोविक, दुबई।",
-    howDescription: "कवरेज, रिज़ॉल्यूशन और Sand to City पूरे यूएई में क्या दिखा सकता है।",
+    aboutDescription: "SANDTOCITY किसने और क्यों बनाया: यूरी अक्सेनोव और अरीना बोरोविक, दुबई।",
+    howDescription: "कवरेज, रिज़ॉल्यूशन और SANDTOCITY पूरे यूएई में क्या दिखा सकता है।",
     faq: [
       "सैटेलाइट तस्वीरें कहाँ से आती हैं?",
       "फ़्रेम के साल का क्या मतलब है?",
       "पुरानी तस्वीरें धुंधली क्यों दिखती हैं?",
-      "Sand to City यूएई की किन जगहों को दिखाता है?",
+      "SANDTOCITY यूएई की किन जगहों को दिखाता है?",
       "क्या मैं ये तस्वीरें दोबारा इस्तेमाल कर सकता हूँ?",
     ],
     placeTitle: (name, first, last) => `अंतरिक्ष से ${name}, ${first} और ${last}`,
@@ -1389,7 +1389,7 @@ const hi: Messages = {
   },
   aboutPage: {
     title: "हमारे बारे में",
-    lede: "Sand to City को यूरी अक्सेनोव और अरीना बोरोविक ने बनाया है, जो दुबई में रहने वाले एक प्रोग्रामर और एक आर्किटेक्ट हैं।",
+    lede: "SANDTOCITY को यूरी अक्सेनोव और अरीना बोरोविक ने बनाया है, जो दुबई में रहने वाले एक प्रोग्रामर और एक आर्किटेक्ट हैं।",
     ideaTitle: "हमने इसे क्यों बनाया",
     sourcesTitle: "यह किससे बना है",
     sources:
@@ -1407,7 +1407,7 @@ const hi: Messages = {
 };
 
 const ur: Messages = {
-  srTitle: "Sand to City — خلا سے ساتوں امارات، تب اور اب",
+  srTitle: "SANDTOCITY — خلا سے ساتوں امارات، تب اور اب",
   modes: { swipe: "موازنہ", animate: "ٹائم لیپس", photos: "تصاویر" },
   allUae: "پورا یو اے ای",
   emiratePicker: "امارت",
@@ -1528,17 +1528,17 @@ const ur: Messages = {
     open: "نقشہ کھولیں",
   },
   seo: {
-    siteTitle: "Sand to City — خلا سے تمام 7 امارات",
+    siteTitle: "SANDTOCITY — خلا سے تمام 7 امارات",
     siteDescription:
       "دیکھیے کہ 1986 سے سال بہ سال یو اے ای صحرا سے شہر کیسے بنا۔ تب اور اب کا موازنہ کریں، ٹائم لیپس چلائیں اور پرانی تصاویر نقشے پر اسی جگہ دیکھیں جہاں وہ لی گئیں۔",
     ogAlt: "خلا سے دبئی مرینا اور پام جمیرا، تب اور اب ساتھ ساتھ",
-    aboutDescription: "Sand to City کس نے اور کیوں بنایا: یوری اکسینوف اور ارینا بوروویک، دبئی۔",
-    howDescription: "کوریج، ریزولوشن اور Sand to City پورے یو اے ای میں کیا دکھا سکتا ہے۔",
+    aboutDescription: "SANDTOCITY کس نے اور کیوں بنایا: یوری اکسینوف اور ارینا بوروویک، دبئی۔",
+    howDescription: "کوریج، ریزولوشن اور SANDTOCITY پورے یو اے ای میں کیا دکھا سکتا ہے۔",
     faq: [
       "سیٹلائٹ تصاویر کہاں سے آتی ہیں؟",
       "فریم کے سال کا کیا مطلب ہے؟",
       "پرانی تصاویر دھندلی کیوں دکھائی دیتی ہیں؟",
-      "Sand to City متحدہ عرب امارات کی کون سی جگہیں دکھاتا ہے؟",
+      "SANDTOCITY متحدہ عرب امارات کی کون سی جگہیں دکھاتا ہے؟",
       "کیا میں یہ تصاویر دوبارہ استعمال کر سکتا ہوں؟",
     ],
     placeTitle: (name, first, last) => `خلا سے ${name}، ${first} اور ${last}`,
@@ -1586,7 +1586,7 @@ const ur: Messages = {
   },
   aboutPage: {
     title: "ہمارے بارے میں",
-    lede: "Sand to City یوری اکسینوف اور ارینا بوروویک نے بنایا ہے، جو دبئی میں رہنے والے ایک پروگرامر اور ایک آرکیٹیکٹ ہیں۔",
+    lede: "SANDTOCITY یوری اکسینوف اور ارینا بوروویک نے بنایا ہے، جو دبئی میں رہنے والے ایک پروگرامر اور ایک آرکیٹیکٹ ہیں۔",
     ideaTitle: "ہم نے اسے کیوں بنایا",
     sourcesTitle: "یہ کس چیز سے بنا ہے",
     sources:
@@ -1604,7 +1604,7 @@ const ur: Messages = {
 };
 
 const zh: Messages = {
-  srTitle: "Sand to City — 从太空看七个酋长国的今昔",
+  srTitle: "SANDTOCITY — 从太空看七个酋长国的今昔",
   modes: { swipe: "对比", animate: "延时", photos: "照片" },
   allUae: "阿联酋全境",
   emiratePicker: "酋长国",
@@ -1725,17 +1725,17 @@ const zh: Messages = {
     open: "打开地图",
   },
   seo: {
-    siteTitle: "Sand to City — 从太空看全部 7 个酋长国",
+    siteTitle: "SANDTOCITY — 从太空看全部 7 个酋长国",
     siteDescription:
       "看阿联酋如何从沙漠变成城市，自 1986 年起逐年呈现。对比过去与现在，播放延时动画，并在地图上的拍摄地点查看老照片。",
     ogAlt: "从太空看迪拜码头和朱美拉棕榈岛，今昔并排对比",
-    aboutDescription: "谁做了 Sand to City，为什么：尤里·阿克谢诺夫和阿琳娜·博罗维克，迪拜。",
-    howDescription: "Sand to City 在阿联酋的覆盖范围、分辨率和能展示的内容。",
+    aboutDescription: "谁做了 SANDTOCITY，为什么：尤里·阿克谢诺夫和阿琳娜·博罗维克，迪拜。",
+    howDescription: "SANDTOCITY 在阿联酋的覆盖范围、分辨率和能展示的内容。",
     faq: [
       "卫星影像从哪里来？",
       "画面年份是什么意思？",
       "为什么早年的画面比较模糊？",
-      "Sand to City 覆盖阿联酋哪些地点？",
+      "SANDTOCITY 覆盖阿联酋哪些地点？",
       "我可以再次使用这些影像吗？",
     ],
     placeTitle: (name, first, last) => `从太空看 ${name}：${first} 年与 ${last} 年对比`,
@@ -1783,7 +1783,7 @@ const zh: Messages = {
   },
   aboutPage: {
     title: "关于",
-    lede: "Sand to City 由尤里·阿克谢诺夫和阿琳娜·博罗维克制作：一位程序员和一位建筑师，都住在迪拜。",
+    lede: "SANDTOCITY 由尤里·阿克谢诺夫和阿琳娜·博罗维克制作：一位程序员和一位建筑师，都住在迪拜。",
     ideaTitle: "为什么做这个项目",
     sourcesTitle: "数据从哪里来",
     sources:
