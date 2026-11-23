@@ -40,10 +40,7 @@ const LIGHT = "#ffffff";
 const SERIF = "'Bodoni 72', Didot, 'Times New Roman', serif";
 const SANS = "Helvetica Neue, Helvetica, Arial, sans-serif";
 
-// The brand mark "Meet" (src/app/icon.svg), drawn just before the domain, bottom right.
-const MARK = '<path d="M10 10A22 22 0 0 1 10 54V44A12 12 0 0 0 10 20Z"/><path d="M54 10A22 22 0 0 0 54 54V44A12 12 0 0 1 54 20Z"/>';
-const signature = (y) =>
-  `<g transform="translate(${W - 36 - DOMAIN.length * 15.5 - 40} ${y - 22}) scale(0.5) translate(-8 -8)" fill="${LIGHT}">${MARK}</g>`;
+// No brand mark on the cards, as on the site: the name is the domain in capitals, bottom right.
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
 // Emirate ids are snake_case of the English names ("umm_al_quwain" → "Umm Al Quwain").
@@ -83,7 +80,6 @@ function overlay({ name, emirate, before, after }) {
   <rect x="0" y="${H - 210}" width="${W}" height="210" fill="url(#fade)"/>
   <text x="36" y="${H - 80}" font-family="${SERIF}" font-size="60" fill="#ffffff">${esc(name)}</text>
   <text x="38" y="${H - 38}" font-size="18" letter-spacing="2.5" fill="#ffffff" fill-opacity="0.8">${esc(emirate.toUpperCase())} · ${before.year} → ${after.year}</text>
-  ${signature(H - 36)}
   <text x="${W - 36}" y="${H - 36}" font-size="20" letter-spacing="2.5" fill="${LIGHT}" text-anchor="end">${DOMAIN.toUpperCase()}</text>
 </svg>`);
 }
@@ -106,7 +102,6 @@ function mineOverlay({ name, since, before, after }) {
   <text x="38" y="${H - 172}" font-size="20" letter-spacing="3" fill="${LIGHT}" fill-opacity="0.75">IN THE UAE SINCE</text>
   <text x="36" y="${H - 92}" font-family="${SERIF}" font-size="84" fill="#ffffff">${since} → <tspan font-style="italic">today</tspan></text>
   <text x="38" y="${H - 38}" font-size="18" letter-spacing="2.5" fill="#ffffff" fill-opacity="0.82">${esc(clip(name, 40).toUpperCase())} · WHAT’S YOUR YEAR?</text>
-  ${signature(H - 36)}
   <text x="${W - 36}" y="${H - 36}" font-size="20" letter-spacing="2.5" fill="${LIGHT}" text-anchor="end">${DOMAIN.toUpperCase()}</text>
 </svg>`);
 }
@@ -159,7 +154,6 @@ function photoOverlay(photo) {
   <rect x="0" y="${H - 210}" width="${W}" height="210" fill="url(#fade)"/>
   <text x="36" y="${H - 80}" font-family="${SERIF}" font-size="52" fill="#ffffff">${esc(clip(photo.title, 46))}</text>
   <text x="38" y="${H - 38}" font-size="17" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.75">${esc(clip(`Photo: ${photo.credit} · ${photo.license}`, 60))}</text>
-  ${signature(H - 36)}
   <text x="${W - 36}" y="${H - 36}" font-size="20" letter-spacing="2.5" fill="${LIGHT}" text-anchor="end">${DOMAIN.toUpperCase()}</text>
 </svg>`);
 }
@@ -235,8 +229,7 @@ async function siteCard(catalog, out) {
   </defs>
   <rect width="${W}" height="${H}" fill="url(#dim)"/>
   <rect x="${HALF - 1}" y="0" width="2" height="${H}" fill="#ffffff"/>
-  <g transform="translate(40 36) scale(0.4) translate(-8 -8)" fill="#ffffff">${MARK}</g>
-  <text x="72" y="54" font-size="16" letter-spacing="3" fill="#ffffff" fill-opacity="0.9">SAND TO CITY</text>
+  <text x="40" y="54" font-size="16" letter-spacing="3" fill="#ffffff" fill-opacity="0.9">SANDTOCITY</text>
   <text x="${W - 40}" y="54" font-size="16" letter-spacing="3" fill="#ffffff" fill-opacity="0.85" text-anchor="end">VOL. ${first}–${last}</text>
   <text x="${HALF}" y="300" font-family="${SERIF}" font-size="118" fill="#ffffff" text-anchor="middle">From sand</text>
   <text x="${HALF}" y="410" font-family="${SERIF}" font-size="118" font-style="italic" fill="#ffffff" text-anchor="middle">to city</text>

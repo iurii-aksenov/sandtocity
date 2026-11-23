@@ -10,13 +10,16 @@ const UNPREFIXED = "/:path((?!(?:en|ru|ar|es|fr|hi|ur|zh)(?:/|$)).+)";
 // changes otherwise, so messengers keep showing the old picture after it is redrawn.
 const SITE_OG_FILE = "public/og/site.jpg";
 const ogSiteVersion = existsSync(SITE_OG_FILE) ? createHash("md5").update(readFileSync(SITE_OG_FILE)).digest("hex").slice(0, 8) : "";
+// The look of every other card (place pairs, "My year", photos) comes from the script that draws them:
+// a new look gets new URLs, so messengers drop the cached old pictures.
+const ogStyleVersion = createHash("md5").update(readFileSync("scripts/og-images.mjs")).digest("hex").slice(0, 8);
 
 const nextConfig: NextConfig = {
   /* config options here */
   // Serve image files as stored. The optimizer recompresses JPEGs and leaves black blocks.
   images: { unoptimized: true },
   // Year of the build for the copyright line in prerendered HTML; the browser updates it after load.
-  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()), NEXT_PUBLIC_OG_SITE_V: ogSiteVersion },
+  env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()), NEXT_PUBLIC_OG_SITE_V: ogSiteVersion, NEXT_PUBLIC_OG_V: ogStyleVersion },
   cacheComponents: true,
   partialPrefetching: true,
   // Put <head> tags in the first bytes for every client. Telegram, Snapchat, Viber and AI crawlers

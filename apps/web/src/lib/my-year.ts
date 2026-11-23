@@ -1,4 +1,4 @@
-import { CATALOG, mediaUrl, nearestFrame } from "./catalog";
+import { CATALOG, nearestFrame, ogUrl } from "./catalog";
 import type { Locale } from "./locale";
 import { LAST_YEAR } from "./site";
 
@@ -278,5 +278,5 @@ export function ogMine(areaId: string, since: number): string | null {
   const last = years[years.length - 1];
   if (since < years[0] || since >= last) return null;
   if (nearestFrame(area, since).year === last) return null;
-  return mediaUrl(`/og/${area.id}/me-${since}.jpg`);
+  return ogUrl(`/og/${area.id}/me-${since}.jpg`);
 }
