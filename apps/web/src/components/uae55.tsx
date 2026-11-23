@@ -26,7 +26,7 @@ export function Uae55Badge({ onWatch }: { onWatch?: () => void }) {
   if (!useUae55()) return null;
   const copy = uae55Copy(locale);
   // The same pill as the rest of the map header; only the play disc is gold.
-  const base = `inline-flex shrink-0 max-[359px]:hidden align-middle font-sans tracking-normal ps-1.5 sm:ps-2.5 ${HEADER_PILL}`;
+  const base = `inline-flex shrink-0 max-[359px]:hidden align-middle font-sans ps-1.5 sm:ps-2.5 ${HEADER_PILL}`;
   if (!onWatch) {
     return (
       <span className={base} title={copy.line}>

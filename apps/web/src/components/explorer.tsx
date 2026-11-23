@@ -1162,7 +1162,7 @@ export default function Explorer() {
               <Uae55Badge onWatch={watchAll} />
             </div>
           </div>
-          {sideButton("hidden lg:inline-flex lg:max-w-xs xl:max-w-sm")}
+          {sideButton("hidden lg:inline-flex lg:max-w-sm xl:max-w-md")}
           <button
             type="button"
             onClick={() => setMyYearOpen(true)}
