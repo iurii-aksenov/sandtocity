@@ -31,6 +31,7 @@ STORY = [
     "jvc",
     "intl_city",
     "arabian_ranches",
+    "hatta",
     "abu_dhabi_corniche",
     "saadiyat",
     "yas_island",
@@ -132,6 +133,7 @@ SKIP_YEARS = {
     "ruwais": {2003, 2006, 2008, 2009, 2010, 2011, 2012, 2013},  # Landsat 7 stripes, black coast
     "khor_fakkan": {2004, 2006, 2008, 2011},  # Landsat 7 stripes on the sea
     "dibba": {2003, 2004, 2005, 2006, 2007, 2008, 2011, 2012, 2013},  # Landsat 7 stripes on the sea
+    "hatta": {2003, 2004, 2005, 2006, 2007, 2008, 2012, 2013, 2017},  # L7 haze, S2 2017 hole
 }
 
 MIN_VALID = 0.7

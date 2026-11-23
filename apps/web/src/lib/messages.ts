@@ -1919,6 +1919,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "Ruwais",
     khor_fakkan: "Khor Fakkan",
     dibba: "Dibba",
+    hatta: "Hatta",
   },
   ru: {
     marina_palm: "Дубай Марина и Палм-Джумейра",
@@ -1952,6 +1953,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "Рувайс",
     khor_fakkan: "Хор-Факкан",
     dibba: "Дибба",
+    hatta: "Хатта",
   },
   ar: {
     marina_palm: "دبي مارينا ونخلة جميرا",
@@ -1985,6 +1987,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "الرويس",
     khor_fakkan: "خورفكان",
     dibba: "دبا",
+    hatta: "حتا",
   },
   es: {
     marina_palm: "Dubai Marina y Palm Jumeirah",
@@ -2018,6 +2021,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "Ruwais",
     khor_fakkan: "Jor Fakkan",
     dibba: "Dibba",
+    hatta: "Hatta",
   },
   fr: {
     marina_palm: "Dubai Marina et Palm Jumeirah",
@@ -2051,6 +2055,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "Ruwais",
     khor_fakkan: "Khor Fakkan",
     dibba: "Dibba",
+    hatta: "Hatta",
   },
   hi: {
     marina_palm: "दुबई मरीना और पाम जुमेराह",
@@ -2084,6 +2089,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "रुवैस",
     khor_fakkan: "ख़ोर फ़क्कान",
     dibba: "दिब्बा",
+    hatta: "हत्ता",
   },
   ur: {
     marina_palm: "دبئی مرینا اور پام جمیرا",
@@ -2117,6 +2123,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "الرویس",
     khor_fakkan: "خورفکان",
     dibba: "دبا",
+    hatta: "حتا",
   },
   zh: {
     marina_palm: "迪拜码头和朱美拉棕榈岛",
@@ -2150,6 +2157,7 @@ const AREA_NAMES: Record<Locale, Record<string, string>> = {
     ruwais: "鲁韦斯",
     khor_fakkan: "豪尔费卡恩",
     dibba: "迪巴",
+    hatta: "哈塔",
   },
 };
 
@@ -2199,6 +2207,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "An oil refinery and company town in the far west of Abu Dhabi, built on an empty coast from the early 1980s, and the plants added around it since.",
     khor_fakkan: "Sharjah’s town on the Gulf of Oman: the container port in the bay, the corniche, and the town squeezed between the Hajar mountains and the sea.",
     dibba: "Dibba at the north end of the east coast, where Fujairah, Sharjah and Oman meet: date gardens, the harbour and the town spreading between the mountains and the bay.",
+    hatta: "Dubai’s enclave in the Hajar Mountains by the Oman border: the old village and its date gardens, the dam lake in the wadi and, from 2016, new trails, lodges and a pumped-storage power plant above the dam.",
   },
   ru: {
     marina_palm:
@@ -2235,6 +2244,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "Нефтеперерабатывающий завод и город при нём на крайнем западе Абу-Даби, построенные на пустом берегу с начала 1980-х, и заводы, добавленные вокруг с тех пор.",
     khor_fakkan: "Город Шарджи на берегу Оманского залива: контейнерный порт в бухте, набережная и город, зажатый между горами Хаджар и морем.",
     dibba: "Дибба на севере восточного побережья, где сходятся Фуджейра, Шарджа и Оман: финиковые сады, гавань и город между горами и бухтой.",
+    hatta: "Эксклав Дубая в горах Хаджар у границы с Оманом: старая деревня с финиковыми садами, озеро плотины в вади, а с 2016 года — новые тропы, кемпинги и гидроаккумулирующая электростанция над плотиной.",
   },
   ar: {
     marina_palm:
@@ -2269,6 +2279,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "مصفاة نفط ومدينة سكنية تابعة لها في أقصى غرب أبوظبي، أُنشئتا على ساحل خالٍ منذ أوائل الثمانينيات، وأُضيفت حولهما منشآت صناعية لاحقًا.",
     khor_fakkan: "مدينة الشارقة على خليج عُمان: ميناء الحاويات في الخليج الصغير، والكورنيش، والمدينة المحصورة بين جبال الحجر والبحر.",
     dibba: "دبا في شمال الساحل الشرقي، حيث تلتقي الفجيرة والشارقة وعُمان: مزارع النخيل والميناء والمدينة الممتدة بين الجبال والخليج.",
+    hatta: "جيب دبي في جبال الحجر قرب الحدود العُمانية: القرية القديمة ومزارع النخيل وبحيرة السد في الوادي، ومنذ 2016 مسارات ونُزُل جديدة ومحطة كهرومائية بالتخزين المضخوخ فوق السد.",
   },
   es: {
     marina_palm: "Palm Jumeirah se ganó al mar entre 2001 y 2006, y el canal de Dubai Marina se excavó en la costa del desierto a principios de los años 2000.",
@@ -2302,6 +2313,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "Una refinería y su ciudad residencial en el extremo oeste de Abu Dabi, construidas en una costa sin urbanizar desde principios de la década de 1980, y las instalaciones industriales que se han añadido alrededor desde entonces.",
     khor_fakkan: "La ciudad de Sharjah en el golfo de Omán: el puerto de contenedores en la bahía, el paseo marítimo y la ciudad encajada entre los montes Hajar y el mar.",
     dibba: "Dibba, en el extremo norte de la costa este, donde se encuentran Fuyaira, Sharjah y Omán: palmerales, el puerto y la ciudad entre las montañas y la bahía.",
+    hatta: "El enclave de Dubái en los montes Hajar, junto a la frontera con Omán: el pueblo antiguo y sus palmerales, el lago de la presa en el uadi y, desde 2016, nuevos senderos, alojamientos y una central hidroeléctrica de bombeo sobre la presa.",
   },
   fr: {
     marina_palm: "Palm Jumeirah a été gagnée sur la mer entre 2001 et 2006, et le canal de Dubai Marina a été creusé dans la côte désertique au début des années 2000.",
@@ -2335,6 +2347,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "Une raffinerie et une cité construite pour son personnel à l’extrême ouest d’Abou Dabi, sur une côte alors déserte dès le début des années 1980, puis les installations industrielles ajoutées autour.",
     khor_fakkan: "La ville de Charjah sur le golfe d’Oman : le port à conteneurs dans la baie, la corniche et la ville serrée entre les monts Hajar et la mer.",
     dibba: "Dibba, au nord de la côte est, où se rejoignent Foujaïrah, Charjah et Oman : palmeraies, port et ville entre les montagnes et la baie.",
+    hatta: "L’enclave de Dubaï dans les monts Hajar, près de la frontière omanaise : le vieux village et ses palmeraies, le lac du barrage dans l’oued et, depuis 2016, de nouveaux sentiers, des lodges et une centrale de pompage-turbinage au-dessus du barrage.",
   },
   hi: {
     marina_palm: "पाम जुमेराह 2001 से 2006 के बीच समुद्र में भराई करके बनाया गया, और दुबई मरीना की नहर 2000 के दशक की शुरुआत में रेगिस्तानी तट में खोदी गई।",
@@ -2368,6 +2381,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "अबू धाबी के सुदूर पश्चिम में एक तेल रिफ़ाइनरी और उसका शहर, जो 1980 के दशक की शुरुआत से खाली तट पर बना, और तब से आसपास जुड़े संयंत्र।",
     khor_fakkan: "ओमान की खाड़ी पर शारजाह का शहर: खाड़ी में कंटेनर बंदरगाह, कॉर्निश, और हजर पहाड़ों और समुद्र के बीच सिमटा शहर।",
     dibba: "पूर्वी तट के उत्तरी छोर पर दिब्बा, जहाँ फ़ुजैरा, शारजाह और ओमान मिलते हैं: खजूर के बाग़, बंदरगाह और पहाड़ों व खाड़ी के बीच फैलता शहर।",
+    hatta: "ओमान सीमा के पास हजर पहाड़ों में दुबई का अंतःक्षेत्र: पुराना गाँव और उसके खजूर के बाग़, वादी में बाँध की झील, और 2016 से नए ट्रेल, लॉज और बाँध के ऊपर पंप-स्टोरेज बिजलीघर।",
   },
   ur: {
     marina_palm: "پام جمیرا 2001 سے 2006 کے درمیان سمندر میں بھرائی کر کے بنایا گیا، اور دبئی مرینا کی نہر 2000 کی دہائی کے آغاز میں صحرائی ساحل میں کھودی گئی۔",
@@ -2401,6 +2415,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "ابوظبی کے انتہائی مغرب میں ایک تیل ریفائنری اور اس کا شہر، جو 1980 کی دہائی کے آغاز سے خالی ساحل پر بنا، اور تب سے آس پاس شامل ہونے والے کارخانے۔",
     khor_fakkan: "خلیج عمان پر شارجہ کا شہر: خلیج میں کنٹینر بندرگاہ، کورنیش، اور حجر پہاڑوں اور سمندر کے بیچ سمٹا شہر۔",
     dibba: "مشرقی ساحل کے شمالی سرے پر دبا، جہاں فجیرہ، شارجہ اور عمان ملتے ہیں: کھجور کے باغ، بندرگاہ اور پہاڑوں اور خلیج کے بیچ پھیلتا شہر۔",
+    hatta: "عمان کی سرحد کے قریب حجر پہاڑوں میں دبئی کا علاقہ: پرانا گاؤں اور اس کے کھجور کے باغ، وادی میں ڈیم کی جھیل، اور 2016 سے نئے راستے، لاج اور ڈیم کے اوپر پمپڈ اسٹوریج بجلی گھر۔",
   },
   zh: {
     marina_palm: "朱美拉棕榈岛于 2001–2006 年在海上填筑而成，迪拜码头的运河于 2000 年代初在沙漠海岸开挖。",
@@ -2434,6 +2449,7 @@ const PLACE_NOTES: Record<Locale, Record<string, string>> = {
     ruwais: "阿布扎比最西部的炼油厂和配套小城，1980年代初起建在空旷的海岸上，此后周边又不断增建工厂。",
     khor_fakkan: "沙迦在阿曼湾畔的城镇：海湾里的集装箱港、滨海大道，以及夹在哈杰尔山脉和大海之间的城区。",
     dibba: "迪巴位于东海岸北端，富查伊拉、沙迦和阿曼在此交汇：椰枣园、港口和山海之间延伸的城镇。",
+    hatta: "迪拜在阿曼边境附近哈杰尔山中的飞地：古老村落和椰枣园、干河谷中的水坝湖，以及 2016 年以来新修的步道、度假屋和水坝上方的抽水蓄能电站。",
   },
 };
 

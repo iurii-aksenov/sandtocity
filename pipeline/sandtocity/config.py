@@ -83,6 +83,8 @@ AREAS: dict[str, Area] = {
         Area("khor_fakkan", "Khor Fakkan", (56.32, 25.30, 56.38, 25.37)),
         # Dibba Al Fujairah and Dibba Al Hisn (Sharjah); the box also reaches Oman's Daba.
         Area("dibba", "Dibba", (56.24, 25.57, 56.31, 25.64)),
+        # Dubai's enclave in the Hajar Mountains: the old village, the dam lake and the wadi town.
+        Area("hatta", "Hatta", (56.08, 24.77, 56.16, 24.85)),
         # --- Emirate-scale (mosaic targets) ---
         Area(
             "dubai",
@@ -138,6 +140,7 @@ AREA_EMIRATE: dict[str, str] = {
     "ruwais": "abu_dhabi",
     "khor_fakkan": "sharjah",
     "dibba": "fujairah",
+    "hatta": "dubai",
 }
 
 

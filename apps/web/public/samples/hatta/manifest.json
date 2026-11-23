@@ -1,0 +1,265 @@
+{
+  "id": "hatta",
+  "title": "Hatta",
+  "emirate": "dubai",
+  "bbox": [
+    56.08,
+    24.77,
+    56.16,
+    24.85
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1986.jpg",
+      "webp": "/samples/hatta/1986.webp",
+      "v": "cd8ff9ad"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1987.jpg",
+      "webp": "/samples/hatta/1987.webp",
+      "v": "11119950"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1988.jpg",
+      "webp": "/samples/hatta/1988.webp",
+      "v": "4570ce76"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1989.jpg",
+      "webp": "/samples/hatta/1989.webp",
+      "v": "219ec98e"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1990.jpg",
+      "webp": "/samples/hatta/1990.webp",
+      "v": "ed39922f"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1991.jpg",
+      "webp": "/samples/hatta/1991.webp",
+      "v": "54e38664"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1992.jpg",
+      "webp": "/samples/hatta/1992.webp",
+      "v": "d3e9b37c"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1993.jpg",
+      "webp": "/samples/hatta/1993.webp",
+      "v": "3ba6f7de"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1994.jpg",
+      "webp": "/samples/hatta/1994.webp",
+      "v": "e6e972ce"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1995.jpg",
+      "webp": "/samples/hatta/1995.webp",
+      "v": "73cbb7b7"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1996.jpg",
+      "webp": "/samples/hatta/1996.webp",
+      "v": "94c5127f"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1997.jpg",
+      "webp": "/samples/hatta/1997.webp",
+      "v": "2b447612"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1998.jpg",
+      "webp": "/samples/hatta/1998.webp",
+      "v": "09de97c3"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/1999.jpg",
+      "webp": "/samples/hatta/1999.webp",
+      "v": "bcf603f1"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2000.jpg",
+      "webp": "/samples/hatta/2000.webp",
+      "v": "e648328c"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2001.jpg",
+      "webp": "/samples/hatta/2001.webp",
+      "v": "922fed9c"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2002.jpg",
+      "webp": "/samples/hatta/2002.webp",
+      "v": "4c5055ec"
+    },
+    {
+      "year": 2009,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2009.jpg",
+      "webp": "/samples/hatta/2009.webp",
+      "v": "a9e6fcf5"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2010.jpg",
+      "webp": "/samples/hatta/2010.webp",
+      "v": "0e2ef5a8"
+    },
+    {
+      "year": 2011,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2011.jpg",
+      "webp": "/samples/hatta/2011.webp",
+      "v": "60667834"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2014.jpg",
+      "webp": "/samples/hatta/2014.webp",
+      "v": "0c0ea0f6"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/hatta/2015.jpg",
+      "webp": "/samples/hatta/2015.webp",
+      "v": "455d8fef"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2018.jpg",
+      "webp": "/samples/hatta/2018.webp",
+      "v": "2e6684c7"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2019.jpg",
+      "webp": "/samples/hatta/2019.webp",
+      "v": "c9684c14"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2020.jpg",
+      "webp": "/samples/hatta/2020.webp",
+      "v": "adee0ab5"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2021.jpg",
+      "webp": "/samples/hatta/2021.webp",
+      "v": "9c549407"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2022.jpg",
+      "webp": "/samples/hatta/2022.webp",
+      "v": "e0fe9dd8"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2023.jpg",
+      "webp": "/samples/hatta/2023.webp",
+      "v": "ce5c9a3b"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2024.jpg",
+      "webp": "/samples/hatta/2024.webp",
+      "v": "2864299a"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2025.jpg",
+      "webp": "/samples/hatta/2025.webp",
+      "v": "a25082ac"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/hatta/2026.jpg",
+      "webp": "/samples/hatta/2026.webp",
+      "v": "7d652560"
+    }
+  ],
+  "video": "/samples/hatta/timelapse_1986_2026.mp4",
+  "thumb": "/samples/hatta/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}
