@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { HEADER_ICON, HEADER_ROUND } from "@/lib/chrome";
 import type { Locale } from "@/lib/locale";
 import { MoonIcon, SunIcon } from "./icons";
 import { useI18n } from "./language";
@@ -74,9 +75,9 @@ export function ThemeSwitch() {
       onClick={() => setTheme(next)}
       aria-label={label}
       title={label}
-      className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white"
+      className={HEADER_ROUND}
     >
-      {next === "light" ? <SunIcon size={16} /> : <MoonIcon size={16} />}
+      {next === "light" ? <SunIcon size={HEADER_ICON} /> : <MoonIcon size={HEADER_ICON} />}
     </button>
   );
 }

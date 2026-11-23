@@ -30,3 +30,16 @@ export function useChromeInset() {
   }, []);
   return inset;
 }
+
+/**
+ * One look for every control in the map header: the same glass, height, type and colour, so the
+ * pills, round buttons and the language menu read as one row. Display (flex, hidden) is left to the caller.
+ */
+const GLASS =
+  "border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white";
+/** A pill with text: 36 px tall, 12 px medium type; a little tighter on phones so the wordmark fits. */
+export const HEADER_PILL = `h-9 items-center gap-1.5 rounded-full px-3 sm:gap-2 sm:px-3.5 text-xs font-medium leading-none ${GLASS}`;
+/** An icon-only round button, as tall as the pill. */
+export const HEADER_ROUND = `grid size-9 shrink-0 place-items-center rounded-full ${GLASS}`;
+/** Every icon in the header is this size. */
+export const HEADER_ICON = 16;

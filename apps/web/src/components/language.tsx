@@ -2,8 +2,10 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { HEADER_ICON, HEADER_PILL } from "@/lib/chrome";
 import { dirFor, LOCALE_COOKIE, localePath, stripLocale, type Locale } from "@/lib/locale";
 import { MESSAGES, type Messages } from "@/lib/messages";
+import { ChevronIcon } from "./icons";
 
 type LanguageValue = {
   locale: Locale;
@@ -91,11 +93,10 @@ const NAMES: Record<Locale, string> = {
 export function LanguageSwitch() {
   const { locale, setLocale } = useI18n();
   return (
-    <label className="relative flex h-9 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-ink/65 px-3 text-xs font-medium text-sand backdrop-blur-md focus-within:border-sand/60 hover:border-white/30">
+    <label className={`relative flex shrink-0 sm:gap-1.5 sm:pe-2.5 focus-within:border-white/50 ${HEADER_PILL}`}>
       <span aria-hidden>{LABELS[locale]}</span>
-      <span className="text-[9px] text-white/55" aria-hidden>
-        ▾
-      </span>
+      {/* Phones: no room beside the wordmark, and the pill alone still opens the menu. */}
+      <ChevronIcon size={HEADER_ICON} className="shrink-0 text-white/55 max-sm:hidden" />
       <select
         value={locale}
         onChange={(event) => setLocale(event.target.value as Locale)}

@@ -19,7 +19,7 @@ import {
   type ArchivePhoto,
 } from "@/lib/archive";
 import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
-import { useChromeInset } from "@/lib/chrome";
+import { HEADER_ICON, HEADER_PILL, HEADER_ROUND, useChromeInset } from "@/lib/chrome";
 import { EMIRATES, emirateById } from "@/lib/emirates";
 import { dirFor } from "@/lib/locale";
 import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
@@ -712,29 +712,30 @@ export default function Explorer() {
       onClick={() => (mode === "photos" ? setListOpen((open) => !open) : setPlacesOpen((open) => !open))}
       aria-expanded={sideOpen}
       aria-controls="side-list"
-      className={`min-w-0 max-w-full items-center gap-1.5 rounded-full border px-3 py-2 text-xs backdrop-blur-md transition sm:py-1.5 ${
-        // An open list keeps the glass under the tint, or the map shows through the text in the light theme.
+      // Same pill as every other header control; an open list only tints it, keeping the glass under the
+      // tint, or the map shows through the text in the light theme.
+      className={`min-w-0 max-w-full ${HEADER_PILL} ${
         sideOpen
           ? mode === "photos"
-            ? "border-sand/80 bg-ink/90 shadow-[inset_0_0_0_999px_color-mix(in_srgb,var(--sand)_14%,transparent)]"
-            : "border-gulf/80 bg-ink/90 shadow-[inset_0_0_0_999px_color-mix(in_srgb,var(--gulf)_14%,transparent)]"
-          : `border-white/15 bg-ink/60 ${mode === "photos" ? "hover:border-sand/60" : "hover:border-gulf/60"}`
+            ? "border-sand/80! bg-ink/90! shadow-[inset_0_0_0_999px_color-mix(in_srgb,var(--sand)_14%,transparent)]"
+            : "border-gulf/80! bg-ink/90! shadow-[inset_0_0_0_999px_color-mix(in_srgb,var(--gulf)_14%,transparent)]"
+          : ""
       } ${className}`}
     >
       {mode === "photos" ? (
         <>
-          <PhotoIcon size={13} className="shrink-0 text-sand" />
+          <PhotoIcon size={HEADER_ICON} className="shrink-0" />
           <span className="shrink-0 text-white/55">{photoFilterTitle}</span>
-          <span className="truncate font-medium text-sand">{t.photosCount(archivePhotos.length)}</span>
+          <span className="truncate">{t.photosCount(archivePhotos.length)}</span>
         </>
       ) : (
         <>
-          <PinIcon size={13} className="shrink-0 text-gulf" />
+          <PinIcon size={HEADER_ICON} className="shrink-0" />
           {area && !placeTitle.startsWith(currentEmirateName) && <span className="shrink-0 text-white/55">{currentEmirateName}</span>}
-          <span className="truncate font-medium text-gulf">{placeTitle}</span>
+          <span className="truncate">{placeTitle}</span>
         </>
       )}
-      <ChevronIcon size={13} className={`shrink-0 text-white/60 transition ${sideOpen ? "rotate-180" : ""}`} />
+      <ChevronIcon size={HEADER_ICON} className={`shrink-0 text-white/55 transition ${sideOpen ? "rotate-180" : ""}`} />
     </button>
   );
   const roundButton = (on: boolean) =>
@@ -1129,20 +1130,20 @@ export default function Explorer() {
           <button
             type="button"
             onClick={() => setMyYearOpen(true)}
-            className="hidden min-w-0 flex-1 items-center gap-2 rounded-full border border-white/15 bg-ink/60 px-4 py-2 text-start text-sm text-white/60 backdrop-blur-md transition hover:border-sand/50 hover:text-white lg:flex lg:max-w-md"
+            className={`hidden min-w-0 flex-1 text-start lg:flex lg:max-w-md ${HEADER_PILL}`}
           >
-            <SearchIcon size={15} className="shrink-0" />
+            <SearchIcon size={HEADER_ICON} className="shrink-0" />
             <span className="truncate">{myYear.cta}</span>
           </button>
           {/* Two sections and About; how it works is linked from About. */}
-          <nav className="hidden shrink-0 items-center gap-1 sm:flex lg:ms-auto">
-            <Link href={href("/places")} className="caps rounded-full border border-white/15 bg-ink/60 px-3 py-1.5 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white">
+          <nav className="hidden shrink-0 items-center gap-1.5 sm:flex lg:ms-auto">
+            <Link href={href("/places")} className={`flex shrink-0 ${HEADER_PILL}`}>
               {t.places}
             </Link>
-            <Link href={href("/photos")} className="caps rounded-full border border-white/15 bg-ink/60 px-3 py-1.5 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white">
+            <Link href={href("/photos")} className={`flex shrink-0 ${HEADER_PILL}`}>
               {t.modes.photos}
             </Link>
-            <Link href={href("/about")} className="caps rounded-full border border-white/15 bg-ink/60 px-3 py-1.5 text-white/85 backdrop-blur-md transition hover:border-white/30 hover:text-white">
+            <Link href={href("/about")} className={`flex shrink-0 ${HEADER_PILL}`}>
               {t.about}
             </Link>
           </nav>
@@ -1150,9 +1151,9 @@ export default function Explorer() {
           <Link
             href={href("/about")}
             aria-label={t.about}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md sm:hidden"
+            className={`${HEADER_ROUND} sm:hidden`}
           >
-            <InfoIcon size={17} />
+            <InfoIcon size={HEADER_ICON} />
           </Link>
           <LanguageSwitch />
         </div>
@@ -1165,9 +1166,9 @@ export default function Explorer() {
             onClick={() => setMyYearOpen(true)}
             aria-label={myYear.cta}
             title={myYear.cta}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur-md"
+            className={HEADER_ROUND}
           >
-            <SearchIcon size={16} />
+            <SearchIcon size={HEADER_ICON} />
           </button>
         </div>
 
