@@ -357,6 +357,11 @@ export default function Explorer() {
           setSeenFilter(photo.emirate ?? "all");
           setMode("photos");
         }
+      } else if (shared.mode === "photos") {
+        // No photo in the link: the one nearest to its pin or place, else the whole map, no card.
+        const near =
+          shared.lat != null && shared.lng != null ? [shared.lng, shared.lat, shared.lng, shared.lat] : tile?.bbox;
+        setPhotoId(near ? (photoNearest(ARCHIVE.photos, near)?.id ?? null) : null);
       }
       if (shared.lat != null && shared.lng != null) {
         setPlace({ lat: shared.lat, lng: shared.lng, label: shared.label || "" });
