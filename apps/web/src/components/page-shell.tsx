@@ -89,13 +89,13 @@ export function BrandMark({ className = "" }: { className?: string }) {
 }
 
 /**
- * SAND TO CITY: the name alone in Inter Tight capitals, in the colour of the text around it. No mark
+ * SANDTOCITY: the name alone, one word, in Inter Tight capitals, in the colour of the text around it. No mark
  * beside it on the pages (the mark stays the favicon and app icon). Never translated.
  */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span dir="ltr" translate="no" className={`font-brand inline-flex items-center gap-[0.5em] whitespace-nowrap leading-none ${className}`}>
-      <span className="uppercase">Sand to City</span>
+      <span className="uppercase">SandToCity</span>
     </span>
   );
 }
