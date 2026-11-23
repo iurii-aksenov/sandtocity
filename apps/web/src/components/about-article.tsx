@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { photoById, photoLarge } from "@/lib/archive";
 import { howCopy } from "@/lib/how-copy";
-import { photoCopy } from "@/lib/photo-copy";
 import { myYearCopy } from "@/lib/my-year";
 import { useI18n } from "./language";
 import { Cover, CoverImage, CoverSub } from "./cover";
@@ -31,29 +29,18 @@ function Person({
   photo: string;
 }) {
   return (
-    // Both cards share one shape and stretch to the same height: two equal authors, side by side.
-    <article className="group flex h-full flex-col">
-      <a href={href} target="_blank" rel="noreferrer" className="block w-full max-w-60 overflow-hidden rounded-2xl bg-ink" tabIndex={-1} aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={photo}
-          alt=""
-          width={400}
-          height={400}
-          loading="lazy"
-          className="aspect-square w-full object-cover object-[50%_30%] grayscale transition duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
-        />
-      </a>
-      <p className="caps mt-4 text-white/55">{role}</p>
-      <h3 className={`mt-1 ${H2}`}>
-        <a href={href} target="_blank" rel="noreferrer" className="hover:underline hover:decoration-1 hover:underline-offset-4">
-          {name}
+    // One author per row, the portrait small on the left and the words beside it, as a book's flap reads.
+    <article className="grid grid-cols-[5.5rem_1fr] gap-5 border-t border-white/20 py-6 sm:grid-cols-[8.5rem_1fr] sm:gap-8 sm:py-8">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={photo} alt="" width={400} height={500} loading="lazy" className="aspect-[4/5] w-full bg-ink object-cover object-[50%_30%] grayscale" />
+      <div className="min-w-0">
+        <p className="caps text-white/55">{role}</p>
+        <h3 className={`mt-1 ${H2}`}>{name}</h3>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">{bio}</p>
+        <a href={href} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+          {linkLabel}
         </a>
-      </h3>
-      <p className="mt-2 text-sm leading-relaxed text-white/75">{bio}</p>
-      <a href={href} target="_blank" rel="noreferrer" className="mt-auto self-start pt-3 text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-        {linkLabel}
-      </a>
+      </div>
     </article>
   );
 }
@@ -63,11 +50,10 @@ export default function AboutArticle() {
   const page = t.aboutPage;
   const myYear = myYearCopy(locale);
   const visuals = howCopy(locale);
-  // The cover: Dubai from the ISS in 2019, both Palms and The World, the city the map follows.
-  const shot = photoById("dubai_iss_2019");
-  const cover = shot && (
+  // The cover: two people bent over a paper map on a table, hands on it. Unsplash License, credit kept anyway.
+  const cover = (
     <Cover
-      credit={`${shot.credit} · ${shot.license}`}
+      credit="Drew Walker · Unsplash"
       title={
         <>
           {page.title}
@@ -75,14 +61,14 @@ export default function AboutArticle() {
         </>
       }
     >
-      <CoverImage src={photoLarge(shot)} alt={photoCopy(locale, shot.id)?.title ?? shot.title} position="40% 55%" />
+      <CoverImage src="/about/maps.jpg" alt="" position="50% 55%" />
     </Cover>
   );
   return (
     <PageShell current="about" cover={cover}>
       {/* Who first: the cover promises "two people", so the two people come straight after it. */}
       <p className="max-w-2xl text-lg leading-snug text-white/85 sm:text-xl">{page.lede}</p>
-      <section className="mt-6 grid items-stretch gap-6 sm:grid-cols-2 sm:gap-4">
+      <section className="mt-8 border-b border-white/20">
         <Person
           name={page.yuriiName}
           role={page.yuriiRole}

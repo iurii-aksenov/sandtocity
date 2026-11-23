@@ -159,7 +159,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       title: "Дубай ночью с МКС",
       note: "NASA ISS020-E-39932, 11 сентября 2009, около 02:00 по местному. Palm Jumeirah уже светится; спираль в глубине — верблюжьи бега. Общественное достояние.",
       from: "С МКС, центр кадра",
-      at: "Palm Jumeirah",
+      at: "Палм-Джумейра",
     },
     dubai_iss_2019: {
       title: "Мир, Palm Jumeirah и Palm Jebel Ali",

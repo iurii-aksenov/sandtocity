@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 /**
@@ -33,7 +34,7 @@ export function Cover({
         <div aria-hidden className="pb-[100%]" />
         {children}
         {credit && (
-          <p className="pointer-events-none absolute end-3 bottom-3 z-20 max-w-[70%] truncate bg-black/55 px-1.5 py-0.5 text-[10px] text-white/70">
+          <p className="pointer-events-none absolute end-3 bottom-3 z-[2] max-w-[70%] truncate bg-black/55 px-1.5 py-0.5 text-[10px] text-white/70">
             {credit}
           </p>
         )}
@@ -170,64 +171,35 @@ export function StripCover({ frames, label, position }: { frames: { src: string;
   );
 }
 
-/** Widths (in % of the band on a desktop, doubled on a phone) and drops, centre largest: a hand-laid row, not a grid. */
-const COLLAGE_LAYOUT = [
-  { w: 10, y: 14 },
-  { w: 12.5, y: -4 },
-  { w: 11, y: 22 },
-  { w: 14, y: 4 },
-  { w: 12, y: 26 },
-  { w: 18, y: 0 },
-  { w: 12, y: 20 },
-  { w: 14.5, y: -2 },
-  { w: 11, y: 24 },
-  { w: 13, y: 6 },
-  { w: 10, y: 18 },
-];
-
-export type CollageItem = { id: string; href: string; src: string; srcSet: string; alt: string; years: string };
+export type MosaicTile = { href: string; src: string; alt: string; name: string; position?: string };
 
 /**
- * The cover of Photos, laid out like a museum front page: the title centred on a black band, and
- * under it a row of square photos of different sizes, overlapping, oldest on the left, the largest
- * in the middle, the row running off both edges. Always dark, whatever the theme.
+ * The cover of Places: the map cut into squares, nine places from above in their latest winter,
+ * set edge to edge with a hairline between them like prints on a light table. Each square opens its
+ * place; its name shows on hover. The squares come up one after another.
  */
-export function Collage({ kicker, title, items }: { kicker?: ReactNode; title: ReactNode; items: CollageItem[] }) {
-  const mid = Math.floor(items.length / 2);
+export function MapMosaic({ tiles }: { tiles: MosaicTile[] }) {
   return (
-    <section className="on-photo relative isolate overflow-hidden bg-[#0a0a0a] pb-12 pt-12 text-white sm:pb-16 sm:pt-16">
-      <div className="mx-auto max-w-4xl px-4 text-center">
-        {kicker && <div className="caps text-white/60">{kicker}</div>}
-        <h1 className="mt-4 font-display text-[2.6rem] uppercase leading-[0.95] tracking-[0.01em] sm:text-6xl lg:text-7xl">{title}</h1>
-      </div>
-      <ul dir="ltr" className="mt-10 flex items-start justify-center sm:mt-14">
-        {items.map((item, i) => {
-          const { w, y } = COLLAGE_LAYOUT[i % COLLAGE_LAYOUT.length];
-          return (
-            <li
-              key={item.id}
-              className="relative shrink-0 transition-transform duration-500 ease-out hover:z-30 hover:-translate-y-2 [width:calc(var(--w)*2%)] sm:[width:calc(var(--w)*1%)]"
-              style={{ ["--w" as string]: w, marginTop: `${y * 0.12}%`, marginInline: "-1.1%", zIndex: 20 - Math.abs(i - mid) }}
-            >
-              <a href={item.href} title={item.alt} className="group block aspect-square overflow-hidden bg-neutral-900 shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.src}
-                  srcSet={item.srcSet}
-                  sizes="(min-width: 640px) 18vw, 36vw"
-                  alt={item.alt}
-                  decoding="async"
-                  fetchPriority={i === mid ? "high" : "auto"}
-                  className="size-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
-                />
-                {/* On the outer corner: the neighbour nearer the middle lies over the inner one. */}
-                <span className={`font-num absolute bottom-0 bg-black/70 px-1 py-0.5 text-[10px] text-white sm:text-[11px] ${i > mid ? "right-0" : "left-0"}`}>{item.years}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <ul dir="ltr" className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-px bg-black">
+      {tiles.map((tile, i) => (
+        <li key={tile.href} className="relative overflow-hidden">
+          <Link href={tile.href} className="group block size-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={tile.src}
+              alt={tile.alt}
+              fetchPriority={i < 3 ? "high" : "auto"}
+              decoding="async"
+              className="strip-band absolute inset-0 size-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.06]"
+              style={{ objectPosition: tile.position, animationDelay: `${i * 90}ms` }}
+            />
+            <span className="caps absolute bottom-2 start-2 bg-black/60 px-1.5 py-0.5 text-[10px] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+              {tile.name}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

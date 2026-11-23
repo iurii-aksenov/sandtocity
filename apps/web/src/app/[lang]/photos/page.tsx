@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
-import { Collage, Department, Lede, RHYTHM } from "@/components/cover";
+import { Carousel } from "@/components/carousel";
+import { Department, Lede, RHYTHM } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
 import {
   ARCHIVE,
@@ -12,9 +13,9 @@ import {
   photoLarge,
   photoThumb,
   photoYears,
+  photoYearsText,
   photosForEmirate,
   titleWithYears,
-  yearColor,
   type ArchivePhoto,
 } from "@/lib/archive";
 import { EMIRATES } from "@/lib/emirates";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/photos">):
   });
 }
 
-/** The cover collage, oldest on the left: the 1959 Creek works to the Al Ain oasis, the Burj in 2008 in the middle. */
+/** The cover carousel, oldest first: the 1959 Creek works to the Al Ain oasis. */
 const COLLAGE = [
   "creek_works_1959",
   "creek_spit_1960",
@@ -50,7 +51,6 @@ const COLLAGE = [
   "creek_abra_1991",
   "palm_iss_2005",
   "burj_2008b",
-  "dubai_night_2009",
   "sheikh_zayed_mosque",
   "louvre_ad",
   "dxb_creek_iss_2021",
@@ -85,26 +85,30 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
   };
   const onMap = (p: ArchivePhoto) => localePath(locale, `/?mode=photos&photo=${encodeURIComponent(p.id)}`);
   const nameOf = (p: ArchivePhoto) => photoCopy(locale, p.id)?.title ?? p.title;
+  // A museum label: what is in the picture, a comma, the year. No date in the words, no badge on the photo.
+  const caption = (p: ArchivePhoto) => `${photoCopy(locale, p.id)?.at ?? p.subject.label}, ${rtl ? photoYearsText(p) : photoYears(p)}`;
   const collage = COLLAGE.map((id) => photoById(id))
     .filter((p) => p !== undefined)
     .sort((a, b) => a.year - b.year);
   const cover = (
-    <Collage
+    <Carousel
       title={<SplitTitle text={title} />}
+      prev={page.prev}
+      next={page.next}
       items={collage.map((p) => ({
         id: p.id,
         href: onMap(p),
         src: photoLarge(p),
         srcSet: `${photoThumb(p)} 240w, ${photoLarge(p)} 1200w`,
         alt: titleWithYears(nameOf(p), p, ", ", rtl),
-        years: photoYears(p),
+        caption: caption(p),
       }))}
     />
   );
   return (
     <PageShell current="photos" wide cover={cover} bleed>
       <JsonLd data={structured} />
-      <Lede label={t.modes.photos} note={collage.map((p) => `${p.credit} (${p.license})`).join(" · ")}>
+      <Lede label={t.modes.photos}>
         {description}
       </Lede>
 
@@ -136,12 +140,11 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
           {/* Columns, not rows: pictures of different shapes, so the cards fall out of step as in a journal. */}
           <ul className="columns-2 gap-x-3 sm:columns-3 sm:gap-x-5">
             {g.photos.map((p, i) => {
-              const c = photoCopy(locale, p.id);
-              const name = c?.title ?? p.title;
+              const name = nameOf(p);
               return (
-                <li key={p.id} className="mb-8 break-inside-avoid sm:mb-10">
-                  <Link href={onMap(p)} title={name} className="group flex flex-col">
-                    <div className="relative overflow-hidden bg-ink">
+                <li key={p.id} className="mb-7 break-inside-avoid sm:mb-9">
+                  <Link href={onMap(p)} title={name} className="group block">
+                    <div className="overflow-hidden bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photoThumb(p)}
@@ -151,24 +154,10 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
                         alt={titleWithYears(name, p, ", ", rtl)}
                         loading="lazy"
                         decoding="async"
-                        className={`${RHYTHM[i % RHYTHM.length]} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]`}
+                        className={`${RHYTHM[i % RHYTHM.length]} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
                       />
-                      <span
-                        dir="ltr"
-                        className="absolute bottom-0 start-0 px-1.5 py-0.5 font-num text-[11px] font-medium text-black"
-                        style={{ background: yearColor(p.year) }}
-                      >
-                        {photoYears(p)}
-                      </span>
                     </div>
-                                        <p className="caps mt-3 line-clamp-1 border-t border-white/20 pt-2 text-white/50">{c?.at ?? p.subject.label}</p>
-                    <p className="mt-1.5 line-clamp-2 font-display text-lg leading-[1.25] text-white decoration-1 underline-offset-4 group-hover:underline sm:text-xl">{name}</p>
-                    <p className="caps mt-2 text-white/60 transition-colors group-hover:text-white">
-                      {page.onMap}{" "}
-                      <span aria-hidden className="inline-block rtl:rotate-180">
-                        →
-                      </span>
-                    </p>
+                    <p className="mt-2.5 line-clamp-1 text-[13px] text-white/60 transition-colors group-hover:text-white">{caption(p)}</p>
                   </Link>
                 </li>
               );
@@ -178,6 +167,8 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
       ))}
 
       <p className="mt-10 text-xs text-white/45">{t.photoCredit}</p>
+      {/* The cover photos have no caption card of their own, so their credits close the page. */}
+      <p className="mt-2 text-[11px] leading-relaxed text-white/35">{collage.map((p) => `${p.credit} (${p.license})`).join(" · ")}</p>
     </PageShell>
   );
 }
