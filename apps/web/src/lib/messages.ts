@@ -105,6 +105,8 @@ export type Messages = {
   openPhoto: string;
   hidePhotos: string;
   showPhotos: string;
+  /** The dimmed photo button on the Swipe screen when the place has no photos. */
+  noPlacePhotos: string;
   /** Hides the bottom panel; the header stays. */
   hidePanel: string;
   showPanel: string;
@@ -298,6 +300,7 @@ const en: Messages = {
   openPhoto: "Open photo",
   hidePhotos: "Hide photos",
   showPhotos: "Show photos",
+  noPlacePhotos: "No photos of this place yet",
   hidePanel: "Hide panel",
   showPanel: "Show panel",
   photoThumbs: "Photo thumbnails",
@@ -495,6 +498,7 @@ const ru: Messages = {
   openPhoto: "Открыть фото",
   hidePhotos: "Скрыть фото",
   showPhotos: "Показать фото",
+  noPlacePhotos: "Здесь пока нет фото",
   hidePanel: "Скрыть панель",
   showPanel: "Показать панель",
   photoThumbs: "Миниатюры фото",
@@ -693,6 +697,7 @@ const ar: Messages = {
   openPhoto: "افتح الصورة",
   hidePhotos: "إخفاء الصور",
   showPhotos: "إظهار الصور",
+  noPlacePhotos: "لا توجد صور لهذا المكان بعد",
   hidePanel: "إخفاء اللوحة",
   showPanel: "إظهار اللوحة",
   photoThumbs: "صور مصغّرة",
@@ -894,6 +899,7 @@ const es: Messages = {
   openPhoto: "Abrir foto",
   hidePhotos: "Ocultar fotos",
   showPhotos: "Mostrar fotos",
+  noPlacePhotos: "Aún no hay fotos de este lugar",
   hidePanel: "Ocultar panel",
   showPanel: "Mostrar panel",
   photoThumbs: "Miniaturas de fotos",
@@ -1095,6 +1101,7 @@ const fr: Messages = {
   openPhoto: "Ouvrir la photo",
   hidePhotos: "Masquer les photos",
   showPhotos: "Afficher les photos",
+  noPlacePhotos: "Pas encore de photos de ce lieu",
   hidePanel: "Masquer le panneau",
   showPanel: "Afficher le panneau",
   photoThumbs: "Vignettes des photos",
@@ -1299,6 +1306,7 @@ const hi: Messages = {
   openPhoto: "फ़ोटो खोलें",
   hidePhotos: "तस्वीरें छिपाएँ",
   showPhotos: "तस्वीरें दिखाएँ",
+  noPlacePhotos: "इस जगह की अभी कोई तस्वीर नहीं",
   hidePanel: "पैनल छिपाएँ",
   showPanel: "पैनल दिखाएँ",
   photoThumbs: "फ़ोटो थंबनेल",
@@ -1497,6 +1505,7 @@ const ur: Messages = {
   openPhoto: "تصویر کھولیں",
   hidePhotos: "تصاویر چھپائیں",
   showPhotos: "تصاویر دکھائیں",
+  noPlacePhotos: "اس جگہ کی ابھی کوئی تصویر نہیں",
   hidePanel: "پینل چھپائیں",
   showPanel: "پینل دکھائیں",
   photoThumbs: "تصاویر کے تھمب نیل",
@@ -1695,6 +1704,7 @@ const zh: Messages = {
   openPhoto: "打开照片",
   hidePhotos: "隐藏照片",
   showPhotos: "显示照片",
+  noPlacePhotos: "这里暂无照片",
   hidePanel: "隐藏面板",
   showPanel: "显示面板",
   photoThumbs: "照片缩略图",

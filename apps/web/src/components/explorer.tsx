@@ -99,6 +99,23 @@ function inBox(photo: ArchivePhoto, bbox: number[]) {
   return photo.subject.lng >= x0 && photo.subject.lng <= x1 && photo.subject.lat >= y0 && photo.subject.lat <= y1;
 }
 
+/** The photo whose subject is closest to the middle of a place's frame. */
+function photoNearest(photos: ArchivePhoto[], bbox: number[]): ArchivePhoto | undefined {
+  const lng = (bbox[0] + bbox[2]) / 2;
+  const lat = (bbox[1] + bbox[3]) / 2;
+  const kx = Math.cos((lat * Math.PI) / 180);
+  let best: ArchivePhoto | undefined;
+  let bestD = Infinity;
+  for (const p of photos) {
+    const d = Math.hypot((p.subject.lng - lng) * kx, p.subject.lat - lat);
+    if (d < bestD) {
+      bestD = d;
+      best = p;
+    }
+  }
+  return best;
+}
+
 
 export default function Explorer() {
   const { locale, t, href } = useI18n();
@@ -1262,7 +1279,12 @@ export default function Explorer() {
                     if (mode === m) return;
                     if (m === "photos") {
                       setPlaying(false);
-                      if (swipePhotoId) setPhotoId(swipePhotoId);
+                      // The photo open on the satellite, else the one nearest to this place.
+                      const id = swipePhotoId ?? (area ? photoNearest(archivePhotos, area.bbox)?.id : undefined);
+                      if (id) {
+                        setPhotoId(id);
+                        setCardHidden(false);
+                      }
                     }
                     setMode(m);
                   }}
@@ -1291,19 +1313,29 @@ export default function Explorer() {
                 {/* Same as the satellite button: crossed out when the pictures are off, never tinted. */}
                 {markerStyle === "thumbs" ? <PhotoIcon size={16} /> : <PhotoOffIcon size={16} />}
               </button>
+            ) : placePhotos.length > 0 ? (
+              <button
+                type="button"
+                onClick={togglePins}
+                aria-pressed={!pinsHidden}
+                aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
+                title={pinsHidden ? t.showPhotos : t.hidePhotos}
+                className={roundButton(false)}
+              >
+                {pinsHidden ? <PhotoOffIcon size={16} /> : <PhotoIcon size={16} />}
+              </button>
             ) : (
-              placePhotos.length > 0 && (
-                <button
-                  type="button"
-                  onClick={togglePins}
-                  aria-pressed={!pinsHidden}
-                  aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
-                  title={pinsHidden ? t.showPhotos : t.hidePhotos}
-                  className={roundButton(false)}
-                >
-                  {pinsHidden ? <PhotoOffIcon size={16} /> : <PhotoIcon size={16} />}
-                </button>
-              )
+              // A place without photos keeps the button in its spot (the panel does not jump),
+              // dimmed; aria-disabled rather than disabled so the tooltip still shows.
+              <button
+                type="button"
+                aria-disabled
+                aria-label={t.noPlacePhotos}
+                title={t.noPlacePhotos}
+                className="grid size-9 shrink-0 cursor-default place-items-center rounded-full border border-white/10 text-white/30 sm:size-8"
+              >
+                <PhotoOffIcon size={16} />
+              </button>
             )}
             <button
               type="button"
