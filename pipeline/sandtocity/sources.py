@@ -154,11 +154,16 @@ def load(items: Iterable, bands: list[str], gbox: GeoBox, resampling: str | dict
 
 
 def _fresh_sas(url: str) -> str:
-    """Planetary Computer links carry a SAS token that lives about 45 minutes, signed at search
-    time. A chunk with hundreds of scenes reads for longer, so each link is re-signed right
-    before it is read (the token is cached and renewed by planetary_computer)."""
+    """Planetary Computer links carry a SAS token that lives 45 minutes. planetary_computer keeps
+    using a cached token until a minute before it expires, so a chunk planned late in a token's
+    life lost its last reads (403). odc-stac calls this when it plans the load, so the token is
+    renewed here whenever it has under 40 minutes left, enough for a chunk's reads."""
     if ".blob.core.windows.net/" not in url:
         return url
     import planetary_computer
+    from planetary_computer.sas import TOKEN_CACHE
 
+    for key, token in list(TOKEN_CACHE.items()):
+        if token.ttl() < 40 * 60:
+            TOKEN_CACHE.pop(key, None)
     return planetary_computer.sign(url.split("?", 1)[0])
