@@ -779,15 +779,15 @@ export default function Explorer() {
   };
   /** The left column: places, photos or a photo card, always the same box under the header. */
   const sideColumn =
-    "pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/90 shadow-2xl backdrop-blur-xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[24rem]";
+    "pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink shadow-2xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[24rem]";
 
   const chip = (active: boolean, tone: "sand" | "gulf") =>
-    `caps shrink-0 rounded-none border px-3 py-2 transition backdrop-blur-md sm:py-1.5 ${
+    `caps shrink-0 rounded-none border px-3 py-2 transition sm:py-1.5 ${
       active
         ? tone === "sand"
           ? "border-sand/80 bg-sand/20 text-sand"
           : "border-gulf/80 bg-gulf/20 text-gulf"
-        : "border-white/12 bg-ink/55 text-white/75 hover:border-white/35 hover:text-white"
+        : "border-white/12 bg-ink text-white/75 hover:border-white/35 hover:text-white"
     }`;
 
   // One short credit line that names the visible imagery (Esri / Mapbox must stay on the map);
@@ -1216,7 +1216,7 @@ export default function Explorer() {
 
 
         {mine != null && beforeFrame && (
-          <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 border border-sand/35 bg-ink/85 px-3.5 py-2.5 backdrop-blur-md animate-fade">
+          <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 border border-sand/35 bg-ink px-3.5 py-2.5 animate-fade">
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg leading-tight text-sand">{sinceOwn ? myYear.headline(mine) : myYear.theirHeadline(mine)}</p>
               <p className="mt-1 text-xs text-white/75">{sinceOwn ? myYear.body(yearsSince(mine)) : myYear.theirBody}</p>
@@ -1245,7 +1245,7 @@ export default function Explorer() {
         )}
 
         {place && mode === "swipe" && !(mine != null && located) && (
-          <div className="pointer-events-auto mt-2 flex max-w-md items-center gap-2 border border-white/12 bg-ink/80 px-3 py-2 text-xs text-white/80 backdrop-blur-md">
+          <div className="pointer-events-auto mt-2 flex max-w-md items-center gap-2 border border-white/12 bg-ink px-3 py-2 text-xs text-white/80">
             <div className="min-w-0 flex-1">
               <p>{located ? t.yourPlace : t.outsideTile}</p>
               {place.label && <p className="mt-0.5 truncate text-white/45">{place.label}</p>}
@@ -1270,13 +1270,13 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => setChromeHidden(false)}
-              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-ink/75 px-3.5 py-2 caps text-white/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-ink/90 hover:text-white sm:py-1.5"
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-ink px-3.5 py-2 caps text-white/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition hover:bg-ink/90 hover:text-white sm:py-1.5"
             >
               <ChevronIcon size={13} className="rotate-180" />
               {t.showPanel}
             </button>
             {/* The imagery credit stays on the map even with the panel away. */}
-            {creditRow("pointer-events-auto w-full max-w-2xl rounded-none bg-ink/60 px-3 py-1 backdrop-blur-md")}
+            {creditRow("pointer-events-auto w-full max-w-2xl rounded-none bg-ink px-3 py-1")}
           </div>
         ) : (
           <>
@@ -1285,13 +1285,13 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => setMyYearOpen(true)}
-              className="pointer-events-auto rounded-none border border-sand/50 bg-ink/80 px-3.5 py-1.5 caps text-sand shadow-[0_0_28px_rgba(255,255,255,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2"
+              className="pointer-events-auto rounded-none border border-sand/50 bg-ink px-3.5 py-1.5 caps text-sand shadow-[0_0_28px_rgba(255,255,255,0.18)] transition hover:bg-sand/15 sm:px-4 sm:py-2"
             >
               {myYear.cta}
             </button>
           </div>
         )}
-        <div className="pointer-events-auto mx-auto max-w-2xl rounded-none border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
+        <div className="pointer-events-auto mx-auto max-w-2xl rounded-none border border-white/12 bg-ink p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
           {/* The same row on both screens: the screen switch, then share, the photo button and hide. */}
           <div className="flex items-center gap-1.5 short:order-first sm:gap-2">
             <div role="group" className="inline-flex shrink-0 rounded-none bg-white/[0.07] p-0.5">

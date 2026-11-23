@@ -49,7 +49,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
   if (small) {
     return (
       <aside
-        className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] overflow-auto rounded-2xl border border-white/15 bg-ink/92 p-2.5 shadow-2xl backdrop-blur-xl ${place}`}
+        className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] overflow-auto rounded-2xl border border-white/15 bg-ink p-2.5 shadow-2xl ${place}`}
         style={room}
       >
         <div className="flex gap-3">
@@ -112,7 +112,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
   return (
     <aside
       data-photo-card
-      className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink/92 shadow-2xl backdrop-blur-xl sm:max-h-[min(70dvh,var(--card-room))] sm:w-[24rem] ${place}`}
+      className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink shadow-2xl sm:max-h-[min(70dvh,var(--card-room))] sm:w-[24rem] ${place}`}
       style={room}
     >
       {/* A short picture so the text, the actions and "Nearby" fit without scrolling. */}
@@ -129,7 +129,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
         <button
           type="button"
           onClick={() => setFullId(photo.id)}
-          className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-none bg-ink/70 text-white hover:bg-ink"
+          className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-none bg-ink text-white hover:bg-ink"
           aria-label={t.fullScreen}
           title={t.fullScreen}
         >
@@ -140,7 +140,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             type="button"
             onClick={onList.onClick}
             title={t.photoListShow}
-            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-none bg-ink/75 py-1.5 ps-2 pe-3 caps text-white backdrop-blur-md hover:bg-ink"
+            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-none bg-ink py-1.5 ps-2 pe-3 caps text-white hover:bg-ink"
           >
             <ChevronIcon size={14} className="rotate-90 rtl:-rotate-90" />
             {onList.label}
@@ -150,7 +150,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           <button
             type="button"
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-none bg-ink/70 text-sm text-white hover:bg-ink"
+            className="grid size-8 place-items-center rounded-none bg-ink text-sm text-white hover:bg-ink"
             aria-label={t.close}
           >
             <CloseIcon size={15} />
@@ -161,7 +161,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             {photoYears(photo)}
           </span>
           {photo.kind === "video" && (
-            <span className="rounded-none bg-ink/80 px-2.5 py-1 font-num text-[11px] text-sand">
+            <span className="rounded-none bg-ink px-2.5 py-1 font-num text-[11px] text-sand">
               {t.video}
             </span>
           )}
@@ -216,7 +216,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={photoThumb(p)} alt="" className="size-12 object-cover" />
-                    <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-num text-[9px] text-sand">
+                    <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink text-center font-num text-[9px] text-sand">
                       {photoYears(p)}
                     </span>
                   </button>

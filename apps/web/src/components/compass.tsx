@@ -34,7 +34,7 @@ export default function Compass({ map, label }: { map: MapLibreMap | null; label
         title={label}
         tabIndex={turned ? 0 : -1}
         aria-hidden={!turned}
-        className={`grid size-9 place-items-center rounded-full border border-white/20 bg-ink/75 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition duration-200 hover:bg-ink active:scale-95 ${
+        className={`grid size-9 place-items-center rounded-full border border-white/20 bg-ink shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition duration-200 hover:bg-ink active:scale-95 ${
           turned ? "pointer-events-auto opacity-100" : "pointer-events-none scale-75 opacity-0"
         }`}
       >

@@ -610,9 +610,7 @@ select option {
   height: 2.25rem;
   border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent) !important;
   border-radius: 0;
-  background-color: color-mix(in srgb, var(--ink) 75%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background-color: var(--ink);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   transition: background-color 160ms ease, border-color 160ms ease;
 }
@@ -643,10 +641,8 @@ select option {
 
 /* Map credits: same dark glass instead of the stock white strip. */
 .maplibregl-ctrl.maplibregl-ctrl-attrib {
-  background-color: color-mix(in srgb, var(--ink) 75%, transparent);
+  background-color: var(--ink);
   color: color-mix(in srgb, var(--foreground) 70%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   font-size: 11px;
 }
 

@@ -416,7 +416,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
           // Just under the header, on the side away from the photo card (which sits at the start).
           // Beside the photo list when it is open (wide screens).
           style={{ top: inset.top - 4, insetInlineEnd: "calc(0.75rem + var(--photo-list-room, 0px))" }}
-          className="absolute z-10 rounded-none border border-white/20 bg-ink/75 px-3 py-1 text-[11px] text-white/85 shadow-lg backdrop-blur-md hover:bg-ink"
+          className="absolute z-10 rounded-none border border-white/20 bg-ink px-3 py-1 text-[11px] text-white/85 shadow-lg hover:bg-ink"
         >
           {showThen ? t.photoMapThen(thenYear) : t.photoMapToday(thenYear)}
         </button>

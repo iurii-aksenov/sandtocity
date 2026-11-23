@@ -74,7 +74,7 @@ export default function PlaceSearch({ onPick, autoFocus = false, onQuery }: Prop
   return (
     <div ref={box} className="pointer-events-auto relative w-full">
       <form
-        className="flex items-center gap-1 rounded-none border border-white/15 bg-ink/70 p-1 ps-3 backdrop-blur-md focus-within:border-sand/60"
+        className="flex items-center gap-1 rounded-none border border-white/15 bg-ink p-1 ps-3 focus-within:border-sand/60"
         onSubmit={(e) => {
           e.preventDefault();
           void run(q);

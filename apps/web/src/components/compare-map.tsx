@@ -775,21 +775,21 @@ export default function CompareMap({
           className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
           style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2)` }}
         >
-          <YearLabel pick={beforePick} className="rounded-none border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
+          <YearLabel pick={beforePick} className="rounded-none border border-white/15 bg-ink px-3 py-1.5 font-num text-xs font-medium tabular-nums text-sand shadow-lg">
             {beforeLabel}
           </YearLabel>
-          <span className="knob grid size-11 place-items-center rounded-none border-2 border-[#fff] bg-ink/80 text-white shadow-xl backdrop-blur-md">
+          <span className="knob grid size-11 place-items-center rounded-none border-2 border-[#fff] bg-ink text-white shadow-xl">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
             </svg>
           </span>
-          <YearLabel pick={afterPick} className="rounded-none border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium uppercase tabular-nums text-gulf shadow-lg backdrop-blur-md">
+          <YearLabel pick={afterPick} className="rounded-none border border-white/15 bg-ink px-3 py-1.5 font-num text-xs font-medium uppercase tabular-nums text-gulf shadow-lg">
             {sharpNow ? t.now : afterLabel}
           </YearLabel>
         </div>
         {!touched && (
           <span
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-none bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md motion-safe:animate-pulse"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-none bg-ink px-2.5 py-0.5 text-[11px] text-white/80 motion-safe:animate-pulse"
             style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2 + 34px)` }}
           >
             {t.dragHint}
