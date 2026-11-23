@@ -76,7 +76,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           aria-valuemin={firstFrame}
           aria-valuemax={last}
           aria-valuenow={current?.year}
-          className="relative h-9 cursor-pointer touch-none select-none rounded outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+          className="relative h-8 cursor-pointer touch-none select-none rounded outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
           onPointerDown={(e) => {
             dragging.current = true;
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -100,14 +100,14 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
             else if (e.key === "End") onPick(frames.length - 1);
           }}
         >
-          <div className="absolute inset-x-0 top-3 h-0.5 rounded-full bg-white/15" />
+          <div className="absolute inset-x-0 top-2 h-0.5 rounded-full bg-white/15" />
           {current && (
-            <div className="absolute start-0 top-3 h-0.5 rounded-full bg-sand/70" style={{ width: `${pos(current.year)}%` }} />
+            <div className="absolute start-0 top-2 h-0.5 rounded-full bg-sand/70" style={{ width: `${pos(current.year)}%` }} />
           )}
           {frames.map((f, i) => (
             <span
               key={f.year}
-              className={`absolute top-3.5 h-2.5 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${
+              className={`absolute top-2.5 h-2.5 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${
                 i <= index ? "bg-sand" : "bg-white/50"
               }`}
               style={{ left: `${pos(f.year)}%` }}
@@ -116,20 +116,20 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           {marker && (
             <span
               aria-hidden
-              className="absolute top-3.5 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gulf"
+              className="absolute top-2.5 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gulf"
               style={{ left: `${pos(marker.year)}%` }}
             />
           )}
           {current && (
             <span
-              className="absolute top-3.5 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(255,255,255,0.25)] transition-[left] duration-200"
+              className="absolute top-2.5 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(255,255,255,0.25)] transition-[left] duration-200"
               style={{ left: `${pos(current.year)}%` }}
             />
           )}
           {shownMarks.map((y, i) => (
             <span
               key={y}
-              className={`absolute top-6 font-num text-[10px] tabular-nums text-white/40 ${
+              className={`absolute top-5 font-num text-[10px] leading-none tabular-nums text-white/40 ${
                 i === 0 ? "" : i === shownMarks.length - 1 ? "-translate-x-full" : "-translate-x-1/2"
               }`}
               style={{ left: `${pos(y)}%` }}
@@ -139,7 +139,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           ))}
           {marker && (
             <span
-              className={`absolute top-6 whitespace-nowrap font-num text-[10px] text-gulf ${
+              className={`absolute top-5 whitespace-nowrap font-num text-[10px] leading-none text-gulf ${
                 pos(marker.year) < 10 ? "" : pos(marker.year) > 90 ? "-translate-x-full" : "-translate-x-1/2"
               }`}
               style={{ left: `${pos(marker.year)}%` }}
@@ -151,7 +151,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
       </div>
       {future && (
         // Off the scale on purpose: the years after the newest winter are not drawn yet.
-        <div className="relative h-9 w-14 shrink-0">
+        <div className="relative h-8 w-14 shrink-0">
           <button
             type="button"
             onClick={() => setHintOpen((v) => !v)}
@@ -160,12 +160,12 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
             aria-label={`${future.label}: ${future.hint}`}
             className="group absolute inset-0 rounded outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
           >
-            <span aria-hidden className="absolute inset-x-0 top-3 border-t-2 border-dashed border-sand/35" />
+            <span aria-hidden className="absolute inset-x-0 top-2 border-t-2 border-dashed border-sand/35" />
             <span
               aria-hidden
-              className="absolute end-0.5 top-3.5 size-2.5 -translate-y-1/2 rounded-full border border-sand/70 bg-ink transition group-hover:bg-sand/40"
+              className="absolute end-0.5 top-2.5 size-2.5 -translate-y-1/2 rounded-full border border-sand/70 bg-ink transition group-hover:bg-sand/40"
             />
-            <span className="absolute end-0 top-6 whitespace-nowrap font-num text-[10px] text-sand/75 group-hover:text-sand">
+            <span className="absolute end-0 top-5 whitespace-nowrap font-num text-[10px] leading-none text-sand/75 group-hover:text-sand">
               {future.label}
             </span>
           </button>

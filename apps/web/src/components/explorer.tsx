@@ -12,7 +12,6 @@ import {
   photoThumb,
   photoYears,
   titleWithYears,
-  yearColor,
   type ArchivePhoto,
 } from "@/lib/archive";
 import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
@@ -176,14 +175,6 @@ export default function Explorer() {
       return next;
     });
   };
-  // Photo pins can cover the place on a phone: one tap hides them (remembered on this device).
-  const [pinsHidden, setPinsHidden] = useState(() => {
-    try {
-      return typeof window !== "undefined" && window.localStorage.getItem("stc.photoPins") === "off";
-    } catch {
-      return false;
-    }
-  });
   useEffect(() => {
     if (!chromeHidden) return;
     const onKey = (e: KeyboardEvent) => {
@@ -196,16 +187,6 @@ export default function Explorer() {
   const [placesOpen, setPlacesOpen] = useState(false);
   /** The emirate chips over the place list, as over the photo list. */
   const [placeFilter, setPlaceFilter] = useState<string | "all">("all");
-  const togglePins = () => {
-    setPinsHidden((hidden) => {
-      try {
-        window.localStorage.setItem("stc.photoPins", hidden ? "on" : "off");
-      } catch {
-        /* private mode: the choice lasts for this visit only */
-      }
-      return !hidden;
-    });
-  };
   /** An old `mode=animate` link to another place: start playing once that place has loaded. */
   const [queuedPlay, setQueuedPlay] = useState(false);
   /** The visitor's "My year", kept as a mark on the timeline after they move the slider. */
@@ -504,11 +485,6 @@ export default function Explorer() {
     }
   };
 
-  /** Archive photos whose subject lies inside this place's frame, oldest first. */
-  const placePhotos = useMemo(
-    () => (area ? ARCHIVE.photos.filter((p) => inBox(p, area.bbox)).sort((a, b) => a.year - b.year) : []),
-    [area],
-  );
   const swipePhoto = mode === "swipe" && swipePhotoId ? photoById(swipePhotoId) : undefined;
   // The other places, like regions on a game map: outlined, and on the old side their winter of the
   // same year, so changing the year moves the whole visible map, not one rectangle.
@@ -850,15 +826,6 @@ export default function Explorer() {
             afterPick={afterPick}
             lookAt={lookAt}
             pin={place ? { lng: place.lng, lat: place.lat, label: place.label || t.yourPlace } : null}
-            photos={(pinsHidden ? [] : placePhotos).map((p) => ({
-              id: p.id,
-              lng: p.shotFrom.lng,
-              lat: p.shotFrom.lat,
-              src: photoThumb(p),
-              years: photoYears(p),
-              label: titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", "),
-              color: yearColor(p.year),
-            }))}
             activePhoto={swipePhotoId}
             onPhoto={openSwipePhoto}
             neighbours={neighbours}
@@ -1090,18 +1057,15 @@ export default function Explorer() {
       )}
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20">
-        {/* One solid bar edge to edge: the wordmark with UAE 55 under it, the sections, then search and the menu. */}
+        {/* One solid bar edge to edge, one row: the wordmark and UAE 55 after it, the sections, then search and the menu. */}
         <div
-          className={`pointer-events-auto relative flex items-center gap-3 border-b border-white/12 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] short:py-1.5 sm:pb-2.5 sm:pt-[max(0.625rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-3 ${BAR}`}
+          className={`pointer-events-auto relative flex items-center gap-3 border-b border-white/12 pb-1 pt-[max(0.25rem,env(safe-area-inset-top))] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:pb-1.5 sm:pt-[max(0.375rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-3 ${BAR}`}
         >
-          <div className="flex min-w-0 flex-col items-start gap-[0.25em] text-base leading-none min-[375px]:text-lg sm:text-xl">
+          <div className="flex min-w-0 items-center gap-3 text-base leading-none min-[375px]:text-lg sm:text-xl">
             <Link href={href("/")} aria-label={SITE.title} className="min-w-0 truncate text-white">
               <Wordmark />
             </Link>
-            {/* Starts under the name, past the mark and its gap (1.15em + 0.5em in the wordmark's size). */}
-            <span className="ps-[1.65em] short:hidden">
-              <Uae55Badge onWatch={watchAll} />
-            </span>
+            <Uae55Badge onWatch={watchAll} className="h-9" />
           </div>
           <nav className="ms-auto hidden items-center gap-6 pe-3 sm:flex">
             {sections.map((l) => (
@@ -1185,12 +1149,17 @@ export default function Explorer() {
             {creditRow("pointer-events-auto w-full max-w-2xl bg-ink px-3 py-1")}
           </div>
         ) : (
-          // One solid bar edge to edge. Phones: the tabs and buttons, then play and the timeline under them.
-          // Wide screens and phones on their side: all of it in one row.
+          <>
+          {/* The imagery credit sits on the map just above the bar, as wide as its text. */}
+          <div className="flex ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:ps-3">
+            {creditRow("pointer-events-auto w-fit max-w-full bg-ink px-2 py-0.5")}
+          </div>
+          {/* One solid bar edge to edge. Phones: play and the timeline, then the tabs and buttons under them.
+              Wide screens and phones on their side: all of it in one row. */}
           <div
-            className={`pointer-events-auto border-t border-white/12 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:ps-5 sm:pe-3 ${BAR}`}
+            className={`pointer-events-auto border-t border-white/12 pt-1 pb-[max(0.375rem,env(safe-area-inset-bottom))] ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:ps-5 sm:pe-3 ${BAR}`}
           >
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-4">
               {/* Area and Photos: a tap switches the map; a tap on the open one shows or hides its list. */}
               <div role="group" className="order-1 flex shrink-0 items-center gap-4">
                 {(["swipe", "photos"] as const).map((m) => {
@@ -1223,18 +1192,19 @@ export default function Explorer() {
               </button>
 
               {mode === "swipe" && area && beforeFrame && (
-                // One timeline for the place: winters, its photos and "My year"; play steps the old side.
-                // Play is the one filled button of the bar, a step away from the scale, so a tap at the
-                // start of the timeline never hits it (and the reverse).
-                <div dir="ltr" className="order-4 flex basis-full items-center gap-4 lg:order-3 lg:basis-0 lg:flex-1 short:order-3 short:basis-0 short:flex-1">
+                // One timeline for the place: winters and "My year"; play steps the old side. On phones
+                // it is the top row, the tabs under it within the thumb's reach. Play is the one filled
+                // button of the bar, a step away from the scale, so a tap at the start of the timeline
+                // never hits it (and the reverse).
+                <div dir="ltr" className="order-first flex basis-full items-center gap-3 lg:order-3 lg:basis-0 lg:flex-1 lg:gap-4 short:order-3 short:basis-0 short:flex-1">
                   <button
                     type="button"
                     onClick={togglePlay}
                     aria-label={playing ? t.pause : t.play}
                     title={playing ? t.pause : t.play}
-                    className="grid size-9 shrink-0 place-items-center rounded-none bg-sand text-ink transition hover:opacity-85 active:scale-95"
+                    className="grid size-8 shrink-0 place-items-center rounded-none bg-sand text-ink transition hover:opacity-85 active:scale-95"
                   >
-                    {playing ? <PauseIcon size={14} /> : <PlayIcon size={14} />}
+                    {playing ? <PauseIcon size={12} /> : <PlayIcon size={12} />}
                   </button>
                   <div className="min-w-0 flex-1">
                     <YearTrack
@@ -1253,13 +1223,13 @@ export default function Explorer() {
                 </div>
               )}
 
-              {/* Share, the photos on the map, hide: bare icons, one size. */}
+              {/* Share, dots or thumbnails on the photo map, hide: bare icons, one size. */}
               <div className="order-3 flex shrink-0 items-center lg:order-5 short:order-5">
                 <button type="button" onClick={openShare} aria-label={t.share} title={t.share} className={ICON_BUTTON}>
                   <ShareIcon size={HEADER_ICON} />
                 </button>
-                {/* Satellite: show or hide the photos on the map. Photo map: dots or thumbnails. */}
-                {mode === "photos" ? (
+                {/* The photo map: dots or thumbnails. The satellite shows no photo pins: they covered the place. */}
+                {mode === "photos" && (
                   <button
                     type="button"
                     onClick={toggleMarkers}
@@ -1269,29 +1239,6 @@ export default function Explorer() {
                     className={ICON_BUTTON}
                   >
                     {markerStyle === "thumbs" ? <PhotoIcon size={HEADER_ICON} /> : <PhotoOffIcon size={HEADER_ICON} />}
-                  </button>
-                ) : placePhotos.length > 0 ? (
-                  <button
-                    type="button"
-                    onClick={togglePins}
-                    aria-pressed={!pinsHidden}
-                    aria-label={pinsHidden ? t.showPhotos : t.hidePhotos}
-                    title={pinsHidden ? t.showPhotos : t.hidePhotos}
-                    className={ICON_BUTTON}
-                  >
-                    {pinsHidden ? <PhotoOffIcon size={HEADER_ICON} /> : <PhotoIcon size={HEADER_ICON} />}
-                  </button>
-                ) : (
-                  // A place without photos keeps the button in its spot (the bar does not jump), dimmed;
-                  // aria-disabled rather than disabled so the tooltip still shows.
-                  <button
-                    type="button"
-                    aria-disabled
-                    aria-label={t.noPlacePhotos}
-                    title={t.noPlacePhotos}
-                    className="grid size-9 shrink-0 cursor-default place-items-center text-white/25"
-                  >
-                    <PhotoOffIcon size={HEADER_ICON} />
                   </button>
                 )}
                 <button
@@ -1308,9 +1255,8 @@ export default function Explorer() {
                 </button>
               </div>
             </div>
-
-            {creditRow("mt-1 short:mt-0")}
           </div>
+          </>
         )}
       </footer>
     </div>

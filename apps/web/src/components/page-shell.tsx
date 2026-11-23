@@ -45,12 +45,10 @@ export default function PageShell({
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/20 bg-background/90 backdrop-blur-md">
         <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
-          <Link href={to("/")} aria-label={SITE.title} className="me-auto flex flex-col items-start gap-[0.3em] text-xl leading-none text-foreground">
+          {/* The wordmark and UAE 55 after it, in one row. */}
+          <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-3 text-xl leading-none text-foreground">
             <Wordmark />
-            {/* Under the name, past the mark and its gap (1.15em + 0.5em in the wordmark's size). */}
-            <span className="ps-[1.65em] empty:hidden">
-              <Uae55Badge />
-            </span>
+            <Uae55Badge />
           </Link>
           <nav className="order-last -ms-3 flex w-full items-center gap-0.5 sm:order-none sm:ms-0 sm:w-auto">
             {link("/", "map", t.map)}
