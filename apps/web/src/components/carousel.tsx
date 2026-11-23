@@ -13,6 +13,10 @@ export type CarouselItem = { id: string; href: string; src: string; srcSet: stri
 export function Carousel({ title, items, prev, next }: { title: ReactNode; items: CarouselItem[]; prev: string; next: string }) {
   const track = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(Math.floor(items.length / 2));
+  // Where an arrow is sliding to. Until the band gets there the scroll does not move the counter,
+  // so quick clicks add up instead of aiming at the same photo twice.
+  const target = useRef<number | null>(null);
+  const release = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // The lit photo is the one whose centre is nearest the centre of the band.
   useEffect(() => {
@@ -33,6 +37,8 @@ export function Carousel({ title, items, prev, next }: { title: ReactNode; items
             best = i;
           }
         });
+        if (target.current !== null && best !== target.current) return;
+        target.current = null;
         setActive(best);
       });
     };
@@ -43,13 +49,20 @@ export function Carousel({ title, items, prev, next }: { title: ReactNode; items
     return () => {
       el.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
+      clearTimeout(release.current);
     };
   }, []);
 
   const go = (i: number) => {
     const el = track.current;
-    const li = el?.children[Math.max(0, Math.min(items.length - 1, i))] as HTMLElement | undefined;
+    const to = Math.max(0, Math.min(items.length - 1, i));
+    const li = el?.children[to] as HTMLElement | undefined;
     if (!el || !li) return;
+    target.current = to;
+    setActive(to);
+    // A hand on the band mid-slide may stop it short: give the counter back to the scroll soon.
+    clearTimeout(release.current);
+    release.current = setTimeout(() => (target.current = null), 1200);
     el.scrollTo({ left: li.offsetLeft - (el.clientWidth - li.offsetWidth) / 2, behavior: "smooth" });
   };
 
