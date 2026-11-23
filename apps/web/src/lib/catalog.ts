@@ -80,8 +80,8 @@ export function countryThenUrl(layerYear: number): string {
 /** `last`: the last winter built for that region, when it stops before CITY_THEN_LAST. */
 type CityLayer = { id: string; bbox: readonly [number, number, number, number]; version: string; last?: number };
 export const CITY_LAYERS: readonly CityLayer[] = [
-  // Landsat winters only for now; Sentinel-2 2016-2026 is still to be built.
-  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-22", last: 2015 },
+  // Abu Dhabi: Sentinel-2 years are rolling out as they finish building.
+  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-23", last: 2017 },
   { id: "east", bbox: [56.0, 24.95, 56.45, 25.65], version: "2026-11-22" },
   { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-11-22" },
   { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-22" },
