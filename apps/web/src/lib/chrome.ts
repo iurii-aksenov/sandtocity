@@ -2,13 +2,19 @@
 
 import { useEffect, useState } from "react";
 
+/** The footer's inset while the panel was last shown: hiding the panel must not move the map. */
+let shownBottom: number | null = null;
+
 /** Pixels the header and footer cover, plus a small gap so a frame is not tucked under them. */
 export function readChromeInset() {
   const header = document.querySelector("header");
   const footer = document.querySelector("footer");
+  const measured = Math.ceil((footer?.getBoundingClientRect().height ?? 200) + 12);
+  const panelHidden = footer?.hasAttribute("data-panel-hidden") ?? false;
+  if (!panelHidden || shownBottom == null) shownBottom = measured;
   return {
     top: Math.ceil((header?.getBoundingClientRect().height ?? 240) + 12),
-    bottom: Math.ceil((footer?.getBoundingClientRect().height ?? 200) + 12),
+    bottom: panelHidden ? shownBottom : measured,
   };
 }
 

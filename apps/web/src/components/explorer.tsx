@@ -1220,7 +1220,9 @@ export default function Explorer() {
         )}
       </header>
 
-      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
+      <footer
+        data-panel-hidden={chromeHidden ? "" : undefined}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:px-5 sm:pb-4">
         {chromeHidden ? (
           <div className="flex flex-col items-center gap-1.5 animate-fade">
             <button
