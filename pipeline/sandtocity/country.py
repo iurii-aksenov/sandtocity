@@ -35,8 +35,8 @@ DUBAI_BBOX = (54.85, 24.75, 56.05, 25.45)
 ABU_DHABI_BBOX = (51.55, 22.6, 56.0, 24.95)
 # Umm Al Quwain and Ras Al Khaimah up to the Musandam border.
 NORTH_BBOX = (55.45, 25.45, 56.2, 26.1)
-# The east coast: Fujairah, Kalba, Khor Fakkan and Dibba.
-EAST_BBOX = (56.0, 24.95, 56.45, 25.65)
+# The east coast: Fujairah, Kalba, Khor Fakkan and Dibba, and the Hatta enclave in the mountains.
+EAST_BBOX = (56.0, 24.65, 56.45, 25.65)
 REGIONS = {
     "uae": UAE_BBOX,
     "dubai": DUBAI_BBOX,
