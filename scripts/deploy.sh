@@ -38,6 +38,12 @@ for dir in apps/web/public/archive apps/web/public/about; do
   [ -d "$root/$dir" ] || die "$dir is missing here: scripts/media.sh restore"
   rsync -a "$root/$dir/" "$wt/$dir/"
 done
+# The site card's hash becomes its ?v= (next.config.ts), so messengers fetch a redrawn card again.
+# Only the hash is read here: public/og is not uploaded with the Worker (assets-ignore), it lives in R2.
+if [ -f "$root/apps/web/public/og/site.jpg" ]; then
+  mkdir -p "$wt/apps/web/public/og"
+  cp "$root/apps/web/public/og/site.jpg" "$wt/apps/web/public/og/site.jpg"
+fi
 for env in .env.local .env.production.local; do
   if [ -f "$root/apps/web/$env" ] && [ ! -f "$wt/apps/web/$env" ]; then
     cp "$root/apps/web/$env" "$wt/apps/web/$env"
