@@ -203,6 +203,11 @@ async function siteCard(catalog, out) {
   // Nearest frame to each wanted year (a year can be missing), plus the newest one; no repeats.
   const nearest = (y) => frames.reduce((b, f) => (Math.abs(f.year - y) < Math.abs(b.year - y) ? f : b));
   const picks = [...new Map([...SHEET_YEARS.map(nearest), frames.at(-1)].map((f) => [f.year, f])).values()];
+  // A checkout without the frame JPEGs (the deploy worktree: frames and previews live in R2) keeps the card it has.
+  if ((await Promise.all(picks.map((f) => mtime(path.join(PUBLIC, f.src))))).some((t) => t === 0)) {
+    console.warn("og-images: site card skipped (source JPEG missing)");
+    return false;
+  }
 
   const PX = 470; // the title panel's width
   const COLS = 6;
@@ -251,6 +256,7 @@ async function siteCard(catalog, out) {
     .composite([...tiles.map(({ input, left, top }) => ({ input, left, top })), { input: svg, left: 0, top: 0 }])
     .jpeg({ quality: 80, mozjpeg: true })
     .toFile(out);
+  return true;
 }
 
 async function main() {
@@ -299,8 +305,7 @@ async function main() {
   const site = path.join(OUT, "site.jpg");
   const newestFrame = Math.max(...(await Promise.all(catalog.areas.flatMap((a) => a.frames.map((f) => mtime(path.join(PUBLIC, f.src)))))));
   if ((await mtime(site)) <= Math.max(newestFrame, selfTime)) {
-    await siteCard(catalog, site);
-    made++;
+    if (await siteCard(catalog, site)) made++;
   }
   const p = await photos(selfTime);
   made += p.made;
