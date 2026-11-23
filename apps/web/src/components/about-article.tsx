@@ -6,14 +6,14 @@ import { howCopy } from "@/lib/how-copy";
 import { photoCopy } from "@/lib/photo-copy";
 import { myYearCopy } from "@/lib/my-year";
 import { useI18n } from "./language";
-import { Cover, CoverImage, CoverTitle } from "./cover";
+import { Cover, CoverImage, CoverSub } from "./cover";
 import PageShell from "./page-shell";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
 const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
 
 /** One heading style for every section and both names, so the page reads as one voice. */
-const H2 = "font-display text-2xl tracking-tight text-white";
+const H2 = "font-display text-3xl leading-tight text-white";
 
 function Person({
   name,
@@ -41,17 +41,17 @@ function Person({
           width={400}
           height={400}
           loading="lazy"
-          className="aspect-square w-full object-cover object-[50%_30%] grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+          className="aspect-square w-full object-cover object-[50%_30%] grayscale transition duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
         />
       </a>
-      <p className="caps mt-4 text-sand">{role}</p>
+      <p className="caps mt-4 text-white/55">{role}</p>
       <h3 className={`mt-1 ${H2}`}>
-        <a href={href} target="_blank" rel="noreferrer" className="hover:text-sand">
+        <a href={href} target="_blank" rel="noreferrer" className="hover:underline hover:decoration-1 hover:underline-offset-4">
           {name}
         </a>
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-white/75">{bio}</p>
-      <a href={href} target="_blank" rel="noreferrer" className="mt-auto self-start pt-3 text-sm text-gulf underline underline-offset-2">
+      <a href={href} target="_blank" rel="noreferrer" className="mt-auto self-start pt-3 text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
         {linkLabel}
       </a>
     </article>
@@ -66,12 +66,16 @@ export default function AboutArticle() {
   // The cover: Dubai from the ISS in 2019, both Palms and The World, the city the map follows.
   const shot = photoById("dubai_iss_2019");
   const cover = shot && (
-    <Cover credit={`${shot.credit} · ${shot.license}`} className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">
+    <Cover
+      credit={`${shot.credit} · ${shot.license}`}
+      title={
+        <>
+          {page.title}
+          <CoverSub>{visuals.aboutSubtitle}</CoverSub>
+        </>
+      }
+    >
       <CoverImage src={photoLarge(shot)} alt={photoCopy(locale, shot.id)?.title ?? shot.title} position="40% 55%" />
-      <CoverTitle>
-        {page.title}
-        <span className="font-sub mt-1 block text-[0.85em] leading-[1.05] text-sand">{visuals.aboutSubtitle}</span>
-      </CoverTitle>
     </Cover>
   );
   return (
@@ -107,7 +111,7 @@ export default function AboutArticle() {
       <section className="mt-10">
         <h2 className={H2}>{page.sourcesTitle}</h2>
         <p className="mt-3 max-w-2xl text-white/80">{page.sources}</p>
-        <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-gulf underline underline-offset-2">
+        <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
           {t.how}{" "}
           <span aria-hidden className="inline-block rtl:rotate-180">
             →

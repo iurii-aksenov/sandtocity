@@ -212,7 +212,7 @@ export default function ShareSheet({
   };
 
   const tile = "flex min-w-0 flex-col items-center gap-1.5 text-[11px] text-white/75 hover:text-white";
-  const disc = "grid size-12 place-items-center rounded-full shadow-md transition group-hover:scale-105";
+  const disc = "grid size-12 place-items-center rounded-none shadow-md transition group-hover:scale-105";
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4" role="presentation">
@@ -221,7 +221,7 @@ export default function ShareSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-title"
-        className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-auto overscroll-contain rounded-t-[28px] border border-white/12 bg-ink p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-[28px] sm:p-5"
+        className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-auto overscroll-contain rounded-none border border-white/12 bg-ink p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-white shadow-2xl sm:rounded-none sm:p-5"
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20 sm:hidden" aria-hidden />
         <div className="flex items-center justify-between gap-3">
@@ -233,7 +233,7 @@ export default function ShareSheet({
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="grid size-9 place-items-center rounded-full bg-white/8 text-white/70 hover:bg-white/15 hover:text-white"
+            className="grid size-9 place-items-center rounded-none bg-white/8 text-white/70 hover:bg-white/15 hover:text-white"
           >
             <CloseIcon size={16} />
           </button>
@@ -260,21 +260,21 @@ export default function ShareSheet({
           <button
             type="button"
             onClick={() => void systemShare()}
-            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-sand caps text-ink hover:brightness-105"
+            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-none bg-sand caps text-ink hover:brightness-105"
           >
             <ShareIcon size={17} />
             {t.shareVia}
           </button>
         )}
 
-        <div className="mt-3 flex items-center gap-2 rounded-full border border-white/12 bg-black/25 p-1 ps-4">
+        <div className="mt-3 flex items-center gap-2 rounded-none border border-white/12 bg-black/25 p-1 ps-4">
           <span className="min-w-0 flex-1 truncate font-num text-xs text-white/70" dir="ltr">
             {url.replace(/^https?:\/\//, "")}
           </span>
           <button
             type="button"
             onClick={() => void copyLink()}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 caps transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-none px-3.5 py-2 caps transition ${
               copiedLink ? "bg-gulf text-ink" : canSystemShare ? "bg-white/12 text-white hover:bg-white/20" : "bg-sand text-ink hover:brightness-105"
             }`}
           >

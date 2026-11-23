@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import {
+  Amiri,
   Cormorant_Garamond,
   IBM_Plex_Sans_Arabic,
   Instrument_Serif,
@@ -12,6 +13,7 @@ import {
 import "../globals.css";
 import { LanguageProvider } from "@/components/language";
 import { THEME_SCRIPT } from "@/components/theme";
+import { ENTERED_SCRIPT } from "@/lib/welcome";
 import { dirFor, isLocale, LOCALES } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { KEYWORDS, pageMeta, SITE_OG } from "@/lib/seo";
@@ -31,12 +33,12 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-// Russian subtitles: Instrument Serif has no Cyrillic. Loaded only on Russian pages.
+// Russian titles and subtitles: Instrument Serif has no Cyrillic. Loaded only on Russian pages.
 const serifCyr = Cormorant_Garamond({
   subsets: ["cyrillic"],
   variable: "--font-serif-cyr",
   weight: ["500"],
-  style: ["italic"],
+  style: ["normal", "italic"],
   preload: false,
 });
 
@@ -44,6 +46,14 @@ const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-ar",
   weight: ["400", "500", "600", "700"],
+});
+
+// The Arabic greeting on the welcome page: a book Naskh beside the serif titles. Fetched only where it is used.
+const naskh = Amiri({
+  subsets: ["arabic"],
+  variable: "--font-naskh",
+  weight: ["400"],
+  preload: false,
 });
 
 /** Cloudflare Web Analytics site token, public. Empty: no analytics script. */
@@ -106,8 +116,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Draw under the notch / home indicator; header and panel pad themselves with env(safe-area-inset-*).
   viewportFit: "cover",
-  // The site is dark unless the visitor picks light; the server does not know that choice.
-  themeColor: "#07100b",
+  // The site is paper unless the visitor picks dark; the server does not know that choice.
+  themeColor: "#efebe3",
 };
 
 /**
@@ -136,12 +146,14 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={dirFor(locale)}
       // The head script sets data-theme before React hydrates.
       suppressHydrationWarning
-      className={`h-full antialiased ${body.variable} ${serif.variable} ${serifCyr.variable} ${arabic.variable} ${devanagari.variable} ${urdu.variable}`}
+      className={`h-full antialiased ${body.variable} ${serif.variable} ${serifCyr.variable} ${arabic.variable} ${naskh.variable} ${devanagari.variable} ${urdu.variable}`}
     >
       <head>
         {/* Inline and blocking, before the first paint: the stored or system theme, so the page never flashes the other one.
             next/script beforeInteractive is not enough here: Next 16 queues it until its runtime loads. */}
         <script id="theme" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Its own tag: in development THEME_SCRIPT arrives as a client reference, and one broken script must not take this one down. */}
+        <script id="entered" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ENTERED_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
         {/* React hoists these into <head>. */}

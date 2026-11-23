@@ -57,11 +57,11 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             type="button"
             onClick={() => setExpandedId(photo.id)}
             aria-label={t.openPhoto}
-            className="relative h-[4.5rem] w-24 shrink-0 overflow-hidden rounded-xl bg-black"
+            className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photoThumb(photo)} alt={title} className="h-full w-full object-cover" />
-            <span dir="ltr" className="absolute bottom-1 start-1 rounded-full bg-sand px-1.5 py-0.5 font-num text-[10px] font-medium text-ink">
+            <span dir="ltr" className="absolute bottom-1 start-1 rounded-none bg-sand px-1.5 py-0.5 font-num text-[10px] font-medium text-ink">
               {photoYears(photo)}
             </span>
           </button>
@@ -71,7 +71,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
               <button
                 type="button"
                 onClick={onClose}
-                className="-me-1 -mt-1 grid size-7 shrink-0 place-items-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
+                className="-me-1 -mt-1 grid size-7 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white"
                 aria-label={t.close}
               >
                 <CloseIcon size={14} />
@@ -95,7 +95,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                 style={{ borderColor: yearColor(p.year) }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photoThumb(p)} alt="" className="h-8 w-11 object-cover" />
+                <img src={photoThumb(p)} alt="" className="size-10 object-cover" />
               </button>
             ))}
           </div>
@@ -129,7 +129,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
         <button
           type="button"
           onClick={() => setFullId(photo.id)}
-          className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-full bg-ink/70 text-white hover:bg-ink"
+          className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-none bg-ink/70 text-white hover:bg-ink"
           aria-label={t.fullScreen}
           title={t.fullScreen}
         >
@@ -140,7 +140,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             type="button"
             onClick={onList.onClick}
             title={t.photoListShow}
-            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/75 py-1.5 ps-2 pe-3 caps text-white backdrop-blur-md hover:bg-ink"
+            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-none bg-ink/75 py-1.5 ps-2 pe-3 caps text-white backdrop-blur-md hover:bg-ink"
           >
             <ChevronIcon size={14} className="rotate-90 rtl:-rotate-90" />
             {onList.label}
@@ -150,18 +150,18 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           <button
             type="button"
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-full bg-ink/70 text-sm text-white hover:bg-ink"
+            className="grid size-8 place-items-center rounded-none bg-ink/70 text-sm text-white hover:bg-ink"
             aria-label={t.close}
           >
             <CloseIcon size={15} />
           </button>
         </div>
         <div className="absolute bottom-2 start-2 flex gap-1.5">
-          <span dir="ltr" className="rounded-full bg-sand px-2.5 py-1 font-num text-[11px] font-medium text-ink">
+          <span dir="ltr" className="rounded-none bg-sand px-2.5 py-1 font-num text-[11px] font-medium text-ink">
             {photoYears(photo)}
           </span>
           {photo.kind === "video" && (
-            <span className="rounded-full bg-ink/80 px-2.5 py-1 font-num text-[11px] text-sand">
+            <span className="rounded-none bg-ink/80 px-2.5 py-1 font-num text-[11px] text-sand">
               {t.video}
             </span>
           )}
@@ -184,7 +184,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             <button
               type="button"
               onClick={space.onShow}
-              className="rounded-full border border-gulf/40 bg-gulf/10 px-3 py-1.5 caps text-gulf hover:bg-gulf/20"
+              className="rounded-none border border-gulf/40 bg-gulf/10 px-3 py-1.5 caps text-gulf hover:bg-gulf/20"
             >
               {t.fromSpace(space.year)}
             </button>
@@ -193,7 +193,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             href={photo.sourcePage}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-white/15 px-3 py-1.5 caps text-white/80 hover:bg-white/10 hover:text-white"
+            className="rounded-none border border-white/15 px-3 py-1.5 caps text-white/80 hover:bg-white/10 hover:text-white"
           >
             {sourceLabel} ↗
           </a>
@@ -215,7 +215,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                     style={{ borderColor: yearColor(p.year) }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photoThumb(p)} alt="" className="h-11 w-[3.75rem] object-cover" />
+                    <img src={photoThumb(p)} alt="" className="size-12 object-cover" />
                     <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink/75 text-center font-num text-[9px] text-sand">
                       {photoYears(p)}
                     </span>
@@ -266,7 +266,7 @@ function PhotoFull({ src, alt, closeLabel, onClose }: { src: string; alt: string
         onClick={onClose}
         autoFocus
         // Always white on the black viewer, whatever the theme.
-        className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-[#ffffff1a] text-[#fff] hover:bg-[#ffffff33]"
+        className="absolute end-3 top-3 grid size-10 place-items-center rounded-none bg-[#ffffff1a] text-[#fff] hover:bg-[#ffffff33]"
         aria-label={closeLabel}
       >
         <CloseIcon size={18} />

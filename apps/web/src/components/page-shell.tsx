@@ -16,6 +16,7 @@ export default function PageShell({
   current,
   wide = false,
   cover,
+  bleed = false,
   children,
 }: {
   /** The section to mark in the nav; none on the "not found" page. */
@@ -23,6 +24,8 @@ export default function PageShell({
   wide?: boolean;
   /** A magazine cover (cover.tsx) above the text: edge to edge on a phone, as wide as the grids on a desktop. */
   cover?: ReactNode;
+  /** The cover runs edge to edge (the Photos collage) instead of sitting in the grid's width. */
+  bleed?: boolean;
   children: ReactNode;
 }) {
   const width = wide ? "max-w-6xl" : "max-w-3xl";
@@ -31,8 +34,8 @@ export default function PageShell({
     <Link
       href={to(href)}
       aria-current={current === id ? "page" : undefined}
-      className={`caps whitespace-nowrap rounded-full border px-3 py-1.5 transition ${
-        current === id ? "border-gulf/60 text-gulf" : "border-transparent text-white/70 hover:border-white/20 hover:text-white"
+      className={`caps whitespace-nowrap px-3 py-1.5 underline-offset-[6px] transition ${
+        current === id ? "text-white underline decoration-1" : "text-white/60 hover:text-white"
       }`}
     >
       {label}
@@ -40,7 +43,7 @@ export default function PageShell({
   );
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <header className="sticky top-0 z-10 border-b border-white/8 bg-background/85 backdrop-blur-md">
+      <header className="sticky top-0 z-10 border-b border-white/20 bg-background/90 backdrop-blur-md">
         <div className={`mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
           <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-2 text-xl text-foreground">
             <Wordmark />
@@ -56,9 +59,9 @@ export default function PageShell({
           <LanguageSwitch />
         </div>
       </header>
-      {cover && <div className="mx-auto max-w-6xl sm:px-4 sm:pt-4">{cover}</div>}
+      {cover && (bleed ? cover : <div className="mx-auto max-w-6xl sm:px-4 sm:pt-4">{cover}</div>)}
       <main className={`mx-auto ${width} px-4 pb-10 ${cover ? "pt-8 sm:pt-12" : "pt-10"} leading-relaxed`}>{children}</main>
-      <footer className={`mx-auto ${width} border-t border-white/8 px-4 pb-10 pt-6`}>
+      <footer className={`mx-auto ${width} border-t border-white/20 px-4 pb-10 pt-6`}>
         <Copyright className="text-sm text-mist" />
       </footer>
     </div>
@@ -85,11 +88,11 @@ export function BrandMark({ className = "" }: { className?: string }) {
   );
 }
 
-/** SAND TO CITY: the mark in sand, then the name in Inter Tight capitals. Never translated. */
+/** SAND TO CITY: the mark, then the name in Inter Tight capitals, both in the colour of the text around them. Never translated. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span dir="ltr" translate="no" className={`font-brand inline-flex items-center gap-[0.5em] whitespace-nowrap leading-none ${className}`}>
-      <BrandMark className="size-[1.15em] text-sand" />
+      <BrandMark className="size-[1.15em]" />
       <span className="uppercase">Sand to City</span>
     </span>
   );
@@ -100,9 +103,9 @@ export function MapButton({ label }: { label: string }) {
   return (
     <Link
       href={href("/")}
-      className="caps inline-flex items-center gap-2 rounded-full bg-sand py-2.5 ps-3 pe-5 text-ink hover:brightness-105"
+      className="caps inline-flex items-center gap-2 rounded-none bg-sand py-3 ps-4 pe-5 text-ink transition hover:opacity-85"
     >
-      <span aria-hidden className="size-2.5 rounded-full bg-ink" />
+      <span aria-hidden className="size-2 bg-ink" />
       {label}
       <span aria-hidden className="inline-block rtl:rotate-180">
         →

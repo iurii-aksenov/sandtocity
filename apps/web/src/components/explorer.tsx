@@ -53,12 +53,12 @@ import YearTrack from "./year-track";
 
 const PhotoMap = dynamic(() => import("./photo-map"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-ink" />,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-[#0a0a0a]" />,
 });
 
 const CompareMap = dynamic(() => import("./compare-map"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 bg-ink" />,
+  loading: () => <div className="absolute inset-0 bg-[#0a0a0a]" />,
 });
 
 const PLAY_MS = 650;
@@ -762,7 +762,7 @@ export default function Explorer() {
     </button>
   );
   const roundButton = (on: boolean) =>
-    `grid size-9 shrink-0 place-items-center rounded-full border transition active:scale-95 sm:size-8 ${
+    `grid size-9 shrink-0 place-items-center rounded-none border transition active:scale-95 sm:size-8 ${
       on ? "border-sand/45 text-sand hover:bg-sand/10" : "border-white/15 text-white/75 hover:bg-white/10 hover:text-white"
     }`;
   /** Emirates that have places, in the order of the photo chips. */
@@ -777,7 +777,7 @@ export default function Explorer() {
     "pointer-events-auto absolute inset-x-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink/90 shadow-2xl backdrop-blur-xl animate-fade sm:inset-x-auto sm:start-5 sm:w-[24rem]";
 
   const chip = (active: boolean, tone: "sand" | "gulf") =>
-    `caps shrink-0 rounded-full border px-3 py-2 transition backdrop-blur-md sm:py-1.5 ${
+    `caps shrink-0 rounded-none border px-3 py-2 transition backdrop-blur-md sm:py-1.5 ${
       active
         ? tone === "sand"
           ? "border-sand/80 bg-sand/20 text-sand"
@@ -820,7 +820,7 @@ export default function Explorer() {
         aria-expanded={creditsOpen}
         aria-label={t.credit}
         title={t.credit}
-        className="-my-0.5 grid size-5 shrink-0 place-items-center rounded-full text-white/45 hover:bg-white/10 hover:text-white"
+        className="-my-0.5 grid size-5 shrink-0 place-items-center rounded-none text-white/45 hover:bg-white/10 hover:text-white"
       >
         {creditsOpen ? <CloseIcon size={11} /> : <InfoIcon size={12} />}
       </button>
@@ -859,7 +859,7 @@ export default function Explorer() {
   };
   return (
     <div
-      className="relative h-dvh w-full overflow-hidden bg-ink text-white"
+      className="map-stage relative h-dvh w-full overflow-hidden bg-[#0a0a0a] text-white"
     >
       <ShareSheet
         open={shareOpen}
@@ -977,7 +977,7 @@ export default function Explorer() {
               onClick={() => setListOpen(false)}
               aria-label={t.photoListHide}
               title={t.photoListHide}
-              className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white"
+              className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white"
             >
               <CloseIcon size={14} />
             </button>
@@ -1027,7 +1027,7 @@ export default function Explorer() {
                         src={photoThumb(p)}
                         alt=""
                         loading="lazy"
-                        className="h-12 w-16 shrink-0 rounded-lg border-2 object-cover"
+                        className="size-12 shrink-0 border-2 object-cover"
                         style={{ borderColor: yearColor(p.year) }}
                       />
                       <span className="min-w-0 flex-1">
@@ -1064,7 +1064,7 @@ export default function Explorer() {
               onClick={() => setPlacesOpen(false)}
               aria-label={t.close}
               title={t.close}
-              className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white"
+              className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white"
             >
               <CloseIcon size={14} />
             </button>
@@ -1113,7 +1113,7 @@ export default function Explorer() {
                               src={placeThumb(a)}
                               alt=""
                               loading="lazy"
-                              className={`h-12 w-16 shrink-0 rounded-lg border-2 bg-ink object-cover ${active ? "border-gulf" : "border-white/10"}`}
+                              className={`size-12 shrink-0 border-2 bg-ink object-cover ${active ? "border-gulf" : "border-white/10"}`}
                             />
                             <span className="min-w-0 flex-1">
                               <span dir="ltr" className="block font-num text-[10px] tabular-nums text-white/50">
@@ -1142,7 +1142,7 @@ export default function Explorer() {
                 href={href("/")}
                 aria-label={SITE.title}
                 // Over the satellite picture, which looks the same in both themes: light type on a dark shadow, never the theme ink.
-                className="min-w-0 truncate text-base leading-none text-[#f4f1e8] [filter:drop-shadow(0_1px_6px_rgba(7,16,11,0.85))] min-[375px]:text-lg sm:text-[1.75rem]"
+                className="min-w-0 truncate text-base leading-none text-[#f2f0eb] [filter:drop-shadow(0_1px_6px_rgba(0,0,0,0.85))] min-[375px]:text-lg sm:text-[1.75rem]"
               >
                 <Wordmark />
               </Link>
@@ -1153,11 +1153,17 @@ export default function Explorer() {
           <button
             type="button"
             onClick={() => setMyYearOpen(true)}
-            className={`hidden min-w-0 flex-1 text-start lg:flex lg:max-w-md ${HEADER_PILL}`}
+            className={`hidden min-w-0 flex-1 text-start xl:flex xl:max-w-md ${HEADER_PILL}`}
           >
             <SearchIcon size={HEADER_ICON} className="shrink-0" />
             <span className="truncate">{myYear.cta}</span>
           </button>
+          {/* lg to xl: the row has no room for the words, so the search keeps only its icon instead of a clipped "Wh…". */}
+          <span className="hidden shrink-0 lg:block xl:hidden">
+            <button type="button" onClick={() => setMyYearOpen(true)} aria-label={myYear.cta} title={myYear.cta} className={HEADER_ROUND}>
+              <SearchIcon size={HEADER_ICON} />
+            </button>
+          </span>
           {/* Two sections and About; how it works is linked from About. */}
           <nav className="hidden shrink-0 items-center gap-1.5 sm:flex lg:ms-auto">
             <Link href={href("/places")} className={`flex shrink-0 ${HEADER_PILL}`}>
@@ -1197,7 +1203,7 @@ export default function Explorer() {
 
 
         {mine != null && beforeFrame && (
-          <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 rounded-2xl border border-sand/35 bg-ink/85 px-3.5 py-2.5 backdrop-blur-md animate-fade">
+          <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 border border-sand/35 bg-ink/85 px-3.5 py-2.5 backdrop-blur-md animate-fade">
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg leading-tight text-sand">{sinceOwn ? myYear.headline(mine) : myYear.theirHeadline(mine)}</p>
               <p className="mt-1 text-xs text-white/75">{sinceOwn ? myYear.body(yearsSince(mine)) : myYear.theirBody}</p>
@@ -1207,7 +1213,7 @@ export default function Explorer() {
               <button
                 type="button"
                 onClick={sinceOwn ? openShare : () => setMyYearOpen(true)}
-                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 caps text-ink shadow-[0_0_24px_rgba(211,185,138,0.3)] hover:brightness-105"
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-none bg-sand px-3.5 py-1.5 caps text-ink shadow-[0_0_24px_rgba(255,255,255,0.3)] hover:brightness-105"
               >
                 {sinceOwn && <ShareIcon size={13} />}
                 {sinceOwn ? myYear.shareMine : myYear.invite}
@@ -1219,7 +1225,7 @@ export default function Explorer() {
                 setSince(null);
                 setMarkYear(null);
               }}
-              aria-label={myYear.clear} className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white">
+              aria-label={myYear.clear} className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white">
               <CloseIcon size={14} />
             </button>
           </div>
@@ -1236,7 +1242,7 @@ export default function Explorer() {
                 </button>
               )}
             </div>
-            <button type="button" onClick={clearPlace} aria-label={t.close} className="grid size-7 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white">
+            <button type="button" onClick={clearPlace} aria-label={t.close} className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white">
               <CloseIcon size={14} />
             </button>
           </div>
@@ -1251,13 +1257,13 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => setChromeHidden(false)}
-              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/75 px-3.5 py-2 caps text-white/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-ink/90 hover:text-white sm:py-1.5"
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-ink/75 px-3.5 py-2 caps text-white/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-ink/90 hover:text-white sm:py-1.5"
             >
               <ChevronIcon size={13} className="rotate-180" />
               {t.showPanel}
             </button>
             {/* The imagery credit stays on the map even with the panel away. */}
-            {creditRow("pointer-events-auto w-full max-w-2xl rounded-full bg-ink/60 px-3 py-1 backdrop-blur-md")}
+            {creditRow("pointer-events-auto w-full max-w-2xl rounded-none bg-ink/60 px-3 py-1 backdrop-blur-md")}
           </div>
         ) : (
           <>
@@ -1266,16 +1272,16 @@ export default function Explorer() {
             <button
               type="button"
               onClick={() => setMyYearOpen(true)}
-              className="pointer-events-auto rounded-full border border-sand/50 bg-ink/80 px-3.5 py-1.5 caps text-sand shadow-[0_0_28px_rgba(211,185,138,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2"
+              className="pointer-events-auto rounded-none border border-sand/50 bg-ink/80 px-3.5 py-1.5 caps text-sand shadow-[0_0_28px_rgba(255,255,255,0.18)] backdrop-blur-md transition hover:bg-sand/15 sm:px-4 sm:py-2"
             >
               {myYear.cta}
             </button>
           </div>
         )}
-        <div className="pointer-events-auto mx-auto max-w-2xl rounded-[26px] border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
+        <div className="pointer-events-auto mx-auto max-w-2xl rounded-none border border-white/12 bg-ink/85 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl short:flex short:max-w-4xl short:flex-wrap short:items-center short:gap-x-3 short:p-2 sm:p-3">
           {/* The same row on both screens: the screen switch, then share, the photo button and hide. */}
           <div className="flex items-center gap-1.5 short:order-first sm:gap-2">
-            <div role="group" className="inline-flex shrink-0 rounded-full bg-white/[0.07] p-0.5">
+            <div role="group" className="inline-flex shrink-0 rounded-none bg-white/[0.07] p-0.5">
               {(["swipe", "photos"] as const).map((m) => (
                 <button
                   key={m}
@@ -1294,7 +1300,7 @@ export default function Explorer() {
                     }
                     setMode(m);
                   }}
-                  className={`caps rounded-full px-3 py-1.5 transition max-[359px]:px-2.5 sm:py-1 ${
+                  className={`caps rounded-none px-3 py-1.5 transition max-[359px]:px-2.5 sm:py-1 ${
                     mode === m ? "bg-gulf text-ink" : "text-white/70 hover:text-white"
                   }`}
                 >
@@ -1338,7 +1344,7 @@ export default function Explorer() {
                 aria-disabled
                 aria-label={t.noPlacePhotos}
                 title={t.noPlacePhotos}
-                className="grid size-9 shrink-0 cursor-default place-items-center rounded-full border border-white/10 text-white/30 sm:size-8"
+                className="grid size-9 shrink-0 cursor-default place-items-center rounded-none border border-white/10 text-white/30 sm:size-8"
               >
                 <PhotoOffIcon size={16} />
               </button>
@@ -1368,7 +1374,7 @@ export default function Explorer() {
                 onClick={togglePlay}
                 aria-label={playing ? t.pause : t.play}
                 title={playing ? t.pause : t.play}
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-sand text-ink shadow-[0_0_20px_rgba(211,185,138,0.25)] transition hover:brightness-110 active:scale-95"
+                className="grid size-10 shrink-0 place-items-center rounded-none bg-sand text-ink shadow-[0_0_20px_rgba(255,255,255,0.25)] transition hover:brightness-110 active:scale-95"
               >
                 {playing ? <PauseIcon size={16} /> : <PlayIcon size={16} />}
               </button>

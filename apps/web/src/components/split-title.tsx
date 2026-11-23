@@ -1,5 +1,5 @@
 /**
- * A page title set as the brand book does: the head in the grotesk, the tail on its own line in the
+ * A page title set as the magazine sets it: the head in the serif, the tail on its own line in its
  * italic serif. The tail is what follows a colon ("UAE from space: 31 places, …") or, failing that,
  * the year range after the last comma ("Dubai Marina from space, 1986 to 2026"). Other titles render as they are.
  */
@@ -11,7 +11,7 @@ export function SplitTitle({ text }: { text: string }) {
   return (
     <>
       {m[1]}
-      <span className="font-sub mt-1 block text-[0.85em] leading-[1.05] text-sand">{m[2]}</span>
+      <span className="font-sub mt-2 block text-[0.8em] normal-case leading-[1.05]">{m[2]}</span>
     </>
   );
 }

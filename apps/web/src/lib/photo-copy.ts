@@ -29,12 +29,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Вертолёт у ствола Палм",
       at: "Площадка Tiara Residence",
     },
-    marina_night_2018: {
-      title: "Дубай Марина ночью",
-      note: "Ночной вид готового силуэта марины с земли.",
-      from: "Набережная Дубай Марины",
-      at: "Башни Марины",
-    },
     creek_1964: {
       title: "Дубай-Крик, 1964",
       note: "Крик до современного силуэта. Место приблизительное.",
@@ -160,12 +154,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "Музей на острове Саадият.",
       from: "У Лувра Абу-Даби",
       at: "Лувр Абу-Даби",
-    },
-    burj_evolution: {
-      title: "Как рос Бурдж-Дубай, 2004–2009",
-      note: "Короткий фильм стройки (Theora .ogv, CC BY-SA). Здесь постер; ролик остаётся на Wikimedia — Ogg в браузерах играет не везде, файл около 8 МБ.",
-      from: "Стройплощадка Даунтауна",
-      at: "Бурдж-Халифа",
     },
     dubai_night_2009: {
       title: "Дубай ночью с МКС",
@@ -295,12 +283,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "مروحية قرب جذع النخلة",
       at: "موقع تيارا ريزيدنس",
     },
-    marina_night_2018: {
-      title: "دبي مارينا ليلًا",
-      note: "منظر ليلي من الأرض لأفق المارينا المكتمل.",
-      from: "الواجهة المائية لدبي مارينا",
-      at: "أبراج المارينا",
-    },
     creek_1964: {
       title: "خور دبي، 1964",
       note: "الخور قبل الأفق الحديث. الموقع تقريبي.",
@@ -426,12 +408,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "متحف على جزيرة السعديات.",
       from: "قرب اللوفر أبوظبي",
       at: "اللوفر أبوظبي",
-    },
-    burj_evolution: {
-      title: "مراحل بناء برج دبي، 2004–2009",
-      note: "فيلم قصير للإنشاء (Theora .ogv، CC BY-SA). هنا ملصق فقط؛ المقطع يبقى على ويكيميديا لأن Ogg لا يعمل في كل المتصفحات والملف نحو 8 ميغابايت.",
-      from: "منطقة إنشاء وسط المدينة",
-      at: "برج خليفة",
     },
     dubai_night_2009: {
       title: "دبي ليلاً من المحطة الفضائية",
@@ -561,12 +537,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Helicóptero junto al tronco de Palm Jumeirah",
       at: "Obra de Tiara Residence",
     },
-    marina_night_2018: {
-      title: "Dubai Marina de noche",
-      note: "Vista nocturna desde el suelo de las torres de la Marina ya terminadas.",
-      from: "Paseo de Dubai Marina",
-      at: "Torres de la Marina",
-    },
     creek_1964: {
       title: "Ría de Dubái, 1964",
       note: "La ría antes de los rascacielos. Ubicación aproximada.",
@@ -692,12 +662,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "Museo en la isla de Saadiyat.",
       from: "Junto al Louvre Abu Dhabi",
       at: "Louvre Abu Dhabi",
-    },
-    burj_evolution: {
-      title: "Así creció el Burj Dubai, 2004–2009",
-      note: "Película corta de la obra (Theora .ogv, CC BY-SA). Aquí solo se muestra un fotograma; el vídeo sigue en Wikimedia, porque no todos los navegadores reproducen Ogg y el archivo pesa 8 MB.",
-      from: "Zona de obras de Downtown",
-      at: "Burj Khalifa",
     },
     dubai_night_2009: {
       title: "Dubái de noche, desde la EEI",
@@ -827,12 +791,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Hélicoptère près du tronc de Palm Jumeirah",
       at: "Chantier de Tiara Residence",
     },
-    marina_night_2018: {
-      title: "Dubai Marina de nuit",
-      note: "Vue de nuit, depuis le sol, des tours de la marina achevées.",
-      from: "Promenade de Dubai Marina",
-      at: "Tours de la marina",
-    },
     creek_1964: {
       title: "Crique de Dubaï, 1964",
       note: "La crique avant les gratte-ciel. Emplacement approximatif.",
@@ -958,12 +916,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "Musée sur l’île de Saadiyat.",
       from: "Près du Louvre Abu Dhabi",
       at: "Louvre Abu Dhabi",
-    },
-    burj_evolution: {
-      title: "La construction de Burj Dubai, 2004–2009",
-      note: "Court film du chantier (Theora .ogv, CC BY-SA). Ici, une image fixe seulement\u202f; la vidéo reste sur Wikimedia, car tous les navigateurs ne lisent pas l’Ogg et le fichier pèse 8\u00a0Mo.",
-      from: "Zone de chantier de Downtown",
-      at: "Burj Khalifa",
     },
     dubai_night_2009: {
       title: "Dubaï de nuit, vue de l’ISS",
@@ -1093,12 +1045,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "पाम के तने के पास हेलिकॉप्टर",
       at: "टियारा रेज़िडेंस की साइट",
     },
-    marina_night_2018: {
-      title: "रात में दुबई मरीना",
-      note: "ज़मीन से पूरी बन चुकी मरीना के टावरों का रात का दृश्य।",
-      from: "दुबई मरीना का समुद्री किनारा",
-      at: "मरीना के टावर",
-    },
     creek_1964: {
       title: "दुबई क्रीक, 1964",
       note: "आधुनिक ऊँची इमारतों से पहले की क्रीक। जगह अनुमानित है।",
@@ -1224,12 +1170,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "सादियात द्वीप पर संग्रहालय।",
       from: "लूव्र अबू धाबी के पास",
       at: "लूव्र अबू धाबी",
-    },
-    burj_evolution: {
-      title: "बुर्ज दुबई का निर्माण, 2004–2009",
-      note: "निर्माण की छोटी फ़िल्म (Theora .ogv, CC BY-SA)। यहाँ सिर्फ़ एक स्थिर फ़्रेम है; वीडियो Wikimedia पर ही है, क्योंकि हर ब्राउज़र Ogg नहीं चलाता और फ़ाइल 8 MB की है।",
-      from: "डाउनटाउन निर्माण क्षेत्र",
-      at: "बुर्ज ख़लीफ़ा",
     },
     dubai_night_2009: {
       title: "रात में दुबई, ISS से",
@@ -1359,12 +1299,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "پام کے تنے کے قریب ہیلی کاپٹر",
       at: "ٹیارا ریزیڈنس کی سائٹ",
     },
-    marina_night_2018: {
-      title: "رات میں دبئی مرینا",
-      note: "زمین سے مکمل مرینا کے ٹاورز کا رات کا منظر۔",
-      from: "دبئی مرینا کا ساحلی کنارہ",
-      at: "مرینا کے ٹاور",
-    },
     creek_1964: {
       title: "دبئی کریک، 1964",
       note: "جدید بلند عمارتوں سے پہلے کی کریک۔ مقام تخمینی ہے۔",
@@ -1490,12 +1424,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "سعدیات جزیرے پر عجائب گھر۔",
       from: "لوور ابوظہبی کے قریب",
       at: "لوور ابوظہبی",
-    },
-    burj_evolution: {
-      title: "برج دبئی کی تعمیر، 2004–2009",
-      note: "تعمیر کی مختصر فلم (Theora .ogv، CC BY-SA)۔ یہاں صرف ایک ساکن فریم ہے؛ ویڈیو Wikimedia پر ہی ہے، کیونکہ ہر براؤزر Ogg نہیں چلاتا اور فائل 8 MB کی ہے۔",
-      from: "ڈاؤن ٹاؤن کا تعمیراتی علاقہ",
-      at: "برج خلیفہ",
     },
     dubai_night_2009: {
       title: "رات میں دبئی، خلائی اسٹیشن سے",
@@ -1625,12 +1553,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "棕榈岛主干附近的直升机",
       at: "Tiara Residence 工地",
     },
-    marina_night_2018: {
-      title: "迪拜码头夜景",
-      note: "从地面拍摄的已建成码头楼群夜景。",
-      from: "迪拜码头步道",
-      at: "码头高楼",
-    },
     creek_1964: {
       title: "迪拜河，1964 年",
       note: "现代高楼出现之前的迪拜河。位置为大致位置。",
@@ -1756,12 +1678,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "萨迪亚特岛上的博物馆。",
       from: "阿布扎比卢浮宫附近",
       at: "阿布扎比卢浮宫",
-    },
-    burj_evolution: {
-      title: "迪拜塔的崛起，2004–2009 年",
-      note: "施工短片（Theora .ogv，CC BY-SA）。这里只显示一帧静态画面；视频仍在维基共享资源上，因为并非所有浏览器都支持 Ogg，文件约 8 MB。",
-      from: "市中心施工区",
-      at: "哈利法塔",
     },
     dubai_night_2009: {
       title: "迪拜夜景，摄于国际空间站",

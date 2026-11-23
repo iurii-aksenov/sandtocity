@@ -118,7 +118,7 @@ function styleWith(paint: RasterPaint): maplibregl.StyleSpecification {
   return {
     ...base,
     layers: [
-      { id: "bg", type: "background", paint: { "background-color": "#07100b" } },
+      { id: "bg", type: "background", paint: { "background-color": "#0a0a0a" } },
       { id: "satellite", type: "raster", source: "satellite", paint },
     ],
   };
@@ -551,7 +551,7 @@ export default function CompareMap({
         // Under the open place's own frame, so outlines of overlapping places do not cross it.
         const own = ["before", "after"].find((l) => map.getLayer(l));
         map.addLayer(
-          { id: "nb-fill", type: "fill", source: "nb-outline", paint: { "fill-color": "#d3b98a", "fill-opacity": SHOW_OUTLINES ? 0.04 : 0 } },
+          { id: "nb-fill", type: "fill", source: "nb-outline", paint: { "fill-color": "#ffffff", "fill-opacity": SHOW_OUTLINES ? 0.04 : 0 } },
           own,
         );
         // A dark casing under the dashes: sand on desert imagery alone is invisible.
@@ -560,7 +560,7 @@ export default function CompareMap({
             id: "nb-casing",
             type: "line",
             source: "nb-outline",
-            paint: { "line-color": "#07100b", "line-opacity": SHOW_OUTLINES ? 0.55 : 0, "line-width": 3.5 },
+            paint: { "line-color": "#0a0a0a", "line-opacity": SHOW_OUTLINES ? 0.55 : 0, "line-width": 3.5 },
           },
           own,
         );
@@ -570,7 +570,7 @@ export default function CompareMap({
             type: "line",
             source: "nb-outline",
             paint: {
-              "line-color": "#efebe2",
+              "line-color": "#f2f0eb",
               "line-opacity": SHOW_OUTLINES ? 0.95 : 0,
               "line-width": 1.5,
               "line-dasharray": [2, 2],
@@ -775,21 +775,21 @@ export default function CompareMap({
           className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
           style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2)` }}
         >
-          <YearLabel pick={beforePick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
+          <YearLabel pick={beforePick} className="rounded-none border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium tabular-nums text-sand shadow-lg backdrop-blur-md">
             {beforeLabel}
           </YearLabel>
-          <span className="knob grid size-11 place-items-center rounded-full border-2 border-[#fff] bg-ink/80 text-white shadow-xl backdrop-blur-md">
+          <span className="knob grid size-11 place-items-center rounded-none border-2 border-[#fff] bg-ink/80 text-white shadow-xl backdrop-blur-md">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
             </svg>
           </span>
-          <YearLabel pick={afterPick} className="rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium uppercase tabular-nums text-gulf shadow-lg backdrop-blur-md">
+          <YearLabel pick={afterPick} className="rounded-none border border-white/15 bg-ink/85 px-3 py-1.5 font-num text-xs font-medium uppercase tabular-nums text-gulf shadow-lg backdrop-blur-md">
             {sharpNow ? t.now : afterLabel}
           </YearLabel>
         </div>
         {!touched && (
           <span
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md motion-safe:animate-pulse"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-none bg-ink/70 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur-md motion-safe:animate-pulse"
             style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2 + 34px)` }}
           >
             {t.dragHint}

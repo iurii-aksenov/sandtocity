@@ -5,7 +5,7 @@ import { areaById, COVERAGE, frameFor, viewSrc } from "@/lib/catalog";
 import { howCopy } from "@/lib/how-copy";
 import { ATTRIBUTION, DATA_LICENSE, withSatelliteName } from "@/lib/site";
 import { areaName, emirateName } from "@/lib/messages";
-import { Cover, CoverTitle, StripCover } from "./cover";
+import { Cover, CoverSub, StripCover } from "./cover";
 import { useI18n } from "./language";
 import { ColorMatchChart, MedianChart, PipelineSteps, ScenesChart } from "./how-visuals";
 import PageShell, { MapButton } from "./page-shell";
@@ -53,16 +53,20 @@ export default function HowArticle() {
     .map((f) => ({ src: viewSrc(f), year: f.year }));
   const name = areaName(locale, area.id, area.title);
   const cover = (
-    <Cover className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">
+    <Cover
+      kicker={name}
+      title={
+        <>
+          {page.title}
+          <CoverSub>{visuals.howSubtitle}</CoverSub>
+        </>
+      }
+    >
       <StripCover
         frames={frames}
         position="54% 34%"
         label={t.placesPage.cardAlt(name, emirateName(locale, area.emirate ?? "dubai", "Dubai"), frames[0].year)}
       />
-      <CoverTitle kicker={name}>
-        {page.title}
-        <span className="font-sub mt-1 block text-[0.85em] leading-[1.05] text-sand">{visuals.howSubtitle}</span>
-      </CoverTitle>
     </Cover>
   );
   return (

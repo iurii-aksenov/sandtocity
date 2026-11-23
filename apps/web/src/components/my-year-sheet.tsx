@@ -64,11 +64,11 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
         aria-modal="true"
         aria-label={copy.title}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm rounded-[26px] border border-white/12 bg-ink/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+        className="w-full max-w-sm rounded-none border border-white/12 bg-ink/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
       >
         <div className="flex items-start justify-between gap-3">
           <p className="font-display text-2xl leading-tight text-sand">{copy.title}</p>
-          <button type="button" onClick={onClose} aria-label={copy.close} className="grid size-8 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white">
+          <button type="button" onClick={onClose} aria-label={copy.close} className="grid size-8 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white">
             <CloseIcon size={15} />
           </button>
         </div>
@@ -104,7 +104,7 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
                 setNeedOne(false);
                 setYear(e.target.value ? Number(e.target.value) : null);
               }}
-              className="w-full cursor-pointer appearance-none rounded-full border border-white/15 bg-ink/70 py-2.5 ps-4 pe-10 text-base font-medium tabular-nums text-sand outline-none focus-visible:border-sand/60 sm:text-sm"
+              className="w-full cursor-pointer appearance-none rounded-none border border-white/15 bg-ink/70 py-2.5 ps-4 pe-10 text-base font-medium tabular-nums text-sand outline-none focus-visible:border-sand/60 sm:text-sm"
             >
               <option value="">{copy.anyYear}</option>
               {MY_YEAR_OPTIONS.map((y) => (
@@ -123,7 +123,7 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
           </p>
         )}
         {/* Not a form: the address search inside is its own form. */}
-        <button type="button" disabled={busy} onClick={() => void show()} className="mt-5 w-full rounded-full bg-sand py-3 caps text-ink shadow-[0_0_28px_rgba(211,185,138,0.3)] hover:brightness-105">
+        <button type="button" disabled={busy} onClick={() => void show()} className="mt-5 w-full rounded-none bg-sand py-3 caps text-ink shadow-[0_0_28px_rgba(255,255,255,0.3)] hover:brightness-105">
           {busy ? copy.searching : copy.show}
         </button>
       </div>

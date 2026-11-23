@@ -8,14 +8,14 @@ import { useI18n } from "./language";
 
 export type Theme = "light" | "dark";
 
-/** Where the choice is kept; without one the site is dark, whatever the system theme. */
+/** Where the choice is kept; without one the site is paper (light), whatever the system theme. */
 const KEY = "stc.theme";
 
 /**
- * Runs in <head> before the first paint, so a visitor who chose light never sees the dark page flash.
- * A stored choice wins; otherwise dark.
+ * Runs in <head> before the first paint, so a visitor who chose dark never sees the paper page flash.
+ * A stored choice wins; otherwise light (paper).
  */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("${KEY}");if(t!=="light")t="dark";document.documentElement.dataset.theme=t}catch(e){}`;
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("${KEY}");if(t!=="dark")t="light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 /** The button names the theme it switches to. Texts other than en and ru were written without a native speaker. */
 const LABELS: Record<Locale, Record<Theme, string>> = {
@@ -37,9 +37,9 @@ function ensureTheme() {
   if (document.documentElement.dataset.theme) return;
   try {
     const stored = localStorage.getItem(KEY);
-    document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = stored === "dark" ? "dark" : "light";
   } catch {
-    // Storage blocked: the page stays on the dark :root default.
+    // Storage blocked: the page stays on the paper :root default.
   }
   listeners.forEach((fn) => fn());
 }
@@ -49,7 +49,7 @@ const subscribe = (fn: () => void) => {
   listeners.add(fn);
   return () => listeners.delete(fn);
 };
-const read = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 function setTheme(next: Theme) {
   document.documentElement.dataset.theme = next;
@@ -64,8 +64,8 @@ function setTheme(next: Theme) {
 /** Sun in the dark theme, moon in the light one: a tap switches. Same round button as search and info. */
 export function ThemeSwitch() {
   const { locale } = useI18n();
-  // The server renders the dark default; the client reads what the head script set.
-  const theme = useSyncExternalStore(subscribe, read, () => "dark" as Theme);
+  // The server renders the paper default; the client reads what the head script set.
+  const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
   useEffect(ensureTheme, []);
   const next: Theme = theme === "light" ? "dark" : "light";
   const label = LABELS[locale][next];

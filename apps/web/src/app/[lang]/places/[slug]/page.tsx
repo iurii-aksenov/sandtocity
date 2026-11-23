@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cover, CoverTitle, SwipeCover } from "@/components/cover";
+import { Cover, SwipeCover } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
 import { SplitTitle } from "@/components/split-title";
@@ -114,23 +114,21 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
 
   // The cover: this place in its first and last winter, cut by the drifting swipe line.
   const cover = (
-    <Cover className="h-[72svh] min-h-[440px] sm:h-[78svh] sm:max-h-[820px]">
+    <Cover
+      kicker={
+        <nav aria-label="Breadcrumb">
+          <Link href={localePath(locale, "/places")} className="hover:text-white">
+            {t.places}
+          </Link>{" "}
+          / {info.emirate}
+        </nav>
+      }
+      title={<SplitTitle text={page.h1(info.name, info.first, info.last)} />}
+    >
       <SwipeCover
         before={{ src: viewSrc(firstFrame), year: info.first, alt: page.frameAlt(info.name, info.emirate, info.first, firstFrame.label, firstFrame.metres) }}
         after={{ src: viewSrc(lastFrame), year: info.last, alt: page.frameAlt(info.name, info.emirate, info.last, lastFrame.label, lastFrame.metres) }}
       />
-      <CoverTitle
-        kicker={
-          <nav aria-label="Breadcrumb">
-            <Link href={localePath(locale, "/places")} className="hover:text-white">
-              {t.places}
-            </Link>{" "}
-            / {info.emirate}
-          </nav>
-        }
-      >
-        <SplitTitle text={page.h1(info.name, info.first, info.last)} />
-      </CoverTitle>
     </Cover>
   );
 
@@ -143,7 +141,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
         {[firstFrame, lastFrame].map((f) => (
           <div key={f.year} className="flex items-baseline gap-2">
-            <dt className="font-num text-lg text-sand">{f.year}</dt>
+            <dt className="font-display text-2xl text-white">{f.year}</dt>
             <dd className="text-white/55">
               {f.label} · {page.metres(f.metres)}
             </dd>
@@ -154,27 +152,27 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
           href={mapHref({ mode: "swipe", year: info.first, after: info.last })}
-          className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2.5 caps text-ink hover:brightness-105"
+          className="inline-flex items-center gap-2 rounded-none bg-sand px-5 py-2.5 caps text-ink hover:brightness-105"
         >
           {page.swipe(info.first, info.last)}
         </Link>
         <Link
           href={mapHref({ mode: "animate", year: info.first })}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 caps text-white/90 hover:bg-white/10"
+          className="inline-flex items-center gap-2 rounded-none border border-white/40 px-5 py-2.5 caps text-white hover:bg-white hover:text-ink"
         >
           {page.play}
         </Link>
         <a
           href={mediaUrl(area.video)}
           download={`${area.id}-${info.first}-${info.last}.mp4`}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 caps text-white/90 hover:bg-white/10"
+          className="inline-flex items-center gap-2 rounded-none border border-white/40 px-5 py-2.5 caps text-white hover:bg-white hover:text-ink"
         >
           {page.downloadVideo}
         </a>
       </div>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl tracking-tight text-white">{page.everyWinter}</h2>
+        <h2 className="font-display text-3xl text-white">{page.everyWinter}</h2>
         <p className="mt-2 text-sm text-white/65">{page.compareWith(info.last)}</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {/* Every year but the newest: that one is what they are compared with. */}
@@ -182,7 +180,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
             <li key={year}>
               <Link
                 href={mapHref({ mode: "swipe", year, after: info.last })}
-                className="inline-block rounded-full border border-white/12 px-3 py-1 font-num text-xs text-white/80 hover:bg-white/10 hover:text-white"
+                className="inline-block rounded-none border border-white/12 px-3 py-1 font-num text-xs text-white/80 hover:bg-white/10 hover:text-white"
               >
                 {year}
               </Link>
@@ -192,7 +190,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       </section>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl tracking-tight text-white">{page.facts}</h2>
+        <h2 className="font-display text-3xl text-white">{page.facts}</h2>
         <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm text-white/80 sm:grid-cols-[max-content_1fr]">
           <dt className="text-white/50">{page.emirate}</dt>
           <dd>{info.emirate}</dd>
@@ -218,7 +216,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       </section>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl tracking-tight text-white">{page.more}</h2>
+        <h2 className="font-display text-3xl text-white">{page.more}</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {others.map((o) => (
             <li key={o.slug}>

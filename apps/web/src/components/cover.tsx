@@ -1,30 +1,50 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * The magazine cover that opens Places, Photos and About: a picture first, the title set over it.
- * Always dark (`.on-photo` pins the text colours), whatever the theme: the text sits on a photograph.
+ * The magazine spread that opens Places, Photos, How it works and About: a text page on one side
+ * (kicker, the title in the serif, an optional strip under it) and a square picture on the other.
+ * On a phone the picture comes first, then the title. The picture box keeps the dark theme's text
+ * colours (`.on-photo`), whatever the theme: its labels sit on photographs.
  */
-export function Cover({ children, credit, className = "" }: { children: ReactNode; credit?: string; className?: string }) {
+export function Cover({
+  kicker,
+  title,
+  aside,
+  credit,
+  children,
+}: {
+  kicker?: ReactNode;
+  title: ReactNode;
+  /** Under the title, at the foot of the text page: a strip of squares, a note. */
+  aside?: ReactNode;
+  credit?: string;
+  /** The picture, drawn into a square. */
+  children: ReactNode;
+}) {
   return (
-    <section className={`on-photo relative isolate overflow-hidden bg-[#07100b] text-white sm:rounded-3xl ${className}`}>
-      {children}
-      {credit && (
-        <p className="pointer-events-none absolute end-3 top-3 z-20 max-w-[60%] truncate text-[10px] text-white/55 sm:end-4 sm:top-4">
-          {credit}
-        </p>
-      )}
+    <section className="grid border-y border-white/20 sm:border md:grid-cols-2">
+      <div className="order-2 flex flex-col gap-8 px-4 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8 md:order-1 md:border-e md:border-white/20">
+        {kicker && <div className="caps border-b border-white/20 pb-3 text-white/60">{kicker}</div>}
+        <h1 className="font-display text-[2.9rem] leading-[0.95] text-white sm:text-6xl md:mt-auto lg:text-7xl">{title}</h1>
+        {aside}
+      </div>
+      {/* At least a square; when the title runs taller on a desktop, the picture fills the height too. */}
+      <div className="on-photo relative order-1 overflow-hidden bg-black text-white md:order-2">
+        <div aria-hidden className="pb-[100%]" />
+        {children}
+        {credit && (
+          <p className="pointer-events-none absolute end-3 bottom-3 z-20 max-w-[70%] truncate bg-black/55 px-1.5 py-0.5 text-[10px] text-white/70">
+            {credit}
+          </p>
+        )}
+      </div>
     </section>
   );
 }
 
-/** The title block at the foot of a cover, on a dark fade so it reads over any picture. */
-export function CoverTitle({ kicker, children }: { kicker?: ReactNode; children: ReactNode }) {
-  return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-5 pb-6 pt-28 sm:px-10 sm:pb-10">
-      {kicker && <div className="caps pointer-events-auto mb-3 text-white/75">{kicker}</div>}
-      <h1 className="max-w-4xl font-display text-[2.7rem] leading-[0.95] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] sm:text-7xl">{children}</h1>
-    </div>
-  );
+/** The italic serif line under a cover title. */
+export function CoverSub({ children }: { children: ReactNode }) {
+  return <span className="font-sub mt-2 block text-[0.8em] leading-[1.05] text-white/70">{children}</span>;
 }
 
 /** A photo filling its box, with the slow zoom of a cover. */
@@ -67,30 +87,46 @@ export function SwipeCover({
         <img src={before.src} alt={before.alt} fetchPriority="high" className="swipe-unclip absolute inset-0 size-full object-cover" style={style} />
       </div>
       <div aria-hidden className="swipe-track pointer-events-none absolute inset-0 z-[1]">
-        <div className="absolute inset-y-0 left-0 w-px bg-[#d3b98a] shadow-[0_0_18px_rgba(211,185,138,0.8)]">
-          <span className="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full border border-[#d3b98a] bg-black/55 text-xs text-[#d3b98a]">
-            ‹›
-          </span>
+        <div className="absolute inset-y-0 left-0 w-px bg-white">
+          <span className="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center border border-white bg-black/60 text-xs text-white">‹›</span>
         </div>
       </div>
-      <span aria-hidden className="font-num absolute start-4 top-4 z-[1] text-4xl leading-none [text-shadow:0_2px_16px_rgba(0,0,0,0.6)] sm:start-8 sm:top-7 sm:text-6xl">
+      <span aria-hidden className="font-display absolute start-4 top-3 z-[1] text-4xl leading-none [text-shadow:0_2px_16px_rgba(0,0,0,0.6)] sm:start-6 sm:top-5 sm:text-5xl">
         {before.year}
       </span>
-      <span aria-hidden className="font-num absolute end-4 top-4 z-[1] text-4xl leading-none text-[#d3b98a] [text-shadow:0_2px_16px_rgba(0,0,0,0.6)] sm:end-8 sm:top-7 sm:text-6xl">
+      <span aria-hidden className="font-display absolute end-4 top-3 z-[1] text-4xl italic leading-none [text-shadow:0_2px_16px_rgba(0,0,0,0.6)] sm:end-6 sm:top-5 sm:text-5xl">
         {after.year}
       </span>
     </div>
   );
 }
 
-/** Numbered section head, the way a magazine runs its departments: "01 — Dubai ……… 13". */
-export function SectionHead({ index, title, count }: { index: number; title: string; count?: number }) {
+/**
+ * A department of the archive, the way an architecture bureau lists its years: a hairline, the
+ * number and name in a column of their own (sticky on a desktop), the squares beside them.
+ */
+export function Department({
+  id,
+  index,
+  title,
+  count,
+  children,
+}: {
+  id: string;
+  index: number;
+  title: string;
+  count: number;
+  children: ReactNode;
+}) {
   return (
-    <div className="flex items-baseline gap-3 border-t border-white/12 pt-4">
-      <span className="font-num text-sm text-sand">{String(index).padStart(2, "0")}</span>
-      <h2 className="font-display text-3xl tracking-tight sm:text-4xl">{title}</h2>
-      {count !== undefined && <span className="font-num ms-auto text-sm text-white/45">{count}</span>}
-    </div>
+    <section id={id} className="mt-14 scroll-mt-20 border-t border-white/25 pt-4 md:grid md:grid-cols-[12rem_1fr] md:gap-8">
+      <div className="flex items-baseline gap-3 self-start md:sticky md:top-20 md:block">
+        <span className="font-num text-sm text-white/50">{String(index).padStart(2, "0")}</span>
+        <h2 className="font-display text-3xl leading-none text-white sm:text-4xl md:mt-2">{title}</h2>
+        <span className="font-num ms-auto text-sm text-white/50 md:ms-0 md:mt-3 md:block">({count})</span>
+      </div>
+      <div className="mt-6 md:mt-0">{children}</div>
+    </section>
   );
 }
 
@@ -118,14 +154,14 @@ export function StripCover({ frames, label, position }: { frames: { src: string;
         />
       ))}
       {frames.slice(1).map((f, i) => (
-        <span key={f.year} aria-hidden className="absolute inset-y-0 z-[1] w-px bg-black/50" style={{ left: `${((i + 1) * 100) / n}%` }} />
+        <span key={f.year} aria-hidden className="absolute inset-y-0 z-[1] w-px bg-black/60" style={{ left: `${((i + 1) * 100) / n}%` }} />
       ))}
       {frames.map((f, i) => (
         <span
           key={f.year}
           aria-hidden
-          className={`font-num absolute top-3 z-[1] text-sm [text-shadow:0_1px_10px_rgba(0,0,0,0.7)] sm:top-6 sm:text-2xl ${i === n - 1 ? "text-[#d3b98a]" : "text-white"}`}
-          style={{ left: `calc(${(i * 100) / n}% + 0.6rem)` }}
+          className={`font-num absolute top-3 z-[1] text-xs text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.7)] sm:top-5 sm:text-base ${i === n - 1 ? "font-semibold" : ""}`}
+          style={{ left: `calc(${(i * 100) / n}% + 0.5rem)` }}
         >
           {f.year}
         </span>
@@ -133,3 +169,87 @@ export function StripCover({ frames, label, position }: { frames: { src: string;
     </div>
   );
 }
+
+/** Widths (in % of the band on a desktop, doubled on a phone) and drops, centre largest: a hand-laid row, not a grid. */
+const COLLAGE_LAYOUT = [
+  { w: 10, y: 14 },
+  { w: 12.5, y: -4 },
+  { w: 11, y: 22 },
+  { w: 14, y: 4 },
+  { w: 12, y: 26 },
+  { w: 18, y: 0 },
+  { w: 12, y: 20 },
+  { w: 14.5, y: -2 },
+  { w: 11, y: 24 },
+  { w: 13, y: 6 },
+  { w: 10, y: 18 },
+];
+
+export type CollageItem = { id: string; href: string; src: string; srcSet: string; alt: string; years: string };
+
+/**
+ * The cover of Photos, laid out like a museum front page: the title centred on a black band, and
+ * under it a row of square photos of different sizes, overlapping, oldest on the left, the largest
+ * in the middle, the row running off both edges. Always dark, whatever the theme.
+ */
+export function Collage({ kicker, title, items }: { kicker?: ReactNode; title: ReactNode; items: CollageItem[] }) {
+  const mid = Math.floor(items.length / 2);
+  return (
+    <section className="on-photo relative isolate overflow-hidden bg-[#0a0a0a] pb-12 pt-12 text-white sm:pb-16 sm:pt-16">
+      <div className="mx-auto max-w-4xl px-4 text-center">
+        {kicker && <div className="caps text-white/60">{kicker}</div>}
+        <h1 className="mt-4 font-display text-[2.6rem] uppercase leading-[0.95] tracking-[0.01em] sm:text-6xl lg:text-7xl">{title}</h1>
+      </div>
+      <ul dir="ltr" className="mt-10 flex items-start justify-center sm:mt-14">
+        {items.map((item, i) => {
+          const { w, y } = COLLAGE_LAYOUT[i % COLLAGE_LAYOUT.length];
+          return (
+            <li
+              key={item.id}
+              className="relative shrink-0 transition-transform duration-500 ease-out hover:z-30 hover:-translate-y-2 [width:calc(var(--w)*2%)] sm:[width:calc(var(--w)*1%)]"
+              style={{ ["--w" as string]: w, marginTop: `${y * 0.12}%`, marginInline: "-1.1%", zIndex: 20 - Math.abs(i - mid) }}
+            >
+              <a href={item.href} title={item.alt} className="group block aspect-square overflow-hidden bg-neutral-900 shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.src}
+                  srcSet={item.srcSet}
+                  sizes="(min-width: 640px) 18vw, 36vw"
+                  alt={item.alt}
+                  decoding="async"
+                  fetchPriority={i === mid ? "high" : "auto"}
+                  className="size-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
+                />
+                {/* On the outer corner: the neighbour nearer the middle lies over the inner one. */}
+                <span className={`font-num absolute bottom-0 bg-black/70 px-1 py-0.5 text-[10px] text-white sm:text-[11px] ${i > mid ? "right-0" : "left-0"}`}>{item.years}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * The opening statement under a cover, as an editorial page sets it: a small label in its own
+ * column, the statement large in the serif beside it, the fine print set small and pushed right.
+ * Same columns as Department, so the page reads down one grid.
+ */
+export function Lede({ label, children, note }: { label: string; children: ReactNode; note?: ReactNode }) {
+  return (
+    <div className="md:grid md:grid-cols-[12rem_1fr] md:gap-8">
+      <p className="caps pt-2 text-white/50">{label}</p>
+      <div>
+        <p className="mt-3 max-w-3xl font-display text-[1.7rem] leading-[1.15] text-white sm:text-4xl md:mt-0">{children}</p>
+        {note && <div className="mt-6 max-w-md text-xs leading-relaxed text-white/50 md:ms-auto">{note}</div>}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The shapes a journal page cycles its pictures through: portrait, landscape, square. Card i takes
+ * RHYTHM[i % RHYTHM.length]; in a column layout the heights differ, so the columns fall out of step.
+ */
+export const RHYTHM = ["aspect-[4/5]", "aspect-[4/3]", "aspect-square", "aspect-[3/4]", "aspect-square", "aspect-[4/3]"];

@@ -95,29 +95,6 @@
       "emirate": "dubai"
     },
     {
-      "id": "marina_night_2018",
-      "year": 2018,
-      "kind": "ground",
-      "title": "Dubai Marina at night",
-      "note": "Ground-level night view of the finished marina skyline.",
-      "shotFrom": {
-        "lat": 25.0805,
-        "lng": 55.1402,
-        "label": "Dubai Marina waterfront"
-      },
-      "subject": {
-        "lat": 25.086,
-        "lng": 55.147,
-        "label": "Marina towers"
-      },
-      "bearing": 40,
-      "credit": "selmaperictuzla",
-      "license": "CC BY-SA 4.0",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubai%20Marina%20at%20night.jpg",
-      "src": "/archive/marina_night_2018.jpg",
-      "emirate": "dubai"
-    },
-    {
       "id": "creek_1964",
       "year": 1964,
       "kind": "historical",
@@ -599,29 +576,6 @@
       "license": "CC BY-SA 4.0",
       "sourcePage": "https://commons.wikimedia.org/wiki/File%3ALouvre_Abu_Dhabi_01.jpg",
       "src": "/archive/louvre_ad.jpg"
-    },
-    {
-      "id": "burj_evolution",
-      "year": 2009,
-      "kind": "video",
-      "emirate": "dubai",
-      "title": "Burj Dubai rising, 2004–2009",
-      "note": "Short construction film (Theora .ogv, CC BY-SA). Poster is a still; the clip itself stays on Wikimedia — browsers disagree on Ogg, and the file is 8 MB.",
-      "shotFrom": {
-        "lat": 25.194,
-        "lng": 55.273,
-        "label": "Downtown construction zone"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": 15,
-      "credit": "Pierre F.",
-      "license": "CC BY-SA 3.0",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Burj_Dubai_Evolution.ogv",
-      "src": "/archive/burj_evolution.jpg"
     },
     {
       "id": "dubai_night_2009",

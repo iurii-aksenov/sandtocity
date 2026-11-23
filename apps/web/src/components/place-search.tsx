@@ -74,7 +74,7 @@ export default function PlaceSearch({ onPick, autoFocus = false, onQuery }: Prop
   return (
     <div ref={box} className="pointer-events-auto relative w-full">
       <form
-        className="flex items-center gap-1 rounded-full border border-white/15 bg-ink/70 p-1 ps-3 backdrop-blur-md focus-within:border-sand/60"
+        className="flex items-center gap-1 rounded-none border border-white/15 bg-ink/70 p-1 ps-3 backdrop-blur-md focus-within:border-sand/60"
         onSubmit={(e) => {
           e.preventDefault();
           void run(q);
@@ -101,7 +101,7 @@ export default function PlaceSearch({ onPick, autoFocus = false, onQuery }: Prop
         />
         <button
           type="submit"
-          className="shrink-0 rounded-full bg-sand px-3 py-1.5 caps text-ink"
+          className="shrink-0 rounded-none bg-sand px-3 py-1.5 caps text-ink"
         >
           {busy ? t.searching : t.searchButton}
         </button>

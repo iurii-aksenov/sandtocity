@@ -9,47 +9,48 @@
 }
 
 /*
- * Oasis palette (brand book v1): near-black green ground, Oasis green glass, sage for the interface,
- * sand for the brand (mark, year, the one main button), bone for text.
+ * Magazine palette: black ink on warm paper, nothing in between but greys. Colour belongs to the
+ * pictures (satellite frames, archive photos) and to the year scale of the photo pins.
+ * The variable names are kept from the Oasis palette: sand is the brand (the one main button),
+ * gulf the interface accent (active chips, the picked place, links), both ink on paper.
+ * Paper is the default, also without script; the dark theme is the visitor's choice.
  */
 :root {
-  --background: #07100b;
-  --foreground: #efebe2;
-  --ink: #0f1d14;
-  --sand: #d3b98a;
-  /* Sage: the interface accent (active chips, the picked place, links). Named gulf for history. */
-  --gulf: #c5dbb4;
-  --mist: #8b9a8e;
-  /* What `white` draws: the text and hairlines on the ink glass. */
-  --fg: #f4f1e8;
+  --background: #efebe3;
+  --foreground: #0a0a0a;
+  --ink: #f8f6f1;
+  --sand: #0a0a0a;
+  --gulf: #0a0a0a;
+  --mist: #666666;
+  /* What `white` draws: the text and hairlines on the glass (ink on paper here, light in the dark theme). */
+  --fg: #0a0a0a;
   /* How much ink a year colour takes when it is text (the light pastel scale fades on paper). */
-  --year-ink: 0%;
-  /* Chart series (How it works): Landsat 4–7, Landsat 8–9, Sentinel-2. Checked for colour-blind separation. */
-  --viz-1: #b8852f;
-  --viz-2: #d55181;
-  --viz-3: #3d98cc;
-  color-scheme: dark;
-}
-
-/*
- * Light theme: the glass turns to paper and `white` to ink, so every `bg-ink/85 text-white/80`
- * pair flips together. Sand turns to dune and sage to palm, so both still read as text on paper and
- * still carry paper-coloured text as buttons. The satellite pictures and map pins do not change.
- * The theme is set on <html> before the first paint (layout.tsx); without script it follows the system.
- */
-html[data-theme="light"] {
-  --background: #efebe2;
-  --foreground: #0c140f;
-  --ink: #f7f4ec;
-  --sand: #8a6a2e;
-  --gulf: #2f5a3c;
-  --mist: #5c6b60;
-  --fg: #0c140f;
   --year-ink: 45%;
+  /* Chart series (How it works): Landsat 4–7, Landsat 8–9, Sentinel-2. Checked for colour-blind separation. */
   --viz-1: #a8741c;
   --viz-2: #c2477a;
   --viz-3: #2a78b6;
   color-scheme: light;
+}
+
+/*
+ * Dark theme: paper and ink swap, so every `bg-ink/85 text-white/80` pair flips together and the
+ * main button turns paper on black. The satellite pictures and map pins do not change.
+ * The theme is set on <html> before the first paint (layout.tsx).
+ */
+html[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #f2f0eb;
+  --ink: #121212;
+  --sand: #f2f0eb;
+  --gulf: #ffffff;
+  --mist: #8c8c8c;
+  --fg: #f2f0eb;
+  --year-ink: 0%;
+  --viz-1: #b8852f;
+  --viz-2: #d55181;
+  --viz-3: #3d98cc;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -61,23 +62,27 @@ html[data-theme="light"] {
   --color-mist: var(--mist);
   --color-white: var(--fg);
   --font-sans: var(--font-ui);
-  --font-display: var(--font-body), "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  /* Square corners everywhere: a magazine page has no rounded boxes. Circles (rounded-full) stay for dots and icon buttons. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
 }
 
 /*
- * Type (brand book v1): titles and interface in Inter Tight, the line under a title in an italic
- * serif (.font-sub), years and figures in the same sans with tabular digits (.font-num). Inter Tight carries Latin and Cyrillic; the other
- * scripts swap the sans below. The wordmark always stays in Inter Tight + Instrument Serif.
+ * Type, magazine edition: titles in a serif (Instrument Serif; its Cyrillic gaps fall through to
+ * Cormorant Garamond), the line under a title in the same serif in italic (.font-sub), the interface,
+ * captions and figures in Inter Tight (.caps, .font-num). The other scripts swap the fonts below.
+ * The wordmark always stays in Inter Tight.
  */
 html {
   --font-ui: var(--font-body), "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-body), "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-sub: var(--font-serif), "Times New Roman", serif;
-}
-
-/* Instrument Serif has no Cyrillic: Russian subtitles take Cormorant Garamond. */
-html[lang="ru"] {
-  --font-sub: var(--font-serif-cyr), "Times New Roman", serif;
+  --font-display: var(--font-serif), var(--font-serif-cyr), "Times New Roman", serif;
+  --font-sub: var(--font-serif), var(--font-serif-cyr), "Times New Roman", serif;
 }
 
 html[lang="ar"] {
@@ -104,7 +109,7 @@ html[lang="ur"] {
 /* CJK web fonts weigh megabytes; every phone and desktop already ships a good one. */
 html[lang="zh"] {
   --font-ui: var(--font-body), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-body), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), "Songti SC", "Noto Serif CJK SC", serif;
   --font-sub: var(--font-serif), "Songti SC", "Noto Serif CJK SC", serif;
 }
 
@@ -119,6 +124,12 @@ body {
   color: var(--foreground);
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Around the map the page is black, not paper: wherever the window shows past the stage (resizes, overscroll, the dvh gap), it reads as the map's edge. */
+html:has(.map-stage),
+html:has(.map-stage) body {
+  background: #0a0a0a;
 }
 
 /* No double-tap zoom delay on controls (iOS Safari, Android Chrome). */
@@ -137,17 +148,15 @@ summary,
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(120% 70% at 10% -10%, rgba(211, 185, 138, 0.16), transparent 55%),
-    radial-gradient(90% 60% at 100% 0%, rgba(197, 219, 180, 0.08), transparent 50%),
-    linear-gradient(180deg, rgba(7, 16, 11, 0.15), transparent 28%, transparent 62%, rgba(7, 16, 11, 0.55));
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 28%, transparent 62%, rgba(0, 0, 0, 0.55));
   mix-blend-mode: soft-light;
 }
 
-/* Titles: a plain grotesk, large and tight. */
+/* Titles: a serif, large, set close. */
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
 }
 
 /* The line under a title: an italic serif. */
@@ -206,10 +215,10 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
  * in the light theme too.
  */
 .on-photo {
-  --fg: #f4f1e8;
-  --sand: #d3b98a;
-  --gulf: #c5dbb4;
-  --mist: #8b9a8e;
+  --fg: #f2f0eb;
+  --sand: #f2f0eb;
+  --gulf: #ffffff;
+  --mist: #8c8c8c;
 }
 
 /* A slow push-in on the cover photo, as in a film title. */
@@ -308,12 +317,12 @@ select option {
 .photo-pin {
   /* --pin: the photo's year on a violet (1960s) → red (today) scale, set per pin. */
   display: grid;
-  width: 52px;
+  width: 48px;
   padding: 0;
   border: 2px solid var(--pin, rgba(255, 255, 255, 0.85));
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
-  background: #07100b;
+  background: #0a0a0a;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
@@ -321,8 +330,8 @@ select option {
 
 .photo-pin img {
   display: block;
-  width: 48px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   object-fit: cover;
 }
 
@@ -333,20 +342,40 @@ select option {
   font-variant-numeric: tabular-nums;
   font-size: 9px;
   letter-spacing: 0.08em;
-  color: #07100b;
+  color: #0a0a0a;
   font-weight: 600;
-  background: var(--pin, #d3b98a);
+  background: var(--pin, #f2f0eb);
+}
+
+/* The photos on the map are black and white until you point at one or pick it. */
+.photo-pin img,
+.photo-dot-peek img {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 220ms ease;
+}
+
+.photo-pin:hover img,
+.photo-pin.is-active img,
+.photo-dot.is-peek .photo-dot-peek img {
+  filter: none;
+}
+
+@media (hover: hover) {
+  .photo-dot:hover .photo-dot-peek img {
+    filter: none;
+  }
 }
 
 .photo-pin:hover,
 .photo-pin.is-active {
   transform: translateY(-4px) scale(1.06);
-  border-color: #c5dbb4;
-  box-shadow: 0 12px 28px rgba(197, 219, 180, 0.3);
+  border-color: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
 .photo-pin.is-active {
-  border-color: #ffffff;
+  border-color: #0a0a0a;
+  outline: 2px solid #ffffff;
 }
 
 /*
@@ -373,7 +402,7 @@ select option {
   height: 14px;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: var(--pin, #d3b98a);
+  background: var(--pin, #f2f0eb);
   box-shadow: 0 0 0 1px rgba(11, 15, 20, 0.55), 0 2px 8px rgba(0, 0, 0, 0.5);
   transform: translate(-50%, -50%);
   transition: width 160ms ease, height 160ms ease, box-shadow 160ms ease;
@@ -407,9 +436,9 @@ select option {
   display: none;
   width: 56px;
   border: 2px solid var(--pin, rgba(255, 255, 255, 0.85));
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
-  background: #07100b;
+  background: #0a0a0a;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   transform: translateX(-50%);
 }
@@ -422,7 +451,7 @@ select option {
 .photo-dot-peek img {
   display: block;
   width: 52px;
-  height: 39px;
+  height: 52px;
   object-fit: cover;
 }
 
@@ -434,8 +463,8 @@ select option {
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #07100b;
-  background: var(--pin, #d3b98a);
+  color: #0a0a0a;
+  background: var(--pin, #f2f0eb);
 }
 
 @media (hover: hover) {
@@ -463,7 +492,7 @@ select option {
 .photo-dot.is-active .photo-dot-core {
   width: 18px;
   height: 18px;
-  box-shadow: 0 0 0 4px rgba(211, 185, 138, 0.45), 0 2px 10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4), 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 .photo-dot.is-peek .photo-dot-peek {
@@ -512,9 +541,9 @@ select option {
 .dual-range input::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
-  border: 2px solid #07100b;
+  border: 2px solid #0a0a0a;
   border-radius: 999px;
-  background: #efebe2;
+  background: #f2f0eb;
   pointer-events: auto;
   cursor: grab;
   -webkit-appearance: none;
@@ -524,9 +553,9 @@ select option {
 .dual-range input::-moz-range-thumb {
   width: 14px;
   height: 14px;
-  border: 2px solid #07100b;
+  border: 2px solid #0a0a0a;
   border-radius: 999px;
-  background: #efebe2;
+  background: #f2f0eb;
   pointer-events: auto;
   cursor: grab;
 }
@@ -536,12 +565,12 @@ select option {
 }
 
 .dual-range input:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid #c5dbb4;
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 
 .dual-range input:focus-visible::-moz-range-thumb {
-  outline: 2px solid #c5dbb4;
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 
@@ -553,9 +582,9 @@ select option {
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  background: #c5dbb4;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 7px rgba(197, 219, 180, 0.3);
+  background: #ffffff;
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.3);
 }
 
 .photo-map .maplibregl-ctrl-top-right {
@@ -580,7 +609,7 @@ select option {
   width: 2.25rem;
   height: 2.25rem;
   border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent) !important;
-  border-radius: 999px;
+  border-radius: 0;
   background-color: color-mix(in srgb, var(--ink) 75%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -624,7 +653,7 @@ select option {
 .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
   min-height: 24px;
   border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -637,7 +666,8 @@ select option {
 }
 
 .maplibregl-ctrl-attrib a:hover {
-  color: var(--sand);
+  color: var(--foreground);
+  text-decoration: underline;
 }
 
 .maplibregl-ctrl-attrib-button {
@@ -646,8 +676,8 @@ select option {
 }
 
 /* On paper the stock dark glyphs are right as they are. */
-html[data-theme="light"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
-html[data-theme="light"] .maplibregl-ctrl-attrib-button {
+html:not([data-theme="dark"]) .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+html:not([data-theme="dark"]) .maplibregl-ctrl-attrib-button {
   filter: none;
 }
 
@@ -655,5 +685,40 @@ html[data-theme="light"] .maplibregl-ctrl-attrib-button {
 @media (pointer: coarse) {
   .compare-map .maplibregl-ctrl-group {
     display: none;
+  }
+}
+
+/*
+ * The welcome page over the map (welcome.tsx). Hidden before the first paint for a visitor who
+ * already walked in this session (the head script sets data-entered).
+ */
+html[data-entered] .welcome {
+  display: none;
+}
+
+/* Black and white, a little contrast: the frames are colour everywhere else. One filter on the stack, not one per frame. */
+.welcome-reel {
+  filter: grayscale(1) contrast(1.15) brightness(0.9);
+}
+
+.welcome-frame {
+  transition: opacity 380ms ease-out;
+}
+
+/* Film grain over the upscaled Landsat years. */
+.welcome-grain {
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The Arabic greeting in a book Naskh, to sit beside the serif. */
+.welcome-ar {
+  font-family: var(--font-naskh), var(--font-ar), serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-frame {
+    transition: none;
   }
 }

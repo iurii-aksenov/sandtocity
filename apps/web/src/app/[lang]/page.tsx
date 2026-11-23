@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Explorer from "@/components/explorer";
+import Welcome from "@/components/welcome";
 import JsonLd from "@/components/json-ld";
 import { photoById, titleWithYears } from "@/lib/archive";
 import { CATALOG, withEmirate } from "@/lib/catalog";
@@ -141,7 +142,12 @@ async function PerRequest() {
   return null;
 }
 
-export default function Home() {
+/** A plain visit opens on the welcome page; a shared link (any query) goes straight to its view. */
+async function WelcomeGate({ searchParams }: { searchParams: PageProps<"/[lang]">["searchParams"] }) {
+  return Object.keys(await searchParams).length === 0 ? <Welcome /> : null;
+}
+
+export default function Home({ searchParams }: PageProps<"/[lang]">) {
   return (
     <main className="relative flex-1">
       <Suspense>
@@ -149,6 +155,9 @@ export default function Home() {
       </Suspense>
       <JsonLd data={STRUCTURED} />
       <Explorer />
+      <Suspense>
+        <WelcomeGate searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 }
