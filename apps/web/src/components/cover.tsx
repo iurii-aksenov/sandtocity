@@ -171,29 +171,31 @@ export function StripCover({ frames, label, position }: { frames: { src: string;
   );
 }
 
-/** Widths (vw on a desktop, doubled on a phone) and drops: a hand-laid row, not a grid. */
+/**
+ * Widths (vw on a desktop, ×1.8 on a phone) and drops: large squares, close in size, a little out
+ * of line. Ten steps, so ten photos never meet the same pairing twice in one pass.
+ */
 const COLLAGE_LAYOUT = [
-  { w: 10, y: 14 },
-  { w: 12.5, y: -4 },
-  { w: 11, y: 22 },
-  { w: 14, y: 4 },
-  { w: 12, y: 26 },
-  { w: 18, y: 0 },
-  { w: 12, y: 20 },
-  { w: 14.5, y: -2 },
-  { w: 11, y: 24 },
-  { w: 13, y: 6 },
-  { w: 10, y: 18 },
+  { w: 19, y: 8 },
+  { w: 22, y: 0 },
+  { w: 18, y: 14 },
+  { w: 23.5, y: 3 },
+  { w: 20, y: 11 },
+  { w: 22.5, y: -2 },
+  { w: 18.5, y: 12 },
+  { w: 21, y: 4 },
+  { w: 19.5, y: 10 },
+  { w: 22, y: 1 },
 ];
 
-export type CollageItem = { id: string; href: string; src: string; srcSet: string; alt: string; caption: string };
+export type CollageItem = { id: string; href: string; src: string; srcSet: string; alt: string };
 
 /**
- * The cover of Photos, laid out like a museum front page: the title centred on a black band, and
- * under it a row of square photos of different sizes, overlapping, at different heights, each
- * with its label in a black tag. The row drifts slowly to the left without end (two copies side
- * by side, the second picks up where the first leaves off) and stops under the pointer.
- * Always dark, whatever the theme; still when the reader asks for less motion.
+ * The cover of Photos: the title centred on a black band, and under it a row of large square
+ * photos, nearly the same size, overlapping a little, at slightly different heights, no words on
+ * them. The row drifts left without end (two copies side by side, the second picks up where the
+ * first leaves off) and stops under the pointer. Always dark, whatever the theme; still when the
+ * reader asks for less motion.
  */
 export function CollageLoop({ title, items }: { title: ReactNode; items: CollageItem[] }) {
   const row = (copy: number) =>
@@ -204,22 +206,20 @@ export function CollageLoop({ title, items }: { title: ReactNode; items: Collage
         <li
           key={`${copy}-${item.id}`}
           aria-hidden={twin || undefined}
-          className="relative shrink-0 transition-transform duration-500 ease-out hover:z-30 hover:-translate-y-2 [margin-top:calc(var(--y)*0.24vw)] [width:calc(var(--w)*2vw)] sm:[margin-top:calc(var(--y)*0.12vw)] sm:[width:calc(var(--w)*1vw)]"
-          // The larger the photo, the higher it lies, so the small ones tuck under their neighbours.
-          style={{ ["--w" as string]: w, ["--y" as string]: y, marginInline: "-1.1vw", zIndex: Math.round(w) }}
+          className="relative shrink-0 transition-transform duration-500 ease-out hover:z-30 hover:-translate-y-2 [margin-top:calc(var(--y)*0.27vw)] [width:calc(var(--w)*1.8vw)] sm:[margin-top:calc(var(--y)*0.15vw)] sm:[width:calc(var(--w)*1vw)]"
+          // The larger the photo, the higher it lies, so the smaller ones tuck under their neighbours.
+          style={{ ["--w" as string]: w, ["--y" as string]: y, marginInline: "-1.4vw", zIndex: Math.round(w * 2) }}
         >
-          <a href={item.href} title={item.alt} tabIndex={twin ? -1 : undefined} className="group block aspect-square overflow-hidden bg-neutral-900 shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
+          <a href={item.href} title={item.alt} tabIndex={twin ? -1 : undefined} className="group block aspect-square overflow-hidden bg-neutral-900 shadow-[0_24px_50px_rgba(0,0,0,0.6)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={item.src}
               srcSet={item.srcSet}
-              sizes="(min-width: 640px) 18vw, 36vw"
+              sizes="(min-width: 640px) 24vw, 42vw"
               alt={twin ? "" : item.alt}
               decoding="async"
-              className="size-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
+              className="size-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
             />
-            {/* Clear of both 2.2vw overlaps, so a neighbour lying higher never covers the label. */}
-            <span dir="auto" className="absolute bottom-0 start-[2.4vw] max-w-[calc(100%-4.8vw)] line-clamp-3 bg-black/80 px-1.5 py-1 text-[10px] leading-tight text-white sm:text-[11px]">{item.caption}</span>
           </a>
         </li>
       );

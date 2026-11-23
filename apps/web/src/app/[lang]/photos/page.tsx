@@ -98,7 +98,6 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
         src: photoLarge(p),
         srcSet: `${photoThumb(p)} 240w, ${photoLarge(p)} 1200w`,
         alt: titleWithYears(nameOf(p), p, ", ", rtl),
-        caption: caption(p),
       }))}
     />
   );

@@ -307,7 +307,7 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
 }
 
 .collage-loop {
-  animation: collage-loop 90s linear infinite;
+  animation: collage-loop 120s linear infinite;
 }
 
 .collage-loop:hover {
