@@ -60,7 +60,7 @@ cd ~/Documents/projects/sandtocity/code && pnpm --filter web exec wrangler login
 2. Опубликуйте сайт. Команда собирает сайт и загружает его в Cloudflare. Первая сборка занимает несколько минут.
 
 ```bash
-cd ~/Documents/projects/sandtocity/code && pnpm --filter web run deploy
+cd ~/Documents/projects/sandtocity/code && scripts/deploy.sh
 ```
 
 3. В конце команда напечатает временный адрес вида `https://sandtocity.<имя-аккаунта>.workers.dev`. Откройте его и пройдите проверку ниже.
@@ -117,7 +117,7 @@ NEXT_PUBLIC_MEDIA_URL=https://media.sandtocity.ae
 1. `pnpm --filter web og-images` — нарисовать превью для новых лет и мест (раньше публикации, чтобы превью уже лежали в R2, когда страницы на них сошлются).
 2. `scripts/media.sh r2` — загрузить новые и изменённые кадры, превью и слой всей страны. Ключ R2 не нужен: команда использует вход `wrangler login`, который уже есть на ноутбуке, и отправляет только файлы новее прошлой загрузки (метка `apps/web/.r2-uploaded`). Если когда-нибудь настроите rclone с удалённым хранилищем `r2`, команда возьмёт его.
 3. `scripts/media.sh backup` — копия в Google Drive.
-4. `pnpm --filter web run deploy` — только если поменялся список мест или годов (файл `catalog.json`). Если вы только перезаписали существующие кадры, публикация не нужна.
+4. `scripts/deploy.sh` — только если поменялся список мест или годов (файл `catalog.json`). Если вы только перезаписали существующие кадры, публикация не нужна.
 
 Проверка: https://media.sandtocity.ae/samples/jvc/2026.webp открывает кадр Jumeirah Village Circle. Из терминала `curl` получит проверку Cloudflare (ответ 403): защита от ботов пропускает только браузеры, поэтому проверяйте в браузере.
 

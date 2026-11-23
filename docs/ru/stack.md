@@ -16,7 +16,7 @@
    │ make web-samples
    ▼
  apps/web/public/  JPEG + WebP + MP4 + фото, 299 МБ
-   │ pnpm --filter web run deploy
+   │ scripts/deploy.sh
    ▼
  Cloudflare Worker (сайт + картинки) ───────▶ браузер посетителя
                                                ▲  ▲
@@ -57,7 +57,7 @@ scripts/media.sh status    # сравнить размеры
 2. `make web-samples` — пересобрать кадры (JPEG, WebP, превью) и ролики MP4.
 3. `scripts/media.sh r2` — загрузить кадры в хранилище R2, когда сайт уже берёт их оттуда ([launch.md](launch.md), шаг 4).
 4. `scripts/media.sh backup` — положить копию в Google Drive.
-5. `pnpm --filter web run deploy` — опубликовать; после переноса в R2 нужно, только если поменялся список мест или годов.
+5. `scripts/deploy.sh` — опубликовать; после переноса в R2 нужно, только если поменялся список мест или годов.
 6. `git commit` — только если поменялся код или `catalog.json`.
 
 ## Стек: что оставить, что поменять

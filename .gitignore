@@ -62,6 +62,8 @@ next-env.d.ts
 
 # ── OS / editors ──────────────────────────────────────────────────────
 .DS_Store
+# Swift / Xcode build system cache
+.build/
 .idea/
 .vscode/*
 !.vscode/extensions.json

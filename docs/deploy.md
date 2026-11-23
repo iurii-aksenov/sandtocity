@@ -26,10 +26,10 @@ pnpm --filter web exec wrangler login
 The first time this opens a browser and stores the OAuth token outside the repo. To deploy from CI instead, put `CLOUDFLARE_API_TOKEN` in the shell or the CI secret store, never in a file that is committed.
 
 ```bash
-pnpm --filter web run deploy
+scripts/deploy.sh
 ```
 
-That builds with OpenNext and uploads the Worker. The URL looks like `https://sandtocity.<account>.workers.dev` until a custom domain is attached.
+It publishes exactly the commit on `origin/main`, never the working tree: it stops if `main` has uncommitted changes or is not pushed, moves the deploy worktree `../_worktrees/deploy` to that commit (creates it the first time), copies the media that is not in git (`public/archive`, `public/about`) from this checkout, builds with OpenNext, refuses to upload a build without the archive photos, and uploads the Worker. Env files are copied into the worktree only when it has none. Do not run `pnpm --filter web run deploy` in this checkout: it ships whatever is on disk, unfinished edits included. The URL looks like `https://sandtocity.<account>.workers.dev` until a custom domain is attached.
 
 Check it: swipe opens, the right side is the live satellite, a year on the left is a winter JPEG, Photos shows pins, and an address inside the UAE flies to a point.
 
@@ -45,7 +45,7 @@ NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 
 This value is public. It is not a secret. Leave `NEXT_PUBLIC_TILES_URL` empty until a PMTiles mosaic exists.
 
-Redeploy after changing it: `pnpm --filter web run deploy`.
+Redeploy after changing it: put the same file into `../_worktrees/deploy/apps/web/` too (the script copies env files only when they are missing there), then `scripts/deploy.sh`.
 
 4. Close the `workers.dev` address: add `"workers_dev": false` to `apps/web/wrangler.jsonc` and redeploy. Do it only after the domain opens the site, otherwise the site has no address at all.
 

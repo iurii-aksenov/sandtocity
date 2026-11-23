@@ -99,7 +99,7 @@ pnpm --filter web preview   # run the Cloudflare Workers build locally
 
 ```bash
 pnpm --filter web exec wrangler login   # once; opens a browser, token stays outside the repo
-pnpm --filter web run deploy                # publish to Cloudflare Workers
+scripts/deploy.sh                           # publish the pushed main to Cloudflare Workers
 ```
 
 Publish steps, the domain, and which keys are actually required: [docs/deploy.md](docs/deploy.md). Open work and the keys still worth getting: [docs/TODO.md](docs/TODO.md).
