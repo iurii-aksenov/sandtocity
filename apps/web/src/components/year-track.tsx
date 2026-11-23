@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FrameMeta } from "@/lib/catalog";
 
 type Props = {
@@ -22,6 +22,15 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
   const [hintOpen, setHintOpen] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  // Track width in px: decade labels are kept whenever they physically fit.
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const firstFrame = frames[0]?.year ?? 0;
   const first = Math.min(firstFrame, marker?.year ?? firstFrame);
   const last = frames.at(-1)?.year ?? first + 1;
@@ -42,10 +51,15 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
   };
 
   const marks: number[] = [first];
-  // Decades, minus any too close to the end labels to fit beside them on a phone.
+  // Every decade, minus any that would touch the end labels. The first label hangs
+  // right of its year and the last one left, a decade label is centred on its year.
+  const LABEL = 26; // px, a four-digit year at 10px
+  const GAP = 8;
   for (let y = Math.ceil((first + 1) / 10) * 10; y < last; y += 10) {
-    // The "Future" end makes the scale narrower: keep more room before the last label.
-    if (y - first > span * 0.12 && last - y > span * (future ? 0.2 : 0.12)) marks.push(y);
+    const fits = width
+      ? ((y - first) / span) * width > LABEL * 1.5 + GAP && ((last - y) / span) * width > LABEL * 1.5 + GAP
+      : y - first > span * 0.12 && last - y > span * 0.2; // before the first measure (SSR)
+    if (fits) marks.push(y);
   }
   marks.push(last);
   // The "your year" caption sits on the label row: drop decade labels it would cover.
