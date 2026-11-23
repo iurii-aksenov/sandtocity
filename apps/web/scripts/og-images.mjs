@@ -35,9 +35,7 @@ const DOMAIN = (await readFile(SITE_TS, "utf8")).match(/domain:\s*"([^"]+)"/)?.[
 // Magazine palette (globals.css): ink and paper, greys between. Titles in a Didone serif the renderer
 // finds on macOS (Instrument Serif, the site's own, is a web font only); small type in Helvetica capitals.
 const INK = "#0a0a0a";
-const PAPER = "#ffffff";
 const LIGHT = "#ffffff";
-const MIST = "#8c8c8c";
 // Quoted: an unquoted family with a number in it ("Bodoni 72") voids the whole list.
 const SERIF = "'Bodoni 72', Didot, 'Times New Roman', serif";
 const SANS = "Helvetica Neue, Helvetica, Arial, sans-serif";
@@ -59,14 +57,13 @@ async function mtime(file) {
   }
 }
 
-function chip(x, anchor, year, sensor) {
-  // A square tag: the year big in the serif, the sensor small in capitals; width follows the sensor name.
-  const w = 182 + sensor.length * 12;
+function chip(x, anchor, year) {
+  // The year alone, big in the serif, on a square tag: no satellite names on a card people share.
+  const w = 168;
   const left = anchor === "start" ? x : x - w;
   return `
     <rect x="${left}" y="28" width="${w}" height="76" fill="${INK}" fill-opacity="0.82"/>
-    <text x="${left + 22}" y="88" font-family="${SERIF}" font-size="56" fill="${LIGHT}">${year}</text>
-    <text x="${left + 160}" y="80" font-size="16" letter-spacing="2" fill="${LIGHT}" fill-opacity="0.75">${esc(sensor.toUpperCase())}</text>`;
+    <text x="${left + w / 2}" y="88" font-family="${SERIF}" font-size="56" fill="${LIGHT}" text-anchor="middle">${year}</text>`;
 }
 
 function overlay({ name, emirate, before, after }) {
@@ -78,14 +75,14 @@ function overlay({ name, emirate, before, after }) {
       <stop offset="1" stop-color="${INK}" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  ${chip(28, "start", before.year, before.label)}
-  ${chip(W - 28, "end", after.year, after.label)}
+  ${chip(28, "start", before.year)}
+  ${chip(W - 28, "end", after.year)}
   <rect x="${HALF - 3}" y="0" width="6" height="${H}" fill="#ffffff"/>
   <rect x="${HALF - 40}" y="${H / 2 - 70}" width="80" height="80" fill="#ffffff"/>
   <path d="M${HALF - 23} ${H / 2 - 30} l14 -10 v20 z M${HALF + 23} ${H / 2 - 30} l-14 -10 v20 z" fill="${INK}"/>
   <rect x="0" y="${H - 210}" width="${W}" height="210" fill="url(#fade)"/>
   <text x="36" y="${H - 80}" font-family="${SERIF}" font-size="60" fill="#ffffff">${esc(name)}</text>
-  <text x="38" y="${H - 38}" font-size="18" letter-spacing="2.5" fill="#ffffff" fill-opacity="0.8">${esc(emirate.toUpperCase())} · SEEN FROM SPACE · ${before.year}–${after.year}</text>
+  <text x="38" y="${H - 38}" font-size="18" letter-spacing="2.5" fill="#ffffff" fill-opacity="0.8">${esc(emirate.toUpperCase())} · ${before.year} → ${after.year}</text>
   ${signature(H - 36)}
   <text x="${W - 36}" y="${H - 36}" font-size="20" letter-spacing="2.5" fill="${LIGHT}" text-anchor="end">${DOMAIN.toUpperCase()}</text>
 </svg>`);
@@ -100,8 +97,8 @@ function mineOverlay({ name, since, before, after }) {
       <stop offset="1" stop-color="${INK}" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  ${chip(28, "start", before.year, before.label)}
-  ${chip(W - 28, "end", after.year, after.label)}
+  ${chip(28, "start", before.year)}
+  ${chip(W - 28, "end", after.year)}
   <rect x="${HALF - 3}" y="0" width="6" height="${H}" fill="#ffffff"/>
   <rect x="${HALF - 40}" y="${H / 2 - 100}" width="80" height="80" fill="#ffffff"/>
   <path d="M${HALF - 23} ${H / 2 - 60} l14 -10 v20 z M${HALF + 23} ${H / 2 - 60} l-14 -10 v20 z" fill="${INK}"/>
@@ -198,75 +195,64 @@ async function photos(selfTime) {
 }
 
 
-// The site card: the Palm year by year as a contact sheet, so the preview itself shows "from sand
-// to city". The years show open sea, the Palm appearing (2002 → 2003) and the city filling in.
+// The site card: the Palm, sea in the first winter and a city in the last, split down the middle.
 const HERO = "marina_palm";
-const SHEET_YEARS = [1986, 1996, 2001, 2002, 2003, 2004, 2006, 2008, 2012, 2016, 2020];
-// Part of the frame in each tile, as fractions of the frame: the Palm and the coast below it.
-const SHEET_CROP = { left: 0.22, top: 0.1, width: 0.42 };
 
 async function siteCard(catalog, out) {
   const sorted = (a) => [...a.frames].sort((x, y) => x.year - y.year);
   const frames = sorted(catalog.areas.find((a) => a.id === HERO));
   const first = Math.min(...catalog.areas.map((a) => sorted(a)[0].year));
   const last = Math.max(...catalog.areas.map((a) => sorted(a).at(-1).year));
-  // Nearest frame to each wanted year (a year can be missing), plus the newest one; no repeats.
-  const nearest = (y) => frames.reduce((b, f) => (Math.abs(f.year - y) < Math.abs(b.year - y) ? f : b));
-  const picks = [...new Map([...SHEET_YEARS.map(nearest), frames.at(-1)].map((f) => [f.year, f])).values()];
+  // A magazine cover: the Palm's window in its first winter on the left, its last on the right, the title over both.
+  const then = frames[0];
+  const now = frames.at(-1);
   // A checkout without the frame JPEGs (the deploy worktree: frames and previews live in R2) keeps the card it has.
-  if ((await Promise.all(picks.map((f) => mtime(path.join(PUBLIC, f.src))))).some((t) => t === 0)) {
+  if ((await Promise.all([then, now].map((f) => mtime(path.join(PUBLIC, f.src))))).some((t) => t === 0)) {
     console.warn("og-images: site card skipped (source JPEG missing)");
     return false;
   }
-
-  const PX = 470; // the title panel's width
-  const COLS = 6;
-  const GAP = 6;
-  const PAD = 24;
-  const rows = Math.ceil(picks.length / COLS);
-  const tw = Math.floor((W - PX - PAD - GAP * (COLS - 1)) / COLS);
-  const th = Math.floor((H - 2 * PAD - GAP * (rows - 1)) / rows);
-  // Landsat frames are smaller than Sentinel-2 ones: bring each to the largest size so the crop matches.
-  const metas = await Promise.all(picks.map((f) => sharp(path.join(PUBLIC, f.src)).metadata()));
+  // Landsat frames are smaller than Sentinel-2 ones: bring both to the larger size so the crop matches.
+  const metas = await Promise.all([then, now].map((f) => sharp(path.join(PUBLIC, f.src)).metadata()));
   const FW = Math.max(...metas.map((m) => m.width));
   const FH = Math.max(...metas.map((m) => m.height));
-  const cx = Math.round(FW * SHEET_CROP.left);
-  const cy = Math.round(FH * SHEET_CROP.top);
-  const cw = Math.round(FW * SHEET_CROP.width);
-  const ch = Math.min(FH - cy, Math.round((cw * th) / tw));
-  const mask = Buffer.from(`<svg width="${tw}" height="${th}"><rect width="${tw}" height="${th}" fill="#fff"/></svg>`);
-  const tiles = [];
-  for (const [i, f] of picks.entries()) {
-    const grid = await sharp(path.join(PUBLIC, f.src)).resize(FW, FH).toBuffer();
-    const img = await sharp(grid).extract({ left: cx, top: cy, width: cw, height: ch }).resize(tw, th).toBuffer();
-    const tile = await sharp(img).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
-    tiles.push({ input: tile, left: PX + (i % COLS) * (tw + GAP), top: PAD + Math.floor(i / COLS) * (th + GAP), year: f.year });
-  }
-
-  const pills = tiles
-    .map(
-      (t) => `<rect x="${t.left}" y="${t.top + th - 30}" width="62" height="30" fill="${INK}" fill-opacity="0.8"/>
-    <text x="${t.left + 31}" y="${t.top + th - 9}" font-size="17" letter-spacing="1" fill="${LIGHT}" text-anchor="middle">${t.year}</text>`,
-    )
-    .join("");
+  // A diptych: the same window, the Palm and the coast behind it, whole in each half.
+  const cw = Math.round(FW * 0.64);
+  const ch = Math.min(FH, Math.round((cw * H) / HALF));
+  const cx = Math.round(FW * 0.34);
+  const cy = Math.round(Math.max(0, Math.min(FH - ch, FH * 0.14)));
+  const half = async (f) => {
+    const full = await sharp(path.join(PUBLIC, f.src)).resize(FW, FH).toBuffer();
+    return sharp(full).extract({ left: cx, top: cy, width: cw, height: ch }).resize(HALF, H).toBuffer();
+  };
+  const [left, right] = await Promise.all([half(then), half(now)]);
 
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="${SANS}">
-  ${pills}
-  <g transform="translate(44 44) scale(0.6)" fill="${INK}">${MARK}</g>
-  <text x="90" y="72" font-size="18" letter-spacing="3" fill="${INK}">${esc(DOMAIN.toUpperCase())}</text>
-  <rect x="44" y="96" width="${PX - 88}" height="1" fill="${INK}" fill-opacity="0.25"/>
-  <text x="42" y="268" font-family="${SERIF}" font-size="88" fill="${INK}">From sand</text>
-  <text x="42" y="354" font-family="${SERIF}" font-size="88" font-style="italic" fill="${INK}">to city</text>
-  <text x="46" y="410" font-size="22" fill="${INK}" fill-opacity="0.75">The UAE from space,</text>
-  <text x="46" y="440" font-size="22" fill="${INK}" fill-opacity="0.75">almost every year ${first}–${last}</text>
-  <rect x="44" y="548" width="${PX - 88}" height="1" fill="${INK}" fill-opacity="0.25"/>
-  <text x="46" y="580" font-size="15" letter-spacing="2.5" fill="${INK}">PALM JUMEIRAH, YEAR BY YEAR</text>
-  <text x="46" y="604" font-size="15" letter-spacing="2.5" fill="${MIST}">${catalog.areas.length} PLACES · ALL 7 EMIRATES</text>
+  <defs>
+    <radialGradient id="dim" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="${INK}" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="${INK}" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#dim)"/>
+  <rect x="${HALF - 1}" y="0" width="2" height="${H}" fill="#ffffff"/>
+  <g transform="translate(40 36) scale(0.4) translate(-8 -8)" fill="#ffffff">${MARK}</g>
+  <text x="72" y="54" font-size="16" letter-spacing="3" fill="#ffffff" fill-opacity="0.9">SAND TO CITY</text>
+  <text x="${W - 40}" y="54" font-size="16" letter-spacing="3" fill="#ffffff" fill-opacity="0.85" text-anchor="end">VOL. ${first}–${last}</text>
+  <text x="${HALF}" y="300" font-family="${SERIF}" font-size="118" fill="#ffffff" text-anchor="middle">From sand</text>
+  <text x="${HALF}" y="410" font-family="${SERIF}" font-size="118" font-style="italic" fill="#ffffff" text-anchor="middle">to city</text>
+  <text x="${HALF}" y="470" font-size="17" letter-spacing="3.5" fill="#ffffff" fill-opacity="0.85" text-anchor="middle">THE UAE FROM SPACE, YEAR BY YEAR</text>
+  <text x="40" y="${H - 40}" font-family="${SERIF}" font-size="54" fill="#ffffff">${then.year}</text>
+  <text x="${W - 40}" y="${H - 40}" font-family="${SERIF}" font-size="54" font-style="italic" fill="#ffffff" text-anchor="end">${now.year}</text>
+  <text x="${HALF}" y="${H - 48}" font-size="15" letter-spacing="3" fill="#ffffff" fill-opacity="0.7" text-anchor="middle">${esc(DOMAIN.toUpperCase())}</text>
 </svg>`);
 
-  await sharp({ create: { width: W, height: H, channels: 3, background: PAPER } })
-    .composite([...tiles.map(({ input, left, top }) => ({ input, left, top })), { input: svg, left: 0, top: 0 }])
-    .jpeg({ quality: 80, mozjpeg: true })
+  await sharp({ create: { width: W, height: H, channels: 3, background: INK } })
+    .composite([
+      { input: left, left: 0, top: 0 },
+      { input: right, left: HALF, top: 0 },
+      { input: svg, left: 0, top: 0 },
+    ])
+    .jpeg({ quality: 82, mozjpeg: true })
     .toFile(out);
   return true;
 }
@@ -277,6 +263,12 @@ async function main() {
     catalog = JSON.parse(await readFile(path.join(PUBLIC, "samples", "catalog.json"), "utf8"));
   } catch {
     console.warn("og-images: no public/samples/catalog.json, skipped (run scripts/media.sh restore)");
+    return;
+  }
+  // `node scripts/og-images.mjs --site`: only the site card, to try its layout without redrawing every preview.
+  if (process.argv.includes("--site")) {
+    await siteCard(catalog, path.join(OUT, "site.jpg"));
+    console.log("og-images: site card drawn");
     return;
   }
   // Redraw everything when this script or the domain changes.

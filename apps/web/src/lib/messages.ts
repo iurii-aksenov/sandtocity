@@ -535,7 +535,7 @@ const ru: Messages = {
   seo: {
     siteTitle: "Sand to City — все 7 эмиратов из космоса",
     siteDescription:
-      "«До и после» и таймлапс по всем ОАЭ. Бесплатные снимки Landsat (30 м) и Sentinel-2 (10 м) и настоящие исторические фото на месте съёмки.",
+      "Посмотрите, как ОАЭ выросли из пустыни в города, год за годом с 1986-го. Сравните «тогда» и «сейчас», включите таймлапс и найдите старые фото на карте там, где их сняли.",
     ogAlt: "Дубай Марина и Палм-Джумейра из космоса: тогда и сейчас рядом",
     aboutDescription: "Кто и зачем сделал Sand to City: Юрий Аксёнов и Арина Боровик, Дубай.",
     howDescription: "Покрытие, разрешение и что Sand to City может показать по всем ОАЭ.",
@@ -733,7 +733,7 @@ const ar: Messages = {
   seo: {
     siteTitle: "Sand to City — الإمارات السبع من الفضاء",
     siteDescription:
-      "قبل وبعد وفيديو متسارع في كل الإمارات. صور لاندسات (30 م) وسنتينل-2 (10 م) المجانية، وصور تاريخية حقيقية في أماكن التقاطها.",
+      "شاهد كيف تحوّلت الإمارات من صحراء إلى مدن، عامًا بعد عام منذ 1986. قارن بين الماضي والحاضر، وشغّل العرض الزمني، وتصفّح الصور القديمة على الخريطة في أماكن التقاطها.",
     ogAlt: "دبي مارينا ونخلة جميرا من الفضاء، آنذاك والآن جنبًا إلى جنب",
     aboutDescription: "من أنشأ Sand to City ولماذا: يوري أكسيونوف وأرينا بوروفيك، دبي.",
     howDescription: "نطاق التغطية والدقة وما يمكن أن يعرضه Sand to City في أنحاء الإمارات.",
@@ -934,7 +934,7 @@ const es: Messages = {
   seo: {
     siteTitle: "Sand to City — los 7 emiratos desde el espacio",
     siteDescription:
-      "Antes y después y timelapse de todos los EAU. Imágenes gratuitas de Landsat (30 m) y Sentinel-2 (10 m), y fotos históricas reales en el lugar donde se tomaron.",
+      "Mira cómo los EAU pasaron del desierto a la ciudad, año tras año desde 1986. Compara antes y ahora, reproduce el timelapse y encuentra fotos antiguas en el mapa, donde se tomaron.",
     ogAlt: "Dubai Marina y Palm Jumeirah desde el espacio: antes y ahora, en paralelo",
     aboutDescription: "Quién hizo Sand to City y por qué: Yurii Aksenov y Arina Borovik, Dubái.",
     howDescription: "Cobertura, resolución y qué puede mostrar Sand to City en todos los EAU.",
@@ -1136,7 +1136,7 @@ const fr: Messages = {
   seo: {
     siteTitle: "Sand to City — les 7 émirats vus de l’espace",
     siteDescription:
-      "Avant / après et timelapse sur tous les EAU. Images gratuites Landsat (30\u00a0m) et Sentinel-2 (10\u00a0m), et vraies photos historiques à l’endroit de la prise de vue.",
+      "Voyez les EAU passer du désert à la ville, année après année depuis 1986. Comparez hier et aujourd’hui, lancez le timelapse et retrouvez de vieilles photos sur la carte, là où elles ont été prises.",
     ogAlt: "Dubai Marina et Palm Jumeirah vus de l’espace, hier et aujourd’hui côte à côte",
     aboutDescription: "Qui a fait Sand to City et pourquoi\u00a0: Yurii Aksenov et Arina Borovik, Dubaï.",
     howDescription: "Couverture, résolution et ce que Sand to City peut montrer sur tous les EAU.",
@@ -1339,7 +1339,7 @@ const hi: Messages = {
   seo: {
     siteTitle: "Sand to City — अंतरिक्ष से सभी 7 अमीरात",
     siteDescription:
-      "पूरे यूएई की पहले/बाद की तस्वीरें और टाइमलैप्स। मुफ़्त Landsat (30 मी) और Sentinel-2 (10 मी) तस्वीरें, और असली ऐतिहासिक तस्वीरें उसी जगह पर जहाँ वे ली गईं।",
+      "देखिए कैसे यूएई 1986 से साल-दर-साल रेगिस्तान से शहर बना। तब और अब की तुलना करें, टाइमलैप्स चलाएँ और पुरानी तस्वीरें नक्शे पर उसी जगह देखें जहाँ वे ली गईं।",
     ogAlt: "अंतरिक्ष से दुबई मरीना और पाम जुमेराह, तब और अब साथ-साथ",
     aboutDescription: "Sand to City किसने और क्यों बनाया: यूरी अक्सेनोव और अरीना बोरोविक, दुबई।",
     howDescription: "कवरेज, रिज़ॉल्यूशन और Sand to City पूरे यूएई में क्या दिखा सकता है।",
@@ -1537,7 +1537,7 @@ const ur: Messages = {
   seo: {
     siteTitle: "Sand to City — خلا سے تمام 7 امارات",
     siteDescription:
-      "پورے یو اے ای کی پہلے/بعد کی تصاویر اور ٹائم لیپس۔ مفت Landsat (30 میٹر) اور Sentinel-2 (10 میٹر) تصاویر، اور اصل تاریخی تصاویر اسی جگہ پر جہاں وہ لی گئیں۔",
+      "دیکھیے کہ 1986 سے سال بہ سال یو اے ای صحرا سے شہر کیسے بنا۔ تب اور اب کا موازنہ کریں، ٹائم لیپس چلائیں اور پرانی تصاویر نقشے پر اسی جگہ دیکھیں جہاں وہ لی گئیں۔",
     ogAlt: "خلا سے دبئی مرینا اور پام جمیرا، تب اور اب ساتھ ساتھ",
     aboutDescription: "Sand to City کس نے اور کیوں بنایا: یوری اکسینوف اور ارینا بوروویک، دبئی۔",
     howDescription: "کوریج، ریزولوشن اور Sand to City پورے یو اے ای میں کیا دکھا سکتا ہے۔",
@@ -1735,7 +1735,7 @@ const zh: Messages = {
   seo: {
     siteTitle: "Sand to City — 从太空看全部 7 个酋长国",
     siteDescription:
-      "阿联酋全境的前后对比和延时动画。免费的 Landsat（30 米）和 Sentinel-2（10 米）影像，以及标注在拍摄地点的真实历史照片。",
+      "看阿联酋如何从沙漠变成城市，自 1986 年起逐年呈现。对比过去与现在，播放延时动画，并在地图上的拍摄地点查看老照片。",
     ogAlt: "从太空看迪拜码头和朱美拉棕榈岛，今昔并排对比",
     aboutDescription: "谁做了 Sand to City，为什么：尤里·阿克谢诺夫和阿琳娜·博罗维克，迪拜。",
     howDescription: "Sand to City 在阿联酋的覆盖范围、分辨率和能展示的内容。",

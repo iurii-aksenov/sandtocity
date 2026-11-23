@@ -2,7 +2,7 @@ export const SITE = {
   name: "sandtocity",
   title: "Sand to City — all 7 Emirates from space",
   description:
-    "Before/after and timelapse across the UAE. Free Landsat (30 m) and Sentinel-2 (10 m), plus real historical photos pinned to where they were shot.",
+    "Watch the UAE grow from desert to city, year by year since 1986. Swipe between then and now, play the timelapse, and find old photos on the map where they were taken.",
   domain: "sandtocity.ae",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sandtocity.ae",
 } as const;
