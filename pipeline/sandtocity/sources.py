@@ -149,4 +149,16 @@ def load(items: Iterable, bands: list[str], gbox: GeoBox, resampling: str | dict
         resampling=resampling,
         chunks={"x": 2048, "y": 2048},
         fail_on_error=False,  # a single broken scene should not kill a season
+        patch_url=_fresh_sas,
     )
+
+
+def _fresh_sas(url: str) -> str:
+    """Planetary Computer links carry a SAS token that lives about 45 minutes, signed at search
+    time. A chunk with hundreds of scenes reads for longer, so each link is re-signed right
+    before it is read (the token is cached and renewed by planetary_computer)."""
+    if ".blob.core.windows.net/" not in url:
+        return url
+    import planetary_computer
+
+    return planetary_computer.sign(url.split("?", 1)[0])
