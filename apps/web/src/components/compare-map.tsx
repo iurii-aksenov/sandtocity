@@ -570,7 +570,7 @@ export default function CompareMap({
             type: "line",
             source: "nb-outline",
             paint: {
-              "line-color": "#f2f0eb",
+              "line-color": "#ffffff",
               "line-opacity": SHOW_OUTLINES ? 0.95 : 0,
               "line-width": 1.5,
               "line-dasharray": [2, 2],

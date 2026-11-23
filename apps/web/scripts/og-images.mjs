@@ -35,8 +35,8 @@ const DOMAIN = (await readFile(SITE_TS, "utf8")).match(/domain:\s*"([^"]+)"/)?.[
 // Magazine palette (globals.css): ink and paper, greys between. Titles in a Didone serif the renderer
 // finds on macOS (Instrument Serif, the site's own, is a web font only); small type in Helvetica capitals.
 const INK = "#0a0a0a";
-const PAPER = "#efebe3";
-const LIGHT = "#f2f0eb";
+const PAPER = "#ffffff";
+const LIGHT = "#ffffff";
 const MIST = "#8c8c8c";
 // Quoted: an unquoted family with a number in it ("Bodoni 72") voids the whole list.
 const SERIF = "'Bodoni 72', Didot, 'Times New Roman', serif";

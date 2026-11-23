@@ -9,16 +9,16 @@
 }
 
 /*
- * Magazine palette: black ink on warm paper, nothing in between but greys. Colour belongs to the
+ * Magazine palette: black ink on white, nothing in between but greys. Colour belongs to the
  * pictures (satellite frames, archive photos) and to the year scale of the photo pins.
  * The variable names are kept from the Oasis palette: sand is the brand (the one main button),
  * gulf the interface accent (active chips, the picked place, links), both ink on paper.
  * Paper is the default, also without script; the dark theme is the visitor's choice.
  */
 :root {
-  --background: #efebe3;
+  --background: #ffffff;
   --foreground: #0a0a0a;
-  --ink: #f8f6f1;
+  --ink: #ffffff;
   --sand: #0a0a0a;
   --gulf: #0a0a0a;
   --mist: #666666;
@@ -40,12 +40,12 @@
  */
 html[data-theme="dark"] {
   --background: #0a0a0a;
-  --foreground: #f2f0eb;
+  --foreground: #ffffff;
   --ink: #121212;
-  --sand: #f2f0eb;
+  --sand: #ffffff;
   --gulf: #ffffff;
   --mist: #8c8c8c;
-  --fg: #f2f0eb;
+  --fg: #ffffff;
   --year-ink: 0%;
   --viz-1: #b8852f;
   --viz-2: #d55181;
@@ -215,8 +215,8 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
  * in the light theme too.
  */
 .on-photo {
-  --fg: #f2f0eb;
-  --sand: #f2f0eb;
+  --fg: #ffffff;
+  --sand: #ffffff;
   --gulf: #ffffff;
   --mist: #8c8c8c;
 }
@@ -344,7 +344,7 @@ select option {
   letter-spacing: 0.08em;
   color: #0a0a0a;
   font-weight: 600;
-  background: var(--pin, #f2f0eb);
+  background: var(--pin, #ffffff);
 }
 
 /* The photos on the map are black and white until you point at one or pick it. */
@@ -402,7 +402,7 @@ select option {
   height: 14px;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: var(--pin, #f2f0eb);
+  background: var(--pin, #ffffff);
   box-shadow: 0 0 0 1px rgba(11, 15, 20, 0.55), 0 2px 8px rgba(0, 0, 0, 0.5);
   transform: translate(-50%, -50%);
   transition: width 160ms ease, height 160ms ease, box-shadow 160ms ease;
@@ -464,7 +464,7 @@ select option {
   font-weight: 600;
   letter-spacing: 0.08em;
   color: #0a0a0a;
-  background: var(--pin, #f2f0eb);
+  background: var(--pin, #ffffff);
 }
 
 @media (hover: hover) {
@@ -543,7 +543,7 @@ select option {
   height: 16px;
   border: 2px solid #0a0a0a;
   border-radius: 999px;
-  background: #f2f0eb;
+  background: #ffffff;
   pointer-events: auto;
   cursor: grab;
   -webkit-appearance: none;
@@ -555,7 +555,7 @@ select option {
   height: 14px;
   border: 2px solid #0a0a0a;
   border-radius: 999px;
-  background: #f2f0eb;
+  background: #ffffff;
   pointer-events: auto;
   cursor: grab;
 }

@@ -221,7 +221,7 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
         type: "line",
         source: "look-cone",
         layout: { "line-join": "round" },
-        paint: { "line-color": "#f2f0eb", "line-width": 2 },
+        paint: { "line-color": "#ffffff", "line-width": 2 },
       });
       m.addLayer({
         id: "look-line",

@@ -1040,7 +1040,7 @@ export default function Explorer() {
                                 loading="lazy"
                                 className="aspect-[4/3] w-full object-cover grayscale transition duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
                               />
-                              <span dir="ltr" className="font-num absolute bottom-0 start-0 bg-black/70 px-1 py-px text-[10px] text-[#f2f0eb]">
+                              <span dir="ltr" className="font-num absolute bottom-0 start-0 bg-black/70 px-1 py-px text-[10px] text-[#ffffff]">
                                 {photoYears(p)}
                               </span>
                             </span>
@@ -1155,7 +1155,7 @@ export default function Explorer() {
                 href={href("/")}
                 aria-label={SITE.title}
                 // Over the satellite picture, which looks the same in both themes: light type on a dark shadow, never the theme ink.
-                className="min-w-0 truncate text-base leading-none text-[#f2f0eb] [filter:drop-shadow(0_1px_6px_rgba(0,0,0,0.85))] min-[375px]:text-lg sm:text-[1.75rem]"
+                className="min-w-0 truncate text-base leading-none text-[#ffffff] [filter:drop-shadow(0_1px_6px_rgba(0,0,0,0.85))] min-[375px]:text-lg sm:text-[1.75rem]"
               >
                 <Wordmark />
               </Link>

@@ -117,7 +117,7 @@ export const viewport: Viewport = {
   // Draw under the notch / home indicator; header and panel pad themselves with env(safe-area-inset-*).
   viewportFit: "cover",
   // The site is paper unless the visitor picks dark; the server does not know that choice.
-  themeColor: "#efebe3",
+  themeColor: "#ffffff",
 };
 
 /**
