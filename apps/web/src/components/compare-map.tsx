@@ -723,8 +723,8 @@ export default function CompareMap({
 
   return (
     <div dir="ltr" className="compare-map absolute inset-0" aria-label={t.compare}>
-      {/* Right edge, above the zoom buttons (phones have none: they pinch). */}
-      <Compass map={lead} label={t.north} style={{ right: "0.75rem", top: "calc(46% - 5.25rem)" }} />
+      {/* Under the zoom buttons, in their column (phones have no zoom buttons: they pinch). */}
+      <Compass map={lead} label={t.north} />
       <div className="absolute inset-0">
         <div ref={backRef} className="h-full w-full" />
       </div>

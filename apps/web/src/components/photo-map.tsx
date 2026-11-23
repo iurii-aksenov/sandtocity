@@ -6,7 +6,6 @@ import { Protocol } from "pmtiles";
 import { photoMidYear, photoThumb, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
 import { HAS_COUNTRY_THEN, countryThenUrl, countryThenYear } from "@/lib/catalog";
 import { useChromeInset } from "@/lib/chrome";
-import { dirFor } from "@/lib/locale";
 import { photoCopy } from "@/lib/photo-copy";
 import { SATELLITE_STYLE, UAE_BOUNDS, UAE_CENTER } from "@/lib/site";
 import Compass from "./compass";
@@ -407,12 +406,8 @@ export default function PhotoMap({ photos, selectedId, onSelect, focus, userPin,
   return (
     <div className="photo-map absolute inset-0" aria-label={t.mapLabel}>
       <div ref={shell} className="h-full w-full" />
-      {/* Above the zoom buttons, which move aside for the photo list in left-to-right languages. */}
-      <Compass
-        map={mapState}
-        label={t.north}
-        style={{ top: "calc(46% - 5.25rem)", right: dirFor(locale) === "rtl" ? "0.75rem" : "calc(0.75rem + var(--photo-list-room, 0px))" }}
-      />
+      {/* Under the zoom buttons, in their column (they move aside for the photo list). */}
+      <Compass map={mapState} label={t.north} />
       {thenYear != null && selectedId && (
         <button
           type="button"
