@@ -188,99 +188,68 @@ async function photos(selfTime) {
 }
 
 
-// One place per emirate for the site card's strip, in the order the site lists emirates.
-const STRIP = [
-  ["downtown", "Dubai"],
-  ["yas_island", "Abu Dhabi"],
-  ["sharjah_creek", "Sharjah"],
-  ["ajman_corniche", "Ajman"],
-  ["uaq_creek", "Umm Al Quwain"],
-  ["rak_marjan", "Ras Al Khaimah"],
-  ["fujairah_port", "Fujairah"],
-];
+// The site card: the Palm year by year as a contact sheet, so the preview itself shows "from sand
+// to city". The years show open sea, the Palm appearing (2002 → 2003) and the city filling in.
 const HERO = "marina_palm";
+const SHEET_YEARS = [1986, 1996, 2001, 2002, 2003, 2004, 2006, 2008, 2012, 2016, 2020];
+// Part of the frame in each tile, as fractions of the frame: the Palm and the coast below it.
+const SHEET_CROP = { left: 0.22, top: 0.1, width: 0.42 };
 
 async function siteCard(catalog, out) {
-  const byId = new Map(catalog.areas.map((a) => [a.id, a]));
   const sorted = (a) => [...a.frames].sort((x, y) => x.year - y.year);
-  const hero = sorted(byId.get(HERO));
+  const frames = sorted(catalog.areas.find((a) => a.id === HERO));
   const first = Math.min(...catalog.areas.map((a) => sorted(a)[0].year));
   const last = Math.max(...catalog.areas.map((a) => sorted(a).at(-1).year));
+  // Nearest frame to each wanted year (a year can be missing), plus the newest one; no repeats.
+  const nearest = (y) => frames.reduce((b, f) => (Math.abs(f.year - y) < Math.abs(b.year - y) ? f : b));
+  const picks = [...new Map([...SHEET_YEARS.map(nearest), frames.at(-1)].map((f) => [f.year, f])).values()];
 
-  // Hero: the Palm, 1990 | now, split like Swipe mode.
-  const HX = 560;
-  const HW = W - HX;
-  const HH = 420;
-  const half = HW / 2;
-  const crop = (src, w, h) => sharp(path.join(PUBLIC, src)).resize(w, h, { fit: "cover", position: "centre" }).toBuffer();
-  const [heroBefore, heroAfter] = await Promise.all([crop(hero[0].src, half, HH), crop(hero.at(-1).src, half, HH)]);
-
-  // Strip: newest winter of one place per emirate.
-  const GAP = 12;
-  const SX = 48;
-  const SY = 452;
-  const TW = Math.floor((W - 2 * SX - GAP * (STRIP.length - 1)) / STRIP.length);
-  const TH = 130;
+  const PX = 470; // the title panel's width
+  const COLS = 6;
+  const GAP = 6;
+  const PAD = 24;
+  const rows = Math.ceil(picks.length / COLS);
+  const tw = Math.floor((W - PX - PAD - GAP * (COLS - 1)) / COLS);
+  const th = Math.floor((H - 2 * PAD - GAP * (rows - 1)) / rows);
+  // Landsat frames are smaller than Sentinel-2 ones: bring each to the largest size so the crop matches.
+  const metas = await Promise.all(picks.map((f) => sharp(path.join(PUBLIC, f.src)).metadata()));
+  const FW = Math.max(...metas.map((m) => m.width));
+  const FH = Math.max(...metas.map((m) => m.height));
+  const cx = Math.round(FW * SHEET_CROP.left);
+  const cy = Math.round(FH * SHEET_CROP.top);
+  const cw = Math.round(FW * SHEET_CROP.width);
+  const ch = Math.min(FH - cy, Math.round((cw * th) / tw));
+  const mask = Buffer.from(`<svg width="${tw}" height="${th}"><rect width="${tw}" height="${th}" rx="10" fill="#fff"/></svg>`);
   const tiles = [];
-  for (const [i, [id]] of STRIP.entries()) {
-    const area = byId.get(id);
-    if (!area) continue;
-    const img = await crop(sorted(area).at(-1).src, TW, TH);
-    const mask = Buffer.from(`<svg width="${TW}" height="${TH}"><rect width="${TW}" height="${TH}" rx="14" fill="#fff"/></svg>`);
-    const rounded = await sharp(img).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
-    tiles.push({ input: rounded, left: SX + i * (TW + GAP), top: SY });
+  for (const [i, f] of picks.entries()) {
+    const grid = await sharp(path.join(PUBLIC, f.src)).resize(FW, FH).toBuffer();
+    const img = await sharp(grid).extract({ left: cx, top: cy, width: cw, height: ch }).resize(tw, th).toBuffer();
+    const tile = await sharp(img).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
+    tiles.push({ input: tile, left: PX + (i % COLS) * (tw + GAP), top: PAD + Math.floor(i / COLS) * (th + GAP), year: f.year });
   }
 
-  const labels = STRIP.map(([, name], i) => {
-    const x = SX + i * (TW + GAP);
-    return `<rect x="${x}" y="${SY + TH - 40}" width="${TW}" height="40" rx="0" fill="url(#tileFade)"/>
-      <text x="${x + 12}" y="${SY + TH - 13}" font-size="17" font-weight="700" fill="#ffffff">${esc(name)}</text>`;
-  }).join("");
-
-  const icon = await sharp(await readFile(path.join(ROOT, "src", "app", "icon.svg")), { density: 400 }).resize(60, 60).png().toBuffer();
+  const pills = tiles
+    .map(
+      (t) => `<rect x="${t.left + 8}" y="${t.top + 8}" width="70" height="30" rx="15" fill="#07100b" fill-opacity="0.75"/>
+    <text x="${t.left + 43}" y="${t.top + 29}" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">${t.year}</text>`,
+    )
+    .join("");
 
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
-  <defs>
-    <linearGradient id="heroFade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#07100b" stop-opacity="1"/>
-      <stop offset="1" stop-color="#07100b" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="heroBottom" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#07100b" stop-opacity="1"/>
-      <stop offset="1" stop-color="#07100b" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="tileFade" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#07100b" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#07100b" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect x="${HX}" y="0" width="120" height="${HH}" fill="url(#heroFade)"/>
-  <rect x="${HX}" y="${HH - 70}" width="${HW}" height="70" fill="url(#heroBottom)"/>
-  <rect x="${HX + half - 2}" y="0" width="4" height="${HH - 40}" fill="#ffffff"/>
-  <circle cx="${HX + half}" cy="${HH / 2 - 20}" r="30" fill="#ffffff"/>
-  <path d="M${HX + half - 17} ${HH / 2 - 20} l11 -8 v16 z M${HX + half + 17} ${HH / 2 - 20} l-11 -8 v16 z" fill="#07100b"/>
-  <rect x="${HX + 24}" y="24" width="96" height="44" rx="22" fill="#07100b" fill-opacity="0.8"/>
-  <text x="${HX + 72}" y="55" font-size="28" font-weight="700" fill="#efebe2" text-anchor="middle">${hero[0].year}</text>
-  <rect x="${W - 120}" y="24" width="96" height="44" rx="22" fill="#07100b" fill-opacity="0.8"/>
-  <text x="${W - 72}" y="55" font-size="28" font-weight="700" fill="#efebe2" text-anchor="middle">${hero.at(-1).year}</text>
-
-  <text x="124" y="88" font-size="34" font-weight="700" fill="#d3b98a">${esc(DOMAIN)}</text>
-  <text x="48" y="230" font-size="70" font-weight="800" fill="#efebe2" letter-spacing="-1.5">From sand</text>
-  <text x="48" y="306" font-size="70" font-weight="800" fill="#efebe2" letter-spacing="-1.5">to city</text>
-  <text x="48" y="358" font-size="27" fill="#efebe2" fill-opacity="0.85">All 7 Emirates from space, ${first} to ${last}</text>
-  <text x="48" y="398" font-size="21" fill="#8fa3a8">${catalog.areas.length} places · year by year · Landsat and Sentinel-2</text>
-  ${labels}
+  ${pills}
+  <g transform="translate(44 44) scale(0.7)" fill="#d3b98a">${MARK}</g>
+  <text x="96" y="78" font-size="28" font-weight="700" fill="#d3b98a">${esc(DOMAIN)}</text>
+  <text x="44" y="250" font-size="72" font-weight="800" fill="#efebe2" letter-spacing="-1.5">From sand</text>
+  <text x="44" y="326" font-size="72" font-weight="800" fill="#efebe2" letter-spacing="-1.5">to city</text>
+  <text x="46" y="384" font-size="25" fill="#efebe2" fill-opacity="0.85">The UAE from space,</text>
+  <text x="46" y="418" font-size="25" fill="#efebe2" fill-opacity="0.85">almost every year ${first}–${last}</text>
+  <text x="46" y="574" font-size="20" fill="#d3b98a">Palm Jumeirah, year by year</text>
+  <text x="46" y="602" font-size="18" fill="#8fa3a8">${catalog.areas.length} places · all 7 emirates</text>
 </svg>`);
 
   await sharp({ create: { width: W, height: H, channels: 3, background: "#07100b" } })
-    .composite([
-      { input: heroBefore, left: HX, top: 0 },
-      { input: heroAfter, left: HX + half, top: 0 },
-      ...tiles,
-      { input: svg, left: 0, top: 0 },
-      { input: icon, left: 48, top: 44 },
-    ])
-    .jpeg({ quality: 78, mozjpeg: true })
+    .composite([...tiles.map(({ input, left, top }) => ({ input, left, top })), { input: svg, left: 0, top: 0 }])
+    .jpeg({ quality: 80, mozjpeg: true })
     .toFile(out);
 }
 
