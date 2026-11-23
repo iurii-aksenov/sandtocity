@@ -208,3 +208,17 @@ export const MoonIcon = (p: IconProps) => (
     <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
   </Stroke>
 );
+
+/** Two lines, not three: the site menu (theme, language, sections). */
+export const MenuIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 8.5h16M4 15.5h16" />
+  </Stroke>
+);
+
+export const GlobeIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z" />
+  </Stroke>
+);

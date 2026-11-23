@@ -315,36 +315,38 @@ select option {
 }
 
 .photo-pin {
-  /* --pin: the photo's year on a violet (1960s) → red (today) scale, set per pin. */
-  display: grid;
-  width: 48px;
+  /* --pin: the photo's year on a violet (1960s) → red (today) scale, set per pin. The year sits on the picture, as in the photo list. */
+  display: block;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 2px solid var(--pin, rgba(255, 255, 255, 0.85));
+  border: 1.5px solid var(--pin, rgba(255, 255, 255, 0.85));
   border-radius: 0;
   overflow: hidden;
   background: #0a0a0a;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .photo-pin img {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
 .photo-pin span {
-  display: block;
-  padding: 2px 0 3px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 3px;
   font-family: var(--font-ui);
   font-variant-numeric: tabular-nums;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  color: #0a0a0a;
-  font-weight: 600;
-  background: var(--pin, #ffffff);
+  font-size: 8.5px;
+  line-height: 13px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.7);
 }
 
 /* The photos on the map are black and white until you point at one or pick it. */
@@ -368,9 +370,9 @@ select option {
 
 .photo-pin:hover,
 .photo-pin.is-active {
-  transform: translateY(-4px) scale(1.06);
+  transform: translateY(-3px) scale(1.06);
   border-color: #ffffff;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
 .photo-pin.is-active {
@@ -500,84 +502,6 @@ select option {
   border-color: #fff;
 }
 
-/* Two range inputs on one track: the period filter on the photo map, over the year colour scale. */
-.dual-range::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 50% 0 auto;
-  height: 4px;
-  transform: translateY(-50%);
-  border-radius: 999px;
-  background: var(--scale);
-  opacity: 0.3;
-}
-
-.dual-range::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 50% 0 auto;
-  height: 4px;
-  transform: translateY(-50%);
-  border-radius: 999px;
-  background: var(--scale);
-  clip-path: inset(0 calc(100% - var(--to)) 0 var(--from));
-}
-
-.dual-range input {
-  position: absolute;
-  /* Above the ::before/::after track lines, so the thumbs are never covered. */
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  margin: 0;
-  background: none;
-  pointer-events: none;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.dual-range input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
-  border: 2px solid #0a0a0a;
-  border-radius: 999px;
-  background: #ffffff;
-  pointer-events: auto;
-  cursor: grab;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.dual-range input::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: 2px solid #0a0a0a;
-  border-radius: 999px;
-  background: #ffffff;
-  pointer-events: auto;
-  cursor: grab;
-}
-
-.dual-range input::-moz-range-track {
-  background: none;
-}
-
-.dual-range input:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-.dual-range input:focus-visible::-moz-range-thumb {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-.dual-range input:focus {
-  outline: none;
-}
-
 .user-pin {
   width: 16px;
   height: 16px;
@@ -593,12 +517,12 @@ select option {
   transform: translateY(-50%) !important;
 }
 
-/* Map +/- match the glass round buttons on the satellite frame and the header. */
+/* Map +/- (and the compass under them): one square box with a hairline frame, like the bars. No shadow. */
 .maplibregl-ctrl-group:not(:empty) {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  background: none;
+  background-color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
   box-shadow: none;
   border-radius: 0;
 }
@@ -608,24 +532,22 @@ select option {
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent) !important;
+  border: 0 !important;
   border-radius: 0;
-  background-color: var(--ink);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: background-color 160ms ease, border-color 160ms ease;
+  background-color: transparent;
+  transition: background-color 160ms ease;
 }
 
 .maplibregl-ctrl-group button + button {
-  border-top: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent) !important;
 }
 
 .maplibregl-ctrl.maplibregl-ctrl-group button:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--ink) 95%, transparent);
-  border-color: color-mix(in srgb, var(--fg) 40%, transparent) !important;
+  background-color: color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
 .maplibregl-ctrl-group button:focus-visible {
-  box-shadow: 0 0 0 2px var(--gulf);
+  box-shadow: inset 0 0 0 2px var(--gulf);
 }
 
 .maplibregl-ctrl-group button:disabled {

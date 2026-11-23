@@ -25,8 +25,12 @@ export default function Compass({ map, label }: { map: MapLibreMap | null; label
   if (!(corner instanceof HTMLElement)) return null;
   const turned = Math.abs(bearing) > 0.5;
   // Hidden, it still holds its place, so the zoom buttons above do not jump when it appears.
+  // The same square box as the +/- group (globals.css): one hairline frame, ink on paper.
   return createPortal(
-    <div className="maplibregl-ctrl" style={{ marginTop: "0.25rem", pointerEvents: "none" }}>
+    <div
+      className={`maplibregl-ctrl maplibregl-ctrl-group transition duration-200 ${turned ? "opacity-100" : "scale-75 opacity-0"}`}
+      style={{ marginTop: "0.375rem", pointerEvents: "none" }}
+    >
       <button
         type="button"
         onClick={() => map?.easeTo({ bearing: 0, pitch: 0, duration: 400 })}
@@ -34,14 +38,11 @@ export default function Compass({ map, label }: { map: MapLibreMap | null; label
         title={label}
         tabIndex={turned ? 0 : -1}
         aria-hidden={!turned}
-        className={`grid size-9 place-items-center rounded-full border border-white/20 bg-ink shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition duration-200 hover:bg-ink active:scale-95 ${
-          turned ? "pointer-events-auto opacity-100" : "pointer-events-none scale-75 opacity-0"
-        }`}
+        className={turned ? "pointer-events-auto" : "pointer-events-none"}
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden style={{ transform: `rotate(${-bearing}deg)` }}>
-          <path d="M12 2.5 15.2 12H8.8Z" fill="#e0533d" />
-          <path d="M12 21.5 8.8 12h6.4Z" fill="currentColor" className="text-white/55" />
-          <circle cx="12" cy="12" r="1.4" fill="var(--ink)" />
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden className="text-white" style={{ transform: `rotate(${-bearing}deg)` }}>
+          <path d="M12 2.5 15.2 12H8.8Z" fill="currentColor" />
+          <path d="M12 21.5 8.8 12h6.4Z" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" opacity="0.5" />
         </svg>
       </button>
     </div>,

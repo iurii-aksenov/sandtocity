@@ -28,7 +28,7 @@ export type SidePick = { label: string; value: string; options: { value: string;
 function YearLabel({ pick, className, children }: { pick?: SidePick; className: string; children: ReactNode }) {
   if (!pick) return <span className={className}>{children}</span>;
   return (
-    <label className={`pointer-events-auto relative inline-flex cursor-pointer items-center gap-1 pe-2 transition hover:brightness-125 ${className}`}>
+    <label className={`pointer-events-auto relative inline-flex cursor-pointer items-center gap-1 transition hover:bg-white/[0.06] ${className}`}>
       <span className="sr-only">{pick.label}</span>
       <span aria-hidden>{children}</span>
       <svg width="10" height="10" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="opacity-70">
@@ -770,27 +770,27 @@ export default function CompareMap({
           setPct((p) => Math.min(96, Math.max(4, p + step)));
         }}
       >
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-[#fff] shadow-[0_0_18px_rgba(0,0,0,0.55)]" />
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#fff] shadow-[0_0_6px_rgba(0,0,0,0.45)]" />
         <div
-          className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
+          className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-stretch bg-ink shadow-[0_4px_16px_rgba(0,0,0,0.25)]"
           style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2)` }}
         >
-          <YearLabel pick={beforePick} className="rounded-none border border-white/15 bg-ink px-3 py-1.5 font-num text-xs font-medium tabular-nums text-sand shadow-lg">
+          <YearLabel pick={beforePick} className="px-2.5 font-num text-[11px] font-medium tabular-nums text-white">
             {beforeLabel}
           </YearLabel>
-          <span className="knob grid size-11 place-items-center rounded-none border-2 border-[#fff] bg-ink text-white shadow-xl">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <span className="knob grid size-8 place-items-center border-x border-white/12 text-white">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
             </svg>
           </span>
-          <YearLabel pick={afterPick} className="rounded-none border border-white/15 bg-ink px-3 py-1.5 font-num text-xs font-medium uppercase tabular-nums text-gulf shadow-lg">
+          <YearLabel pick={afterPick} className="px-2.5 font-num text-[11px] font-medium uppercase tabular-nums text-white">
             {sharpNow ? t.now : afterLabel}
           </YearLabel>
         </div>
         {!touched && (
           <span
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-none bg-ink px-2.5 py-0.5 text-[11px] text-white/80 motion-safe:animate-pulse"
-            style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2 + 34px)` }}
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-px text-[10px] text-white/60"
+            style={{ top: `calc(${inset.top}px + (100% - ${inset.top + inset.bottom}px) / 2 + 26px)` }}
           >
             {t.dragHint}
           </span>

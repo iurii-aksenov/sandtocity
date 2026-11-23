@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { photoThumb, photoYears, titleWithYears, yearColor, type ArchivePhoto } from "@/lib/archive";
+import { photoThumb, photoYears, titleWithYears, type ArchivePhoto } from "@/lib/archive";
 import { photoCopy } from "@/lib/photo-copy";
 import { ChevronIcon, CloseIcon, ExpandIcon } from "./icons";
 import { useI18n } from "./language";
@@ -49,7 +49,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
   if (small) {
     return (
       <aside
-        className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] overflow-auto rounded-2xl border border-white/15 bg-ink p-2.5 shadow-2xl ${place}`}
+        className={`pointer-events-auto absolute z-30 max-h-[min(42dvh,var(--card-room))] overflow-auto border border-white/12 bg-ink p-2.5 shadow-[0_18px_48px_rgba(0,0,0,0.3)] ${place}`}
         style={room}
       >
         <div className="flex gap-3">
@@ -57,11 +57,11 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             type="button"
             onClick={() => setExpandedId(photo.id)}
             aria-label={t.openPhoto}
-            className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-black"
+            className="relative size-[4.5rem] shrink-0 overflow-hidden bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photoThumb(photo)} alt={title} className="h-full w-full object-cover" />
-            <span dir="ltr" className="absolute bottom-1 start-1 rounded-none bg-sand px-1.5 py-0.5 font-num text-[10px] font-medium text-ink">
+            <span dir="ltr" className="absolute bottom-0 start-0 bg-black/70 px-1 py-px font-num text-[10px] text-[#fff]">
               {photoYears(photo)}
             </span>
           </button>
@@ -91,8 +91,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                 type="button"
                 onClick={() => onPick(p.id)}
                 aria-label={titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", true)}
-                className="relative shrink-0 overflow-hidden rounded-md border-2 hover:opacity-90"
-                style={{ borderColor: yearColor(p.year) }}
+                className="shrink-0 transition hover:opacity-80"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photoThumb(p)} alt="" className="size-10 object-cover" />
@@ -112,7 +111,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
   return (
     <aside
       data-photo-card
-      className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink shadow-2xl sm:max-h-[min(70dvh,var(--card-room))] sm:w-[24rem] ${place}`}
+      className={`pointer-events-auto absolute z-30 flex max-h-[min(60dvh,var(--card-room))] flex-col overflow-hidden border border-white/12 bg-ink shadow-[0_18px_48px_rgba(0,0,0,0.3)] sm:max-h-[min(70dvh,var(--card-room))] sm:w-[24rem] ${place}`}
       style={room}
     >
       {/* A short picture so the text, the actions and "Nearby" fit without scrolling. */}
@@ -140,7 +139,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             type="button"
             onClick={onList.onClick}
             title={t.photoListShow}
-            className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-none bg-ink py-1.5 ps-2 pe-3 caps text-white hover:bg-ink"
+            className="absolute start-2 top-2 inline-flex h-8 items-center gap-1 bg-ink ps-1.5 pe-2.5 caps text-white"
           >
             <ChevronIcon size={14} className="rotate-90 rtl:-rotate-90" />
             {onList.label}
@@ -156,18 +155,18 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             <CloseIcon size={15} />
           </button>
         </div>
-        <div className="absolute bottom-2 start-2 flex gap-1.5">
-          <span dir="ltr" className="rounded-none bg-sand px-2.5 py-1 font-num text-[11px] font-medium text-ink">
+        <div className="absolute bottom-0 start-0 flex">
+          <span dir="ltr" className="bg-black/70 px-1.5 py-0.5 font-num text-[11px] text-[#fff]">
             {photoYears(photo)}
           </span>
           {photo.kind === "video" && (
-            <span className="rounded-none bg-ink px-2.5 py-1 font-num text-[11px] text-sand">
+            <span className="bg-black/70 px-1.5 py-0.5 font-num text-[11px] text-[#fff]">
               {t.video}
             </span>
           )}
         </div>
       </div>
-      <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3.5">
+      <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-4">
         <h2 className="font-display text-[17px] leading-snug text-sand">{title}</h2>
         <p className="text-[13px] leading-snug text-white/70">{note}</p>
         {/* Camera → subject in one line, the same as the dashed line on the map. */}
@@ -179,12 +178,12 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           <span className="sr-only">{t.lookingAt}</span>
           <span>{atLabel}</span>
         </p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {space && (
             <button
               type="button"
               onClick={space.onShow}
-              className="rounded-none border border-gulf/40 bg-gulf/10 px-3 py-1.5 caps text-gulf hover:bg-gulf/20"
+              className="bg-sand px-3 py-2 caps text-ink transition hover:opacity-85"
             >
               {t.fromSpace(space.year)}
             </button>
@@ -193,14 +192,14 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             href={photo.sourcePage}
             target="_blank"
             rel="noreferrer"
-            className="rounded-none border border-white/15 px-3 py-1.5 caps text-white/80 hover:bg-white/10 hover:text-white"
+            className="caps text-white/55 underline-offset-4 transition hover:text-white hover:underline"
           >
             {sourceLabel} ↗
           </a>
         </div>
         {nearby.length > 0 && onPick && (
           <div>
-            <p className="mb-1 caps text-white/45">{t.nearby}</p>
+            <p className="mb-1.5 caps text-white/45">{t.nearby}</p>
             <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {nearby.map((p) => {
                 const name = photoCopy(locale, p.id)?.title ?? p.title;
@@ -211,12 +210,11 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
                     onClick={() => onPick(p.id)}
                     title={name}
                     aria-label={titleWithYears(name, p, ", ", true)}
-                    className="relative shrink-0 overflow-hidden rounded-lg border-2 hover:opacity-90"
-                    style={{ borderColor: yearColor(p.year) }}
+                    className="relative shrink-0 transition hover:opacity-80"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photoThumb(p)} alt="" className="size-12 object-cover" />
-                    <span dir="ltr" className="absolute inset-x-0 bottom-0 bg-ink text-center font-num text-[9px] text-sand">
+                    <img src={photoThumb(p)} alt="" className="size-14 object-cover" />
+                    <span dir="ltr" className="absolute bottom-0 start-0 bg-black/70 px-1 font-num text-[9px] text-[#fff]">
                       {photoYears(p)}
                     </span>
                   </button>

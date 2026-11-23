@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { HEADER_ICON, HEADER_ROUND } from "@/lib/chrome";
+import { HEADER_ICON } from "@/lib/chrome";
 import type { Locale } from "@/lib/locale";
 import { MoonIcon, SunIcon } from "./icons";
 import { useI18n } from "./language";
@@ -61,23 +61,16 @@ function setTheme(next: Theme) {
   listeners.forEach((fn) => fn());
 }
 
-/** Sun in the dark theme, moon in the light one: a tap switches. Same round button as search and info. */
-export function ThemeSwitch() {
+/** The theme to switch to, its name and icon: the menu row in site-menu.tsx. */
+export function useThemeToggle() {
   const { locale } = useI18n();
   // The server renders the paper default; the client reads what the head script set.
   const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
   useEffect(ensureTheme, []);
   const next: Theme = theme === "light" ? "dark" : "light";
-  const label = LABELS[locale][next];
-  return (
-    <button
-      type="button"
-      onClick={() => setTheme(next)}
-      aria-label={label}
-      title={label}
-      className={HEADER_ROUND}
-    >
-      {next === "light" ? <SunIcon size={HEADER_ICON} /> : <MoonIcon size={HEADER_ICON} />}
-    </button>
-  );
+  return {
+    label: LABELS[locale][next],
+    icon: next === "light" ? <SunIcon size={HEADER_ICON} /> : <MoonIcon size={HEADER_ICON} />,
+    toggle: () => setTheme(next),
+  };
 }

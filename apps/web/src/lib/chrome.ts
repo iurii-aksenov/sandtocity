@@ -37,15 +37,15 @@ export function useChromeInset() {
   return inset;
 }
 
-/**
- * One look for every control in the map header: the same glass, height, type and colour, so the
- * pills, round buttons and the language menu read as one row. Display (flex, hidden) is left to the caller.
- */
-const GLASS =
-  "border border-white/15 bg-ink text-white/85 transition hover:border-white/30 hover:text-white";
-/** A pill with text: 36 px tall, 12 px medium type; a little tighter on phones so the wordmark fits. */
-export const HEADER_PILL = `h-9 items-center gap-1.5 rounded-none px-3 sm:gap-2 sm:px-3.5 text-[11px] font-medium uppercase tracking-[0.08em] leading-none ${GLASS}`;
-/** An icon-only square button, as tall as the pill. */
-export const HEADER_ROUND = `grid size-9 shrink-0 place-items-center rounded-none ${GLASS}`;
-/** Every icon in the header is this size. */
+/** Every icon in the header and the map panel is this size. */
 export const HEADER_ICON = 16;
+/** An icon-only button on a bar: no frame, a faint wash on hover. Header search and menu, the panel's share, pins, hide. */
+export const ICON_BUTTON =
+  "grid size-9 shrink-0 place-items-center rounded-none text-white/70 transition hover:bg-white/[0.07] hover:text-white active:scale-95";
+/** The solid bars at the top and bottom of the map: paper in the light theme, ink in the dark, one hairline. */
+export const BAR = "bg-ink text-white";
+/** A section link or a tab on a bar: small capitals, the current one underlined (like the text pages' nav). */
+export const barLink = (current: boolean) =>
+  `caps whitespace-nowrap underline-offset-[6px] transition ${
+    current ? "text-white underline decoration-1" : "text-white/55 hover:text-white"
+  }`;
