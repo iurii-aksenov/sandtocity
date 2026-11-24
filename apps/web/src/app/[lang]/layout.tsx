@@ -31,6 +31,10 @@ const serif = Instrument_Serif({
   variable: "--font-serif",
   weight: "400",
   style: ["normal", "italic"],
+  // No generated fallback (metric-matched Times): it would catch Cyrillic before Cormorant Garamond gets
+  // to it. Turbopack ignores adjustFontFallback: false, so the list is emptied as well.
+  adjustFontFallback: false,
+  fallback: [],
 });
 
 // Russian titles and subtitles: Instrument Serif has no Cyrillic. Loaded only on Russian pages.
