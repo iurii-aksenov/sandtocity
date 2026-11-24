@@ -149,12 +149,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Саадият (планируемая площадка)",
       at: "Остров Саадият",
     },
-    louvre_ad: {
-      title: "Лувр Абу-Даби",
-      note: "Музей на острове Саадият.",
-      from: "У Лувра Абу-Даби",
-      at: "Лувр Абу-Даби",
-    },
     dubai_night_2009: {
       title: "Дубай ночью с МКС",
       note: "NASA ISS020-E-39932, 11 сентября 2009, около 02:00 по местному. Palm Jumeirah уже светится; спираль в глубине — верблюжьи бега. Общественное достояние.",
@@ -328,12 +322,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "С набережной Бизнес-Бэй, май 2024.",
       from: "Набережная Бизнес-Бэй",
       at: "Бурдж-Халифа",
-    },
-    arina_fountain_above: {
-      title: "Озеро Дубайского фонтана сверху",
-      note: "Вечерняя толпа вокруг озера у Дубай-Молла, февраль 2026.",
-      from: "Верхний этаж в Даунтауне (прибл.)",
-      at: "Озеро Дубайского фонтана",
     },
     arina_al_qudra: {
       title: "Озёра Аль-Кудра в пустыне",
@@ -769,12 +757,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "السعديات (الموقع المخطّط)",
       at: "جزيرة السعديات",
     },
-    louvre_ad: {
-      title: "اللوفر أبوظبي",
-      note: "متحف على جزيرة السعديات.",
-      from: "قرب اللوفر أبوظبي",
-      at: "اللوفر أبوظبي",
-    },
     dubai_night_2009: {
       title: "دبي ليلاً من المحطة الفضائية",
       note: "ناسا ISS020-E-39932، 11 سبتمبر 2009، نحو الساعة 02:00 محلياً. نخلة جميرا مضاءة؛ اللولب في الداخل مضمار هجن. ملكية عامة.",
@@ -948,12 +930,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "من واجهة الخليج التجاري المائية، مايو 2024.",
       from: "واجهة الخليج التجاري",
       at: "برج خليفة",
-    },
-    arina_fountain_above: {
-      title: "بحيرة نافورة دبي من الأعلى",
-      note: "حشود المساء حول البحيرة قرب دبي مول، فبراير 2026.",
-      from: "طابق مرتفع في وسط المدينة (تقريبي)",
-      at: "بحيرة نافورة دبي",
     },
     arina_al_qudra: {
       title: "بحيرات القدرة في الصحراء",
@@ -1389,12 +1365,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Saadiyat (terreno previsto)",
       at: "Isla de Saadiyat",
     },
-    louvre_ad: {
-      title: "Louvre Abu Dhabi",
-      note: "Museo en la isla de Saadiyat.",
-      from: "Junto al Louvre Abu Dhabi",
-      at: "Louvre Abu Dhabi",
-    },
     dubai_night_2009: {
       title: "Dubái de noche, desde la EEI",
       note: "NASA ISS020-E-39932, 11 de septiembre de 2009, hacia las 02:00 hora local. Palm Jumeirah ya está iluminada; la espiral del interior es un circuito de carreras de camellos. Dominio público.",
@@ -1568,12 +1538,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "Desde la orilla de Business Bay, mayo de 2024.",
       from: "Orilla de Business Bay",
       at: "Burj Khalifa",
-    },
-    arina_fountain_above: {
-      title: "El lago de la Fuente de Dubái desde arriba",
-      note: "Gente al atardecer en torno al lago junto a Dubai Mall, febrero de 2026.",
-      from: "Piso alto en Downtown (aprox.)",
-      at: "Lago de la Fuente de Dubái",
     },
     arina_al_qudra: {
       title: "Lagos de Al Qudra, en el desierto",
@@ -2009,12 +1973,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Saadiyat (site prévu)",
       at: "Île de Saadiyat",
     },
-    louvre_ad: {
-      title: "Louvre Abu Dhabi",
-      note: "Musée sur l’île de Saadiyat.",
-      from: "Près du Louvre Abu Dhabi",
-      at: "Louvre Abu Dhabi",
-    },
     dubai_night_2009: {
       title: "Dubaï de nuit, vue de l’ISS",
       note: "NASA ISS020-E-39932, 11 septembre 2009, vers 2\u00a0h, heure locale. Palm Jumeirah est déjà éclairée\u202f; la spirale à l’intérieur des terres est une piste de courses de chameaux. Domaine public.",
@@ -2188,12 +2146,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "Depuis les quais de Business Bay, mai 2024.",
       from: "Quais de Business Bay",
       at: "Burj Khalifa",
-    },
-    arina_fountain_above: {
-      title: "Le lac de la fontaine de Dubaï vu d’en haut",
-      note: "Foule du soir autour du lac près du Dubai Mall, février 2026.",
-      from: "Étage élevé à Downtown (approx.)",
-      at: "Lac de la fontaine de Dubaï",
     },
     arina_al_qudra: {
       title: "Les lacs d’Al Qudra, dans le désert",
@@ -2629,12 +2581,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "सादियात (योजनाबद्ध साइट)",
       at: "सादियात द्वीप",
     },
-    louvre_ad: {
-      title: "लूव्र अबू धाबी",
-      note: "सादियात द्वीप पर संग्रहालय।",
-      from: "लूव्र अबू धाबी के पास",
-      at: "लूव्र अबू धाबी",
-    },
     dubai_night_2009: {
       title: "रात में दुबई, ISS से",
       note: "NASA ISS020-E-39932, 11 सितंबर 2009, स्थानीय समय लगभग 02:00। पाम जुमेराह पर पहले से रोशनी है; अंदर का घुमावदार घेरा ऊँट दौड़ का ट्रैक है। सार्वजनिक डोमेन।",
@@ -2808,12 +2754,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "बिज़नेस बे के जल-तट से, मई 2024।",
       from: "बिज़नेस बे का जल-तट",
       at: "बुर्ज ख़लीफ़ा",
-    },
-    arina_fountain_above: {
-      title: "ऊपर से दुबई फ़ाउंटेन की झील",
-      note: "दुबई मॉल के पास झील के चारों ओर शाम की भीड़, फ़रवरी 2026।",
-      from: "डाउनटाउन में ऊँची मंज़िल (लगभग)",
-      at: "दुबई फ़ाउंटेन की झील",
     },
     arina_al_qudra: {
       title: "रेगिस्तान में अल क़ुद्रा झीलें",
@@ -3249,12 +3189,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "سعدیات (منصوبہ بند سائٹ)",
       at: "سعدیات جزیرہ",
     },
-    louvre_ad: {
-      title: "لوور ابوظہبی",
-      note: "سعدیات جزیرے پر عجائب گھر۔",
-      from: "لوور ابوظہبی کے قریب",
-      at: "لوور ابوظہبی",
-    },
     dubai_night_2009: {
       title: "رات میں دبئی، خلائی اسٹیشن سے",
       note: "NASA ISS020-E-39932، 11 ستمبر 2009، مقامی وقت تقریباً 02:00۔ پام جمیرا پر پہلے سے روشنی ہے؛ اندر کا چکر اونٹ دوڑ کا ٹریک ہے۔ پبلک ڈومین۔",
@@ -3428,12 +3362,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "بزنس بے کے کنارے سے، مئی 2024۔",
       from: "بزنس بے کا کنارہ",
       at: "برج خلیفہ",
-    },
-    arina_fountain_above: {
-      title: "اوپر سے دبئی فاؤنٹین کی جھیل",
-      note: "دبئی مال کے پاس جھیل کے گرد شام کا ہجوم، فروری 2026۔",
-      from: "ڈاؤن ٹاؤن میں اونچی منزل (تقریباً)",
-      at: "دبئی فاؤنٹین کی جھیل",
     },
     arina_al_qudra: {
       title: "صحرا میں القدرہ جھیلیں",
@@ -3869,12 +3797,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "萨迪亚特（规划用地）",
       at: "萨迪亚特岛",
     },
-    louvre_ad: {
-      title: "阿布扎比卢浮宫",
-      note: "萨迪亚特岛上的博物馆。",
-      from: "阿布扎比卢浮宫附近",
-      at: "阿布扎比卢浮宫",
-    },
     dubai_night_2009: {
       title: "迪拜夜景，摄于国际空间站",
       note: "NASA ISS020-E-39932，2009 年 9 月 11 日，当地时间约 02:00。朱美拉棕榈岛已亮起灯光；内陆的螺旋形是骆驼赛道。公有领域。",
@@ -4048,12 +3970,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "摄于商业湾水岸，2024 年 5 月。",
       from: "商业湾水岸",
       at: "哈利法塔",
-    },
-    arina_fountain_above: {
-      title: "俯瞰迪拜喷泉湖",
-      note: "迪拜购物中心旁湖边的傍晚人潮，2026 年 2 月。",
-      from: "市中心某高层（大致）",
-      at: "迪拜喷泉湖",
     },
     arina_al_qudra: {
       title: "沙漠中的古德拉湖",

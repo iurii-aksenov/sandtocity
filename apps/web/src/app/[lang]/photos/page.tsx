@@ -51,7 +51,6 @@ const COLLAGE = [
   "palm_iss_2005",
   "burj_2008b",
   "sheikh_zayed_mosque",
-  "louvre_ad",
   "dxb_creek_iss_2021",
   "al_ain_oasis",
 ];

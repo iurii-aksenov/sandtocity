@@ -555,29 +555,6 @@
       "src": "/archive/saadiyat_model.jpg"
     },
     {
-      "id": "louvre_ad",
-      "year": 2020,
-      "kind": "ground",
-      "emirate": "abu_dhabi",
-      "title": "Louvre Abu Dhabi",
-      "note": "Museum on Saadiyat Island.",
-      "shotFrom": {
-        "lat": 24.5336,
-        "lng": 54.398,
-        "label": "Near Louvre Abu Dhabi"
-      },
-      "subject": {
-        "lat": 24.5338,
-        "lng": 54.3982,
-        "label": "Louvre Abu Dhabi"
-      },
-      "bearing": null,
-      "credit": "Davide Mauro",
-      "license": "CC BY-SA 4.0",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File%3ALouvre_Abu_Dhabi_01.jpg",
-      "src": "/archive/louvre_ad.jpg"
-    },
-    {
       "id": "dubai_night_2009",
       "year": 2009,
       "kind": "orbital",
@@ -1244,29 +1221,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_business_bay.jpg",
       "src": "/archive/arina_business_bay.jpg",
-      "emirate": "dubai"
-    },
-    {
-      "id": "arina_fountain_above",
-      "year": 2026,
-      "kind": "ground",
-      "title": "Dubai Fountain lake from above",
-      "note": "Evening crowds around the lake by Dubai Mall, February 2026.",
-      "shotFrom": {
-        "lat": 25.19567,
-        "lng": 55.27802,
-        "label": "High floor in Downtown (approx.)"
-      },
-      "subject": {
-        "lat": 25.196,
-        "lng": 55.2765,
-        "label": "Dubai Fountain lake"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_fountain_above.jpg",
-      "src": "/archive/arina_fountain_above.jpg",
       "emirate": "dubai"
     },
     {
