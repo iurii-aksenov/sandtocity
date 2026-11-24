@@ -50,13 +50,9 @@ function Beam({ src, position, clip, credit, creditClass, className }: { src: st
   );
 }
 
-/** "01 IT" under a portrait. */
-function ViewLabel({ n, label, className }: { n: string; label: string; className: string }) {
-  return (
-    <p className={`caps absolute z-[1] whitespace-nowrap text-white/60 ${className}`}>
-      <span className="font-num text-white/40">{n}</span> {label}
-    </p>
-  );
+/** "IT" under a portrait. */
+function ViewLabel({ label, className }: { label: string; className: string }) {
+  return <p className={`caps absolute z-[1] whitespace-nowrap text-white/60 ${className}`}>{label}</p>;
 }
 
 /**
@@ -90,7 +86,7 @@ function AboutCover({ title, subtitle, views, groundCredit, dir }: { title: stri
             credit={groundCredit}
             creditClass="end-3 bottom-[calc(10%+0.9rem)]"
           />
-          <ViewLabel n="01" label={views[1]} className="start-0 top-[calc(var(--t)+var(--h)+0.5rem)]" />
+          <ViewLabel label={views[1]} className="start-0 top-[calc(var(--t)+var(--h)+0.5rem)]" />
         </div>
       </div>
 
@@ -105,7 +101,7 @@ function AboutCover({ title, subtitle, views, groundCredit, dir }: { title: stri
           creditClass="start-3 top-[calc(10%+0.9rem)]"
         />
         <Portrait src="/about/yurii.jpg" className="end-[var(--s)] top-[var(--t)]" />
-        <ViewLabel n="02" label={views[0]} className="end-[var(--s)] top-[calc(var(--t)+var(--h)+0.5rem)]" />
+        <ViewLabel label={views[0]} className="end-[var(--s)] top-[calc(var(--t)+var(--h)+0.5rem)]" />
       </div>
     </section>
   );
