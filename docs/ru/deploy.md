@@ -21,17 +21,13 @@
 
 Из корня репозитория:
 
-```bash
-pnpm --filter web exec wrangler login
-```
+Запушьте в `main`. Job `deploy` в `.github/workflows/ci.yml` запускается после проверок: убеждается, что все фото из `public/archive/manifest.json` (оригинал, миниатюра, обложка) и оба портрета автора лежат в R2, собирает OpenNext и заливает Worker. Фото архива и автора Worker отдаёт из R2 по адресам `/archive/*` и `/about/*` (`worker.mjs`, binding `MEDIA`), поэтому сборке медиа с ноутбука не нужны. Деплои идут по одному, новый пуш ждёт текущий. Передеплоить текущий `main` без коммита: `gh workflow run ci`.
 
-В первый раз откроется браузер, OAuth-токен сохранится вне репозитория. Для деплоя из CI вместо этого положите `CLOUDFLARE_API_TOKEN` в shell или в секреты CI, не в файл, который коммитится.
+Новые фото или перерисованная обложка сайта: сначала `scripts/media.sh r2`, потом пуш. Скрипт пишет `apps/web/og-site.version` (`?v=` обложки), закоммитьте его, если он поменялся. Пуш раньше загрузки остановит деплой со списком недостающих файлов, сайт останется прежним.
 
-```bash
-scripts/deploy.sh
-```
+Секреты GitHub для деплоя (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (шаблон **Edit Cloudflare Workers**, только этот аккаунт), `CLOUDFLARE_ACCOUNT_ID` и значения сборки из `apps/web/.env.production.local` / `.env.local`: `NEXT_PUBLIC_MEDIA_URL` (обязательно), `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SATELLITE_PROVIDER`, `NEXT_PUBLIC_TILES_URL`, `NEXT_PUBLIC_ARCGIS_KEY`, `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_CF_BEACON_TOKEN`.
 
-Скрипт публикует ровно коммит из `origin/main`, а не рабочую папку. Он останавливается, если в `main` есть незакоммиченные правки или коммит не запушен. Потом переводит отдельный worktree `../_worktrees/deploy` на этот коммит (в первый раз создаёт его), копирует туда медиа, которых нет в git (`public/archive`, `public/about`), собирает OpenNext, не загружает сборку без фото архива и заливает Worker. Env-файлы копируются в worktree, только если их там нет. Не запускайте `pnpm --filter web run deploy` в этой папке: он выкладывает всё, что лежит на диске, вместе с недоделанными правками. Адрес будет вида `https://sandtocity.<account>.workers.dev`, пока не привязан свой домен.
+Не запускайте `pnpm --filter web run deploy` на ноутбуке: он выкладывает всё, что лежит на диске, вместе с недоделанными правками. Откатить неудачную версию: `pnpm --filter web exec wrangler rollback`.
 
 Проверка: сравнение открывается, справа живой спутник, слева зимний JPEG выбранного года, в режиме фото есть пины, адрес внутри ОАЭ переносит карту к точке.
 
@@ -47,7 +43,7 @@ NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 
 Это публичное значение, не секрет. `NEXT_PUBLIC_TILES_URL` оставьте пустым, пока нет мозаики PMTiles.
 
-После смены положите тот же файл и в `../_worktrees/deploy/apps/web/` (скрипт копирует env-файлы, только если их там нет) и запустите `scripts/deploy.sh`.
+После смены обновите секрет `NEXT_PUBLIC_SITE_URL` в GitHub и запустите `gh workflow run ci`.
 
 4. Закройте адрес `workers.dev`: добавьте `"workers_dev": false` в `apps/web/wrangler.jsonc` и передеплойте. Только после того, как сайт открывается по домену, иначе у сайта не останется адреса.
 

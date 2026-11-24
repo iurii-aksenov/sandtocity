@@ -194,10 +194,10 @@ pnpm --filter web preview
 
 ```bash
 pnpm --filter web exec wrangler login
-scripts/deploy.sh
+git push   # CI публикует main в Cloudflare
 ```
 
-`wrangler` — программа Cloudflare для публикации. `wrangler login` один раз открывает браузер, ключ входа остаётся на ноутбуке. `scripts/deploy.sh` собирает запушенный `main` и загружает его. Шаги, домен и какие ключи для этого не нужны: [deploy.md](deploy.md). Пошагово для владельца: [launch.md](launch.md). Открытые задачи: [TODO.md](TODO.md).
+`wrangler` — программа Cloudflare для публикации. `wrangler login` один раз открывает браузер, ключ входа остаётся на ноутбуке. Публикует CI: каждый пуш в `main` после проверок уходит на сайт. Шаги, домен и какие ключи для этого не нужны: [deploy.md](deploy.md). Пошагово для владельца: [launch.md](launch.md). Открытые задачи: [TODO.md](TODO.md).
 
 Переменные `NEXT_PUBLIC_*` попадают в браузерный бандл: туда кладём только публичное (URL тайлов, URL сайта). См. `apps/web/.env.example`.
 

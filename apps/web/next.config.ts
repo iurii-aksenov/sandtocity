@@ -6,10 +6,10 @@ import { LOCALE_COOKIE, LOCALES, type Locale } from "./src/lib/locale";
 /** Any path that does not already start with a locale segment. */
 const UNPREFIXED = "/:path((?!(?:en|ru|ar|es|fr|hi|ur|zh)(?:/|$)).+)";
 
-// Version of the site link-preview card (public/og/site.jpg, drawn by prebuild). Its URL never
-// changes otherwise, so messengers keep showing the old picture after it is redrawn.
-const SITE_OG_FILE = "public/og/site.jpg";
-const ogSiteVersion = existsSync(SITE_OG_FILE) ? createHash("md5").update(readFileSync(SITE_OG_FILE)).digest("hex").slice(0, 8) : "";
+// Version of the site link-preview card (public/og/site.jpg in R2). Its URL never changes otherwise,
+// so messengers keep showing the old picture after it is redrawn. The hash of the uploaded file is
+// written to og-site.version by `scripts/media.sh r2`, so a CI build, which has no media, knows it too.
+const ogSiteVersion = existsSync("og-site.version") ? readFileSync("og-site.version", "utf8").trim() : "";
 // The look of every other card (place pairs, "My year", photos) comes from the script that draws them:
 // a new look gets new URLs, so messengers drop the cached old pictures.
 const ogStyleVersion = createHash("md5").update(readFileSync("scripts/og-images.mjs")).digest("hex").slice(0, 8);

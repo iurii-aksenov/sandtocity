@@ -5,7 +5,7 @@
 #   scripts/media.sh backup    laptop → Drive (adds and updates, never deletes in Drive)
 #   scripts/media.sh restore   Drive → laptop (fresh clone or new machine)
 #   scripts/media.sh status    sizes on both sides
-#   scripts/media.sh r2        public/samples, public/og and public/tiles → Cloudflare R2 (the site serves them from there)
+#   scripts/media.sh r2        public/samples, og, tiles, archive and about → Cloudflare R2 (the site serves them from there)
 #
 # Override the destination:  SANDTOCITY_MEDIA_DIR="/path/to/folder" scripts/media.sh backup
 # R2: uses an rclone remote named "r2" if configured, otherwise Wrangler (`wrangler login`, no key).
@@ -68,7 +68,16 @@ case "${1:-}" in
   r2)
     # Copies new and changed frames, deletes nothing in the bucket. Frames keep their year
     # as the file name, so a re-export must not be cached forever: one day.
+    # Archive and author photos go too: CI builds the site without them, the Worker reads them from R2.
+    # Push the commit only after this: CI refuses to deploy while a photo of the manifest is missing in R2.
     bucket="${SANDTOCITY_R2_BUCKET:-sandtocity-media}"
+    (cd "$root/apps/web" && node scripts/archive-thumbs.mjs)
+    # The site card's ?v= (next.config.ts): the hash of the card now in R2. Commit the file if it changed.
+    og_version() {
+      local card="$root/apps/web/public/og/site.jpg"
+      [ -f "$card" ] && md5 -q "$card" | cut -c1-8 > "$root/apps/web/og-site.version"
+      return 0
+    }
     if command -v rclone >/dev/null && rclone listremotes | grep -qx "r2:"; then
       rclone copy "$root/apps/web/public/samples" "r2:$bucket/samples" \
         --exclude '.DS_Store' --exclude 'catalog.json' \
@@ -78,7 +87,12 @@ case "${1:-}" in
         --exclude '.DS_Store' --header-upload "Cache-Control: public, max-age=86400" --transfers 8 --progress
       [ -d "$root/apps/web/public/tiles" ] && rclone copy "$root/apps/web/public/tiles" "r2:$bucket/tiles" \
         --header-upload "Cache-Control: public, max-age=86400" --progress
-      echo "✓ uploaded to r2:$bucket/samples and tiles (rclone)"
+      for d in archive about; do
+        rclone copy "$root/apps/web/public/$d" "r2:$bucket/$d" \
+          --exclude '.DS_Store' --exclude 'manifest.json' --header-upload "Cache-Control: public, max-age=86400" --transfers 8 --progress
+      done
+      og_version
+      echo "✓ uploaded to r2:$bucket (rclone)"
       exit 0
     fi
     # No rclone remote: upload with Wrangler, which uses the `wrangler login` session, so no
@@ -86,10 +100,10 @@ case "${1:-}" in
     web="$root/apps/web"
     stamp="$web/.r2-uploaded"
     list="$(mktemp)"
-    (cd "$web/public" && dirs="samples"; for d in og tiles; do [ -d "$d" ] && dirs="$dirs $d"; done; if [ -f "$stamp" ]; then find $dirs -type f -newer "$stamp"; else find $dirs -type f; fi) \
-      | grep -v -e '\.DS_Store$' -e '/catalog\.json$' > "$list" || true
+    (cd "$web/public" && dirs="samples"; for d in og tiles archive about; do [ -d "$d" ] && dirs="$dirs $d"; done; if [ -f "$stamp" ]; then find $dirs -type f -newer "$stamp"; else find $dirs -type f; fi) \
+      | grep -v -e '\.DS_Store$' -e '/catalog\.json$' -e '^archive/manifest\.json$' > "$list" || true
     total=$(wc -l < "$list" | tr -d ' ')
-    [ "$total" = 0 ] && { echo "✓ nothing new to upload"; rm -f "$list"; exit 0; }
+    [ "$total" = 0 ] && { og_version; echo "✓ nothing new to upload"; rm -f "$list"; exit 0; }
     echo "→ $total files to r2:$bucket via wrangler (8 at a time)"
     export bucket web
     failed=$(xargs -P 8 -I{} sh -c '
@@ -107,6 +121,7 @@ case "${1:-}" in
     rm -f "$list"
     if [ -n "$failed" ]; then echo "$failed" >&2; echo "✖ some uploads failed, run again" >&2; exit 1; fi
     touch "$stamp"
+    og_version
     echo "✓ uploaded $total files to r2:$bucket (wrangler)"
     ;;
   *)

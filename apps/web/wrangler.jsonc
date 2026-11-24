@@ -1,5 +1,5 @@
 // Cloudflare Workers config. Contains NO secrets and no account id:
-//   * authenticate with `pnpm wrangler login` (browser) on your laptop;
+//   * deployed by CI on every push to main (.github/workflows/ci.yml, CLOUDFLARE_API_TOKEN secret);
 //   * runtime secrets, if ever needed: `pnpm wrangler secret put NAME` (local copy in .dev.vars, git-ignored).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -30,6 +30,8 @@
   // Workers Paid: no request may burn more than 2 s of CPU (a page render is ~180 ms, the slowest
   // seen 744 ms), so a pathological request cannot run up the bill. Free plan ignores this.
   "limits": { "cpu_ms": 2000 },
+  // /archive/* and /about/* photos (worker.mjs): not in git, so not in a CI build.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sandtocity-media" }],
   "services": [
     { "binding": "WORKER_SELF_REFERENCE", "service": "sandtocity" }
   ],

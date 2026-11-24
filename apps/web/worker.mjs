@@ -6,16 +6,42 @@
 // script hammering pages from one address would turn straight into money. 300 a minute is far above
 // a person or a search crawler (one page every 2 s is 30 a minute).
 //
-// Absent under `next dev`, which does not use this file.
+// Archive and author photos (/archive/*, /about/*) are not in git, so a CI build has none of them:
+// they live in R2 (bucket sandtocity-media, binding MEDIA) and are served from here under the same
+// addresses. Same origin, so the photo download link and the structured-data URLs stay as they are.
+// They skip the page limit: a Photos screen alone asks for a hundred thumbnails.
+//
+// Absent under `next dev`, which does not use this file and serves public/ itself.
 import handler from "./.open-next/worker.js";
+
+const MEDIA_PATH = /^\/(archive|about)\/[A-Za-z0-9_\-/]+\.(jpg|jpeg|png|webp)$/;
+
+/**
+ * @param {Request} request
+ * @param {string} pathname
+ * @param {{ get(key: string): Promise<null | { body: ReadableStream; httpEtag: string; writeHttpMetadata(h: Headers): void }> }} bucket
+ */
+async function fromMedia(request, pathname, bucket) {
+  const object = await bucket.get(pathname.slice(1));
+  if (!object) return new Response("Not found", { status: 404 });
+  const headers = new Headers();
+  object.writeHttpMetadata(headers);
+  headers.set("ETag", object.httpEtag);
+  headers.set("Cache-Control", "public, max-age=86400");
+  return new Response(request.method === "HEAD" ? null : object.body, { headers });
+}
 
 const worker = {
   /**
    * @param {Request} request
-   * @param {{ PAGE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> } }} env
+   * @param {{ PAGE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> }; MEDIA?: Parameters<typeof fromMedia>[2] }} env
    * @param {unknown} ctx
    */
   async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    if (env.MEDIA && (request.method === "GET" || request.method === "HEAD") && MEDIA_PATH.test(pathname) && !pathname.includes("..")) {
+      return fromMedia(request, pathname, env.MEDIA);
+    }
     const ip = request.headers.get("cf-connecting-ip");
     if (ip && env.PAGE_LIMITER) {
       const { success } = await env.PAGE_LIMITER.limit({ key: ip });

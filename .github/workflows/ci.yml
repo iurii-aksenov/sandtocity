@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Redeploy the current main by hand: Actions → ci → Run workflow, or `gh workflow run ci`.
+  workflow_dispatch:
 
-# Least privilege: CI only reads the code. It uses no secrets at all.
+# Least privilege: CI only reads the code. Secrets are used by the deploy job alone, on main.
 permissions:
   contents: read
 
@@ -58,3 +60,47 @@ jobs:
       - run: pnpm --filter web build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+
+  # Every push to main goes live once the checks pass. The build has no media (not in git):
+  # frames, previews and tiles come from R2 via NEXT_PUBLIC_MEDIA_URL, photos via the Worker's R2 binding.
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [secrets, pipeline, web]
+    runs-on: ubuntu-latest
+    # One deploy at a time, never cancelled halfway; a newer push waits and then goes out.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_MEDIA_URL: ${{ secrets.NEXT_PUBLIC_MEDIA_URL }}
+      NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_SATELLITE_PROVIDER: ${{ secrets.NEXT_PUBLIC_SATELLITE_PROVIDER }}
+      NEXT_PUBLIC_TILES_URL: ${{ secrets.NEXT_PUBLIC_TILES_URL }}
+      NEXT_PUBLIC_ARCGIS_KEY: ${{ secrets.NEXT_PUBLIC_ARCGIS_KEY }}
+      NEXT_PUBLIC_MAPBOX_TOKEN: ${{ secrets.NEXT_PUBLIC_MAPBOX_TOKEN }}
+      NEXT_PUBLIC_CF_BEACON_TOKEN: ${{ secrets.NEXT_PUBLIC_CF_BEACON_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: photos are in R2
+        run: node apps/web/scripts/check-media.mjs
+      - name: build
+        working-directory: apps/web
+        run: |
+          test -n "$NEXT_PUBLIC_MEDIA_URL" || { echo "NEXT_PUBLIC_MEDIA_URL secret is empty"; exit 1; }
+          pnpm exec opennextjs-cloudflare build
+          node scripts/assets-ignore.mjs
+      - name: deploy
+        working-directory: apps/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec opennextjs-cloudflare deploy

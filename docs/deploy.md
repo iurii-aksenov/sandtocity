@@ -1,6 +1,6 @@
 # Deploy
 
-The site is a Next.js app on Cloudflare Workers via OpenNext. There is no database and no tile server of our own. Winter frames (JPEG and WebP), timelapse videos (MP4) and the 27 archive photos ship inside the Worker assets (`apps/web/public/samples`, `apps/web/public/archive`, about 175 MB). They are **not in git**: they live on the laptop and in Google Drive. The sharp “Now” picture and the Photos basemap are Esri tiles loaded by the browser. Address search calls Nominatim from the Worker (`/api/geocode`).
+The site is a Next.js app on Cloudflare Workers via OpenNext. There is no database and no tile server of our own. Winter frames, link previews and country tiles are served from R2 (`media.sandtocity.ae`); archive and author photos are in the same bucket and the Worker serves them under `/archive/*` and `/about/*` (`worker.mjs`, binding `MEDIA`). None of it is **in git**: it lives on the laptop and in Google Drive, and goes to R2 with `scripts/media.sh r2`. The Worker itself is built from git alone, so CI can build and deploy it. The sharp “Now” picture and the Photos basemap are Esri tiles loaded by the browser. Address search calls Nominatim from the Worker (`/api/geocode`).
 
 Node **22 or newer**. Wrangler config is `apps/web/wrangler.jsonc` (name `sandtocity`). It deliberately has no account id and no secrets.
 
@@ -19,17 +19,13 @@ You do **not** need a Sentinel, Landsat, Esri, or Nominatim key for this deploy.
 
 From the repo root:
 
-```bash
-pnpm --filter web exec wrangler login
-```
+Push to `main`. The `deploy` job in `.github/workflows/ci.yml` runs after the checks pass: it checks that every photo of `public/archive/manifest.json` (original, thumbnail, cover) and both author portraits are in R2, builds with OpenNext and uploads the Worker. One deploy at a time; a newer push waits for the running one. Redeploy the current `main` without a commit: `gh workflow run ci`.
 
-The first time this opens a browser and stores the OAuth token outside the repo. To deploy from CI instead, put `CLOUDFLARE_API_TOKEN` in the shell or the CI secret store, never in a file that is committed.
+New photos or a redrawn site card: `scripts/media.sh r2` first, then push. The script also writes `apps/web/og-site.version` (the card's `?v=`); commit it when it changes. A push before the upload fails the deploy with the list of missing files, and the site stays as it was.
 
-```bash
-scripts/deploy.sh
-```
+GitHub secrets the job needs (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, this account only), `CLOUDFLARE_ACCOUNT_ID`, and the build values from `apps/web/.env.production.local` / `.env.local`: `NEXT_PUBLIC_MEDIA_URL` (required), `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SATELLITE_PROVIDER`, `NEXT_PUBLIC_TILES_URL`, `NEXT_PUBLIC_ARCGIS_KEY`, `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_CF_BEACON_TOKEN`. A changed value goes live with the next deploy.
 
-It publishes exactly the commit on `origin/main`, never the working tree: it stops if `main` has uncommitted changes or is not pushed, moves the deploy worktree `../_worktrees/deploy` to that commit (creates it the first time), copies the media that is not in git (`public/archive`, `public/about`) from this checkout, builds with OpenNext, refuses to upload a build without the archive photos, and uploads the Worker. Env files are copied into the worktree only when it has none. Do not run `pnpm --filter web run deploy` in this checkout: it ships whatever is on disk, unfinished edits included. The URL looks like `https://sandtocity.<account>.workers.dev` until a custom domain is attached.
+Do not run `pnpm --filter web run deploy` on the laptop: it ships whatever is on disk, unfinished edits included. Roll back a bad version: `pnpm --filter web exec wrangler rollback`.
 
 Check it: swipe opens, the right side is the live satellite, a year on the left is a winter JPEG, Photos shows pins, and an address inside the UAE flies to a point.
 
@@ -45,7 +41,7 @@ NEXT_PUBLIC_SITE_URL=https://sandtocity.ae
 
 This value is public. It is not a secret. Leave `NEXT_PUBLIC_TILES_URL` empty until a PMTiles mosaic exists.
 
-Redeploy after changing it: put the same file into `../_worktrees/deploy/apps/web/` too (the script copies env files only when they are missing there), then `scripts/deploy.sh`.
+Redeploy after changing it: update the `NEXT_PUBLIC_SITE_URL` secret in GitHub, then `gh workflow run ci`.
 
 4. Close the `workers.dev` address: add `"workers_dev": false` to `apps/web/wrangler.jsonc` and redeploy. Do it only after the domain opens the site, otherwise the site has no address at all.
 
