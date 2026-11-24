@@ -7,6 +7,8 @@ import type { Locale } from "./locale";
  */
 export type HowCopy = {
   aboutSubtitle: string;
+  /** The two points of view on the About cover: Yurii's, then Arina's. */
+  aboutViews: [string, string];
   howSubtitle: string;
   pipelineTitle: string;
   pipelineLede: string;
@@ -35,6 +37,7 @@ export type HowCopy = {
 
 const en: HowCopy = {
   aboutSubtitle: "two people in Dubai, one map of forty years",
+  aboutViews: ["IT", "Architecture"],
   howSubtitle: "from satellite passes to one picture a year",
   pipelineTitle: "From scenes to a frame",
   pipelineLede: "Every frame on the map is put together from dozens of satellite passes over one winter. Six steps, the same for every year and every place.",
@@ -67,6 +70,7 @@ const en: HowCopy = {
 
 const ru: HowCopy = {
   aboutSubtitle: "два человека в Дубае и карта сорока лет",
+  aboutViews: ["ИТ", "Архитектура"],
   howSubtitle: "от пролётов спутника к одному снимку в год",
   pipelineTitle: "Как из пролётов получается кадр",
   pipelineLede: "Каждый кадр на карте собран из десятков пролётов спутника за одну зиму. Шесть шагов, одинаковых для каждого года и каждого места.",
@@ -99,6 +103,7 @@ const ru: HowCopy = {
 
 const ar: HowCopy = {
   aboutSubtitle: "شخصان في دبي وخريطة لأربعين عامًا",
+  aboutViews: ["تقنية المعلومات", "العمارة"],
   howSubtitle: "من مرور القمر الصناعي إلى صورة واحدة لكل سنة",
   pipelineTitle: "من المشاهد إلى الإطار",
   pipelineLede: "كل إطار على الخريطة مُركَّب من عشرات مرات مرور الأقمار الصناعية خلال شتاء واحد. ست خطوات، هي نفسها لكل سنة ولكل مكان.",
@@ -131,6 +136,7 @@ const ar: HowCopy = {
 
 const es: HowCopy = {
   aboutSubtitle: "dos personas en Dubái, un mapa de cuarenta años",
+  aboutViews: ["TI", "Arquitectura"],
   howSubtitle: "de las pasadas del satélite a una imagen por año",
   pipelineTitle: "De las escenas al fotograma",
   pipelineLede: "Cada fotograma del mapa se compone de decenas de pasadas de satélite durante un invierno. Seis pasos, iguales para cada año y cada lugar.",
@@ -163,6 +169,7 @@ const es: HowCopy = {
 
 const fr: HowCopy = {
   aboutSubtitle: "deux personnes à Dubaï, une carte de quarante ans",
+  aboutViews: ["Informatique", "Architecture"],
   howSubtitle: "des passages du satellite à une image par an",
   pipelineTitle: "Des scènes à l’image",
   pipelineLede: "Chaque image de la carte est assemblée à partir de dizaines de passages satellite au cours d’un hiver. Six étapes, les mêmes pour chaque année et chaque lieu.",
@@ -195,6 +202,7 @@ const fr: HowCopy = {
 
 const hi: HowCopy = {
   aboutSubtitle: "दुबई में दो लोग, चालीस साल का एक नक्शा",
+  aboutViews: ["आईटी", "वास्तुकला"],
   howSubtitle: "उपग्रह के गुज़रने से हर साल की एक तस्वीर तक",
   pipelineTitle: "दृश्यों से फ़्रेम तक",
   pipelineLede: "नक्शे का हर फ़्रेम एक सर्दी में उपग्रह के दर्जनों चक्करों से बनता है। छह क़दम, हर साल और हर जगह के लिए एक जैसे।",
@@ -227,6 +235,7 @@ const hi: HowCopy = {
 
 const ur: HowCopy = {
   aboutSubtitle: "دبئی میں دو لوگ، چالیس سال کا ایک نقشہ",
+  aboutViews: ["آئی ٹی", "فن تعمیر"],
   howSubtitle: "سیٹلائٹ کے گزرنے سے ہر سال کی ایک تصویر تک",
   pipelineTitle: "مناظر سے فریم تک",
   pipelineLede: "نقشے کا ہر فریم ایک سردی میں سیٹلائٹ کے درجنوں چکروں سے بنتا ہے۔ چھ مراحل، ہر سال اور ہر مقام کے لیے ایک جیسے۔",
@@ -259,6 +268,7 @@ const ur: HowCopy = {
 
 const zh: HowCopy = {
   aboutSubtitle: "迪拜的两个人，一张四十年的地图",
+  aboutViews: ["信息技术", "建筑"],
   howSubtitle: "从卫星过境到每年一张影像",
   pipelineTitle: "从场景到画面",
   pipelineLede: "地图上的每一帧都由一个冬季里数十次卫星过境合成。六个步骤，每一年、每个地点都一样。",

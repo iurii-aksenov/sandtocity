@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { mediaUrl } from "@/lib/catalog";
 import { howCopy } from "@/lib/how-copy";
+import { dirFor } from "@/lib/locale";
 import { myYearCopy } from "@/lib/my-year";
+import { photoCopy } from "@/lib/photo-copy";
 import { useI18n } from "./language";
-import { Cover, CoverImage, CoverSub } from "./cover";
+import { CoverSub } from "./cover";
 import PageShell from "./page-shell";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
@@ -13,34 +16,106 @@ const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
 /** One heading style for every section and both names, so the page reads as one voice. */
 const H2 = "font-display text-3xl leading-tight text-white";
 
-function Person({
-  name,
-  role,
-  bio,
-  href,
-  linkLabel,
-  photo,
-}: {
-  name: string;
-  role: string;
-  bio: string;
-  href: string;
-  linkLabel: string;
-  photo: string;
-}) {
+/** Where the about pictures live; the satellite frame comes from R2 in production. */
+const ORBIT_SRC = mediaUrl("/samples/dubai_creek/2026.jpg");
+const GROUND_ID = "arina_al_jahili_wall";
+const GROUND_SRC = `/archive/${GROUND_ID}.jpg`;
+
+/** A portrait in the collage: small, grey, the narrow end of its beam. */
+function Portrait({ src, className = "" }: { src: string; className?: string }) {
   return (
-    // One author per row, the portrait small on the left and the words beside it, as a book's flap reads.
-    <article className="grid grid-cols-[5.5rem_1fr] gap-5 border-t border-white/20 py-6 sm:grid-cols-[8.5rem_1fr] sm:gap-8 sm:py-8">
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      width={400}
+      height={500}
+      className={`absolute z-[1] h-[var(--h)] w-[calc(var(--h)*0.8)] bg-ink object-cover object-[50%_30%] grayscale ${className}`}
+    />
+  );
+}
+
+/** The picture a beam carries, with its source in the corner. */
+function Beam({ src, position, clip, credit, creditClass, className }: { src: string; position: string; clip: string; credit: string; creditClass: string; className: string }) {
+  return (
+    <div className={`on-photo absolute inset-y-0 overflow-hidden bg-black ${className}`} style={{ clipPath: clip }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photo} alt="" width={400} height={500} loading="lazy" className="aspect-[4/5] w-full bg-ink object-cover object-[50%_30%] grayscale" />
-      <div className="min-w-0">
-        <p className="caps text-white/55">{role}</p>
-        <h3 className={`mt-1 ${H2}`}>{name}</h3>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">{bio}</p>
-        <a href={href} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-          {linkLabel}
-        </a>
+      <img src={src} alt="" decoding="async" fetchPriority="high" className="cover-drift absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
+      <p className={`pointer-events-none absolute z-[2] max-w-[60%] truncate bg-black/55 px-1.5 py-0.5 text-[10px] text-white/70 ${creditClass}`}>{credit}</p>
+    </div>
+  );
+}
+
+/** "01 IT" under a portrait. */
+function ViewLabel({ n, label, className }: { n: string; label: string; className: string }) {
+  return (
+    <p className={`caps absolute z-[1] whitespace-nowrap text-white/60 ${className}`}>
+      <span className="font-num text-white/40">{n}</span> {label}
+    </p>
+  );
+}
+
+/**
+ * The About cover: two points of view crossing the page, each going the way its person looks in
+ * the portrait. Arina looks right, from the street, through a beam of her photo of a fort wall
+ * (architecture); Yurii looks left, from orbit, through a beam of the satellite frame (IT). Each
+ * beam narrows to its portrait. The geometry is drawn with
+ * clip-path in physical coordinates, so the collage stays left to right in every language; only
+ * the title follows the language's direction.
+ */
+function AboutCover({ title, subtitle, views, groundCredit, dir }: { title: string; subtitle: string; views: [string, string]; groundCredit: string; dir: "ltr" | "rtl" }) {
+  // --H: a row's height, --h: a portrait's height, --t: how far down the row a portrait sits.
+  const sizes = "[--H:11rem] [--h:6rem] sm:[--H:14rem] sm:[--h:7rem] md:[--H:18rem] md:[--h:8.5rem] lg:[--H:21rem] lg:[--h:9.5rem]";
+  return (
+    <section dir="ltr" className={`overflow-hidden pt-8 sm:pt-12 ${sizes}`}>
+      {/* Arina: the title on the left, her portrait, and the street beam widening to the page's right edge. */}
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-0">
+        <div dir={dir} className="shrink-0 pr-4 pl-[max(1rem,calc((100%-72rem)/2+1rem))] md:w-[44%] md:pr-8">
+          <h1 className="font-display text-[2.9rem] leading-[0.95] text-white sm:text-6xl lg:text-7xl">
+            {title}
+            <CoverSub>{subtitle}</CoverSub>
+          </h1>
+        </div>
+        <div className="relative ms-4 h-[var(--H)] shrink-0 [--t:calc((var(--H)-var(--h))*0.6)] md:ms-0 md:flex-1">
+          <Portrait src="/about/arina.jpg" className="start-0 top-[var(--t)]" />
+          <Beam
+            src={GROUND_SRC}
+            position="50% 62%"
+            className="start-[calc(var(--h)*0.8)] end-0"
+            clip="polygon(0 var(--t), 100% 0, 100% 90%, 0 calc(var(--t) + var(--h)))"
+            credit={groundCredit}
+            creditClass="end-3 bottom-[calc(10%+0.9rem)]"
+          />
+          <ViewLabel n="01" label={views[1]} className="start-0 top-[calc(var(--t)+var(--h)+0.5rem)]" />
+        </div>
       </div>
+
+      {/* Yurii: the orbit beam from the page's left edge narrowing to his portrait, open space after it. */}
+      <div className="relative mt-6 h-[var(--H)] [--s:1rem] [--t:calc((var(--H)-var(--h))*0.4)] md:mt-4 md:[--s:30%]">
+        <Beam
+          src={ORBIT_SRC}
+          position="50% 42%"
+          className="start-0 end-[calc(var(--s)+var(--h)*0.8)]"
+          clip="polygon(0 10%, 100% var(--t), 100% calc(var(--t) + var(--h)), 0 100%)"
+          credit="Sentinel-2 · 2026"
+          creditClass="start-3 top-[calc(10%+0.9rem)]"
+        />
+        <Portrait src="/about/yurii.jpg" className="end-[var(--s)] top-[var(--t)]" />
+        <ViewLabel n="02" label={views[0]} className="end-[var(--s)] top-[calc(var(--t)+var(--h)+0.5rem)]" />
+      </div>
+    </section>
+  );
+}
+
+function Person({ name, role, bio, href, linkLabel }: { name: string; role: string; bio: string; href: string; linkLabel: string }) {
+  return (
+    <article className="min-w-0">
+      <p className="caps text-white/55">{role}</p>
+      <h3 className={`mt-1 ${H2}`}>{name}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-white/75">{bio}</p>
+      <a href={href} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+        {linkLabel}
+      </a>
     </article>
   );
 }
@@ -50,59 +125,42 @@ export default function AboutArticle() {
   const page = t.aboutPage;
   const myYear = myYearCopy(locale);
   const visuals = howCopy(locale);
-  // The cover: two people bent over a paper map on a table, hands on it. Unsplash License, credit kept anyway.
+  const ground = photoCopy(locale, GROUND_ID);
   const cover = (
-    <Cover
-      credit="Drew Walker · Unsplash"
-      title={
-        <>
-          {page.title}
-          <CoverSub>{visuals.aboutSubtitle}</CoverSub>
-        </>
-      }
-    >
-      <CoverImage src="/about/maps.jpg" alt="" position="50% 55%" />
-    </Cover>
+    <AboutCover
+      title={page.title}
+      subtitle={visuals.aboutSubtitle}
+      views={visuals.aboutViews}
+      groundCredit={`${ground?.title ?? "Walls of Al Jahili Fort"} · ${page.arinaName}`}
+      dir={dirFor(locale)}
+    />
   );
   return (
-    <PageShell current="about" cover={cover}>
-      {/* Who first: the cover promises "two people", so the two people come straight after it. */}
-      <p className="max-w-2xl text-lg leading-snug text-white/85 sm:text-xl">{page.lede}</p>
-      <section className="mt-8 border-b border-white/20">
-        <Person
-          name={page.yuriiName}
-          role={page.yuriiRole}
-          bio={page.yuriiBio}
-          href={YURII_LINKEDIN}
-          linkLabel={page.linkedin}
-          photo="/about/yurii.jpg"
-        />
-        <Person
-          name={page.arinaName}
-          role={page.arinaRole}
-          bio={page.arinaBio}
-          href={ARINA_LINKEDIN}
-          linkLabel={page.linkedin}
-          photo="/about/arina.jpg"
-        />
+    <PageShell current="about" cover={cover} bleed wide>
+      {/* The two people under the cover: a line in the serif, a hairline, then one column each. */}
+      <p className="font-display text-2xl leading-snug text-white sm:text-[1.75rem]">{page.lede}</p>
+      <section className="mt-8 grid gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
+        <Person name={page.yuriiName} role={page.yuriiRole} bio={page.yuriiBio} href={YURII_LINKEDIN} linkLabel={page.linkedin} />
+        <Person name={page.arinaName} role={page.arinaRole} bio={page.arinaBio} href={ARINA_LINKEDIN} linkLabel={page.linkedin} />
       </section>
 
-      {/* Why: the answer to "why not just Google Earth" — a story, not an archive. */}
-      <section className="mt-12">
-        <h2 className={H2}>{page.ideaTitle}</h2>
-        <p className="mt-3 max-w-2xl text-white/80">{myYear.aboutWhy}</p>
-      </section>
-
-      {/* What it is made of; the pipeline itself lives on How it works. */}
-      <section className="mt-10">
-        <h2 className={H2}>{page.sourcesTitle}</h2>
-        <p className="mt-3 max-w-2xl text-white/80">{page.sources}</p>
-        <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-          {t.how}{" "}
-          <span aria-hidden className="inline-block rtl:rotate-180">
-            →
-          </span>
-        </Link>
+      {/* Why and what it is made of, in the same two columns; the pipeline itself lives on How it works. */}
+      <section className="mt-12 grid gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
+        {/* Why: the answer to "why not just Google Earth" — a story, not an archive. */}
+        <div>
+          <h2 className={H2}>{page.ideaTitle}</h2>
+          <p className="mt-3 text-white/80">{myYear.aboutWhy}</p>
+        </div>
+        <div>
+          <h2 className={H2}>{page.sourcesTitle}</h2>
+          <p className="mt-3 text-white/80">{page.sources}</p>
+          <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            {t.how}{" "}
+            <span aria-hidden className="inline-block rtl:rotate-180">
+              →
+            </span>
+          </Link>
+        </div>
       </section>
 
       <p className="mt-12 text-sm text-mist">{t.notAffiliated}</p>
