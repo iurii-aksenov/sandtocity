@@ -167,7 +167,7 @@ export type Messages = {
   photosPage: {
     title: (photos: number, first: number, last: number) => string;
     description: string;
-    /** Call to share or add a photo, with a link to write to us. */
+    /** The archive is still being gathered: a call to share or add a photo, with a link to write to us. */
     addTitle: string;
     addBody: string;
     addCta: string;
@@ -360,8 +360,8 @@ const en: Messages = {
     title: (photos, first, last) => `Old photos of the UAE: ${photos} photos, ${first} to ${last}`,
     description:
       "Historical photos of Dubai, Abu Dhabi and the other emirates, each pinned to the spot it was taken from. Open any photo on the map to see where the camera stood.",
-    addTitle: "Have an old photo of the UAE?",
-    addBody: "Want to share a photo or add one to the map? Write to us.",
+    addTitle: "The collection is still growing",
+    addBody: "We are still gathering photos and always glad to receive yours, historical ones above all. Write to us to share one and put it on the map.",
     addCta: "Write on LinkedIn",
   },
   placesPage: {
@@ -557,8 +557,8 @@ const ru: Messages = {
     title: (photos, first, last) => `Старые фото ОАЭ: ${photos} фото, ${first}–${last}`,
     description:
       "Исторические фотографии Дубая, Абу-Даби и других эмиратов, каждая привязана к точке съёмки. Откройте фото на карте и увидите, откуда смотрела камера.",
-    addTitle: "Есть старые фото ОАЭ?",
-    addBody: "Хотите поделиться фотографией или добавить её на карту? Напишите нам.",
+    addTitle: "Архив в процессе сбора",
+    addBody: "Мы продолжаем собирать фотографии и всегда будем рады вашим, особенно историческим. Напишите нам, чтобы поделиться снимком и добавить его на карту.",
     addCta: "Написать в LinkedIn",
   },
   placesPage: {
@@ -754,8 +754,8 @@ const ar: Messages = {
     title: (photos, first, last) => `صور قديمة للإمارات: ${photos} صورة، من ${first} إلى ${last}`,
     description:
       "صور تاريخية لدبي وأبوظبي وبقية الإمارات، كل صورة مثبتة في المكان الذي التُقطت منه. افتح أي صورة على الخريطة لترى أين وقفت الكاميرا.",
-    addTitle: "هل لديك صورة قديمة للإمارات؟",
-    addBody: "تريد مشاركة صورة أو إضافتها إلى الخريطة؟ راسلنا.",
+    addTitle: "الأرشيف قيد الجمع",
+    addBody: "ما زلنا نجمع الصور، ويسعدنا دائمًا استقبال صورك، ولا سيما التاريخية منها. راسلنا لمشاركة صورة وإضافتها إلى الخريطة.",
     addCta: "راسلنا على LinkedIn",
   },
   placesPage: {
@@ -954,8 +954,8 @@ const es: Messages = {
     title: (photos, first, last) => `Fotos antiguas de los EAU: ${photos} fotos, ${first}–${last}`,
     description:
       "Fotos históricas de Dubái, Abu Dabi y los demás emiratos, cada una situada en el punto desde donde se tomó. Abre cualquier foto en el mapa para ver dónde estaba la cámara.",
-    addTitle: "¿Tienes una foto antigua de los EAU?",
-    addBody: "¿Quieres compartirla o añadirla al mapa? Escríbenos.",
+    addTitle: "El archivo sigue creciendo",
+    addBody: "Seguimos reuniendo fotos y siempre nos alegra recibir las tuyas, sobre todo las históricas. Escríbenos para compartir una y añadirla al mapa.",
     addCta: "Escríbenos en LinkedIn",
   },
   placesPage: {
@@ -1155,8 +1155,8 @@ const fr: Messages = {
     title: (photos, first, last) => `Photos anciennes des EAU\u00a0: ${photos} photos, ${first}–${last}`,
     description:
       "Photos historiques de Dubaï, d’Abou Dabi et des autres émirats, chacune placée à l’endroit d’où elle a été prise. Ouvrez une photo sur la carte pour voir où se tenait l’appareil.",
-    addTitle: "Vous avez une photo ancienne des EAU ?",
-    addBody: "Envie de la partager ou de l’ajouter à la carte ? Écrivez-nous.",
+    addTitle: "La collecte continue",
+    addBody: "Nous continuons à rassembler des photos et serons toujours heureux de recevoir les vôtres, surtout les photos historiques. Écrivez-nous pour en partager une et l’ajouter à la carte.",
     addCta: "Nous écrire sur LinkedIn",
   },
   placesPage: {
@@ -1357,8 +1357,8 @@ const hi: Messages = {
     title: (photos, first, last) => `यूएई की पुरानी तस्वीरें: ${photos} तस्वीरें, ${first}–${last}`,
     description:
       "दुबई, अबू धाबी और बाकी अमीरात की ऐतिहासिक तस्वीरें, हर एक उसी जगह पर लगी है जहाँ से ली गई थी। किसी भी तस्वीर को नक्शे पर खोलें और देखें कि कैमरा कहाँ था।",
-    addTitle: "क्या आपके पास यूएई की कोई पुरानी तस्वीर है?",
-    addBody: "उसे साझा करना या नक्शे पर जोड़ना चाहते हैं? हमें लिखें।",
+    addTitle: "संग्रह अभी जारी है",
+    addBody: "हम अभी तस्वीरें जुटा रहे हैं और आपकी तस्वीरों का हमेशा स्वागत है, ख़ासकर ऐतिहासिक तस्वीरों का। कोई तस्वीर साझा करने और उसे नक्शे पर जोड़ने के लिए हमें लिखें।",
     addCta: "LinkedIn पर लिखें",
   },
   placesPage: {
@@ -1554,8 +1554,8 @@ const ur: Messages = {
     title: (photos, first, last) => `یو اے ای کی پرانی تصاویر: ${photos} تصاویر، ${first}–${last}`,
     description:
       "دبئی، ابوظبی اور باقی امارات کی تاریخی تصاویر، ہر ایک اسی جگہ پر لگی ہے جہاں سے لی گئی تھی۔ کسی بھی تصویر کو نقشے پر کھولیں اور دیکھیں کہ کیمرا کہاں تھا۔",
-    addTitle: "کیا آپ کے پاس یو اے ای کی کوئی پرانی تصویر ہے؟",
-    addBody: "اسے شیئر کرنا یا نقشے پر شامل کرنا چاہتے ہیں؟ ہمیں لکھیں۔",
+    addTitle: "تصاویر جمع کرنے کا کام جاری ہے",
+    addBody: "ہم ابھی تصاویر جمع کر رہے ہیں اور آپ کی تصاویر کا ہمیشہ خیرمقدم ہے، خاص طور پر تاریخی تصاویر کا۔ کوئی تصویر شیئر کرنے اور اسے نقشے پر شامل کرنے کے لیے ہمیں لکھیں۔",
     addCta: "LinkedIn پر لکھیں",
   },
   placesPage: {
@@ -1751,8 +1751,8 @@ const zh: Messages = {
     title: (photos, first, last) => `阿联酋老照片：${photos} 张，${first}–${last}`,
     description:
       "迪拜、阿布扎比及其他酋长国的历史照片，每张都标在拍摄地点。在地图上打开任意照片，看看相机当时在哪里。",
-    addTitle: "你有阿联酋的老照片吗？",
-    addBody: "想分享照片或把它加到地图上？请联系我们。",
+    addTitle: "照片仍在征集中",
+    addBody: "我们仍在收集照片，随时欢迎你的照片，尤其是历史照片。请联系我们，分享照片并把它加到地图上。",
     addCta: "在 LinkedIn 上联系我们",
   },
   placesPage: {
