@@ -969,6 +969,834 @@
       "sourcePage": "https://www.flickr.com/photos/nationalarchives/8508948591/",
       "src": "/archive/creek_spit_1960.jpg",
       "emirate": "dubai"
+    },
+    {
+      "id": "arina_downtown_haze",
+      "year": 2026,
+      "kind": "ground",
+      "title": "Downtown in the haze, from Dubai Creek Harbour",
+      "note": "Burj Khalifa and the Downtown towers across the Creek on a hazy January morning.",
+      "shotFrom": {
+        "lat": 25.20266,
+        "lng": 55.33736,
+        "label": "Dubai Creek Harbour"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Downtown Dubai"
+      },
+      "bearing": 245,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_downtown_haze.jpg",
+      "src": "/archive/arina_downtown_haze.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_downtown_night",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Downtown Dubai at night, from Creek Harbour",
+      "note": "Burj Khalifa and the Downtown skyline across the Creek, December 2024.",
+      "shotFrom": {
+        "lat": 25.20647,
+        "lng": 55.3416,
+        "label": "Dubai Creek Harbour"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Downtown Dubai"
+      },
+      "bearing": 254,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_downtown_night.jpg",
+      "src": "/archive/arina_downtown_night.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_creek_harbour_night",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Dubai Creek Harbour towers at night",
+      "note": "A district built from 2016 on the edge of the Ras Al Khor wetlands.",
+      "shotFrom": {
+        "lat": 25.20574,
+        "lng": 55.34097,
+        "label": "Creek Harbour promenade"
+      },
+      "subject": {
+        "lat": 25.2035,
+        "lng": 55.349,
+        "label": "Dubai Creek Harbour"
+      },
+      "bearing": 101,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_creek_harbour_night.jpg",
+      "src": "/archive/arina_creek_harbour_night.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_creek_upstream",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Dubai Creek near its mouth, looking upstream",
+      "note": "The Creek where dredging in 1959–60 opened Dubai to bigger ships. March 2025.",
+      "shotFrom": {
+        "lat": 25.27493,
+        "lng": 55.29431,
+        "label": "Near the Creek mouth (approx.)"
+      },
+      "subject": {
+        "lat": 25.27048,
+        "lng": 55.29923,
+        "label": "Dubai Creek"
+      },
+      "bearing": 135,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_creek_upstream.jpg",
+      "src": "/archive/arina_creek_upstream.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_burj_al_arab_sunset",
+      "year": 2026,
+      "kind": "ground",
+      "title": "Burj Al Arab at sunset, from Umm Suqeim beach",
+      "note": "The hotel stands on its own man-made island, opened in 1999.",
+      "shotFrom": {
+        "lat": 25.14793,
+        "lng": 55.19392,
+        "label": "Umm Suqeim beach"
+      },
+      "subject": {
+        "lat": 25.1412,
+        "lng": 55.1853,
+        "label": "Burj Al Arab"
+      },
+      "bearing": 249,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_burj_al_arab_sunset.jpg",
+      "src": "/archive/arina_burj_al_arab_sunset.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_burj_al_arab_flags",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Flags on the beach by Burj Al Arab",
+      "note": "UAE flags lined up ahead of National Day (2 December), November 2024.",
+      "shotFrom": {
+        "lat": 25.14936,
+        "lng": 55.19576,
+        "label": "Umm Suqeim beach"
+      },
+      "subject": {
+        "lat": 25.1412,
+        "lng": 55.1853,
+        "label": "Burj Al Arab"
+      },
+      "bearing": 230,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_burj_al_arab_flags.jpg",
+      "src": "/archive/arina_burj_al_arab_flags.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_marina_yachts",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Dubai Marina: yachts and towers",
+      "note": "A canal dug from 2003 into the desert shore, now lined with towers. December 2024.",
+      "shotFrom": {
+        "lat": 25.07186,
+        "lng": 55.13473,
+        "label": "Marina Walk"
+      },
+      "subject": {
+        "lat": 25.07747,
+        "lng": 55.13788,
+        "label": "Dubai Marina"
+      },
+      "bearing": 27,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_marina_yachts.jpg",
+      "src": "/archive/arina_marina_yachts.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_marina_night",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Dubai Marina at night",
+      "note": "The canal lit up on a December evening, 2024.",
+      "shotFrom": {
+        "lat": 25.0715,
+        "lng": 55.13337,
+        "label": "Marina Walk"
+      },
+      "subject": {
+        "lat": 25.07745,
+        "lng": 55.13111,
+        "label": "Dubai Marina canal"
+      },
+      "bearing": 341,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_marina_night.jpg",
+      "src": "/archive/arina_marina_night.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_marina_above",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Dubai Marina from above",
+      "note": "The Marina and its towers from a high floor, March 2024.",
+      "shotFrom": {
+        "lat": 25.08847,
+        "lng": 55.14706,
+        "label": "High floor in Dubai Marina (approx.)"
+      },
+      "subject": {
+        "lat": 25.08272,
+        "lng": 55.14423,
+        "label": "Dubai Marina"
+      },
+      "bearing": 204,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_marina_above.jpg",
+      "src": "/archive/arina_marina_above.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_ain_dubai_sunset",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Ain Dubai at sunset, from the water",
+      "note": "The wheel stands on Bluewaters, an island reclaimed from the sea off JBR. December 2024.",
+      "shotFrom": {
+        "lat": 25.10282,
+        "lng": 55.13995,
+        "label": "Boat off Palm Jumeirah"
+      },
+      "subject": {
+        "lat": 25.0796,
+        "lng": 55.1225,
+        "label": "Ain Dubai, Bluewaters"
+      },
+      "bearing": 224,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_ain_dubai_sunset.jpg",
+      "src": "/archive/arina_ain_dubai_sunset.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_jlt_dusk",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Jumeirah Lakes Towers at dusk",
+      "note": "Towers around man-made lakes, December 2024.",
+      "shotFrom": {
+        "lat": 25.06328,
+        "lng": 55.14924,
+        "label": "Lakeside path south of JLT (approx.)"
+      },
+      "subject": {
+        "lat": 25.07,
+        "lng": 55.141,
+        "label": "Jumeirah Lakes Towers"
+      },
+      "bearing": 311,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_jlt_dusk.jpg",
+      "src": "/archive/arina_jlt_dusk.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_business_bay",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Burj Khalifa over Business Bay",
+      "note": "From the Business Bay waterfront, May 2024.",
+      "shotFrom": {
+        "lat": 25.18879,
+        "lng": 55.28877,
+        "label": "Business Bay waterfront"
+      },
+      "subject": {
+        "lat": 25.1972,
+        "lng": 55.2744,
+        "label": "Burj Khalifa"
+      },
+      "bearing": 305,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_business_bay.jpg",
+      "src": "/archive/arina_business_bay.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_fountain_above",
+      "year": 2026,
+      "kind": "ground",
+      "title": "Dubai Fountain lake from above",
+      "note": "Evening crowds around the lake by Dubai Mall, February 2026.",
+      "shotFrom": {
+        "lat": 25.19567,
+        "lng": 55.27802,
+        "label": "High floor in Downtown (approx.)"
+      },
+      "subject": {
+        "lat": 25.196,
+        "lng": 55.2765,
+        "label": "Dubai Fountain lake"
+      },
+      "bearing": null,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_fountain_above.jpg",
+      "src": "/archive/arina_fountain_above.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_al_qudra",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Al Qudra Lakes, in the desert",
+      "note": "Man-made lakes in the dunes south of the city, March 2024.",
+      "shotFrom": {
+        "lat": 24.85254,
+        "lng": 55.35211,
+        "label": "Al Qudra Lakes"
+      },
+      "subject": {
+        "lat": 24.84626,
+        "lng": 55.35174,
+        "label": "Al Qudra Lakes"
+      },
+      "bearing": 183,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_al_qudra.jpg",
+      "src": "/archive/arina_al_qudra.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_hatta_dam",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Hatta Dam lake",
+      "note": "The reservoir in the Hajar mountains, in Dubai's Hatta enclave. December 2024.",
+      "shotFrom": {
+        "lat": 24.78486,
+        "lng": 56.11349,
+        "label": "Hatta Dam wall"
+      },
+      "subject": {
+        "lat": 24.77925,
+        "lng": 56.11035,
+        "label": "Hatta Dam lake"
+      },
+      "bearing": 207,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_hatta_dam.jpg",
+      "src": "/archive/arina_hatta_dam.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_hatta_kayak",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Kayaking on Hatta Dam lake",
+      "note": "On the water between the mountains, December 2024.",
+      "shotFrom": {
+        "lat": 24.78283,
+        "lng": 56.11297,
+        "label": "Kayak on the lake"
+      },
+      "subject": {
+        "lat": 24.77658,
+        "lng": 56.1137,
+        "label": "Hatta Dam lake"
+      },
+      "bearing": 174,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_hatta_kayak.jpg",
+      "src": "/archive/arina_hatta_kayak.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_hatta_peaks",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Hajar peaks above Hatta Dam",
+      "note": "Morning light on the mountains, December 2024.",
+      "shotFrom": {
+        "lat": 24.77862,
+        "lng": 56.11409,
+        "label": "Hatta Dam"
+      },
+      "subject": {
+        "lat": 24.77297,
+        "lng": 56.11105,
+        "label": "Hatta Dam"
+      },
+      "bearing": 206,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_hatta_peaks.jpg",
+      "src": "/archive/arina_hatta_peaks.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_hatta_2025",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Hatta Dam lake, a year later",
+      "note": "The same lake in November 2025.",
+      "shotFrom": {
+        "lat": 24.78148,
+        "lng": 56.11351,
+        "label": "Hatta Dam"
+      },
+      "subject": {
+        "lat": 24.77824,
+        "lng": 56.10758,
+        "label": "Hatta Dam lake"
+      },
+      "bearing": 239,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_hatta_2025.jpg",
+      "src": "/archive/arina_hatta_2025.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_hatta_sunset",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Hatta from the hills at sunset",
+      "note": "The town and its farms in the valley, March 2024.",
+      "shotFrom": {
+        "lat": 24.80438,
+        "lng": 56.14174,
+        "label": "Hill above Hatta"
+      },
+      "subject": {
+        "lat": 24.80547,
+        "lng": 56.13491,
+        "label": "Hatta"
+      },
+      "bearing": 280,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_hatta_sunset.jpg",
+      "src": "/archive/arina_hatta_sunset.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_hatta_farms",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Farms under the Hajar, Hatta",
+      "note": "Green fields at the foot of the mountains, December 2024.",
+      "shotFrom": {
+        "lat": 24.81638,
+        "lng": 56.13231,
+        "label": "Hatta"
+      },
+      "subject": {
+        "lat": 24.81243,
+        "lng": 56.13769,
+        "label": "Hatta farms"
+      },
+      "bearing": 129,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_hatta_farms.jpg",
+      "src": "/archive/arina_hatta_farms.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "arina_jubail_mangroves",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Jubail Mangrove Park",
+      "note": "Mangroves on Jubail Island, Abu Dhabi, December 2024.",
+      "shotFrom": {
+        "lat": 24.54551,
+        "lng": 54.48781,
+        "label": "Jubail Mangrove Park boardwalk"
+      },
+      "subject": {
+        "lat": 24.53964,
+        "lng": 54.49029,
+        "label": "Jubail Mangrove Park"
+      },
+      "bearing": 159,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_jubail_mangroves.jpg",
+      "src": "/archive/arina_jubail_mangroves.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "arina_eastern_mangroves",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Mangroves on the east side of Abu Dhabi island",
+      "note": "A quiet channel among the trees, April 2024.",
+      "shotFrom": {
+        "lat": 24.45075,
+        "lng": 54.4365,
+        "label": "Eastern Mangroves (approx.)"
+      },
+      "subject": {
+        "lat": 24.4448,
+        "lng": 54.43875,
+        "label": "Eastern Mangroves"
+      },
+      "bearing": 161,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_eastern_mangroves.jpg",
+      "src": "/archive/arina_eastern_mangroves.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "arina_abu_dhabi_dusk",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Abu Dhabi city at dusk",
+      "note": "Downtown towers as the lights come on, December 2024.",
+      "shotFrom": {
+        "lat": 24.49146,
+        "lng": 54.3527,
+        "label": "City street, Abu Dhabi island"
+      },
+      "subject": {
+        "lat": 24.49026,
+        "lng": 54.35948,
+        "label": "Downtown Abu Dhabi"
+      },
+      "bearing": 101,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_abu_dhabi_dusk.jpg",
+      "src": "/archive/arina_abu_dhabi_dusk.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "arina_abu_dhabi_sunset",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Sunset on the Abu Dhabi waterfront",
+      "note": "Evening on the promenade, November 2024.",
+      "shotFrom": {
+        "lat": 24.49359,
+        "lng": 54.3554,
+        "label": "Waterfront promenade, Abu Dhabi"
+      },
+      "subject": {
+        "lat": 24.49424,
+        "lng": 54.34853,
+        "label": "Abu Dhabi waterfront"
+      },
+      "bearing": 276,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_abu_dhabi_sunset.jpg",
+      "src": "/archive/arina_abu_dhabi_sunset.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "arina_al_jahili_gate",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Al Jahili Fort, Al Ain",
+      "note": "Built in the 1890s; the gate side, February 2025.",
+      "shotFrom": {
+        "lat": 24.21629,
+        "lng": 55.75154,
+        "label": "Square in front of the fort"
+      },
+      "subject": {
+        "lat": 24.2163,
+        "lng": 55.7533,
+        "label": "Al Jahili Fort"
+      },
+      "bearing": 83,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_al_jahili_gate.jpg",
+      "src": "/archive/arina_al_jahili_gate.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "arina_al_jahili_wall",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Walls of Al Jahili Fort",
+      "note": "Mud-brick walls and crenellations, Al Ain, February 2025.",
+      "shotFrom": {
+        "lat": 24.21652,
+        "lng": 55.75295,
+        "label": "Al Jahili Fort"
+      },
+      "subject": {
+        "lat": 24.2163,
+        "lng": 55.7533,
+        "label": "Al Jahili Fort"
+      },
+      "bearing": 84,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_al_jahili_wall.jpg",
+      "src": "/archive/arina_al_jahili_wall.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "arina_al_ain_palms",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Date palms in Al Qattara oasis, Al Ain",
+      "note": "A path between mud walls under the palms, February 2025.",
+      "shotFrom": {
+        "lat": 24.26155,
+        "lng": 55.75055,
+        "label": "Al Qattara oasis (approx.)"
+      },
+      "subject": {
+        "lat": 24.26783,
+        "lng": 55.7503,
+        "label": "Al Qattara oasis"
+      },
+      "bearing": 358,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_al_ain_palms.jpg",
+      "src": "/archive/arina_al_ain_palms.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "arina_khor_fakkan_port",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Khor Fakkan port from the hills",
+      "note": "Container cranes of Sharjah's port on the Gulf of Oman, November 2025.",
+      "shotFrom": {
+        "lat": 25.3418,
+        "lng": 56.35864,
+        "label": "Trail above Khor Fakkan"
+      },
+      "subject": {
+        "lat": 25.355,
+        "lng": 56.36,
+        "label": "Khor Fakkan port"
+      },
+      "bearing": 12,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_khor_fakkan_port.jpg",
+      "src": "/archive/arina_khor_fakkan_port.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "arina_khor_fakkan_bay",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Khor Fakkan bay",
+      "note": "The town between the mountains and the Gulf of Oman, November 2025.",
+      "shotFrom": {
+        "lat": 25.34109,
+        "lng": 56.36315,
+        "label": "Trail above Khor Fakkan"
+      },
+      "subject": {
+        "lat": 25.34636,
+        "lng": 56.35936,
+        "label": "Khor Fakkan bay"
+      },
+      "bearing": 327,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_khor_fakkan_bay.jpg",
+      "src": "/archive/arina_khor_fakkan_bay.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "arina_khor_fakkan_peaks",
+      "year": 2025,
+      "kind": "ground",
+      "title": "Khor Fakkan under the Hajar peaks",
+      "note": "The town in its valley, looking inland, December 2025.",
+      "shotFrom": {
+        "lat": 25.33963,
+        "lng": 56.36391,
+        "label": "Hillside above Khor Fakkan"
+      },
+      "subject": {
+        "lat": 25.33737,
+        "lng": 56.35742,
+        "label": "Khor Fakkan"
+      },
+      "bearing": 249,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_khor_fakkan_peaks.jpg",
+      "src": "/archive/arina_khor_fakkan_peaks.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "arina_snoopy_island",
+      "year": 2026,
+      "kind": "ground",
+      "title": "Snoopy Island, Al Aqah",
+      "note": "A rocky islet off Fujairah's coast, August 2026.",
+      "shotFrom": {
+        "lat": 25.49563,
+        "lng": 56.36122,
+        "label": "Al Aqah beach"
+      },
+      "subject": {
+        "lat": 25.499,
+        "lng": 56.366,
+        "label": "Snoopy Island"
+      },
+      "bearing": 117,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_snoopy_island.jpg",
+      "src": "/archive/arina_snoopy_island.jpg",
+      "emirate": "fujairah"
+    },
+    {
+      "id": "arina_al_aqah_coast",
+      "year": 2026,
+      "kind": "ground",
+      "title": "Al Aqah coast, Fujairah",
+      "note": "Hotels and villas along the Gulf of Oman, August 2026.",
+      "shotFrom": {
+        "lat": 25.49576,
+        "lng": 56.36019,
+        "label": "High floor at Al Aqah (approx.)"
+      },
+      "subject": {
+        "lat": 25.48953,
+        "lng": 56.35922,
+        "label": "Al Aqah coast"
+      },
+      "bearing": 188,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_al_aqah_coast.jpg",
+      "src": "/archive/arina_al_aqah_coast.jpg",
+      "emirate": "fujairah"
+    },
+    {
+      "id": "arina_masafi_market",
+      "year": 2026,
+      "kind": "ground",
+      "title": "Pottery at the Masafi Friday Market",
+      "note": "Clay pots at the roadside market on the way to the east coast, August 2026.",
+      "shotFrom": {
+        "lat": 25.30361,
+        "lng": 56.15148,
+        "label": "Masafi Friday Market"
+      },
+      "subject": {
+        "lat": 25.30361,
+        "lng": 56.15148,
+        "label": "Masafi Friday Market"
+      },
+      "bearing": null,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_masafi_market.jpg",
+      "src": "/archive/arina_masafi_market.jpg",
+      "emirate": "fujairah"
+    },
+    {
+      "id": "arina_fujairah_storm",
+      "year": 2024,
+      "kind": "ground",
+      "title": "Storm clouds over the Hajar, Fujairah",
+      "note": "A summer evening in the foothills, August 2024.",
+      "shotFrom": {
+        "lat": 25.13856,
+        "lng": 56.337,
+        "label": "Fujairah (approx.)"
+      },
+      "subject": {
+        "lat": 25.14102,
+        "lng": 56.33061,
+        "label": "Fujairah foothills"
+      },
+      "bearing": 293,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_fujairah_storm.jpg",
+      "src": "/archive/arina_fujairah_storm.jpg",
+      "emirate": "fujairah"
+    },
+    {
+      "id": "arina_jebel_jais",
+      "year": 2025,
+      "kind": "ground",
+      "title": "View from Jebel Jais",
+      "note": "Ridges of the Hajar from the UAE's highest mountain, June 2025.",
+      "shotFrom": {
+        "lat": 25.94732,
+        "lng": 56.14026,
+        "label": "Jebel Jais viewpoint"
+      },
+      "subject": {
+        "lat": 25.94106,
+        "lng": 56.14087,
+        "label": "Jebel Jais"
+      },
+      "bearing": 175,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_jebel_jais.jpg",
+      "src": "/archive/arina_jebel_jais.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "arina_jais_road",
+      "year": 2025,
+      "kind": "ground",
+      "title": "The Jebel Jais road",
+      "note": "The mountain road winding up the slope, June 2025.",
+      "shotFrom": {
+        "lat": 25.93739,
+        "lng": 56.13094,
+        "label": "Jebel Jais"
+      },
+      "subject": {
+        "lat": 25.93145,
+        "lng": 56.13322,
+        "label": "Jebel Jais road"
+      },
+      "bearing": 161,
+      "credit": "Arina Borovik",
+      "license": "Used with permission",
+      "sourcePage": "/archive/arina_jais_road.jpg",
+      "src": "/archive/arina_jais_road.jpg",
+      "emirate": "ras_al_khaimah"
     }
   ]
 }
