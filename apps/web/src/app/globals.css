@@ -192,18 +192,28 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
 }
 
 /* Joined scripts: tracking pulls apart letters that connect (Arabic, Nastaliq) or hang from one line (Devanagari). */
-html:is([lang="ar"], [lang="ur"], [lang="hi"]) :is(.caps, .font-display, .font-sub, .uae55-badge, .film-seat b) {
+:is(.caps, .font-display, .font-sub, .uae55-badge, .film-seat b):is(:lang(ar), :lang(ur), :lang(hi)) {
   letter-spacing: 0;
 }
 
 /* Marks above and below the letters need more than a Latin serif title's leading. */
-html:is([lang="ar"], [lang="hi"]) :is(.font-display, .font-sub) {
+:is(.font-display, .font-sub):is(:lang(ar), :lang(hi)) {
   line-height: 1.2;
 }
 
 /* Nastaliq slopes down across a word: at the tight leading of a serif title its lines run into each other. */
-html[lang="ur"] :is(.font-display, .font-sub) {
+:is(.font-display, .font-sub):lang(ur) {
   line-height: 1.65;
+}
+
+/* English set as English on a page in another script (the welcome): the Latin serif, as on the English page. */
+html:not([lang="en"]) .font-display:lang(en),
+html:not([lang="en"]) .font-sub:lang(en) {
+  font-family: var(--font-serif), "Times New Roman", serif;
+}
+
+html:not([lang="en"]) .font-sub:lang(en) {
+  font-style: italic;
 }
 
 html[lang="ur"] main :is(p, li, dd, dt):not(.font-display, .font-sub, .caps) {
