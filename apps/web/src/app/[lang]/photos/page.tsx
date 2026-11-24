@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
-import { CollageLoop, Department, Lede } from "@/components/cover";
+import { CollageLoop, Department, Lede, ZIGZAG_CARD, ZIGZAG_GRID, ZIGZAG_PICTURE, zigzag } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
 import {
   ARCHIVE,
@@ -132,24 +132,24 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
 
       {groups.map((g, gi) => (
         <Department key={g.id} id={g.id} index={gi + 1} title={g.name} count={g.photos.length}>
-          {/* Rows of one shape, not columns: read across, the years only go up. */}
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-9">
-            {g.photos.map((p) => {
+          {/* Out of step as in a journal, but still rows: read across, the years only go up. */}
+          <ul className={ZIGZAG_GRID}>
+            {g.photos.map((p, i) => {
               const name = nameOf(p);
               return (
-                <li key={p.id}>
+                <li key={p.id} className={ZIGZAG_CARD} style={zigzag(i)}>
                   <Link href={onMap(p)} title={name} className="group block">
                     <div className="overflow-hidden bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photoThumb(p)}
-                        // The 240 px thumbnail blurs on a wide card: the 1200 px copy covers those.
+                        // Portrait crops of a 4:3 thumbnail blur on a wide card: the 1200 px copy covers those.
                         srcSet={`${photoThumb(p)} 240w, ${photoLarge(p)} 1200w`}
                         sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 50vw"
                         alt={titleWithYears(name, p, ", ", rtl)}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[4/3] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                        className={`${ZIGZAG_PICTURE} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
                       />
                     </div>
                     <p className="mt-2.5 line-clamp-1 text-[13px] text-white/60 transition-colors group-hover:text-white">{caption(p)}</p>
