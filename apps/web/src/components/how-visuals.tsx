@@ -5,12 +5,12 @@ import { howCopy } from "@/lib/how-copy";
 import { useI18n } from "./language";
 
 /**
- * Pictures of the satellite pipeline for About and How it works. Every chart draws at the pixel
+ * Pictures of the satellite pipeline for How it works. Every chart draws at the pixel
  * width of its box (no scaled-down viewBox), so labels stay readable on a phone.
  */
 
 /** Width of a box, for charts drawn in real pixels. */
-function useWidth<T extends HTMLElement>(fallback = 640) {
+export function useWidth<T extends HTMLElement>(fallback = 640) {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState(fallback);
   useEffect(() => {
@@ -25,14 +25,34 @@ function useWidth<T extends HTMLElement>(fallback = 640) {
   return [ref, width] as const;
 }
 
-const SERIES = ["var(--viz-1)", "var(--viz-2)", "var(--viz-3)"] as const;
+/**
+ * The three satellites in print: ink, grey, and paper with an ink outline. Told apart by lightness
+ * alone, so they read the same in print and for any eye.
+ */
+const SERIES = [
+  { fill: "var(--viz-1)", stroke: "var(--viz-1)", line: 2.5, lineColor: "var(--viz-1)" },
+  { fill: "var(--viz-2)", stroke: "var(--viz-2)", line: 2.5, lineColor: "var(--viz-2)" },
+  { fill: "var(--background)", stroke: "var(--viz-1)", line: 1.25, lineColor: "var(--viz-1)" },
+] as const;
 
-function Legend({ items }: { items: { label: string; color?: string; mark?: ReactNode }[] }) {
+const swatch = (i: number) => (
+  <span aria-hidden className="size-2.5 border" style={{ background: SERIES[i].fill, borderColor: SERIES[i].stroke }} />
+);
+
+/** A legend mark for a line: the line at its weight, the point on it. */
+const lineMark = (i: number) => (
+  <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden>
+    <line x1="0" x2="26" y1="6" y2="6" stroke={SERIES[i].lineColor} strokeWidth={SERIES[i].line} />
+    <circle cx="13" cy="6" r="4" fill={SERIES[i].fill} stroke={SERIES[i].stroke} strokeWidth="1.25" />
+  </svg>
+);
+
+function Legend({ items }: { items: { label: string; mark: ReactNode }[] }) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/70">
       {items.map((i) => (
         <li key={i.label} className="inline-flex items-center gap-1.5">
-          {i.mark ?? <span aria-hidden className="size-2.5 rounded-[3px]" style={{ background: i.color }} />}
+          {i.mark}
           {i.label}
         </li>
       ))}
@@ -40,83 +60,16 @@ function Legend({ items }: { items: { label: string; color?: string; mark?: Reac
   );
 }
 
-function Figure({ title, body, tag, children }: { title: string; body: string; tag?: string; children: ReactNode }) {
+export function Figure({ title, body, tag, children }: { title: string; body: string; tag?: string; children: ReactNode }) {
   return (
-    <figure className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+    <figure className="min-w-0 border-t border-white/20 pt-4">
       <div className="flex items-baseline gap-3">
-        <h3 className="min-w-0 flex-1 font-display text-lg leading-tight text-white">{title}</h3>
+        <h3 className="min-w-0 flex-1 font-display text-2xl leading-tight text-white">{title}</h3>
         {tag && <span className="shrink-0 caps text-white/40">{tag}</span>}
       </div>
       <div className="mt-3">{children}</div>
       <figcaption className="mt-3 text-sm leading-relaxed text-white/65">{body}</figcaption>
     </figure>
-  );
-}
-
-/* ── The six steps ─────────────────────────────────────────────────────────── */
-
-const STEP_ICONS: ReactNode[] = [
-  // Passes: a satellite over a ground track.
-  <>
-    <rect x="9" y="5" width="6" height="6" rx="1" />
-    <path d="M3 6.5h4M17 6.5h4M3 9.5h4M17 9.5h4M12 11v3" />
-    <path d="M4 20c2.5-3 5-4.5 8-4.5s5.5 1.5 8 4.5" strokeDasharray="2 2" />
-  </>,
-  // Clouds out: a cloud, struck through.
-  <>
-    <path d="M7 17h10a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.1 9.5 3.75 3.75 0 0 0 7 17Z" />
-    <path d="M4 4l16 16" />
-  </>,
-  // One sensor: three curves meeting one.
-  <>
-    <path d="M3 18c4 0 6-12 9-12s5 12 9 12" />
-    <path d="M3 15c4 0 6-6 9-6s5 6 9 6" opacity="0.5" />
-    <path d="M12 3v3" />
-  </>,
-  // Median: stacked values, the middle one marked.
-  <>
-    <path d="M5 5h14M7 9h10M4 13h16M8 17h8M6 21h12" opacity="0.45" />
-    <path d="M3 13h18" strokeWidth="2.6" />
-  </>,
-  // Colour match: a line through two anchors.
-  <>
-    <path d="M4 20 20 4" />
-    <circle cx="7" cy="17" r="2" fill="currentColor" />
-    <circle cx="17" cy="7" r="2" fill="currentColor" />
-  </>,
-  // Frame: a picture with a swipe line.
-  <>
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="M12 3v18" />
-    <path d="m3 16 5-5 4 4" />
-  </>,
-];
-
-/** The pipeline in six numbered steps. */
-export function PipelineSteps() {
-  const { locale } = useI18n();
-  const c = howCopy(locale);
-  return (
-    <ol className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-      {c.steps.map(([title, body], i) => (
-        <li key={title} className="relative flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
-          <div className="flex shrink-0 flex-col items-center gap-1.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-sand/12 text-sand">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                {STEP_ICONS[i]}
-              </svg>
-            </span>
-            <span dir="ltr" className="font-num text-[10px] tabular-nums text-white/40">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-          </div>
-          <div className="min-w-0">
-            <p className="font-medium text-white">{title}</p>
-            <p className="mt-0.5 text-sm leading-snug text-white/65">{body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -156,13 +109,13 @@ export function ScenesChart() {
   const hoverX = hover != null ? m.l + SCENE_YEARS.indexOf(hover) * step + step / 2 : 0;
   return (
     <Figure title={c.scenesTitle} body={c.scenesBody}>
-      <Legend items={c.series.map((label, i) => ({ label, color: SERIES[i] }))} />
+      <Legend items={c.series.map((label, i) => ({ label, mark: swatch(i) }))} />
       <div ref={box} dir="ltr" className="relative mt-3 overflow-hidden" onPointerLeave={() => setHover(null)}>
         <svg width={width} height={height} className="block overflow-visible" role="img" aria-label={c.scenesTitle}>
           {[0, 20, 40, 60].map((v) => (
             <g key={v}>
               <line x1={m.l} x2={width - m.r} y1={y(v)} y2={y(v)} stroke="currentColor" className={v === 0 ? "text-white/25" : "text-white/8"} />
-              <text x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/45 font-num text-[10px]">
+              <text x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/55 font-num text-[10px]">
                 {v}
               </text>
             </g>
@@ -178,9 +131,19 @@ export function ScenesChart() {
                   const top = y(base + v);
                   const bottom = y(base);
                   base += v;
-                  // A 2px gap between stacked segments, in the surface colour.
-                  const h = Math.max(1, bottom - top - (s > 0 ? 2 : 0));
-                  return <rect key={s} x={x} y={top} width={barW} height={h} rx={Math.min(2, barW / 2)} fill={SERIES[s]} />;
+                  // A 2px gap between stacked segments, in the surface colour; none on the axis. The outline is drawn inside the bar.
+                  const h = Math.max(2, bottom - top - (base > v ? 2 : 0));
+                  return (
+                    <rect
+                      key={s}
+                      x={x + 0.5}
+                      y={top + 0.5}
+                      width={Math.max(1, barW - 1)}
+                      height={Math.max(1, h - 1)}
+                      fill={SERIES[s].fill}
+                      stroke={SERIES[s].stroke}
+                    />
+                  );
                 })}
               </g>
             );
@@ -191,7 +154,7 @@ export function ScenesChart() {
               x={m.l + SCENE_YEARS.indexOf(year) * step + step / 2}
               y={height - 6}
               textAnchor="middle"
-              className="fill-white/45 font-num text-[10px]"
+              className="fill-white/55 font-num text-[10px]"
             >
               {year}
             </text>
@@ -218,7 +181,7 @@ export function ScenesChart() {
             {c.series.map((label, s) =>
               hovered[s] ? (
                 <p key={label} className="flex items-center gap-1.5 text-white/75">
-                  <span className="size-2 rounded-[2px]" style={{ background: SERIES[s] }} />
+                  {swatch(s)}
                   {label}: {c.scenes(hovered[s])}
                 </p>
               ) : null,
@@ -293,7 +256,7 @@ export function MedianChart() {
     <Figure title={c.medianTitle} body={c.medianBody} tag={c.illustration}>
       <Legend
         items={[
-          { label: c.clear, color: "var(--viz-3)", mark: <span aria-hidden className="size-2.5 rounded-full" style={{ background: "var(--viz-3)" }} /> },
+          { label: c.clear, mark: <span aria-hidden className="size-2.5 rounded-full" style={{ background: "var(--viz-1)" }} /> },
           { label: c.masked, mark: hollow },
           { label: c.median, mark: <span aria-hidden className="h-0.5 w-4 rounded-full bg-sand" /> },
         ]}
@@ -302,7 +265,7 @@ export function MedianChart() {
         <svg width={width} height={height} className="block overflow-visible" role="img" aria-label={c.medianTitle}>
           <line x1={m.l} x2={width - m.r} y1={y(0)} y2={y(0)} stroke="currentColor" className="text-white/25" />
           {[0, 30, 61, 92, 120].map((day, i) => (
-            <text key={day} x={x(day) + 2} y={height - 6} className="fill-white/45 font-num text-[10px]">
+            <text key={day} x={x(day) + 2} y={height - 6} className="fill-white/55 font-num text-[10px]">
               {c.months[i]}
             </text>
           ))}
@@ -322,7 +285,7 @@ export function MedianChart() {
                 />
               </g>
             ) : (
-              <circle key={p.day} cx={x(p.day)} cy={y(p.v)} r={5} fill="var(--viz-3)" stroke="var(--background)" strokeWidth={2} />
+              <circle key={p.day} cx={x(p.day)} cy={y(p.v)} r={5} fill="var(--viz-1)" stroke="var(--background)" strokeWidth={2} />
             ),
           )}
         </svg>
@@ -367,19 +330,19 @@ export function ColorMatchChart() {
   };
   return (
     <Figure title={c.matchTitle} body={c.matchBody}>
-      <Legend items={c.series.map((label, i) => ({ label, color: SERIES[i] }))} />
+      <Legend items={c.series.map((label, i) => ({ label, mark: lineMark(i) }))} />
       <div ref={box} dir="ltr" className="relative mt-3 overflow-hidden" onPointerLeave={() => setHover(null)}>
         <svg width={width} height={height} className="block overflow-visible" role="img" aria-label={c.matchTitle}>
           {[0.1, 0.2, 0.3, 0.4].map((v) => (
             <g key={v}>
               <line x1={x(v)} x2={x(v)} y1={m.t} y2={m.t + plotH} stroke="currentColor" className="text-white/8" />
-              <text x={x(v)} y={m.t + plotH + 14} textAnchor="middle" className="fill-white/45 font-num text-[10px]">
+              <text x={x(v)} y={m.t + plotH + 14} textAnchor="middle" className="fill-white/55 font-num text-[10px]">
                 {v.toFixed(1)}
               </text>
             </g>
           ))}
           {[0, 128, 255].map((v) => (
-            <text key={v} x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/45 font-num text-[10px]">
+            <text key={v} x={m.l - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-white/55 font-num text-[10px]">
               {v}
             </text>
           ))}
@@ -391,7 +354,7 @@ export function ColorMatchChart() {
             { v: DUNE_RED, label: c.dunes, end: false },
           ].map((g) => (
             <g key={g.label}>
-              <line x1={m.l} x2={width - m.r} y1={y(g.v)} y2={y(g.v)} stroke="var(--sand)" strokeDasharray="3 4" opacity={0.6} />
+              <line x1={m.l} x2={width - m.r} y1={y(g.v)} y2={y(g.v)} stroke="var(--viz-1)" strokeDasharray="1 4" />
               <text
                 x={g.end ? width - m.r : m.l + 6}
                 y={y(g.v) - 5}
@@ -407,13 +370,14 @@ export function ColorMatchChart() {
             const dim = hover != null && hover !== i;
             return (
               <g key={i} opacity={dim ? 0.3 : 1}>
-                <line x1={x(l.x0)} y1={y(l.y0)} x2={x(l.x1)} y2={y(l.y1)} stroke={SERIES[i]} strokeWidth={2} strokeLinecap="round" />
+                <line x1={x(l.x0)} y1={y(l.y0)} x2={x(l.x1)} y2={y(l.y1)} stroke={SERIES[i].lineColor} strokeWidth={SERIES[i].line} strokeLinecap="round" />
                 {[
                   [s.sea, SEA_RED],
                   [s.dunes, DUNE_RED],
                 ].map(([vx, vy]) => (
                   <g key={vx}>
-                    <circle cx={x(vx)} cy={y(vy)} r={5} fill={SERIES[i]} stroke="var(--background)" strokeWidth={2} />
+                    <circle cx={x(vx)} cy={y(vy)} r={7} fill="var(--background)" />
+                    <circle cx={x(vx)} cy={y(vy)} r={4.5} fill={SERIES[i].fill} stroke={SERIES[i].stroke} strokeWidth={1.5} />
                     <circle
                       cx={x(vx)}
                       cy={y(vy)}
@@ -437,7 +401,7 @@ export function ColorMatchChart() {
         {hover != null && (
           <div className="pointer-events-none absolute end-2 bottom-12 z-10 rounded-xl border border-white/12 bg-ink/95 px-2.5 py-1.5 font-num text-[11px] text-white/80 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
             <p className="flex items-center gap-1.5 font-sans font-medium text-white">
-              <span className="size-2 rounded-[2px]" style={{ background: SERIES[hover] }} />
+              {swatch(hover)}
               {c.series[hover]}
             </p>
             <p>

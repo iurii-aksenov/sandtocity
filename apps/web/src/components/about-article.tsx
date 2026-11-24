@@ -7,14 +7,18 @@ import { dirFor } from "@/lib/locale";
 import { myYearCopy } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
 import { useI18n } from "./language";
-import { CoverSub } from "./cover";
-import PageShell from "./page-shell";
+import { CoverSub, Lede } from "./cover";
+import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
+import PageShell, { MapButton } from "./page-shell";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
 const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
 
 /** One heading style for every section and both names, so the page reads as one voice. */
 const H2 = "font-display text-3xl leading-tight text-white";
+
+/** A chapter of the page: a hairline and room above it. */
+const CHAPTER = "mt-20 border-t border-white/20 pt-8 sm:mt-28 sm:pt-10";
 
 /** Where the about pictures live; the satellite frame comes from R2 in production. */
 const ORBIT_SRC = mediaUrl("/samples/dubai_creek/2026.jpg");
@@ -145,22 +149,42 @@ export default function AboutArticle() {
         <Person name={page.yuriiName} role={page.yuriiRole} bio={page.yuriiBio} href={YURII_LINKEDIN} linkLabel={page.linkedin} />
       </section>
 
-      {/* Why and what it is made of, in the same two columns; the pipeline itself lives on How it works. */}
-      <section className="mt-12 grid gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
-        {/* Why: the answer to "why not just Google Earth" — a story, not an archive. */}
-        <div>
-          <h2 className={H2}>{page.ideaTitle}</h2>
-          <p className="mt-3 text-white/80">{myYear.aboutWhy}</p>
+      {/* Why: the answer to "why not just Google Earth" — a story, not an archive. */}
+      <section className={CHAPTER}>
+        <Lede label={page.ideaTitle} note={page.sources}>
+          {myYear.aboutWhy}
+        </Lede>
+      </section>
+
+      {/* How the map is made: the card index beside four steps. The pipeline itself lives on How it works. */}
+      <section className={CHAPTER}>
+        <SectionHead kicker={visuals.madeKicker} title={visuals.madeTitle} sub={visuals.madeSub} />
+        <div className="mt-10 grid gap-12 sm:mt-14 md:grid-cols-2 md:gap-10 lg:gap-16">
+          <CardIndex />
+          <div className="md:pt-2">
+            <StepRows steps={visuals.madeSteps} />
+            <Link href={href("/how-it-works")} className="caps mt-6 inline-block text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white">
+              {visuals.madeMore}{" "}
+              <span aria-hidden className="inline-block rtl:rotate-180">
+                →
+              </span>
+            </Link>
+          </div>
         </div>
-        <div>
-          <h2 className={H2}>{page.sourcesTitle}</h2>
-          <p className="mt-3 text-white/80">{page.sources}</p>
-          <Link href={href("/how-it-works")} className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-            {t.how}{" "}
-            <span aria-hidden className="inline-block rtl:rotate-180">
-              →
-            </span>
-          </Link>
+      </section>
+
+      {/* How to use it: the two gestures of the map, moving, then the way in. */}
+      <section className={CHAPTER}>
+        <SectionHead kicker={visuals.exploreKicker} title={visuals.exploreTitle} sub={visuals.exploreSub} />
+        <div className="mt-10 sm:mt-14">
+          <ExploreFigures />
+        </div>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-white/20 pt-5">
+          <div>
+            <p className="font-sub text-3xl leading-tight text-white sm:text-4xl">{visuals.exploreStart}</p>
+            <p className="mt-1 text-xs text-white/55">{visuals.exploreNote}</p>
+          </div>
+          <MapButton label={t.howPage.open} />
         </div>
       </section>
 

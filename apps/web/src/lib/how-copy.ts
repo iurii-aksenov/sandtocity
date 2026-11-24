@@ -2,7 +2,7 @@ import type { Locale } from "./locale";
 
 /**
  * The line under the About and How it works titles, and the words of the pipeline pictures on
- * those pages (components/how-visuals.tsx). Numbers in the charts come from the pipeline:
+ * those pages (components/how-visuals.tsx, components/explore-visuals.tsx). Numbers in the charts come from the pipeline:
  * docs/coverage-marina_palm.md and pipeline/sandtocity/look.py.
  */
 export type HowCopy = {
@@ -33,6 +33,39 @@ export type HowCopy = {
   sea: string;
   dunes: string;
   illustration: string;
+  /** The decades on the folder tabs. */
+  decade: (year: number) => string;
+  /** "Behind every image": the card index and its four steps. */
+  madeKicker: string;
+  madeTitle: string;
+  madeSub: string;
+  madeSteps: [string, string][];
+  /** Link to How it works. */
+  madeMore: string;
+  /** "Explore a changing territory": the swipe and the point of view. */
+  exploreKicker: string;
+  exploreTitle: string;
+  exploreSub: string;
+  compareLabel: string;
+  compareTitle: string;
+  compareBody: string;
+  discoverLabel: string;
+  discoverTitle: string;
+  discoverBody: string;
+  pointOfView: string;
+  archival: string;
+  exploreStart: string;
+  exploreNote: string;
+  /** "One pixel, forty years" (components/pixel-history.tsx). */
+  pixelTitle: string;
+  pixelBody: string;
+  pixelChange: string;
+  pixelCalm: string;
+  pixelOpen: string;
+  /** The data sheet: the labels of DATA_SHEET in components/how-article.tsx, in its order. */
+  sheetTitle: string;
+  sheetLede: string;
+  sheetLabels: string[];
 };
 
 const en: HowCopy = {
@@ -66,6 +99,38 @@ const en: HowCopy = {
   sea: "sea",
   dunes: "dunes",
   illustration: "Illustration",
+  decade: (y) => `${y}s`,
+  madeKicker: "How the map is made",
+  madeTitle: "Behind every image.",
+  madeSub: "From satellite observations to an interactive atlas.",
+  madeSteps: [
+    ["Collect", "Satellite passes and old photographs from open archives, sorted by year."],
+    ["Prepare", "Clouds taken out, every year brought to one scale of colour."],
+    ["Align", "Every year on one grid, every photograph on its spot."],
+    ["Compare", "One map that can be explored through time."],
+  ],
+  madeMore: "The method in detail",
+  exploreKicker: "How to use the map",
+  exploreTitle: "Explore a changing territory.",
+  exploreSub: "Two simple ways to move through time.",
+  compareLabel: "Compare",
+  compareTitle: "Move through time.",
+  compareBody: "Choose two years. Drag the divider to reveal the same territory at different moments.",
+  discoverLabel: "Discover",
+  discoverTitle: "From map to photograph.",
+  discoverBody: "Select a point to open its historical photograph. The view direction is shown when known.",
+  pointOfView: "Point of view",
+  archival: "Archival photograph",
+  exploreStart: "Start exploring.",
+  exploreNote: "Illustrative diagrams. Photo location and viewing direction are schematic.",
+  pixelTitle: "One pixel, forty years",
+  pixelBody: "Every year is on one scale, so a single point can be read through time. Sea is dark, fresh sand is bright, a district settles in between. Point at the map, or use the arrow keys. The band under the chart is the pixel itself.",
+  pixelChange: "Biggest change",
+  pixelCalm: "No sudden change here",
+  pixelOpen: "Open this point on the map",
+  sheetTitle: "Data sheet",
+  sheetLede: "The settings behind the frames, for anyone who wants to check them.",
+  sheetLabels: ["Archives", "Season", "Thin winter", "Cloud in a scene", "Grid", "Pixels dropped", "Old sensors", "Colour anchors", "Tools"],
 };
 
 const ru: HowCopy = {
@@ -99,6 +164,38 @@ const ru: HowCopy = {
   sea: "море",
   dunes: "дюны",
   illustration: "Иллюстрация",
+  decade: (y) => `${y}-е`,
+  madeKicker: "Как сделана карта",
+  madeTitle: "За каждым снимком.",
+  madeSub: "От наблюдений со спутника к интерактивному атласу.",
+  madeSteps: [
+    ["Собрать", "Пролёты спутников и старые фотографии из открытых архивов, разложенные по годам."],
+    ["Подготовить", "Облака убраны, все годы приведены к одной шкале цвета."],
+    ["Совместить", "Все годы на одной сетке, каждая фотография на своём месте."],
+    ["Сравнить", "Одна карта, по которой можно двигаться сквозь время."],
+  ],
+  madeMore: "Метод подробно",
+  exploreKicker: "Как пользоваться картой",
+  exploreTitle: "Территория, которая меняется.",
+  exploreSub: "Два простых способа двигаться во времени.",
+  compareLabel: "Сравнить",
+  compareTitle: "Сквозь время.",
+  compareBody: "Выберите два года. Двигайте линию и смотрите на одну и ту же территорию в разные моменты.",
+  discoverLabel: "Открыть",
+  discoverTitle: "От карты к фотографии.",
+  discoverBody: "Нажмите на точку, чтобы открыть старую фотографию. Если известно, куда смотрел фотограф, направление показано на карте.",
+  pointOfView: "Точка зрения",
+  archival: "Архивное фото",
+  exploreStart: "Начните с карты.",
+  exploreNote: "Схемы условные: место съёмки и направление взгляда показаны приблизительно.",
+  pixelTitle: "Один пиксель, сорок лет",
+  pixelBody: "Все годы на одной шкале, поэтому любую точку можно прочитать сквозь время. Море тёмное, свежий песок яркий, застроенный район где-то между ними. Наведите на карту или двигайтесь стрелками. Полоса под графиком и есть этот пиксель.",
+  pixelChange: "Главная перемена",
+  pixelCalm: "Резких перемен здесь нет",
+  pixelOpen: "Открыть эту точку на карте",
+  sheetTitle: "Паспорт данных",
+  sheetLede: "Настройки, с которыми собраны кадры, для тех, кто хочет проверить.",
+  sheetLabels: ["Архивы", "Сезон", "Бедная зима", "Облачность снимка", "Сетка", "Что отброшено", "Старые сенсоры", "Опорные цвета", "Инструменты"],
 };
 
 const ar: HowCopy = {
@@ -132,6 +229,38 @@ const ar: HowCopy = {
   sea: "البحر",
   dunes: "الكثبان",
   illustration: "توضيح",
+  decade: (y) => `${y}–${String(y + 9).slice(2)}`,
+  madeKicker: "كيف صُنعت الخريطة",
+  madeTitle: "خلف كل صورة.",
+  madeSub: "من رصد الأقمار الصناعية إلى أطلس تفاعلي.",
+  madeSteps: [
+    ["الجمع", "مرور الأقمار الصناعية وصور قديمة من أرشيفات مفتوحة، مرتبة حسب السنة."],
+    ["التحضير", "إزالة السحب ووضع كل السنوات على مقياس ألوان واحد."],
+    ["المواءمة", "كل السنوات على شبكة واحدة، وكل صورة في مكانها."],
+    ["المقارنة", "خريطة واحدة يمكن استكشافها عبر الزمن."],
+  ],
+  madeMore: "المنهج بالتفصيل",
+  exploreKicker: "كيف تستخدم الخريطة",
+  exploreTitle: "استكشف أرضًا تتغيّر.",
+  exploreSub: "طريقتان بسيطتان للتنقل عبر الزمن.",
+  compareLabel: "قارن",
+  compareTitle: "تنقّل عبر الزمن.",
+  compareBody: "اختر سنتين. اسحب الخط الفاصل لترى المكان نفسه في لحظات مختلفة.",
+  discoverLabel: "اكتشف",
+  discoverTitle: "من الخريطة إلى الصورة.",
+  discoverBody: "اختر نقطة لفتح صورتها التاريخية. يظهر اتجاه النظر عندما يكون معروفًا.",
+  pointOfView: "زاوية النظر",
+  archival: "صورة أرشيفية",
+  exploreStart: "ابدأ الاستكشاف.",
+  exploreNote: "رسوم توضيحية. موقع الصورة واتجاه النظر تقريبيان.",
+  pixelTitle: "بكسل واحد، أربعون عامًا",
+  pixelBody: "كل السنوات على مقياس واحد، فيمكن قراءة أي نقطة عبر الزمن. البحر داكن والرمل الجديد ساطع، والحي المبني بينهما. أشر إلى الخريطة أو استخدم مفاتيح الأسهم. الشريط أسفل الرسم هو البكسل نفسه.",
+  pixelChange: "أكبر تغيّر",
+  pixelCalm: "لا تغيّر مفاجئ هنا",
+  pixelOpen: "افتح هذه النقطة على الخريطة",
+  sheetTitle: "بطاقة البيانات",
+  sheetLede: "الإعدادات وراء الإطارات، لمن يريد التحقق منها.",
+  sheetLabels: ["الأرشيفات", "الموسم", "شتاء فقير", "السحب في المشهد", "الشبكة", "البكسلات المحذوفة", "المستشعرات القديمة", "ألوان مرجعية", "الأدوات"],
 };
 
 const es: HowCopy = {
@@ -165,6 +294,38 @@ const es: HowCopy = {
   sea: "mar",
   dunes: "dunas",
   illustration: "Ilustración",
+  decade: (y) => `${y}–${String(y + 9).slice(2)}`,
+  madeKicker: "Cómo se hace el mapa",
+  madeTitle: "Detrás de cada imagen.",
+  madeSub: "De las observaciones por satélite a un atlas interactivo.",
+  madeSteps: [
+    ["Reunir", "Pasadas de satélite y fotos antiguas de archivos abiertos, ordenadas por año."],
+    ["Preparar", "Sin nubes y con todos los años en una misma escala de color."],
+    ["Alinear", "Todos los años en una misma cuadrícula, cada foto en su sitio."],
+    ["Comparar", "Un solo mapa que se recorre a través del tiempo."],
+  ],
+  madeMore: "El método en detalle",
+  exploreKicker: "Cómo usar el mapa",
+  exploreTitle: "Explora un territorio que cambia.",
+  exploreSub: "Dos formas sencillas de moverse en el tiempo.",
+  compareLabel: "Comparar",
+  compareTitle: "Muévete en el tiempo.",
+  compareBody: "Elige dos años. Arrastra la línea para ver el mismo territorio en distintos momentos.",
+  discoverLabel: "Descubrir",
+  discoverTitle: "Del mapa a la fotografía.",
+  discoverBody: "Elige un punto para abrir su fotografía histórica. La dirección de la vista se muestra cuando se conoce.",
+  pointOfView: "Punto de vista",
+  archival: "Fotografía de archivo",
+  exploreStart: "Empieza a explorar.",
+  exploreNote: "Esquemas ilustrativos. El lugar de la foto y la dirección de la vista son aproximados.",
+  pixelTitle: "Un píxel, cuarenta años",
+  pixelBody: "Todos los años están en una misma escala, así que cualquier punto se puede leer a través del tiempo. El mar es oscuro, la arena nueva es clara y un barrio queda en medio. Señala el mapa o usa las flechas. La franja bajo el gráfico es el propio píxel.",
+  pixelChange: "El mayor cambio",
+  pixelCalm: "Aquí no hay cambios bruscos",
+  pixelOpen: "Abrir este punto en el mapa",
+  sheetTitle: "Ficha de datos",
+  sheetLede: "Los ajustes detrás de los fotogramas, para quien quiera comprobarlos.",
+  sheetLabels: ["Archivos", "Temporada", "Invierno escaso", "Nubes en la escena", "Cuadrícula", "Píxeles descartados", "Sensores antiguos", "Colores de referencia", "Herramientas"],
 };
 
 const fr: HowCopy = {
@@ -198,6 +359,38 @@ const fr: HowCopy = {
   sea: "mer",
   dunes: "dunes",
   illustration: "Illustration",
+  decade: (y) => `${y}–${String(y + 9).slice(2)}`,
+  madeKicker: "Comment la carte est faite",
+  madeTitle: "Derrière chaque image.",
+  madeSub: "Des observations par satellite à un atlas interactif.",
+  madeSteps: [
+    ["Réunir", "Passages de satellites et photos anciennes d’archives ouvertes, classés par année."],
+    ["Préparer", "Les nuages retirés, toutes les années sur une même échelle de couleurs."],
+    ["Aligner", "Toutes les années sur une même grille, chaque photo à sa place."],
+    ["Comparer", "Une seule carte, à parcourir à travers le temps."],
+  ],
+  madeMore: "La méthode en détail",
+  exploreKicker: "Comment utiliser la carte",
+  exploreTitle: "Explorez un territoire qui change.",
+  exploreSub: "Deux façons simples de voyager dans le temps.",
+  compareLabel: "Comparer",
+  compareTitle: "Voyagez dans le temps.",
+  compareBody: "Choisissez deux années. Faites glisser la ligne pour voir le même territoire à différents moments.",
+  discoverLabel: "Découvrir",
+  discoverTitle: "De la carte à la photographie.",
+  discoverBody: "Choisissez un point pour ouvrir sa photographie ancienne. La direction de la vue est indiquée quand elle est connue.",
+  pointOfView: "Point de vue",
+  archival: "Photo d’archive",
+  exploreStart: "À vous d’explorer.",
+  exploreNote: "Schémas illustratifs. Le lieu de la photo et la direction de la vue sont approximatifs.",
+  pixelTitle: "Un pixel, quarante ans",
+  pixelBody: "Toutes les années sont sur une même échelle : on peut donc lire un point à travers le temps. La mer est sombre, le sable neuf est clair, un quartier se situe entre les deux. Pointez la carte ou utilisez les flèches. La bande sous le graphique est le pixel lui-même.",
+  pixelChange: "Le plus grand changement",
+  pixelCalm: "Pas de changement brusque ici",
+  pixelOpen: "Ouvrir ce point sur la carte",
+  sheetTitle: "Fiche technique",
+  sheetLede: "Les réglages derrière les images, pour qui veut les vérifier.",
+  sheetLabels: ["Archives", "Saison", "Hiver maigre", "Nuages dans la scène", "Grille", "Pixels écartés", "Anciens capteurs", "Couleurs de référence", "Outils"],
 };
 
 const hi: HowCopy = {
@@ -231,6 +424,38 @@ const hi: HowCopy = {
   sea: "समुद्र",
   dunes: "टीले",
   illustration: "उदाहरण",
+  decade: (y) => `${y}–${String(y + 9).slice(2)}`,
+  madeKicker: "नक्शा कैसे बनता है",
+  madeTitle: "हर तस्वीर के पीछे।",
+  madeSub: "उपग्रह के अवलोकन से एक इंटरैक्टिव एटलस तक।",
+  madeSteps: [
+    ["इकट्ठा करना", "खुले अभिलेखागारों से उपग्रह के चक्कर और पुरानी तस्वीरें, साल के हिसाब से।"],
+    ["तैयार करना", "बादल हटाए गए, हर साल एक ही रंग पैमाने पर।"],
+    ["मिलाना", "हर साल एक ही ग्रिड पर, हर तस्वीर अपनी जगह पर।"],
+    ["तुलना", "एक नक्शा, जिस पर समय के साथ चला जा सकता है।"],
+  ],
+  madeMore: "तरीका विस्तार से",
+  exploreKicker: "नक्शे का उपयोग कैसे करें",
+  exploreTitle: "बदलती ज़मीन को देखें।",
+  exploreSub: "समय में आगे-पीछे जाने के दो आसान तरीके।",
+  compareLabel: "तुलना",
+  compareTitle: "समय में चलें।",
+  compareBody: "दो साल चुनें। रेखा खींचें और उसी जगह को अलग-अलग समय में देखें।",
+  discoverLabel: "खोज",
+  discoverTitle: "नक्शे से तस्वीर तक।",
+  discoverBody: "किसी बिंदु को चुनें और उसकी पुरानी तस्वीर खोलें। देखने की दिशा पता हो तो दिखाई जाती है।",
+  pointOfView: "देखने की दिशा",
+  archival: "पुरालेख तस्वीर",
+  exploreStart: "देखना शुरू करें।",
+  exploreNote: "चित्र सांकेतिक हैं। तस्वीर की जगह और देखने की दिशा अनुमानित हैं।",
+  pixelTitle: "एक पिक्सेल, चालीस साल",
+  pixelBody: "हर साल एक ही पैमाने पर है, इसलिए किसी भी बिंदु को समय के साथ पढ़ा जा सकता है। समुद्र गहरा, नई रेत चमकीली, और बसा हुआ इलाक़ा बीच में। नक्शे पर इशारा करें या तीर कुंजियाँ दबाएँ। चार्ट के नीचे की पट्टी वही पिक्सेल है।",
+  pixelChange: "सबसे बड़ा बदलाव",
+  pixelCalm: "यहाँ कोई अचानक बदलाव नहीं",
+  pixelOpen: "यह बिंदु नक्शे पर खोलें",
+  sheetTitle: "डेटा शीट",
+  sheetLede: "फ़्रेम के पीछे की सेटिंग, जाँचना चाहने वालों के लिए।",
+  sheetLabels: ["अभिलेखागार", "मौसम", "कम दृश्यों वाली सर्दी", "दृश्य में बादल", "ग्रिड", "हटाए गए पिक्सेल", "पुराने सेंसर", "आधार रंग", "औज़ार"],
 };
 
 const ur: HowCopy = {
@@ -264,6 +489,38 @@ const ur: HowCopy = {
   sea: "سمندر",
   dunes: "ٹیلے",
   illustration: "مثال",
+  decade: (y) => `${y}–${String(y + 9).slice(2)}`,
+  madeKicker: "نقشہ کیسے بنتا ہے",
+  madeTitle: "ہر تصویر کے پیچھے۔",
+  madeSub: "سیٹلائٹ کے مشاہدات سے ایک انٹرایکٹو اٹلس تک۔",
+  madeSteps: [
+    ["جمع کرنا", "کھلے آرکائیوز سے سیٹلائٹ کے چکر اور پرانی تصاویر، سال کے حساب سے۔"],
+    ["تیار کرنا", "بادل ہٹائے گئے، ہر سال ایک ہی رنگ پیمانے پر۔"],
+    ["ملانا", "ہر سال ایک ہی گرڈ پر، ہر تصویر اپنی جگہ پر۔"],
+    ["موازنہ", "ایک نقشہ، جس پر وقت کے ساتھ چلا جا سکتا ہے۔"],
+  ],
+  madeMore: "طریقہ تفصیل سے",
+  exploreKicker: "نقشہ کیسے استعمال کریں",
+  exploreTitle: "بدلتی زمین کو دیکھیں۔",
+  exploreSub: "وقت میں سفر کے دو آسان طریقے۔",
+  compareLabel: "موازنہ",
+  compareTitle: "وقت میں سفر کریں۔",
+  compareBody: "دو سال منتخب کریں۔ لکیر کھینچیں اور وہی جگہ مختلف وقتوں میں دیکھیں۔",
+  discoverLabel: "دریافت",
+  discoverTitle: "نقشے سے تصویر تک۔",
+  discoverBody: "کسی نقطے کو منتخب کر کے اس کی پرانی تصویر کھولیں۔ دیکھنے کی سمت معلوم ہو تو دکھائی جاتی ہے۔",
+  pointOfView: "دیکھنے کی سمت",
+  archival: "آرکائیو تصویر",
+  exploreStart: "دیکھنا شروع کریں۔",
+  exploreNote: "خاکے علامتی ہیں۔ تصویر کا مقام اور دیکھنے کی سمت اندازاً ہیں۔",
+  pixelTitle: "ایک پکسل، چالیس سال",
+  pixelBody: "ہر سال ایک ہی پیمانے پر ہے، اس لیے کسی بھی نقطے کو وقت کے ساتھ پڑھا جا سکتا ہے۔ سمندر گہرا، نئی ریت روشن، اور آباد علاقہ درمیان میں۔ نقشے پر اشارہ کریں یا تیر والے بٹن استعمال کریں۔ چارٹ کے نیچے کی پٹی وہی پکسل ہے۔",
+  pixelChange: "سب سے بڑی تبدیلی",
+  pixelCalm: "یہاں کوئی اچانک تبدیلی نہیں",
+  pixelOpen: "یہ نقطہ نقشے پر کھولیں",
+  sheetTitle: "ڈیٹا شیٹ",
+  sheetLede: "فریموں کے پیچھے کی ترتیبات، ان کے لیے جو جانچنا چاہیں۔",
+  sheetLabels: ["آرکائیوز", "موسم", "کم مناظر والی سردی", "منظر میں بادل", "گرڈ", "ہٹائے گئے پکسل", "پرانے سینسر", "بنیادی رنگ", "اوزار"],
 };
 
 const zh: HowCopy = {
@@ -297,6 +554,38 @@ const zh: HowCopy = {
   sea: "海面",
   dunes: "沙丘",
   illustration: "示意",
+  decade: (y) => `${y} 年代`,
+  madeKicker: "地图如何制作",
+  madeTitle: "每张影像的背后。",
+  madeSub: "从卫星观测到互动地图集。",
+  madeSteps: [
+    ["收集", "来自公开档案的卫星过境影像和老照片，按年份归档。"],
+    ["处理", "去除云层，把每一年统一到同一色阶。"],
+    ["对齐", "每一年都在同一网格上，每张照片都在它的位置上。"],
+    ["比较", "一张可以穿越时间浏览的地图。"],
+  ],
+  madeMore: "方法详解",
+  exploreKicker: "如何使用地图",
+  exploreTitle: "探索变化中的土地。",
+  exploreSub: "穿越时间的两种简单方式。",
+  compareLabel: "比较",
+  compareTitle: "穿越时间。",
+  compareBody: "选择两个年份。拖动分隔线，查看同一片土地在不同时刻的样子。",
+  discoverLabel: "发现",
+  discoverTitle: "从地图到照片。",
+  discoverBody: "选择一个点，打开它的历史照片。已知拍摄方向时会一并显示。",
+  pointOfView: "视角",
+  archival: "档案照片",
+  exploreStart: "开始探索。",
+  exploreNote: "示意图。照片位置和拍摄方向仅为示意。",
+  pixelTitle: "一个像元，四十年",
+  pixelBody: "每一年都在同一色阶上，因此任意一点都可以沿时间读下来。海面偏暗，新填的沙偏亮，建成区介于两者之间。在地图上移动，或使用方向键。图表下方的色带就是这个像元本身。",
+  pixelChange: "最大的变化",
+  pixelCalm: "这里没有突变",
+  pixelOpen: "在地图上打开此点",
+  sheetTitle: "数据说明",
+  sheetLede: "画面背后的参数，供想核对的人查看。",
+  sheetLabels: ["数据档案", "季节", "影像稀少的冬季", "单景云量", "网格", "剔除的像元", "旧传感器", "基准颜色", "工具"],
 };
 
 const COPY: Record<Locale, HowCopy> = { en, ru, ar, es, fr, hi, ur, zh };

@@ -8,3 +8,5 @@
 6. **Tiles (later).** Each frame → raster PMTiles (z8–14), built year → a separate PMTiles layer; hosted on Cloudflare R2, read directly by MapLibre in the browser, with no tile server.
 
 The live site does not wait for that mosaic. `make web-samples` writes the winters (JPEG for downloads, WebP for the page) and an MP4 timelapse per story tile into `apps/web/public/samples`. The year on a frame is the winter that **ends** in that year (1 Nov–31 Mar), so **2026** is the latest complete winter. Archive pins are a separate manifest (`apps/web/public/archive`): Wikimedia photos, shot location and subject, open licences only. Only the JSON is in git; the frames and videos stay on the laptop and in Google Drive (`scripts/media.sh`).
+
+"One pixel, forty years" on How it works reads `apps/web/src/lib/pixel-history.json`, drawn from the Palm frames by `node scripts/pixel-history.mjs` (in `apps/web`). Run it again when those frames change. The data sheet there (`DATA_SHEET` in `how-article.tsx`) repeats settings of this pipeline: change both together.
