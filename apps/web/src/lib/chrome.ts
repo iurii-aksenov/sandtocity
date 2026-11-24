@@ -12,14 +12,19 @@ export function readChromeInset() {
   const measured = Math.ceil((footer?.getBoundingClientRect().height ?? 200) + 12);
   const panelHidden = footer?.hasAttribute("data-panel-hidden") ?? false;
   if (!panelHidden || shownBottom == null) shownBottom = measured;
+  const height = header?.getBoundingClientRect().height ?? 240;
+  // Below `md` the open site menu is a row of the header. What hangs under the header moves down with
+  // it, the map does not: `fitTop` leaves the row out.
+  const menu = window.matchMedia("(min-width: 48rem)").matches ? null : header?.querySelector("#site-menu");
   return {
-    top: Math.ceil((header?.getBoundingClientRect().height ?? 240) + 12),
+    top: Math.ceil(height + 12),
+    fitTop: Math.ceil(height - (menu?.getBoundingClientRect().height ?? 0) + 12),
     bottom: panelHidden ? shownBottom : measured,
   };
 }
 
 export function useChromeInset() {
-  const [inset, setInset] = useState({ top: 272, bottom: 232 });
+  const [inset, setInset] = useState({ top: 272, fitTop: 272, bottom: 232 });
   useEffect(() => {
     const measure = () => setInset(readChromeInset());
     measure();

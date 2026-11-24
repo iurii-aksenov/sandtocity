@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { barLink, HEADER_ICON, ICON_BUTTON } from "@/lib/chrome";
 import type { Locale } from "@/lib/locale";
 import { CloseIcon, GlobeIcon, MenuIcon } from "./icons";
@@ -22,40 +22,107 @@ const LABELS: Record<Locale, { menu: string; language: string }> = {
 
 export type MenuLink = { href: string; label: string; current?: boolean };
 
+/** Where "the menu is open" is kept: for the visit, so a language change (a full page load) keeps it too. */
+const KEY = "stc.menu";
+let pinned: boolean | null = null;
+const listeners = new Set<() => void>();
+const subscribe = (fn: () => void) => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
+function readPinned() {
+  if (pinned === null) {
+    try {
+      pinned = sessionStorage.getItem(KEY) !== null;
+    } catch {
+      pinned = false;
+    }
+  }
+  return pinned;
+}
+function setPinned(next: boolean) {
+  pinned = next;
+  try {
+    if (next) sessionStorage.setItem(KEY, "1");
+    else sessionStorage.removeItem(KEY);
+  } catch {
+    // Storage blocked: the menu stays open until the next full page load.
+  }
+  listeners.forEach((fn) => fn());
+}
+
 /**
- * The burger at the end of a header bar. It rolls out one row from under the bar: on phones the
- * sections the bar has no room for (`links`, hidden from `sm` up where the bar shows them itself),
- * then theme and language. The sections scroll sideways if a language is too long for the screen.
- * The row hangs from the bottom edge of the nearest positioned ancestor: the bar.
+ * The burger at the end of a header bar, and what it opens: the sections the bar has no room for on
+ * phones (`links`, hidden from `sm` up where the bar shows them itself), then theme and language.
+ * Below `md` that is a second row of the bar, from `md` up it sits in the bar before the burger.
+ * Once open it stays, from page to page, until the burger closes it.
+ * The bar is a wrapping flex row, positioned, with its bottom padding in `--bar-pb`: the row takes
+ * that padding above itself instead of below, so it adds exactly its own height (chrome.ts counts on it).
  */
 export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
   const { locale, setLocale, href } = useI18n();
   const theme = useThemeToggle();
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
+  const open = useSyncExternalStore(subscribe, readPinned, () => false);
+  /** Roll out only for a click here, not on every page the open menu follows the visitor to. */
+  const [clicked, setClicked] = useState(false);
   const label = LABELS[locale];
 
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (!box.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", onDown);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   return (
-    <div ref={box} className="contents">
+    <>
+      {open && (
+        <div
+          id="site-menu"
+          className={`flex h-11 min-w-0 shrink-0 basis-full items-center gap-2 overflow-hidden min-[360px]:gap-3 min-[390px]:gap-4 max-md:order-last max-md:-mb-(--bar-pb) max-md:mt-(--bar-pb) max-md:before:absolute max-md:before:inset-x-0 max-md:before:h-px max-md:before:self-start max-md:before:bg-white/12 md:h-9 md:basis-auto ${clicked ? "menu-row" : ""}`}
+        >
+          {links.length > 0 && (
+            <nav className="flex h-full min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none] min-[360px]:gap-3 min-[390px]:gap-4 sm:hidden [&::-webkit-scrollbar]:hidden">
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={href(l.href)}
+                  aria-current={l.current ? "page" : undefined}
+                  className={`flex h-full shrink-0 items-center ${barLink(l.current ?? false)}`}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+          <div className="ms-auto flex shrink-0 items-center">
+            <button type="button" onClick={theme.toggle} aria-label={theme.label} title={theme.label} className={ICON_BUTTON}>
+              {theme.icon}
+            </button>
+            <label
+              title={label.language}
+              className="relative flex h-9 cursor-pointer items-center gap-1.5 px-1 caps text-white/70 transition focus-within:bg-white/[0.07] hover:bg-white/[0.07] hover:text-white min-[360px]:px-2"
+            >
+              <GlobeIcon size={HEADER_ICON} />
+              {/* The narrowest phones have no room for the code beside four sections. */}
+              <span aria-hidden className="hidden min-[375px]:inline">
+                {locale}
+              </span>
+              <select
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                aria-label={label.language}
+                className="absolute inset-0 w-full cursor-pointer appearance-none opacity-0"
+              >
+                {(Object.keys(LANGUAGE_NAMES) as Locale[]).map((id) => (
+                  <option key={id} value={id} lang={id}>
+                    {LANGUAGE_NAMES[id]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+      )}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          setClicked(true);
+          setPinned(!open);
+        }}
         aria-expanded={open}
         aria-controls="site-menu"
         aria-label={label.menu}
@@ -64,54 +131,6 @@ export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
       >
         {open ? <CloseIcon size={HEADER_ICON} /> : <MenuIcon size={HEADER_ICON} />}
       </button>
-      {open && (
-        <div className="pointer-events-none absolute end-0 top-full z-40 mt-px w-full overflow-hidden sm:w-auto">
-          <div
-            id="site-menu"
-            className="menu-row pointer-events-auto flex h-11 items-center gap-4 border-b border-white/12 bg-ink ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] text-white sm:border-s sm:ps-2 sm:pe-3"
-          >
-            {links.length > 0 && (
-              <nav className="flex h-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0 flex-1 items-center gap-4 overflow-x-auto sm:hidden">
-                {links.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={href(l.href)}
-                    aria-current={l.current ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`flex h-full shrink-0 items-center ${barLink(l.current ?? false)}`}
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-              </nav>
-            )}
-            <div className="ms-auto flex shrink-0 items-center">
-              <button type="button" onClick={theme.toggle} aria-label={theme.label} title={theme.label} className={ICON_BUTTON}>
-                {theme.icon}
-              </button>
-              <label
-                title={label.language}
-                className="relative flex h-9 cursor-pointer items-center gap-1.5 px-2 caps text-white/70 transition focus-within:bg-white/[0.07] hover:bg-white/[0.07] hover:text-white"
-              >
-                <GlobeIcon size={HEADER_ICON} />
-                <span aria-hidden>{locale}</span>
-                <select
-                  value={locale}
-                  onChange={(e) => setLocale(e.target.value as Locale)}
-                  aria-label={label.language}
-                  className="absolute inset-0 w-full cursor-pointer appearance-none opacity-0"
-                >
-                  {(Object.keys(LANGUAGE_NAMES) as Locale[]).map((id) => (
-                    <option key={id} value={id} lang={id}>
-                      {LANGUAGE_NAMES[id]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+    </>
   );
 }
