@@ -2,12 +2,13 @@
 
 Checked against the repo on 24 Nov 2026. **(you)** marks a step only the owner can do (an account, a payment, a key); the step-by-step guide for all of them, in Russian, is [ru/launch.md](ru/launch.md). Data sources and licences: [data-sources.md](data-sources.md). How to publish: [deploy.md](deploy.md).
 
-## Status on 24 Nov 2026
+## Status on 25 Nov 2026
 
 Everything that can be done without an owner decision is done and live. Every emirate has its own layer for every winter 1986–2026 (offshore islands stay on the coarse layer).
 
 - **(you)** Check Share on Android Chrome and Samsung Internet.
 - **(you)** Renew the Esri key before 15 Nov 2027.
+- **Paused by choice:** the Drive copy of `data/`; about 21 GB is only on the Mac (see Regional layers).
 - **Not needed now:** the CDSE keys.
 - **Waiting on something outside:** winter 2027 (after 31 Mar 2027), FGIC 30 cm (service not started), Dubai Pulse (no licence), own geocoder (when traffic grows).
 - **Not doing, reasons in the items:** 1970s and 1980 MSS frames, MBRSC, built-year and its radar layers.
@@ -114,5 +115,7 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [x] **East layer stretch** (23 Nov 2026): it takes its stretch from the north (`look.STRETCH_FROM`), because its own gravel patch clipped 17–34 % of the Khor Fakkan, Fujairah, Dibba and Hatta frames.
 - [x] **Holes in frames** (23 Nov 2026): the JPEG, preview cards and video fill holes from the nearest year of the same size (`_fill_holes`); the WebP keeps them transparent so the map layer shows through. A frame's `v` hashes the JPEG and the WebP, so a JPEG-only change also leaves browser caches.
 - [x] The Landsat chunks of Abu Dhabi are on Drive (checked with `rclone check`) and deleted locally.
-- [ ] **Drive copy of `data/dubai`, `data/north`, `data/east` and the Abu Dhabi patch chunks**: started 24 Nov 2026 with `rclone copy … gdrive:sandtocity-media/data/<region>`, then `rclone check --one-way --size-only`. Tick when the check passes.
+- [ ] **Drive copy of `data/`**: stopped on 25 Nov 2026 at the owner's request; not finished. Compared by name and size that day: `data/dubai` and `data/abu_dhabi` (the patch chunks) match Drive. Only on the Mac, about 21 GB: `data/east` (11.9 GB), most of `data/north` (7.6 GB) and 11 places (mleiha, hatta, jebel_jais, wadi_wurayah, rak_farms, mushrif, sir_bani_yas, jebel_hafeet, liwa, jubail, khor_kalba; 1.5 GB). 152 files in 16 older places have another size on Drive (not looked into; copying overwrites the Drive version). To resume: `rclone copy data/<region> gdrive:sandtocity-media/data/<region>` (skips what is there), then `rclone check --one-way --size-only`. Tick when the check passes.
+- **Only on Drive, do not delete there**: the Abu Dhabi Landsat chunks 1986–2015 (`sandtocity-media/data/abu_dhabi/then_*`, 21.9 GB). The site does not need them, a rebuild of the layer does. Everything else is in `data/`, `originals/` and `apps/web/public/` of the checkout, except about 0.2 GB of old samples and 1.5 GB of old Dubai files.
+- **Google Drive must not take disk space on the Mac**: keep the app on “Stream files”, and copy with rclone, never into the Drive folder (it keeps a local copy). On 25 Nov 2026 the 1.5 GB of downloaded copies (each checked by MD5 against the cloud) and 1.4 GB of cancelled uploads were removed from the Mac.
 - [ ] To deploy while the main checkout is on another session's branch or has its uncommitted work: build from a clean `git worktree` (detached on `origin/main`, copy `.env*.local`, `rsync` `public/samples`), and check that a commit landed on `main` before pushing.
