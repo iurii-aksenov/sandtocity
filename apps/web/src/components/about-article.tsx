@@ -140,8 +140,9 @@ export default function AboutArticle() {
       {/* The two people under the cover: a line in the serif, a hairline, then one column each. */}
       <p className="font-display text-2xl leading-snug text-white sm:text-[1.75rem]">{page.lede}</p>
       <section className="mt-8 grid gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
-        <Person name={page.yuriiName} role={page.yuriiRole} bio={page.yuriiBio} href={YURII_LINKEDIN} linkLabel={page.linkedin} />
+        {/* Arina first, as on the cover above. */}
         <Person name={page.arinaName} role={page.arinaRole} bio={page.arinaBio} href={ARINA_LINKEDIN} linkLabel={page.linkedin} />
+        <Person name={page.yuriiName} role={page.yuriiRole} bio={page.yuriiBio} href={YURII_LINKEDIN} linkLabel={page.linkedin} />
       </section>
 
       {/* Why and what it is made of, in the same two columns; the pipeline itself lives on How it works. */}
