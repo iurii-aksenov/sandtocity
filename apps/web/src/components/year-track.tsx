@@ -14,6 +14,9 @@ type Props = {
   future?: { label: string; hint: string };
 };
 
+/** The knob and the line behind it move as one: the same time, the same curve. */
+const MOVE = "duration-200 ease-out";
+
 /**
  * A timeline drawn to scale: each winter is a tick at its real year, so the
  * years with no clean picture show up as gaps instead of being hidden.
@@ -106,18 +109,21 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
         >
           <div className="absolute inset-x-0 top-[17px] h-0.5 rounded-full bg-white/15" />
           {current && (
-            <div className="absolute start-0 top-[17px] h-0.5 rounded-full bg-sand/70" style={{ width: `${pos(current.year)}%` }} />
+            <div
+              className={`absolute start-0 top-[17px] h-0.5 rounded-full bg-sand/70 transition-[width] ${MOVE}`}
+              style={{ width: `${pos(current.year)}%` }}
+            />
           )}
           {/* A solid dot over each year label: an ink disc under the colour, so the line never shows through. */}
           {shownMarks.map((y) => (
             <span key={y} aria-hidden className={`${onLine} size-2 rounded-full bg-ink`} style={{ left: `${pos(y)}%` }}>
-              <span className={`block size-full rounded-full ${current && y <= current.year ? "bg-sand" : "bg-white/45"}`} />
+              <span className={`block size-full rounded-full transition-colors delay-100 duration-100 ${current && y <= current.year ? "bg-sand" : "bg-white/45"}`} />
             </span>
           ))}
           {marker && <span aria-hidden className={`${onLine} h-4 w-0.5 rounded-full bg-gulf`} style={{ left: `${pos(marker.year)}%` }} />}
           {current && (
             <span
-              className={`${onLine} size-4 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(255,255,255,0.25)] transition-[left] duration-200`}
+              className={`${onLine} size-4 rounded-full border-2 border-ink bg-sand shadow-[0_0_0_4px_rgba(255,255,255,0.25)] transition-[left] ${MOVE}`}
               style={{ left: `${pos(current.year)}%` }}
             />
           )}
