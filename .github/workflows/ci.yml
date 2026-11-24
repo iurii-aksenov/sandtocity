@@ -63,9 +63,23 @@ jobs:
 
   # Every push to main goes live once the checks pass. The build has no media (not in git):
   # frames, previews and tiles come from R2 via NEXT_PUBLIC_MEDIA_URL, photos via the Worker's R2 binding.
-  deploy:
+  # Skipped, not failed, while the CLOUDFLARE_API_TOKEN secret is not set: then publish from the
+  # laptop with scripts/deploy.sh.
+  deploy-gate:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [secrets, pipeline, web]
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.token.outputs.ready }}
+    steps:
+      - id: token
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "::notice::No CLOUDFLARE_API_TOKEN secret: deploy skipped, use scripts/deploy.sh"; fi
+
+  deploy:
+    if: needs.deploy-gate.outputs.ready == 'true'
+    needs: [secrets, pipeline, web, deploy-gate]
     runs-on: ubuntu-latest
     # One deploy at a time, never cancelled halfway; a newer push waits and then goes out.
     concurrency:
