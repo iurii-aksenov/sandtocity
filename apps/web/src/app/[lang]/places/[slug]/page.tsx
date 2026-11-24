@@ -229,7 +229,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       </section>
 
       <div className="mt-10">
-        <MapButton label={page.open} />
+        <MapButton label={page.open} to={`/?area=${area.id}&mode=swipe&year=${info.first}`} />
       </div>
       <p className="mt-12 border-t border-white/8 pt-6 text-sm text-mist">{ATTRIBUTION}.</p>
     </PageShell>

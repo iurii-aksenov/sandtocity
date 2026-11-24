@@ -1057,7 +1057,7 @@ export default function Explorer() {
                 onClick={() => setListOpen((open) => !open)}
                 aria-expanded={listOpen}
                 aria-controls="side-list"
-                title={mode === "photos" ? t.photosCount(archivePhotos.length) : `${t.places} · ${CATALOG.areas.length}`}
+                title={mode === "photos" ? t.photosCount(archivePhotos.length) : t.places}
                 className={`flex h-9 items-center gap-1 ${barLink(listOpen)}`}
               >
                 {LIST_LABEL[locale]}

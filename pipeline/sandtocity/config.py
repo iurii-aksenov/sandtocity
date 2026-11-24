@@ -85,6 +85,23 @@ AREAS: dict[str, Area] = {
         Area("dibba", "Dibba", (56.24, 25.57, 56.31, 25.64)),
         # Dubai's enclave in the Hajar Mountains: the old village, the dam lake and the wadi town.
         Area("hatta", "Hatta", (56.08, 24.77, 56.16, 24.85)),
+        # Nature, added 24 Nov 2026: forests, farms, lakes, mangroves and mountains. Boxes from OSM
+        # extents (Nominatim) with a margin.
+        Area("al_qudra", "Al Qudra Lakes + Love Lake", (55.33, 24.80, 55.42, 24.87)),
+        # The ghaf forest of Mushrif National Park and the farms beside it.
+        Area("mushrif", "Mushrif Forest + Al Khawaneej", (55.44, 25.19, 55.54, 25.27)),
+        Area("sir_bani_yas", "Sir Bani Yas Island", (52.545, 24.255, 52.655, 24.38)),
+        Area("liwa", "Liwa Oasis", (53.72, 23.09, 53.83, 23.17)),
+        Area("al_wathba", "Al Wathba Wetland", (54.56, 24.22, 54.65, 24.29)),
+        Area("jubail", "Jubail Island Mangroves", (54.455, 24.475, 54.54, 24.575)),
+        Area("jebel_hafeet", "Jebel Hafeet + Green Mubazzarah", (55.72, 24.03, 55.82, 24.13)),
+        Area("al_dhaid", "Al Dhaid Farms", (55.83, 25.23, 55.93, 25.32)),
+        # Reaches south-east to the round wheat fields sown from 2022.
+        Area("mleiha", "Mleiha", (55.84, 25.06, 55.95, 25.17)),
+        Area("khor_kalba", "Khor Kalba Mangroves", (56.33, 24.99, 56.39, 25.06)),
+        Area("rak_farms", "Digdaga + Al Hamraniyah Farms", (55.89, 25.60, 55.98, 25.69)),
+        Area("jebel_jais", "Jebel Jais", (56.08, 25.90, 56.19, 25.99)),
+        Area("wadi_wurayah", "Wadi Wurayah", (56.20, 25.36, 56.31, 25.44)),
         # --- Emirate-scale (mosaic targets) ---
         Area(
             "dubai",
@@ -141,6 +158,19 @@ AREA_EMIRATE: dict[str, str] = {
     "khor_fakkan": "sharjah",
     "dibba": "fujairah",
     "hatta": "dubai",
+    "al_qudra": "dubai",
+    "mushrif": "dubai",
+    "sir_bani_yas": "abu_dhabi",
+    "liwa": "abu_dhabi",
+    "al_wathba": "abu_dhabi",
+    "jubail": "abu_dhabi",
+    "jebel_hafeet": "abu_dhabi",
+    "al_dhaid": "sharjah",
+    "mleiha": "sharjah",
+    "khor_kalba": "sharjah",
+    "rak_farms": "ras_al_khaimah",
+    "jebel_jais": "ras_al_khaimah",
+    "wadi_wurayah": "fujairah",
 }
 
 

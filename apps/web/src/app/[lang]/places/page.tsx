@@ -16,7 +16,7 @@ function copy(locale: Locale) {
   const first = Math.min(...places.map((p) => p.first));
   const last = Math.max(...places.map((p) => p.last));
   const page = MESSAGES[locale].placesPage;
-  return { places, title: page.title(places.length, first, last), description: page.description };
+  return { places, title: page.title(first, last), description: page.description };
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/places">): Promise<Metadata> {
@@ -88,7 +88,7 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
     <PageShell current="places" wide cover={cover}>
       <JsonLd data={structured} />
       <Lede label={t.places}>{description}</Lede>
-      {/* Grouped by emirate: one long list of 25 cards was hard to scan, on a phone above all. */}
+      {/* Grouped by emirate: one long list of cards was hard to scan, on a phone above all. */}
       <nav aria-label={t.emiratePicker} className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {groups.map((g) => (
           <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-none border border-white/20 px-3 py-1.5 caps text-white/80 hover:border-white hover:text-white">

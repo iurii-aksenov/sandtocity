@@ -296,6 +296,8 @@ export default function CompareMap({
   const framedKey = useRef(bboxKey);
   /** A place opened by panning onto it: the view stays, no framing. */
   const enteredKey = useRef<string | null>(null);
+  /** The map is not over the open place yet: a moveend now is no pan (see onEnterPlace). */
+  const framing = useRef(true);
   const dragging = useRef(false);
   const holdView = useRef(false);
 
@@ -323,6 +325,7 @@ export default function CompareMap({
     if (!backEl || !frontEl) return;
     ensureMapLibreWorker();
     holdView.current = false;
+    framing.current = true;
     thenReady.current = false;
 
     const bbox = bboxRef.current;
@@ -395,6 +398,7 @@ export default function CompareMap({
     };
     const fit = () => {
       if (holdView.current) return;
+      framing.current = false;
       const inset = readChromeInset();
       const h = backMap.getContainer().clientHeight || 800;
       const narrow = (backMap.getContainer().clientWidth || 1024) < 640;
@@ -420,9 +424,12 @@ export default function CompareMap({
     backMap.on("move", sync);
     backMap.on("dragstart", () => {
       holdView.current = true;
+      framing.current = false;
     });
     backMap.on("zoomstart", (event) => {
-      if (event.originalEvent) holdView.current = true;
+      if (!event.originalEvent) return;
+      holdView.current = true;
+      framing.current = false;
     });
     const ro = new ResizeObserver(() => fit());
     const header = document.querySelector("header");
@@ -459,6 +466,7 @@ export default function CompareMap({
       return;
     }
     holdView.current = false;
+    framing.current = true;
     const map = back.current;
     if (map) whenLoaded(map, () => fitRef.current());
     // eslint-disable-next-line react-hooks/exhaustive-deps -- bboxKey stands for bbox
@@ -471,6 +479,7 @@ export default function CompareMap({
     // Zoom 15: a 30 m winter pixel is still readable. The point sits above the handle,
     // so the knob does not cover it.
     const go = () => {
+      framing.current = false;
       if (!lookAt.soft) return void map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 });
       // The photo card covers the start side on wide screens and the lower part on phones.
       const wide = window.matchMedia("(min-width: 640px)").matches;
@@ -691,6 +700,9 @@ export default function CompareMap({
     const map = lead;
     if (!map) return;
     const report = () => {
+      // A link into the map can open a place before the map is there: building the map fires a
+      // moveend over the place it left, which would put that one back.
+      if (framing.current) return;
       const c = map.getCenter();
       const inside = (b: Corner) => c.lng >= b[0] && c.lng <= b[2] && c.lat >= b[1] && c.lat <= b[3];
       if (inside(bboxRef.current)) return;

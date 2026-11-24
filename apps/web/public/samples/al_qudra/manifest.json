@@ -1,0 +1,313 @@
+{
+  "id": "al_qudra",
+  "title": "Al Qudra Lakes + Love Lake",
+  "emirate": "dubai",
+  "bbox": [
+    55.33,
+    24.8,
+    55.42,
+    24.87
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1986.jpg",
+      "webp": "/samples/al_qudra/1986.webp",
+      "v": "427da945"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1987.jpg",
+      "webp": "/samples/al_qudra/1987.webp",
+      "v": "253a98ce"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1988.jpg",
+      "webp": "/samples/al_qudra/1988.webp",
+      "v": "78c211eb"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1989.jpg",
+      "webp": "/samples/al_qudra/1989.webp",
+      "v": "4d95d696"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1990.jpg",
+      "webp": "/samples/al_qudra/1990.webp",
+      "v": "ef223c5c"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1991.jpg",
+      "webp": "/samples/al_qudra/1991.webp",
+      "v": "92de1b8c"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1992.jpg",
+      "webp": "/samples/al_qudra/1992.webp",
+      "v": "2f92c3da"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1993.jpg",
+      "webp": "/samples/al_qudra/1993.webp",
+      "v": "3490910d"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1994.jpg",
+      "webp": "/samples/al_qudra/1994.webp",
+      "v": "d4702a73"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1995.jpg",
+      "webp": "/samples/al_qudra/1995.webp",
+      "v": "c22f7d75"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1996.jpg",
+      "webp": "/samples/al_qudra/1996.webp",
+      "v": "61526309"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1997.jpg",
+      "webp": "/samples/al_qudra/1997.webp",
+      "v": "1b1e9ad2"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/1999.jpg",
+      "webp": "/samples/al_qudra/1999.webp",
+      "v": "af309ce2"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2000.jpg",
+      "webp": "/samples/al_qudra/2000.webp",
+      "v": "8680e51d"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2001.jpg",
+      "webp": "/samples/al_qudra/2001.webp",
+      "v": "0a6cd2d5"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2002.jpg",
+      "webp": "/samples/al_qudra/2002.webp",
+      "v": "23f49127"
+    },
+    {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2003.jpg",
+      "webp": "/samples/al_qudra/2003.webp",
+      "v": "87c973d0"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2005.jpg",
+      "webp": "/samples/al_qudra/2005.webp",
+      "v": "42aeb2d2"
+    },
+    {
+      "year": 2007,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2007.jpg",
+      "webp": "/samples/al_qudra/2007.webp",
+      "v": "5ff72cc9"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2008.jpg",
+      "webp": "/samples/al_qudra/2008.webp",
+      "v": "5623fc87"
+    },
+    {
+      "year": 2009,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2009.jpg",
+      "webp": "/samples/al_qudra/2009.webp",
+      "v": "d3856195"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2010.jpg",
+      "webp": "/samples/al_qudra/2010.webp",
+      "v": "bb14ba1e"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2012.jpg",
+      "webp": "/samples/al_qudra/2012.webp",
+      "v": "296c24a0"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2013.jpg",
+      "webp": "/samples/al_qudra/2013.webp",
+      "v": "f4642ca0"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2014.jpg",
+      "webp": "/samples/al_qudra/2014.webp",
+      "v": "97c28835"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_qudra/2015.jpg",
+      "webp": "/samples/al_qudra/2015.webp",
+      "v": "78e2f111"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2016.jpg",
+      "webp": "/samples/al_qudra/2016.webp",
+      "v": "a1081a74"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2017.jpg",
+      "webp": "/samples/al_qudra/2017.webp",
+      "v": "fa5e628d"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2018.jpg",
+      "webp": "/samples/al_qudra/2018.webp",
+      "v": "25d1a202"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2019.jpg",
+      "webp": "/samples/al_qudra/2019.webp",
+      "v": "926801fa"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2020.jpg",
+      "webp": "/samples/al_qudra/2020.webp",
+      "v": "fd96de1a"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2021.jpg",
+      "webp": "/samples/al_qudra/2021.webp",
+      "v": "5e1eaa64"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2022.jpg",
+      "webp": "/samples/al_qudra/2022.webp",
+      "v": "f18434ea"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2023.jpg",
+      "webp": "/samples/al_qudra/2023.webp",
+      "v": "b2a7b83e"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2024.jpg",
+      "webp": "/samples/al_qudra/2024.webp",
+      "v": "a148e2f8"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2025.jpg",
+      "webp": "/samples/al_qudra/2025.webp",
+      "v": "0b1b20c0"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_qudra/2026.jpg",
+      "webp": "/samples/al_qudra/2026.webp",
+      "v": "4d2c422b"
+    }
+  ],
+  "video": "/samples/al_qudra/timelapse_1986_2026.mp4",
+  "thumb": "/samples/al_qudra/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

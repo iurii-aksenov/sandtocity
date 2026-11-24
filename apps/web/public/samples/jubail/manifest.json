@@ -1,0 +1,273 @@
+{
+  "id": "jubail",
+  "title": "Jubail Island Mangroves",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    54.455,
+    24.475,
+    54.54,
+    24.575
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1986.jpg",
+      "webp": "/samples/jubail/1986.webp",
+      "v": "9b70e45d"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1987.jpg",
+      "webp": "/samples/jubail/1987.webp",
+      "v": "62e8b64d"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1988.jpg",
+      "webp": "/samples/jubail/1988.webp",
+      "v": "5e78c4c6"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1989.jpg",
+      "webp": "/samples/jubail/1989.webp",
+      "v": "b8da0c84"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1990.jpg",
+      "webp": "/samples/jubail/1990.webp",
+      "v": "9652dded"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1991.jpg",
+      "webp": "/samples/jubail/1991.webp",
+      "v": "f609c137"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1992.jpg",
+      "webp": "/samples/jubail/1992.webp",
+      "v": "6c6f9da2"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1993.jpg",
+      "webp": "/samples/jubail/1993.webp",
+      "v": "ddfbfd12"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1994.jpg",
+      "webp": "/samples/jubail/1994.webp",
+      "v": "92c93968"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1995.jpg",
+      "webp": "/samples/jubail/1995.webp",
+      "v": "548cbcf4"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1996.jpg",
+      "webp": "/samples/jubail/1996.webp",
+      "v": "53eff834"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1997.jpg",
+      "webp": "/samples/jubail/1997.webp",
+      "v": "228a9cc7"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1998.jpg",
+      "webp": "/samples/jubail/1998.webp",
+      "v": "47f70860"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/1999.jpg",
+      "webp": "/samples/jubail/1999.webp",
+      "v": "fa5c533c"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/2000.jpg",
+      "webp": "/samples/jubail/2000.webp",
+      "v": "9fdac9ff"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/2001.jpg",
+      "webp": "/samples/jubail/2001.webp",
+      "v": "9824966c"
+    },
+    {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/2003.jpg",
+      "webp": "/samples/jubail/2003.webp",
+      "v": "15f7b850"
+    },
+    {
+      "year": 2006,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/2006.jpg",
+      "webp": "/samples/jubail/2006.webp",
+      "v": "b7def216"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/2010.jpg",
+      "webp": "/samples/jubail/2010.webp",
+      "v": "be52558d"
+    },
+    {
+      "year": 2011,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/2011.jpg",
+      "webp": "/samples/jubail/2011.webp",
+      "v": "d30c48c0"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/jubail/2014.jpg",
+      "webp": "/samples/jubail/2014.webp",
+      "v": "3ec9f336"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2016.jpg",
+      "webp": "/samples/jubail/2016.webp",
+      "v": "f3680076"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2017.jpg",
+      "webp": "/samples/jubail/2017.webp",
+      "v": "a6508724"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2018.jpg",
+      "webp": "/samples/jubail/2018.webp",
+      "v": "52e90b63"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2019.jpg",
+      "webp": "/samples/jubail/2019.webp",
+      "v": "7974d9fd"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2020.jpg",
+      "webp": "/samples/jubail/2020.webp",
+      "v": "3b701524"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2021.jpg",
+      "webp": "/samples/jubail/2021.webp",
+      "v": "5b8c65d5"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2022.jpg",
+      "webp": "/samples/jubail/2022.webp",
+      "v": "e8376400"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2023.jpg",
+      "webp": "/samples/jubail/2023.webp",
+      "v": "e2899431"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2024.jpg",
+      "webp": "/samples/jubail/2024.webp",
+      "v": "5d879bae"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2025.jpg",
+      "webp": "/samples/jubail/2025.webp",
+      "v": "bdd78f10"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/jubail/2026.jpg",
+      "webp": "/samples/jubail/2026.webp",
+      "v": "d4bd167d"
+    }
+  ],
+  "video": "/samples/jubail/timelapse_1986_2026.mp4",
+  "thumb": "/samples/jubail/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

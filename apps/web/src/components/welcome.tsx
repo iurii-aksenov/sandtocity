@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { areaById, frameFor, viewSrc } from "@/lib/catalog";
+import { stripLocale } from "@/lib/locale";
 import { ENTERED_KEY } from "@/lib/welcome";
 
 /** The winters the welcome runs through: sea and sand, the Palm, the Marina, the city. */
@@ -9,12 +10,25 @@ const YEARS = [1986, 1990, 1994, 1998, 2001, 2003, 2004, 2005, 2007, 2010, 2013,
 const STEP_MS = 650;
 const HOLD_MS = 2200;
 
+/**
+ * True for the walk-in button, and for a visitor who came to the map from another page of the site
+ * ("Map" in the header, "Open the map"): the browser loaded that page, not the home page, so they are
+ * already inside and the welcome would only stand in front of the map they asked for.
+ */
 function readEntered() {
+  if (!openedOnHome()) return true;
   try {
     return sessionStorage.getItem(ENTERED_KEY) !== null;
   } catch {
     return false;
   }
+}
+/** The browser loaded the home page itself, with no shared view in the address. */
+function openedOnHome() {
+  const entry = performance.getEntriesByType("navigation")[0];
+  if (!entry) return true;
+  const url = new URL(entry.name);
+  return stripLocale(url.pathname) === "/" && url.search === "";
 }
 const noop = () => () => {};
 const readStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;

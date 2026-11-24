@@ -185,7 +185,8 @@ def render(
         arr[~valid] = (10, 22, 36)
         im = Image.fromarray(arr)
         # Unsharp on a 60 m frame rings the swath edge into yellow and blue stripes.
-        if sharpen and int(f["res"]) < 60:
+        # Cut from layer tiles (place_from_layer.py): sharpened there.
+        if sharpen and int(f["res"]) < 60 and tags.get("sharpened") != "1":
             im = _sharpen(im, int(f["res"]))
         if look is not None and f["sensor"] != "mss":
             # Inside a city layer a hole shows the layer, not a dark blot (cloudy sea, swath edge).

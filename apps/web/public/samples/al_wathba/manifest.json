@@ -1,0 +1,321 @@
+{
+  "id": "al_wathba",
+  "title": "Al Wathba Wetland",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    54.56,
+    24.22,
+    54.65,
+    24.29
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1986.jpg",
+      "webp": "/samples/al_wathba/1986.webp",
+      "v": "d9fff84d"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1987.jpg",
+      "webp": "/samples/al_wathba/1987.webp",
+      "v": "f063ca94"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1988.jpg",
+      "webp": "/samples/al_wathba/1988.webp",
+      "v": "161b0d50"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1989.jpg",
+      "webp": "/samples/al_wathba/1989.webp",
+      "v": "53a16f2e"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1990.jpg",
+      "webp": "/samples/al_wathba/1990.webp",
+      "v": "043a746d"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1991.jpg",
+      "webp": "/samples/al_wathba/1991.webp",
+      "v": "1e18ff85"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1992.jpg",
+      "webp": "/samples/al_wathba/1992.webp",
+      "v": "d608ae59"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1993.jpg",
+      "webp": "/samples/al_wathba/1993.webp",
+      "v": "796692c4"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1994.jpg",
+      "webp": "/samples/al_wathba/1994.webp",
+      "v": "880f5d1c"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1995.jpg",
+      "webp": "/samples/al_wathba/1995.webp",
+      "v": "35ce0c0f"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1996.jpg",
+      "webp": "/samples/al_wathba/1996.webp",
+      "v": "68c33b4f"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1997.jpg",
+      "webp": "/samples/al_wathba/1997.webp",
+      "v": "f3f36b09"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1998.jpg",
+      "webp": "/samples/al_wathba/1998.webp",
+      "v": "bd4668c5"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/1999.jpg",
+      "webp": "/samples/al_wathba/1999.webp",
+      "v": "850dbb4f"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2000.jpg",
+      "webp": "/samples/al_wathba/2000.webp",
+      "v": "1b2a5cec"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2001.jpg",
+      "webp": "/samples/al_wathba/2001.webp",
+      "v": "956a9bc8"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2002.jpg",
+      "webp": "/samples/al_wathba/2002.webp",
+      "v": "579bebad"
+    },
+    {
+      "year": 2004,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2004.jpg",
+      "webp": "/samples/al_wathba/2004.webp",
+      "v": "11086dae"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2005.jpg",
+      "webp": "/samples/al_wathba/2005.webp",
+      "v": "e6c28f9e"
+    },
+    {
+      "year": 2006,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2006.jpg",
+      "webp": "/samples/al_wathba/2006.webp",
+      "v": "c5df6c3e"
+    },
+    {
+      "year": 2007,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2007.jpg",
+      "webp": "/samples/al_wathba/2007.webp",
+      "v": "3fac2477"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2008.jpg",
+      "webp": "/samples/al_wathba/2008.webp",
+      "v": "8f17ce0b"
+    },
+    {
+      "year": 2009,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2009.jpg",
+      "webp": "/samples/al_wathba/2009.webp",
+      "v": "0edf5972"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2010.jpg",
+      "webp": "/samples/al_wathba/2010.webp",
+      "v": "2e3a8645"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2012.jpg",
+      "webp": "/samples/al_wathba/2012.webp",
+      "v": "f245cde7"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2014.jpg",
+      "webp": "/samples/al_wathba/2014.webp",
+      "v": "7ea4f9b1"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_wathba/2015.jpg",
+      "webp": "/samples/al_wathba/2015.webp",
+      "v": "95fbc4a5"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2016.jpg",
+      "webp": "/samples/al_wathba/2016.webp",
+      "v": "c7df2e0d"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2017.jpg",
+      "webp": "/samples/al_wathba/2017.webp",
+      "v": "62a0a2b1"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2018.jpg",
+      "webp": "/samples/al_wathba/2018.webp",
+      "v": "ced5d82b"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2019.jpg",
+      "webp": "/samples/al_wathba/2019.webp",
+      "v": "219b0bad"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2020.jpg",
+      "webp": "/samples/al_wathba/2020.webp",
+      "v": "5979c31c"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2021.jpg",
+      "webp": "/samples/al_wathba/2021.webp",
+      "v": "9a332ac9"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2022.jpg",
+      "webp": "/samples/al_wathba/2022.webp",
+      "v": "b4f27811"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2023.jpg",
+      "webp": "/samples/al_wathba/2023.webp",
+      "v": "21d58840"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2024.jpg",
+      "webp": "/samples/al_wathba/2024.webp",
+      "v": "4a2d416c"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2025.jpg",
+      "webp": "/samples/al_wathba/2025.webp",
+      "v": "aaa6603d"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_wathba/2026.jpg",
+      "webp": "/samples/al_wathba/2026.webp",
+      "v": "a8a07eac"
+    }
+  ],
+  "video": "/samples/al_wathba/timelapse_1986_2026.mp4",
+  "thumb": "/samples/al_wathba/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

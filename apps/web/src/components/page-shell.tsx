@@ -104,11 +104,12 @@ export function Wordmark({ className = "" }: { className?: string }) {
   );
 }
 
-export function MapButton({ label }: { label: string }) {
+/** `to`: the map at one place or view (an unprefixed path with its query); the plain map without it. */
+export function MapButton({ label, to = "/" }: { label: string; to?: string }) {
   const { href } = useI18n();
   return (
     <Link
-      href={href("/")}
+      href={href(to)}
       className="caps inline-flex items-center gap-2 rounded-none bg-sand py-3 ps-4 pe-5 text-ink transition hover:opacity-85"
     >
       <span aria-hidden className="size-2 bg-ink" />

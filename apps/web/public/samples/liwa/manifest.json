@@ -1,0 +1,313 @@
+{
+  "id": "liwa",
+  "title": "Liwa Oasis",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    53.72,
+    23.09,
+    53.83,
+    23.17
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1986.jpg",
+      "webp": "/samples/liwa/1986.webp",
+      "v": "cee7aef7"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1987.jpg",
+      "webp": "/samples/liwa/1987.webp",
+      "v": "204b371a"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1988.jpg",
+      "webp": "/samples/liwa/1988.webp",
+      "v": "7b4fffe2"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1989.jpg",
+      "webp": "/samples/liwa/1989.webp",
+      "v": "cb07240c"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1990.jpg",
+      "webp": "/samples/liwa/1990.webp",
+      "v": "711e8c67"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1991.jpg",
+      "webp": "/samples/liwa/1991.webp",
+      "v": "290f675a"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1992.jpg",
+      "webp": "/samples/liwa/1992.webp",
+      "v": "e07dec37"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1993.jpg",
+      "webp": "/samples/liwa/1993.webp",
+      "v": "087fedd1"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1994.jpg",
+      "webp": "/samples/liwa/1994.webp",
+      "v": "e5a1acb0"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1995.jpg",
+      "webp": "/samples/liwa/1995.webp",
+      "v": "b7fe1b32"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1996.jpg",
+      "webp": "/samples/liwa/1996.webp",
+      "v": "6bb3737f"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1997.jpg",
+      "webp": "/samples/liwa/1997.webp",
+      "v": "cf4b1b51"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1998.jpg",
+      "webp": "/samples/liwa/1998.webp",
+      "v": "d35da7f8"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/1999.jpg",
+      "webp": "/samples/liwa/1999.webp",
+      "v": "476cf06f"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2000.jpg",
+      "webp": "/samples/liwa/2000.webp",
+      "v": "b9c47b24"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2001.jpg",
+      "webp": "/samples/liwa/2001.webp",
+      "v": "c6c634c3"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2002.jpg",
+      "webp": "/samples/liwa/2002.webp",
+      "v": "536d12bf"
+    },
+    {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2003.jpg",
+      "webp": "/samples/liwa/2003.webp",
+      "v": "1c011f47"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2005.jpg",
+      "webp": "/samples/liwa/2005.webp",
+      "v": "466a9826"
+    },
+    {
+      "year": 2006,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2006.jpg",
+      "webp": "/samples/liwa/2006.webp",
+      "v": "4e2d555e"
+    },
+    {
+      "year": 2007,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2007.jpg",
+      "webp": "/samples/liwa/2007.webp",
+      "v": "5c3ede34"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2008.jpg",
+      "webp": "/samples/liwa/2008.webp",
+      "v": "fca1918a"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2012.jpg",
+      "webp": "/samples/liwa/2012.webp",
+      "v": "718852cd"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2013.jpg",
+      "webp": "/samples/liwa/2013.webp",
+      "v": "a6638d03"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2014.jpg",
+      "webp": "/samples/liwa/2014.webp",
+      "v": "fa3e967f"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/liwa/2015.jpg",
+      "webp": "/samples/liwa/2015.webp",
+      "v": "2d4f0227"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2016.jpg",
+      "webp": "/samples/liwa/2016.webp",
+      "v": "98d4fa88"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2017.jpg",
+      "webp": "/samples/liwa/2017.webp",
+      "v": "574c0833"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2018.jpg",
+      "webp": "/samples/liwa/2018.webp",
+      "v": "6a1802da"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2019.jpg",
+      "webp": "/samples/liwa/2019.webp",
+      "v": "4164be7f"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2020.jpg",
+      "webp": "/samples/liwa/2020.webp",
+      "v": "f5dd65d6"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2021.jpg",
+      "webp": "/samples/liwa/2021.webp",
+      "v": "cb62587a"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2022.jpg",
+      "webp": "/samples/liwa/2022.webp",
+      "v": "a8f15135"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2023.jpg",
+      "webp": "/samples/liwa/2023.webp",
+      "v": "ccb64065"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2024.jpg",
+      "webp": "/samples/liwa/2024.webp",
+      "v": "42ca5da2"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2025.jpg",
+      "webp": "/samples/liwa/2025.webp",
+      "v": "94c76aee"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/liwa/2026.jpg",
+      "webp": "/samples/liwa/2026.webp",
+      "v": "5b90bbab"
+    }
+  ],
+  "video": "/samples/liwa/timelapse_1986_2026.mp4",
+  "thumb": "/samples/liwa/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

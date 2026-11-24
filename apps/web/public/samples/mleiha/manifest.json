@@ -1,0 +1,265 @@
+{
+  "id": "mleiha",
+  "title": "Mleiha",
+  "emirate": "sharjah",
+  "bbox": [
+    55.84,
+    25.06,
+    55.95,
+    25.17
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1986.jpg",
+      "webp": "/samples/mleiha/1986.webp",
+      "v": "fd5fcdec"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1987.jpg",
+      "webp": "/samples/mleiha/1987.webp",
+      "v": "8a146093"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1988.jpg",
+      "webp": "/samples/mleiha/1988.webp",
+      "v": "8cf4e911"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1989.jpg",
+      "webp": "/samples/mleiha/1989.webp",
+      "v": "998946cf"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1990.jpg",
+      "webp": "/samples/mleiha/1990.webp",
+      "v": "d58c8b2e"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1991.jpg",
+      "webp": "/samples/mleiha/1991.webp",
+      "v": "b2c8ac93"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1993.jpg",
+      "webp": "/samples/mleiha/1993.webp",
+      "v": "9a1b3025"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1994.jpg",
+      "webp": "/samples/mleiha/1994.webp",
+      "v": "40013bfa"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1995.jpg",
+      "webp": "/samples/mleiha/1995.webp",
+      "v": "e6f3afa3"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1997.jpg",
+      "webp": "/samples/mleiha/1997.webp",
+      "v": "18ce825f"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1998.jpg",
+      "webp": "/samples/mleiha/1998.webp",
+      "v": "ca40984e"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/1999.jpg",
+      "webp": "/samples/mleiha/1999.webp",
+      "v": "04dae744"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2000.jpg",
+      "webp": "/samples/mleiha/2000.webp",
+      "v": "c41abb9c"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2001.jpg",
+      "webp": "/samples/mleiha/2001.webp",
+      "v": "3ced41b3"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2002.jpg",
+      "webp": "/samples/mleiha/2002.webp",
+      "v": "e995387d"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2005.jpg",
+      "webp": "/samples/mleiha/2005.webp",
+      "v": "dcdbf446"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2012.jpg",
+      "webp": "/samples/mleiha/2012.webp",
+      "v": "db9ec68e"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2013.jpg",
+      "webp": "/samples/mleiha/2013.webp",
+      "v": "f6ab0bff"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2014.jpg",
+      "webp": "/samples/mleiha/2014.webp",
+      "v": "2a1c2925"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/mleiha/2015.jpg",
+      "webp": "/samples/mleiha/2015.webp",
+      "v": "0041c42d"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2016.jpg",
+      "webp": "/samples/mleiha/2016.webp",
+      "v": "0d8f5197"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2017.jpg",
+      "webp": "/samples/mleiha/2017.webp",
+      "v": "a3709d18"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2018.jpg",
+      "webp": "/samples/mleiha/2018.webp",
+      "v": "da92d9e5"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2019.jpg",
+      "webp": "/samples/mleiha/2019.webp",
+      "v": "6342ed8a"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2020.jpg",
+      "webp": "/samples/mleiha/2020.webp",
+      "v": "48e14c41"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2021.jpg",
+      "webp": "/samples/mleiha/2021.webp",
+      "v": "526f6e12"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2022.jpg",
+      "webp": "/samples/mleiha/2022.webp",
+      "v": "d75feb94"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2023.jpg",
+      "webp": "/samples/mleiha/2023.webp",
+      "v": "80ef4438"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2024.jpg",
+      "webp": "/samples/mleiha/2024.webp",
+      "v": "16ef9904"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2025.jpg",
+      "webp": "/samples/mleiha/2025.webp",
+      "v": "b659b2b6"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/mleiha/2026.jpg",
+      "webp": "/samples/mleiha/2026.webp",
+      "v": "d8491694"
+    }
+  ],
+  "video": "/samples/mleiha/timelapse_1986_2026.mp4",
+  "thumb": "/samples/mleiha/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

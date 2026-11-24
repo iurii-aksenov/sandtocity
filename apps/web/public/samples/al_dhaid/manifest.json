@@ -1,0 +1,273 @@
+{
+  "id": "al_dhaid",
+  "title": "Al Dhaid Farms",
+  "emirate": "sharjah",
+  "bbox": [
+    55.83,
+    25.23,
+    55.93,
+    25.32
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1986.jpg",
+      "webp": "/samples/al_dhaid/1986.webp",
+      "v": "47d09d69"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1987.jpg",
+      "webp": "/samples/al_dhaid/1987.webp",
+      "v": "111e22b1"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1988.jpg",
+      "webp": "/samples/al_dhaid/1988.webp",
+      "v": "c14c45d7"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1989.jpg",
+      "webp": "/samples/al_dhaid/1989.webp",
+      "v": "2e9a824a"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1990.jpg",
+      "webp": "/samples/al_dhaid/1990.webp",
+      "v": "beaebab5"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1991.jpg",
+      "webp": "/samples/al_dhaid/1991.webp",
+      "v": "cc145a9b"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1992.jpg",
+      "webp": "/samples/al_dhaid/1992.webp",
+      "v": "8f3f622f"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1993.jpg",
+      "webp": "/samples/al_dhaid/1993.webp",
+      "v": "a61a15bb"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1994.jpg",
+      "webp": "/samples/al_dhaid/1994.webp",
+      "v": "4a362296"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1995.jpg",
+      "webp": "/samples/al_dhaid/1995.webp",
+      "v": "a3c162b8"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1996.jpg",
+      "webp": "/samples/al_dhaid/1996.webp",
+      "v": "5d5b51fd"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1997.jpg",
+      "webp": "/samples/al_dhaid/1997.webp",
+      "v": "7a60aed4"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1998.jpg",
+      "webp": "/samples/al_dhaid/1998.webp",
+      "v": "a9d1b1cb"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/1999.jpg",
+      "webp": "/samples/al_dhaid/1999.webp",
+      "v": "a6189242"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/2000.jpg",
+      "webp": "/samples/al_dhaid/2000.webp",
+      "v": "b0fad038"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/2001.jpg",
+      "webp": "/samples/al_dhaid/2001.webp",
+      "v": "df6dd56b"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/2002.jpg",
+      "webp": "/samples/al_dhaid/2002.webp",
+      "v": "f5cd421a"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/2012.jpg",
+      "webp": "/samples/al_dhaid/2012.webp",
+      "v": "06f77994"
+    },
+    {
+      "year": 2013,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/2013.jpg",
+      "webp": "/samples/al_dhaid/2013.webp",
+      "v": "08146858"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/2014.jpg",
+      "webp": "/samples/al_dhaid/2014.webp",
+      "v": "f98bae34"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/al_dhaid/2015.jpg",
+      "webp": "/samples/al_dhaid/2015.webp",
+      "v": "97cd2bb6"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2016.jpg",
+      "webp": "/samples/al_dhaid/2016.webp",
+      "v": "0313546a"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2017.jpg",
+      "webp": "/samples/al_dhaid/2017.webp",
+      "v": "441c80b5"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2018.jpg",
+      "webp": "/samples/al_dhaid/2018.webp",
+      "v": "351ebf92"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2019.jpg",
+      "webp": "/samples/al_dhaid/2019.webp",
+      "v": "bead3aad"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2020.jpg",
+      "webp": "/samples/al_dhaid/2020.webp",
+      "v": "e7fbc1a3"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2021.jpg",
+      "webp": "/samples/al_dhaid/2021.webp",
+      "v": "c60224d1"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2022.jpg",
+      "webp": "/samples/al_dhaid/2022.webp",
+      "v": "f6ac7f37"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2023.jpg",
+      "webp": "/samples/al_dhaid/2023.webp",
+      "v": "d6bf6711"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2024.jpg",
+      "webp": "/samples/al_dhaid/2024.webp",
+      "v": "573c9344"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2025.jpg",
+      "webp": "/samples/al_dhaid/2025.webp",
+      "v": "bd986e37"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/al_dhaid/2026.jpg",
+      "webp": "/samples/al_dhaid/2026.webp",
+      "v": "701c08f2"
+    }
+  ],
+  "video": "/samples/al_dhaid/timelapse_1986_2026.mp4",
+  "thumb": "/samples/al_dhaid/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

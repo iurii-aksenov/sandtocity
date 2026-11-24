@@ -35,6 +35,8 @@ STORY = [
     "intl_city",
     "arabian_ranches",
     "hatta",
+    "al_qudra",
+    "mushrif",
     "abu_dhabi_corniche",
     "saadiyat",
     "yas_island",
@@ -42,17 +44,28 @@ STORY = [
     "masdar_city",
     "mussafah",
     "ruwais",
+    "sir_bani_yas",
+    "liwa",
+    "al_wathba",
+    "jubail",
+    "jebel_hafeet",
     "sharjah_creek",
     "sharjah_aljada",
     "khor_fakkan",
+    "al_dhaid",
+    "mleiha",
+    "khor_kalba",
     "ajman_corniche",
     "al_zorah",
     "uaq_creek",
     "rak_old_town",
     "rak_marjan",
     "mina_al_arab",
+    "rak_farms",
+    "jebel_jais",
     "fujairah_port",
     "dibba",
+    "wadi_wurayah",
 ]
 
 # Years checked by eye and rejected.
@@ -137,6 +150,21 @@ SKIP_YEARS = {
     "khor_fakkan": {2004, 2006, 2008, 2011},  # Landsat 7 stripes on the sea
     "dibba": {2003, 2004, 2005, 2006, 2007, 2008, 2011, 2012, 2013},  # Landsat 7 stripes on the sea
     "hatta": {2003, 2004, 2005, 2006, 2007, 2008, 2012, 2013, 2017},  # L7 haze, S2 2017 hole
+    # Nature places, cut from the regional layers (place_from_layer.py), reviewed by eye on
+    # 25 Nov 2026: Landsat 7 stripes (2003-2011), cloud remains, 2013 haze, blots on the sea.
+    "al_qudra": {1998, 2004, 2006, 2011},
+    "mushrif": {2003, 2007, 2010},
+    "sir_bani_yas": {2006, 2007, 2010, 2013},
+    "liwa": {2004, 2009, 2010, 2011},
+    "al_wathba": {2003, 2011, 2013},
+    "jubail": {2002, 2004, 2005, 2007, 2008, 2009, 2012, 2013, 2015},
+    "jebel_hafeet": {2003, 2005, 2008, 2011},
+    "al_dhaid": {2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011},
+    "mleiha": {1992, 1996, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011},
+    "khor_kalba": {1996, 1998, 2003, 2016, 2017},
+    "rak_farms": {1992, 2003, 2004, 2006, 2008, 2011},
+    "jebel_jais": {2003, 2004, 2006, 2008, 2011, 2013},
+    "wadi_wurayah": {1998, 2003, 2011, 2013},
 }
 
 MIN_VALID = 0.7

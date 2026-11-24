@@ -1,6 +1,6 @@
 /**
  * A page title set as the magazine sets it: the head in the serif, the tail on its own line in its
- * italic serif. The tail is what follows a colon ("UAE from space: 31 places, …") or, failing that,
+ * italic serif. The tail is what follows a colon ("UAE from space: places, …") or, failing that,
  * the year range after the last comma ("Dubai Marina from space, 1986 to 2026"). Other titles render as they are.
  */
 const SPLITS = [/^(.+?)\s*[:：]\s*(.+)$/u, /^(.+)[,،]\s*([^,،]*\p{Nd}{4}[^,،]*)$/u];

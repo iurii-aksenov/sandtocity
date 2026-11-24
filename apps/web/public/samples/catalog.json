@@ -4520,6 +4520,640 @@
       "defaultAfter": 2026
     },
     {
+      "id": "al_qudra",
+      "title": "Al Qudra Lakes + Love Lake",
+      "emirate": "dubai",
+      "bbox": [
+        55.33,
+        24.8,
+        55.42,
+        24.87
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1986.jpg",
+          "webp": "/samples/al_qudra/1986.webp",
+          "v": "427da945"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1987.jpg",
+          "webp": "/samples/al_qudra/1987.webp",
+          "v": "253a98ce"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1988.jpg",
+          "webp": "/samples/al_qudra/1988.webp",
+          "v": "78c211eb"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1989.jpg",
+          "webp": "/samples/al_qudra/1989.webp",
+          "v": "4d95d696"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1990.jpg",
+          "webp": "/samples/al_qudra/1990.webp",
+          "v": "ef223c5c"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1991.jpg",
+          "webp": "/samples/al_qudra/1991.webp",
+          "v": "92de1b8c"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1992.jpg",
+          "webp": "/samples/al_qudra/1992.webp",
+          "v": "2f92c3da"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1993.jpg",
+          "webp": "/samples/al_qudra/1993.webp",
+          "v": "3490910d"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1994.jpg",
+          "webp": "/samples/al_qudra/1994.webp",
+          "v": "d4702a73"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1995.jpg",
+          "webp": "/samples/al_qudra/1995.webp",
+          "v": "c22f7d75"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1996.jpg",
+          "webp": "/samples/al_qudra/1996.webp",
+          "v": "61526309"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1997.jpg",
+          "webp": "/samples/al_qudra/1997.webp",
+          "v": "1b1e9ad2"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/1999.jpg",
+          "webp": "/samples/al_qudra/1999.webp",
+          "v": "af309ce2"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2000.jpg",
+          "webp": "/samples/al_qudra/2000.webp",
+          "v": "8680e51d"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2001.jpg",
+          "webp": "/samples/al_qudra/2001.webp",
+          "v": "0a6cd2d5"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2002.jpg",
+          "webp": "/samples/al_qudra/2002.webp",
+          "v": "23f49127"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2003.jpg",
+          "webp": "/samples/al_qudra/2003.webp",
+          "v": "87c973d0"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2005.jpg",
+          "webp": "/samples/al_qudra/2005.webp",
+          "v": "42aeb2d2"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2007.jpg",
+          "webp": "/samples/al_qudra/2007.webp",
+          "v": "5ff72cc9"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2008.jpg",
+          "webp": "/samples/al_qudra/2008.webp",
+          "v": "5623fc87"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2009.jpg",
+          "webp": "/samples/al_qudra/2009.webp",
+          "v": "d3856195"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2010.jpg",
+          "webp": "/samples/al_qudra/2010.webp",
+          "v": "bb14ba1e"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2012.jpg",
+          "webp": "/samples/al_qudra/2012.webp",
+          "v": "296c24a0"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2013.jpg",
+          "webp": "/samples/al_qudra/2013.webp",
+          "v": "f4642ca0"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2014.jpg",
+          "webp": "/samples/al_qudra/2014.webp",
+          "v": "97c28835"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_qudra/2015.jpg",
+          "webp": "/samples/al_qudra/2015.webp",
+          "v": "78e2f111"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2016.jpg",
+          "webp": "/samples/al_qudra/2016.webp",
+          "v": "a1081a74"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2017.jpg",
+          "webp": "/samples/al_qudra/2017.webp",
+          "v": "fa5e628d"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2018.jpg",
+          "webp": "/samples/al_qudra/2018.webp",
+          "v": "25d1a202"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2019.jpg",
+          "webp": "/samples/al_qudra/2019.webp",
+          "v": "926801fa"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2020.jpg",
+          "webp": "/samples/al_qudra/2020.webp",
+          "v": "fd96de1a"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2021.jpg",
+          "webp": "/samples/al_qudra/2021.webp",
+          "v": "5e1eaa64"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2022.jpg",
+          "webp": "/samples/al_qudra/2022.webp",
+          "v": "f18434ea"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2023.jpg",
+          "webp": "/samples/al_qudra/2023.webp",
+          "v": "b2a7b83e"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2024.jpg",
+          "webp": "/samples/al_qudra/2024.webp",
+          "v": "a148e2f8"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2025.jpg",
+          "webp": "/samples/al_qudra/2025.webp",
+          "v": "0b1b20c0"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_qudra/2026.jpg",
+          "webp": "/samples/al_qudra/2026.webp",
+          "v": "4d2c422b"
+        }
+      ],
+      "video": "/samples/al_qudra/timelapse_1986_2026.mp4",
+      "thumb": "/samples/al_qudra/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "mushrif",
+      "title": "Mushrif Forest + Al Khawaneej",
+      "emirate": "dubai",
+      "bbox": [
+        55.44,
+        25.19,
+        55.54,
+        25.27
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1986.jpg",
+          "webp": "/samples/mushrif/1986.webp",
+          "v": "859b4b57"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1987.jpg",
+          "webp": "/samples/mushrif/1987.webp",
+          "v": "b8670c47"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1988.jpg",
+          "webp": "/samples/mushrif/1988.webp",
+          "v": "0d65f3b8"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1989.jpg",
+          "webp": "/samples/mushrif/1989.webp",
+          "v": "fcb1fa30"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1990.jpg",
+          "webp": "/samples/mushrif/1990.webp",
+          "v": "31cd559a"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1991.jpg",
+          "webp": "/samples/mushrif/1991.webp",
+          "v": "ab8c01bb"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1992.jpg",
+          "webp": "/samples/mushrif/1992.webp",
+          "v": "a72d5048"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1993.jpg",
+          "webp": "/samples/mushrif/1993.webp",
+          "v": "e851380f"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1994.jpg",
+          "webp": "/samples/mushrif/1994.webp",
+          "v": "26305019"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1995.jpg",
+          "webp": "/samples/mushrif/1995.webp",
+          "v": "92a6dcee"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1996.jpg",
+          "webp": "/samples/mushrif/1996.webp",
+          "v": "af4bb9cf"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1997.jpg",
+          "webp": "/samples/mushrif/1997.webp",
+          "v": "30dcf0e2"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1998.jpg",
+          "webp": "/samples/mushrif/1998.webp",
+          "v": "c994f258"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/1999.jpg",
+          "webp": "/samples/mushrif/1999.webp",
+          "v": "32428066"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2000.jpg",
+          "webp": "/samples/mushrif/2000.webp",
+          "v": "a3e152ee"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2001.jpg",
+          "webp": "/samples/mushrif/2001.webp",
+          "v": "ab9d62f0"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2002.jpg",
+          "webp": "/samples/mushrif/2002.webp",
+          "v": "01e64617"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2004.jpg",
+          "webp": "/samples/mushrif/2004.webp",
+          "v": "16eaa278"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2005.jpg",
+          "webp": "/samples/mushrif/2005.webp",
+          "v": "5a292103"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2006.jpg",
+          "webp": "/samples/mushrif/2006.webp",
+          "v": "19f5f34b"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2008.jpg",
+          "webp": "/samples/mushrif/2008.webp",
+          "v": "50c396e1"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2009.jpg",
+          "webp": "/samples/mushrif/2009.webp",
+          "v": "efd60bea"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2011.jpg",
+          "webp": "/samples/mushrif/2011.webp",
+          "v": "2267ae49"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2012.jpg",
+          "webp": "/samples/mushrif/2012.webp",
+          "v": "7e039213"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2013.jpg",
+          "webp": "/samples/mushrif/2013.webp",
+          "v": "6c34b5c4"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2014.jpg",
+          "webp": "/samples/mushrif/2014.webp",
+          "v": "0b930657"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mushrif/2015.jpg",
+          "webp": "/samples/mushrif/2015.webp",
+          "v": "678aaf52"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2016.jpg",
+          "webp": "/samples/mushrif/2016.webp",
+          "v": "94045346"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2017.jpg",
+          "webp": "/samples/mushrif/2017.webp",
+          "v": "799cdfae"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2018.jpg",
+          "webp": "/samples/mushrif/2018.webp",
+          "v": "84bb5252"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2019.jpg",
+          "webp": "/samples/mushrif/2019.webp",
+          "v": "3d5b8ebe"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2020.jpg",
+          "webp": "/samples/mushrif/2020.webp",
+          "v": "0bce7168"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2021.jpg",
+          "webp": "/samples/mushrif/2021.webp",
+          "v": "999fcf10"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2022.jpg",
+          "webp": "/samples/mushrif/2022.webp",
+          "v": "cfa59a10"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2023.jpg",
+          "webp": "/samples/mushrif/2023.webp",
+          "v": "d33aa620"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2024.jpg",
+          "webp": "/samples/mushrif/2024.webp",
+          "v": "ae8a3a65"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2025.jpg",
+          "webp": "/samples/mushrif/2025.webp",
+          "v": "6c0650e9"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mushrif/2026.jpg",
+          "webp": "/samples/mushrif/2026.webp",
+          "v": "2dc81d66"
+        }
+      ],
+      "video": "/samples/mushrif/timelapse_1986_2026.mp4",
+      "thumb": "/samples/mushrif/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
       "id": "abu_dhabi_corniche",
       "title": "Abu Dhabi Corniche",
       "emirate": "abu_dhabi",
@@ -6623,6 +7257,1539 @@
       "defaultAfter": 2026
     },
     {
+      "id": "sir_bani_yas",
+      "title": "Sir Bani Yas Island",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        52.545,
+        24.255,
+        52.655,
+        24.38
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1986.jpg",
+          "webp": "/samples/sir_bani_yas/1986.webp",
+          "v": "700a0cd8"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1987.jpg",
+          "webp": "/samples/sir_bani_yas/1987.webp",
+          "v": "7d88b9b2"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1988.jpg",
+          "webp": "/samples/sir_bani_yas/1988.webp",
+          "v": "bb65e664"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1989.jpg",
+          "webp": "/samples/sir_bani_yas/1989.webp",
+          "v": "688e9400"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1990.jpg",
+          "webp": "/samples/sir_bani_yas/1990.webp",
+          "v": "cbbfcf76"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1991.jpg",
+          "webp": "/samples/sir_bani_yas/1991.webp",
+          "v": "6c7e4005"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1992.jpg",
+          "webp": "/samples/sir_bani_yas/1992.webp",
+          "v": "b0b7b937"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1993.jpg",
+          "webp": "/samples/sir_bani_yas/1993.webp",
+          "v": "7415c0f9"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1994.jpg",
+          "webp": "/samples/sir_bani_yas/1994.webp",
+          "v": "be546fff"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1995.jpg",
+          "webp": "/samples/sir_bani_yas/1995.webp",
+          "v": "5516b96d"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1996.jpg",
+          "webp": "/samples/sir_bani_yas/1996.webp",
+          "v": "0edd792e"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1997.jpg",
+          "webp": "/samples/sir_bani_yas/1997.webp",
+          "v": "645cf3a6"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1998.jpg",
+          "webp": "/samples/sir_bani_yas/1998.webp",
+          "v": "a3868c49"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/1999.jpg",
+          "webp": "/samples/sir_bani_yas/1999.webp",
+          "v": "80df6e1d"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2000.jpg",
+          "webp": "/samples/sir_bani_yas/2000.webp",
+          "v": "19734ec6"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2001.jpg",
+          "webp": "/samples/sir_bani_yas/2001.webp",
+          "v": "6c2dd761"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2002.jpg",
+          "webp": "/samples/sir_bani_yas/2002.webp",
+          "v": "ea4aa5a3"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2003.jpg",
+          "webp": "/samples/sir_bani_yas/2003.webp",
+          "v": "79446ca0"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2004.jpg",
+          "webp": "/samples/sir_bani_yas/2004.webp",
+          "v": "d3770f9e"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2005.jpg",
+          "webp": "/samples/sir_bani_yas/2005.webp",
+          "v": "09478274"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2008.jpg",
+          "webp": "/samples/sir_bani_yas/2008.webp",
+          "v": "83daae24"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2009.jpg",
+          "webp": "/samples/sir_bani_yas/2009.webp",
+          "v": "c7b6480f"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2011.jpg",
+          "webp": "/samples/sir_bani_yas/2011.webp",
+          "v": "0d7bb2bf"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2012.jpg",
+          "webp": "/samples/sir_bani_yas/2012.webp",
+          "v": "8b71e2f8"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2014.jpg",
+          "webp": "/samples/sir_bani_yas/2014.webp",
+          "v": "54a61f64"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/sir_bani_yas/2015.jpg",
+          "webp": "/samples/sir_bani_yas/2015.webp",
+          "v": "9e1819f0"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2016.jpg",
+          "webp": "/samples/sir_bani_yas/2016.webp",
+          "v": "f23d5088"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2017.jpg",
+          "webp": "/samples/sir_bani_yas/2017.webp",
+          "v": "ce01b41a"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2018.jpg",
+          "webp": "/samples/sir_bani_yas/2018.webp",
+          "v": "2f197036"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2019.jpg",
+          "webp": "/samples/sir_bani_yas/2019.webp",
+          "v": "afde965b"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2020.jpg",
+          "webp": "/samples/sir_bani_yas/2020.webp",
+          "v": "5e7f6319"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2021.jpg",
+          "webp": "/samples/sir_bani_yas/2021.webp",
+          "v": "41b9a458"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2022.jpg",
+          "webp": "/samples/sir_bani_yas/2022.webp",
+          "v": "d0876afe"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2023.jpg",
+          "webp": "/samples/sir_bani_yas/2023.webp",
+          "v": "0cb54178"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2024.jpg",
+          "webp": "/samples/sir_bani_yas/2024.webp",
+          "v": "ffa86ded"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2025.jpg",
+          "webp": "/samples/sir_bani_yas/2025.webp",
+          "v": "ffe9c8ea"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/sir_bani_yas/2026.jpg",
+          "webp": "/samples/sir_bani_yas/2026.webp",
+          "v": "af492e9c"
+        }
+      ],
+      "video": "/samples/sir_bani_yas/timelapse_1986_2026.mp4",
+      "thumb": "/samples/sir_bani_yas/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "liwa",
+      "title": "Liwa Oasis",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        53.72,
+        23.09,
+        53.83,
+        23.17
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1986.jpg",
+          "webp": "/samples/liwa/1986.webp",
+          "v": "cee7aef7"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1987.jpg",
+          "webp": "/samples/liwa/1987.webp",
+          "v": "204b371a"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1988.jpg",
+          "webp": "/samples/liwa/1988.webp",
+          "v": "7b4fffe2"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1989.jpg",
+          "webp": "/samples/liwa/1989.webp",
+          "v": "cb07240c"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1990.jpg",
+          "webp": "/samples/liwa/1990.webp",
+          "v": "711e8c67"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1991.jpg",
+          "webp": "/samples/liwa/1991.webp",
+          "v": "290f675a"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1992.jpg",
+          "webp": "/samples/liwa/1992.webp",
+          "v": "e07dec37"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1993.jpg",
+          "webp": "/samples/liwa/1993.webp",
+          "v": "087fedd1"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1994.jpg",
+          "webp": "/samples/liwa/1994.webp",
+          "v": "e5a1acb0"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1995.jpg",
+          "webp": "/samples/liwa/1995.webp",
+          "v": "b7fe1b32"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1996.jpg",
+          "webp": "/samples/liwa/1996.webp",
+          "v": "6bb3737f"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1997.jpg",
+          "webp": "/samples/liwa/1997.webp",
+          "v": "cf4b1b51"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1998.jpg",
+          "webp": "/samples/liwa/1998.webp",
+          "v": "d35da7f8"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/1999.jpg",
+          "webp": "/samples/liwa/1999.webp",
+          "v": "476cf06f"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2000.jpg",
+          "webp": "/samples/liwa/2000.webp",
+          "v": "b9c47b24"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2001.jpg",
+          "webp": "/samples/liwa/2001.webp",
+          "v": "c6c634c3"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2002.jpg",
+          "webp": "/samples/liwa/2002.webp",
+          "v": "536d12bf"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2003.jpg",
+          "webp": "/samples/liwa/2003.webp",
+          "v": "1c011f47"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2005.jpg",
+          "webp": "/samples/liwa/2005.webp",
+          "v": "466a9826"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2006.jpg",
+          "webp": "/samples/liwa/2006.webp",
+          "v": "4e2d555e"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2007.jpg",
+          "webp": "/samples/liwa/2007.webp",
+          "v": "5c3ede34"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2008.jpg",
+          "webp": "/samples/liwa/2008.webp",
+          "v": "fca1918a"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2012.jpg",
+          "webp": "/samples/liwa/2012.webp",
+          "v": "718852cd"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2013.jpg",
+          "webp": "/samples/liwa/2013.webp",
+          "v": "a6638d03"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2014.jpg",
+          "webp": "/samples/liwa/2014.webp",
+          "v": "fa3e967f"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/liwa/2015.jpg",
+          "webp": "/samples/liwa/2015.webp",
+          "v": "2d4f0227"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2016.jpg",
+          "webp": "/samples/liwa/2016.webp",
+          "v": "98d4fa88"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2017.jpg",
+          "webp": "/samples/liwa/2017.webp",
+          "v": "574c0833"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2018.jpg",
+          "webp": "/samples/liwa/2018.webp",
+          "v": "6a1802da"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2019.jpg",
+          "webp": "/samples/liwa/2019.webp",
+          "v": "4164be7f"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2020.jpg",
+          "webp": "/samples/liwa/2020.webp",
+          "v": "f5dd65d6"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2021.jpg",
+          "webp": "/samples/liwa/2021.webp",
+          "v": "cb62587a"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2022.jpg",
+          "webp": "/samples/liwa/2022.webp",
+          "v": "a8f15135"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2023.jpg",
+          "webp": "/samples/liwa/2023.webp",
+          "v": "ccb64065"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2024.jpg",
+          "webp": "/samples/liwa/2024.webp",
+          "v": "42ca5da2"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2025.jpg",
+          "webp": "/samples/liwa/2025.webp",
+          "v": "94c76aee"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/liwa/2026.jpg",
+          "webp": "/samples/liwa/2026.webp",
+          "v": "5b90bbab"
+        }
+      ],
+      "video": "/samples/liwa/timelapse_1986_2026.mp4",
+      "thumb": "/samples/liwa/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "al_wathba",
+      "title": "Al Wathba Wetland",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        54.56,
+        24.22,
+        54.65,
+        24.29
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1986.jpg",
+          "webp": "/samples/al_wathba/1986.webp",
+          "v": "d9fff84d"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1987.jpg",
+          "webp": "/samples/al_wathba/1987.webp",
+          "v": "f063ca94"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1988.jpg",
+          "webp": "/samples/al_wathba/1988.webp",
+          "v": "161b0d50"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1989.jpg",
+          "webp": "/samples/al_wathba/1989.webp",
+          "v": "53a16f2e"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1990.jpg",
+          "webp": "/samples/al_wathba/1990.webp",
+          "v": "043a746d"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1991.jpg",
+          "webp": "/samples/al_wathba/1991.webp",
+          "v": "1e18ff85"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1992.jpg",
+          "webp": "/samples/al_wathba/1992.webp",
+          "v": "d608ae59"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1993.jpg",
+          "webp": "/samples/al_wathba/1993.webp",
+          "v": "796692c4"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1994.jpg",
+          "webp": "/samples/al_wathba/1994.webp",
+          "v": "880f5d1c"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1995.jpg",
+          "webp": "/samples/al_wathba/1995.webp",
+          "v": "35ce0c0f"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1996.jpg",
+          "webp": "/samples/al_wathba/1996.webp",
+          "v": "68c33b4f"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1997.jpg",
+          "webp": "/samples/al_wathba/1997.webp",
+          "v": "f3f36b09"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1998.jpg",
+          "webp": "/samples/al_wathba/1998.webp",
+          "v": "bd4668c5"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/1999.jpg",
+          "webp": "/samples/al_wathba/1999.webp",
+          "v": "850dbb4f"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2000.jpg",
+          "webp": "/samples/al_wathba/2000.webp",
+          "v": "1b2a5cec"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2001.jpg",
+          "webp": "/samples/al_wathba/2001.webp",
+          "v": "956a9bc8"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2002.jpg",
+          "webp": "/samples/al_wathba/2002.webp",
+          "v": "579bebad"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2004.jpg",
+          "webp": "/samples/al_wathba/2004.webp",
+          "v": "11086dae"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2005.jpg",
+          "webp": "/samples/al_wathba/2005.webp",
+          "v": "e6c28f9e"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2006.jpg",
+          "webp": "/samples/al_wathba/2006.webp",
+          "v": "c5df6c3e"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2007.jpg",
+          "webp": "/samples/al_wathba/2007.webp",
+          "v": "3fac2477"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2008.jpg",
+          "webp": "/samples/al_wathba/2008.webp",
+          "v": "8f17ce0b"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2009.jpg",
+          "webp": "/samples/al_wathba/2009.webp",
+          "v": "0edf5972"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2010.jpg",
+          "webp": "/samples/al_wathba/2010.webp",
+          "v": "2e3a8645"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2012.jpg",
+          "webp": "/samples/al_wathba/2012.webp",
+          "v": "f245cde7"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2014.jpg",
+          "webp": "/samples/al_wathba/2014.webp",
+          "v": "7ea4f9b1"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_wathba/2015.jpg",
+          "webp": "/samples/al_wathba/2015.webp",
+          "v": "95fbc4a5"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2016.jpg",
+          "webp": "/samples/al_wathba/2016.webp",
+          "v": "c7df2e0d"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2017.jpg",
+          "webp": "/samples/al_wathba/2017.webp",
+          "v": "62a0a2b1"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2018.jpg",
+          "webp": "/samples/al_wathba/2018.webp",
+          "v": "ced5d82b"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2019.jpg",
+          "webp": "/samples/al_wathba/2019.webp",
+          "v": "219b0bad"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2020.jpg",
+          "webp": "/samples/al_wathba/2020.webp",
+          "v": "5979c31c"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2021.jpg",
+          "webp": "/samples/al_wathba/2021.webp",
+          "v": "9a332ac9"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2022.jpg",
+          "webp": "/samples/al_wathba/2022.webp",
+          "v": "b4f27811"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2023.jpg",
+          "webp": "/samples/al_wathba/2023.webp",
+          "v": "21d58840"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2024.jpg",
+          "webp": "/samples/al_wathba/2024.webp",
+          "v": "4a2d416c"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2025.jpg",
+          "webp": "/samples/al_wathba/2025.webp",
+          "v": "aaa6603d"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_wathba/2026.jpg",
+          "webp": "/samples/al_wathba/2026.webp",
+          "v": "a8a07eac"
+        }
+      ],
+      "video": "/samples/al_wathba/timelapse_1986_2026.mp4",
+      "thumb": "/samples/al_wathba/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "jubail",
+      "title": "Jubail Island Mangroves",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        54.455,
+        24.475,
+        54.54,
+        24.575
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1986.jpg",
+          "webp": "/samples/jubail/1986.webp",
+          "v": "9b70e45d"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1987.jpg",
+          "webp": "/samples/jubail/1987.webp",
+          "v": "62e8b64d"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1988.jpg",
+          "webp": "/samples/jubail/1988.webp",
+          "v": "5e78c4c6"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1989.jpg",
+          "webp": "/samples/jubail/1989.webp",
+          "v": "b8da0c84"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1990.jpg",
+          "webp": "/samples/jubail/1990.webp",
+          "v": "9652dded"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1991.jpg",
+          "webp": "/samples/jubail/1991.webp",
+          "v": "f609c137"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1992.jpg",
+          "webp": "/samples/jubail/1992.webp",
+          "v": "6c6f9da2"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1993.jpg",
+          "webp": "/samples/jubail/1993.webp",
+          "v": "ddfbfd12"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1994.jpg",
+          "webp": "/samples/jubail/1994.webp",
+          "v": "92c93968"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1995.jpg",
+          "webp": "/samples/jubail/1995.webp",
+          "v": "548cbcf4"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1996.jpg",
+          "webp": "/samples/jubail/1996.webp",
+          "v": "53eff834"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1997.jpg",
+          "webp": "/samples/jubail/1997.webp",
+          "v": "228a9cc7"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1998.jpg",
+          "webp": "/samples/jubail/1998.webp",
+          "v": "47f70860"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/1999.jpg",
+          "webp": "/samples/jubail/1999.webp",
+          "v": "fa5c533c"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/2000.jpg",
+          "webp": "/samples/jubail/2000.webp",
+          "v": "9fdac9ff"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/2001.jpg",
+          "webp": "/samples/jubail/2001.webp",
+          "v": "9824966c"
+        },
+        {
+          "year": 2003,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/2003.jpg",
+          "webp": "/samples/jubail/2003.webp",
+          "v": "15f7b850"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/2006.jpg",
+          "webp": "/samples/jubail/2006.webp",
+          "v": "b7def216"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/2010.jpg",
+          "webp": "/samples/jubail/2010.webp",
+          "v": "be52558d"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/2011.jpg",
+          "webp": "/samples/jubail/2011.webp",
+          "v": "d30c48c0"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jubail/2014.jpg",
+          "webp": "/samples/jubail/2014.webp",
+          "v": "3ec9f336"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2016.jpg",
+          "webp": "/samples/jubail/2016.webp",
+          "v": "f3680076"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2017.jpg",
+          "webp": "/samples/jubail/2017.webp",
+          "v": "a6508724"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2018.jpg",
+          "webp": "/samples/jubail/2018.webp",
+          "v": "52e90b63"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2019.jpg",
+          "webp": "/samples/jubail/2019.webp",
+          "v": "7974d9fd"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2020.jpg",
+          "webp": "/samples/jubail/2020.webp",
+          "v": "3b701524"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2021.jpg",
+          "webp": "/samples/jubail/2021.webp",
+          "v": "5b8c65d5"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2022.jpg",
+          "webp": "/samples/jubail/2022.webp",
+          "v": "e8376400"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2023.jpg",
+          "webp": "/samples/jubail/2023.webp",
+          "v": "e2899431"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2024.jpg",
+          "webp": "/samples/jubail/2024.webp",
+          "v": "5d879bae"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2025.jpg",
+          "webp": "/samples/jubail/2025.webp",
+          "v": "bdd78f10"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jubail/2026.jpg",
+          "webp": "/samples/jubail/2026.webp",
+          "v": "d4bd167d"
+        }
+      ],
+      "video": "/samples/jubail/timelapse_1986_2026.mp4",
+      "thumb": "/samples/jubail/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "jebel_hafeet",
+      "title": "Jebel Hafeet + Green Mubazzarah",
+      "emirate": "abu_dhabi",
+      "bbox": [
+        55.72,
+        24.03,
+        55.82,
+        24.13
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1986.jpg",
+          "webp": "/samples/jebel_hafeet/1986.webp",
+          "v": "5b0c13ad"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1987.jpg",
+          "webp": "/samples/jebel_hafeet/1987.webp",
+          "v": "7b691caa"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1988.jpg",
+          "webp": "/samples/jebel_hafeet/1988.webp",
+          "v": "8f2d0e59"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1989.jpg",
+          "webp": "/samples/jebel_hafeet/1989.webp",
+          "v": "771fe0e8"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1990.jpg",
+          "webp": "/samples/jebel_hafeet/1990.webp",
+          "v": "d9fc99f7"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1991.jpg",
+          "webp": "/samples/jebel_hafeet/1991.webp",
+          "v": "106173d7"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1992.jpg",
+          "webp": "/samples/jebel_hafeet/1992.webp",
+          "v": "e0cd3aba"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1993.jpg",
+          "webp": "/samples/jebel_hafeet/1993.webp",
+          "v": "2ad790cb"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1994.jpg",
+          "webp": "/samples/jebel_hafeet/1994.webp",
+          "v": "003e1ace"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1995.jpg",
+          "webp": "/samples/jebel_hafeet/1995.webp",
+          "v": "1fc8a7a4"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1996.jpg",
+          "webp": "/samples/jebel_hafeet/1996.webp",
+          "v": "d866a2c4"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1997.jpg",
+          "webp": "/samples/jebel_hafeet/1997.webp",
+          "v": "e4b91fa7"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1998.jpg",
+          "webp": "/samples/jebel_hafeet/1998.webp",
+          "v": "a5c6d9a2"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/1999.jpg",
+          "webp": "/samples/jebel_hafeet/1999.webp",
+          "v": "bf7a172b"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2000.jpg",
+          "webp": "/samples/jebel_hafeet/2000.webp",
+          "v": "63b7cbf6"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2001.jpg",
+          "webp": "/samples/jebel_hafeet/2001.webp",
+          "v": "3ab32d63"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2002.jpg",
+          "webp": "/samples/jebel_hafeet/2002.webp",
+          "v": "c279d8fe"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2004.jpg",
+          "webp": "/samples/jebel_hafeet/2004.webp",
+          "v": "d141aee7"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2006.jpg",
+          "webp": "/samples/jebel_hafeet/2006.webp",
+          "v": "9762b668"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2007.jpg",
+          "webp": "/samples/jebel_hafeet/2007.webp",
+          "v": "2d65023a"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2009.jpg",
+          "webp": "/samples/jebel_hafeet/2009.webp",
+          "v": "c3dbdcad"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2010.jpg",
+          "webp": "/samples/jebel_hafeet/2010.webp",
+          "v": "ad7ed404"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2012.jpg",
+          "webp": "/samples/jebel_hafeet/2012.webp",
+          "v": "189ec3e2"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2013.jpg",
+          "webp": "/samples/jebel_hafeet/2013.webp",
+          "v": "327a1903"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2014.jpg",
+          "webp": "/samples/jebel_hafeet/2014.webp",
+          "v": "cb12560f"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_hafeet/2015.jpg",
+          "webp": "/samples/jebel_hafeet/2015.webp",
+          "v": "5c13ca5e"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2016.jpg",
+          "webp": "/samples/jebel_hafeet/2016.webp",
+          "v": "b4affad4"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2017.jpg",
+          "webp": "/samples/jebel_hafeet/2017.webp",
+          "v": "222be28b"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2018.jpg",
+          "webp": "/samples/jebel_hafeet/2018.webp",
+          "v": "aab57809"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2019.jpg",
+          "webp": "/samples/jebel_hafeet/2019.webp",
+          "v": "18b7f0be"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2020.jpg",
+          "webp": "/samples/jebel_hafeet/2020.webp",
+          "v": "0e697f43"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2021.jpg",
+          "webp": "/samples/jebel_hafeet/2021.webp",
+          "v": "0ab0849d"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2022.jpg",
+          "webp": "/samples/jebel_hafeet/2022.webp",
+          "v": "085c48cc"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2023.jpg",
+          "webp": "/samples/jebel_hafeet/2023.webp",
+          "v": "138653ae"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2024.jpg",
+          "webp": "/samples/jebel_hafeet/2024.webp",
+          "v": "09a45404"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2025.jpg",
+          "webp": "/samples/jebel_hafeet/2025.webp",
+          "v": "07822fb0"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_hafeet/2026.jpg",
+          "webp": "/samples/jebel_hafeet/2026.webp",
+          "v": "8cb3a345"
+        }
+      ],
+      "video": "/samples/jebel_hafeet/timelapse_1986_2026.mp4",
+      "thumb": "/samples/jebel_hafeet/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
       "id": "sharjah_creek",
       "title": "Sharjah Creek",
       "emirate": "sharjah",
@@ -7574,6 +9741,849 @@
       ],
       "video": "/samples/khor_fakkan/timelapse_1986_2026.mp4",
       "thumb": "/samples/khor_fakkan/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "al_dhaid",
+      "title": "Al Dhaid Farms",
+      "emirate": "sharjah",
+      "bbox": [
+        55.83,
+        25.23,
+        55.93,
+        25.32
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1986.jpg",
+          "webp": "/samples/al_dhaid/1986.webp",
+          "v": "47d09d69"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1987.jpg",
+          "webp": "/samples/al_dhaid/1987.webp",
+          "v": "111e22b1"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1988.jpg",
+          "webp": "/samples/al_dhaid/1988.webp",
+          "v": "c14c45d7"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1989.jpg",
+          "webp": "/samples/al_dhaid/1989.webp",
+          "v": "2e9a824a"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1990.jpg",
+          "webp": "/samples/al_dhaid/1990.webp",
+          "v": "beaebab5"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1991.jpg",
+          "webp": "/samples/al_dhaid/1991.webp",
+          "v": "cc145a9b"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1992.jpg",
+          "webp": "/samples/al_dhaid/1992.webp",
+          "v": "8f3f622f"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1993.jpg",
+          "webp": "/samples/al_dhaid/1993.webp",
+          "v": "a61a15bb"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1994.jpg",
+          "webp": "/samples/al_dhaid/1994.webp",
+          "v": "4a362296"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1995.jpg",
+          "webp": "/samples/al_dhaid/1995.webp",
+          "v": "a3c162b8"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1996.jpg",
+          "webp": "/samples/al_dhaid/1996.webp",
+          "v": "5d5b51fd"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1997.jpg",
+          "webp": "/samples/al_dhaid/1997.webp",
+          "v": "7a60aed4"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1998.jpg",
+          "webp": "/samples/al_dhaid/1998.webp",
+          "v": "a9d1b1cb"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/1999.jpg",
+          "webp": "/samples/al_dhaid/1999.webp",
+          "v": "a6189242"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/2000.jpg",
+          "webp": "/samples/al_dhaid/2000.webp",
+          "v": "b0fad038"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/2001.jpg",
+          "webp": "/samples/al_dhaid/2001.webp",
+          "v": "df6dd56b"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/2002.jpg",
+          "webp": "/samples/al_dhaid/2002.webp",
+          "v": "f5cd421a"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/2012.jpg",
+          "webp": "/samples/al_dhaid/2012.webp",
+          "v": "06f77994"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/2013.jpg",
+          "webp": "/samples/al_dhaid/2013.webp",
+          "v": "08146858"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/2014.jpg",
+          "webp": "/samples/al_dhaid/2014.webp",
+          "v": "f98bae34"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/al_dhaid/2015.jpg",
+          "webp": "/samples/al_dhaid/2015.webp",
+          "v": "97cd2bb6"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2016.jpg",
+          "webp": "/samples/al_dhaid/2016.webp",
+          "v": "0313546a"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2017.jpg",
+          "webp": "/samples/al_dhaid/2017.webp",
+          "v": "441c80b5"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2018.jpg",
+          "webp": "/samples/al_dhaid/2018.webp",
+          "v": "351ebf92"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2019.jpg",
+          "webp": "/samples/al_dhaid/2019.webp",
+          "v": "bead3aad"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2020.jpg",
+          "webp": "/samples/al_dhaid/2020.webp",
+          "v": "e7fbc1a3"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2021.jpg",
+          "webp": "/samples/al_dhaid/2021.webp",
+          "v": "c60224d1"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2022.jpg",
+          "webp": "/samples/al_dhaid/2022.webp",
+          "v": "f6ac7f37"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2023.jpg",
+          "webp": "/samples/al_dhaid/2023.webp",
+          "v": "d6bf6711"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2024.jpg",
+          "webp": "/samples/al_dhaid/2024.webp",
+          "v": "573c9344"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2025.jpg",
+          "webp": "/samples/al_dhaid/2025.webp",
+          "v": "bd986e37"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/al_dhaid/2026.jpg",
+          "webp": "/samples/al_dhaid/2026.webp",
+          "v": "701c08f2"
+        }
+      ],
+      "video": "/samples/al_dhaid/timelapse_1986_2026.mp4",
+      "thumb": "/samples/al_dhaid/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "mleiha",
+      "title": "Mleiha",
+      "emirate": "sharjah",
+      "bbox": [
+        55.84,
+        25.06,
+        55.95,
+        25.17
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1986.jpg",
+          "webp": "/samples/mleiha/1986.webp",
+          "v": "fd5fcdec"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1987.jpg",
+          "webp": "/samples/mleiha/1987.webp",
+          "v": "8a146093"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1988.jpg",
+          "webp": "/samples/mleiha/1988.webp",
+          "v": "8cf4e911"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1989.jpg",
+          "webp": "/samples/mleiha/1989.webp",
+          "v": "998946cf"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1990.jpg",
+          "webp": "/samples/mleiha/1990.webp",
+          "v": "d58c8b2e"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1991.jpg",
+          "webp": "/samples/mleiha/1991.webp",
+          "v": "b2c8ac93"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1993.jpg",
+          "webp": "/samples/mleiha/1993.webp",
+          "v": "9a1b3025"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1994.jpg",
+          "webp": "/samples/mleiha/1994.webp",
+          "v": "40013bfa"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1995.jpg",
+          "webp": "/samples/mleiha/1995.webp",
+          "v": "e6f3afa3"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1997.jpg",
+          "webp": "/samples/mleiha/1997.webp",
+          "v": "18ce825f"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1998.jpg",
+          "webp": "/samples/mleiha/1998.webp",
+          "v": "ca40984e"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/1999.jpg",
+          "webp": "/samples/mleiha/1999.webp",
+          "v": "04dae744"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2000.jpg",
+          "webp": "/samples/mleiha/2000.webp",
+          "v": "c41abb9c"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2001.jpg",
+          "webp": "/samples/mleiha/2001.webp",
+          "v": "3ced41b3"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2002.jpg",
+          "webp": "/samples/mleiha/2002.webp",
+          "v": "e995387d"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2005.jpg",
+          "webp": "/samples/mleiha/2005.webp",
+          "v": "dcdbf446"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2012.jpg",
+          "webp": "/samples/mleiha/2012.webp",
+          "v": "db9ec68e"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2013.jpg",
+          "webp": "/samples/mleiha/2013.webp",
+          "v": "f6ab0bff"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2014.jpg",
+          "webp": "/samples/mleiha/2014.webp",
+          "v": "2a1c2925"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/mleiha/2015.jpg",
+          "webp": "/samples/mleiha/2015.webp",
+          "v": "0041c42d"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2016.jpg",
+          "webp": "/samples/mleiha/2016.webp",
+          "v": "0d8f5197"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2017.jpg",
+          "webp": "/samples/mleiha/2017.webp",
+          "v": "a3709d18"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2018.jpg",
+          "webp": "/samples/mleiha/2018.webp",
+          "v": "da92d9e5"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2019.jpg",
+          "webp": "/samples/mleiha/2019.webp",
+          "v": "6342ed8a"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2020.jpg",
+          "webp": "/samples/mleiha/2020.webp",
+          "v": "48e14c41"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2021.jpg",
+          "webp": "/samples/mleiha/2021.webp",
+          "v": "526f6e12"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2022.jpg",
+          "webp": "/samples/mleiha/2022.webp",
+          "v": "d75feb94"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2023.jpg",
+          "webp": "/samples/mleiha/2023.webp",
+          "v": "80ef4438"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2024.jpg",
+          "webp": "/samples/mleiha/2024.webp",
+          "v": "16ef9904"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2025.jpg",
+          "webp": "/samples/mleiha/2025.webp",
+          "v": "b659b2b6"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/mleiha/2026.jpg",
+          "webp": "/samples/mleiha/2026.webp",
+          "v": "d8491694"
+        }
+      ],
+      "video": "/samples/mleiha/timelapse_1986_2026.mp4",
+      "thumb": "/samples/mleiha/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "khor_kalba",
+      "title": "Khor Kalba Mangroves",
+      "emirate": "sharjah",
+      "bbox": [
+        56.33,
+        24.99,
+        56.39,
+        25.06
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1986.jpg",
+          "webp": "/samples/khor_kalba/1986.webp",
+          "v": "fc0000dc"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1987.jpg",
+          "webp": "/samples/khor_kalba/1987.webp",
+          "v": "a4fe7697"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1988.jpg",
+          "webp": "/samples/khor_kalba/1988.webp",
+          "v": "5974dd27"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1989.jpg",
+          "webp": "/samples/khor_kalba/1989.webp",
+          "v": "dfe947f1"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1990.jpg",
+          "webp": "/samples/khor_kalba/1990.webp",
+          "v": "92f40805"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1991.jpg",
+          "webp": "/samples/khor_kalba/1991.webp",
+          "v": "3572b3cf"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1992.jpg",
+          "webp": "/samples/khor_kalba/1992.webp",
+          "v": "4edd071d"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1993.jpg",
+          "webp": "/samples/khor_kalba/1993.webp",
+          "v": "e1a18529"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1994.jpg",
+          "webp": "/samples/khor_kalba/1994.webp",
+          "v": "0e463237"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1995.jpg",
+          "webp": "/samples/khor_kalba/1995.webp",
+          "v": "bb5da9db"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1997.jpg",
+          "webp": "/samples/khor_kalba/1997.webp",
+          "v": "bb988a45"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/1999.jpg",
+          "webp": "/samples/khor_kalba/1999.webp",
+          "v": "546c586b"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2000.jpg",
+          "webp": "/samples/khor_kalba/2000.webp",
+          "v": "d012527f"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2001.jpg",
+          "webp": "/samples/khor_kalba/2001.webp",
+          "v": "c1883689"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2002.jpg",
+          "webp": "/samples/khor_kalba/2002.webp",
+          "v": "41c79419"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2004.jpg",
+          "webp": "/samples/khor_kalba/2004.webp",
+          "v": "ac8f9a38"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2005.jpg",
+          "webp": "/samples/khor_kalba/2005.webp",
+          "v": "bc576d2c"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2006.jpg",
+          "webp": "/samples/khor_kalba/2006.webp",
+          "v": "5982a5b1"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2007.jpg",
+          "webp": "/samples/khor_kalba/2007.webp",
+          "v": "2774eee8"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2008.jpg",
+          "webp": "/samples/khor_kalba/2008.webp",
+          "v": "124ecd8e"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2009.jpg",
+          "webp": "/samples/khor_kalba/2009.webp",
+          "v": "dc5fc792"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2010.jpg",
+          "webp": "/samples/khor_kalba/2010.webp",
+          "v": "9b31065d"
+        },
+        {
+          "year": 2011,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2011.jpg",
+          "webp": "/samples/khor_kalba/2011.webp",
+          "v": "25b35d45"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2012.jpg",
+          "webp": "/samples/khor_kalba/2012.webp",
+          "v": "5a2ed8f5"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2013.jpg",
+          "webp": "/samples/khor_kalba/2013.webp",
+          "v": "40ea730a"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2014.jpg",
+          "webp": "/samples/khor_kalba/2014.webp",
+          "v": "15eb4b39"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/khor_kalba/2015.jpg",
+          "webp": "/samples/khor_kalba/2015.webp",
+          "v": "5b7ec282"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2018.jpg",
+          "webp": "/samples/khor_kalba/2018.webp",
+          "v": "c485dd19"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2019.jpg",
+          "webp": "/samples/khor_kalba/2019.webp",
+          "v": "b9046e34"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2020.jpg",
+          "webp": "/samples/khor_kalba/2020.webp",
+          "v": "e1f66318"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2021.jpg",
+          "webp": "/samples/khor_kalba/2021.webp",
+          "v": "48a9b191"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2022.jpg",
+          "webp": "/samples/khor_kalba/2022.webp",
+          "v": "8360bd2d"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2023.jpg",
+          "webp": "/samples/khor_kalba/2023.webp",
+          "v": "814a65dc"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2024.jpg",
+          "webp": "/samples/khor_kalba/2024.webp",
+          "v": "f204640e"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2025.jpg",
+          "webp": "/samples/khor_kalba/2025.webp",
+          "v": "d4afc652"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/khor_kalba/2026.jpg",
+          "webp": "/samples/khor_kalba/2026.webp",
+          "v": "15f5d93b"
+        }
+      ],
+      "video": "/samples/khor_kalba/timelapse_1986_2026.mp4",
+      "thumb": "/samples/khor_kalba/thumb.webp",
       "defaultBefore": 1986,
       "defaultAfter": 2026
     },
@@ -9400,6 +12410,600 @@
       "defaultAfter": 2026
     },
     {
+      "id": "rak_farms",
+      "title": "Digdaga + Al Hamraniyah Farms",
+      "emirate": "ras_al_khaimah",
+      "bbox": [
+        55.89,
+        25.6,
+        55.98,
+        25.69
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1986.jpg",
+          "webp": "/samples/rak_farms/1986.webp",
+          "v": "fe71744f"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1987.jpg",
+          "webp": "/samples/rak_farms/1987.webp",
+          "v": "982c45d7"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1988.jpg",
+          "webp": "/samples/rak_farms/1988.webp",
+          "v": "28862cd1"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1989.jpg",
+          "webp": "/samples/rak_farms/1989.webp",
+          "v": "cd2d15a2"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1990.jpg",
+          "webp": "/samples/rak_farms/1990.webp",
+          "v": "71b15821"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1991.jpg",
+          "webp": "/samples/rak_farms/1991.webp",
+          "v": "6cb0e8f0"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1993.jpg",
+          "webp": "/samples/rak_farms/1993.webp",
+          "v": "08807e78"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1994.jpg",
+          "webp": "/samples/rak_farms/1994.webp",
+          "v": "8b6273af"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1995.jpg",
+          "webp": "/samples/rak_farms/1995.webp",
+          "v": "75f4effe"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1996.jpg",
+          "webp": "/samples/rak_farms/1996.webp",
+          "v": "32dc4123"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1997.jpg",
+          "webp": "/samples/rak_farms/1997.webp",
+          "v": "7a355a4d"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1998.jpg",
+          "webp": "/samples/rak_farms/1998.webp",
+          "v": "023de868"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/1999.jpg",
+          "webp": "/samples/rak_farms/1999.webp",
+          "v": "79440633"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2000.jpg",
+          "webp": "/samples/rak_farms/2000.webp",
+          "v": "cf6a0ee3"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2001.jpg",
+          "webp": "/samples/rak_farms/2001.webp",
+          "v": "42cf8460"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2002.jpg",
+          "webp": "/samples/rak_farms/2002.webp",
+          "v": "22a2cd60"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2005.jpg",
+          "webp": "/samples/rak_farms/2005.webp",
+          "v": "df4831f0"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2007.jpg",
+          "webp": "/samples/rak_farms/2007.webp",
+          "v": "e8ca5635"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2009.jpg",
+          "webp": "/samples/rak_farms/2009.webp",
+          "v": "35288a3c"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2010.jpg",
+          "webp": "/samples/rak_farms/2010.webp",
+          "v": "a3c79364"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2012.jpg",
+          "webp": "/samples/rak_farms/2012.webp",
+          "v": "faca5876"
+        },
+        {
+          "year": 2013,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2013.jpg",
+          "webp": "/samples/rak_farms/2013.webp",
+          "v": "0478059d"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2014.jpg",
+          "webp": "/samples/rak_farms/2014.webp",
+          "v": "e84f6056"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/rak_farms/2015.jpg",
+          "webp": "/samples/rak_farms/2015.webp",
+          "v": "80bf92c2"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2016.jpg",
+          "webp": "/samples/rak_farms/2016.webp",
+          "v": "a979d427"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2017.jpg",
+          "webp": "/samples/rak_farms/2017.webp",
+          "v": "6988b9c4"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2018.jpg",
+          "webp": "/samples/rak_farms/2018.webp",
+          "v": "1f13b198"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2019.jpg",
+          "webp": "/samples/rak_farms/2019.webp",
+          "v": "b7258b7d"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2020.jpg",
+          "webp": "/samples/rak_farms/2020.webp",
+          "v": "ba3e9fc0"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2021.jpg",
+          "webp": "/samples/rak_farms/2021.webp",
+          "v": "7e330787"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2022.jpg",
+          "webp": "/samples/rak_farms/2022.webp",
+          "v": "8a14ea1a"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2023.jpg",
+          "webp": "/samples/rak_farms/2023.webp",
+          "v": "24a66855"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2024.jpg",
+          "webp": "/samples/rak_farms/2024.webp",
+          "v": "b01b0790"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2025.jpg",
+          "webp": "/samples/rak_farms/2025.webp",
+          "v": "70ebf9ae"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/rak_farms/2026.jpg",
+          "webp": "/samples/rak_farms/2026.webp",
+          "v": "bdd8de31"
+        }
+      ],
+      "video": "/samples/rak_farms/timelapse_1986_2026.mp4",
+      "thumb": "/samples/rak_farms/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "jebel_jais",
+      "title": "Jebel Jais",
+      "emirate": "ras_al_khaimah",
+      "bbox": [
+        56.08,
+        25.9,
+        56.19,
+        25.99
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1986.jpg",
+          "webp": "/samples/jebel_jais/1986.webp",
+          "v": "854adcf3"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1987.jpg",
+          "webp": "/samples/jebel_jais/1987.webp",
+          "v": "e184b263"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1988.jpg",
+          "webp": "/samples/jebel_jais/1988.webp",
+          "v": "67ee61f5"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1989.jpg",
+          "webp": "/samples/jebel_jais/1989.webp",
+          "v": "c248bf3a"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1990.jpg",
+          "webp": "/samples/jebel_jais/1990.webp",
+          "v": "35343d0d"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1991.jpg",
+          "webp": "/samples/jebel_jais/1991.webp",
+          "v": "3b56e345"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1992.jpg",
+          "webp": "/samples/jebel_jais/1992.webp",
+          "v": "110aa9d5"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1993.jpg",
+          "webp": "/samples/jebel_jais/1993.webp",
+          "v": "b47583af"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1994.jpg",
+          "webp": "/samples/jebel_jais/1994.webp",
+          "v": "d3d05100"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1995.jpg",
+          "webp": "/samples/jebel_jais/1995.webp",
+          "v": "e39d514a"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1996.jpg",
+          "webp": "/samples/jebel_jais/1996.webp",
+          "v": "561b2775"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1997.jpg",
+          "webp": "/samples/jebel_jais/1997.webp",
+          "v": "cab5baf5"
+        },
+        {
+          "year": 1998,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1998.jpg",
+          "webp": "/samples/jebel_jais/1998.webp",
+          "v": "7f26f1f9"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/1999.jpg",
+          "webp": "/samples/jebel_jais/1999.webp",
+          "v": "0517fbe4"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2000.jpg",
+          "webp": "/samples/jebel_jais/2000.webp",
+          "v": "c8093d73"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2001.jpg",
+          "webp": "/samples/jebel_jais/2001.webp",
+          "v": "939666b8"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2002.jpg",
+          "webp": "/samples/jebel_jais/2002.webp",
+          "v": "25560838"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2005.jpg",
+          "webp": "/samples/jebel_jais/2005.webp",
+          "v": "f539c98d"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2007.jpg",
+          "webp": "/samples/jebel_jais/2007.webp",
+          "v": "07522109"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2009.jpg",
+          "webp": "/samples/jebel_jais/2009.webp",
+          "v": "65896c1f"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2010.jpg",
+          "webp": "/samples/jebel_jais/2010.webp",
+          "v": "9fc47110"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2012.jpg",
+          "webp": "/samples/jebel_jais/2012.webp",
+          "v": "0cb671f3"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2014.jpg",
+          "webp": "/samples/jebel_jais/2014.webp",
+          "v": "97eb93cd"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/jebel_jais/2015.jpg",
+          "webp": "/samples/jebel_jais/2015.webp",
+          "v": "8c600318"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2016.jpg",
+          "webp": "/samples/jebel_jais/2016.webp",
+          "v": "1743205d"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2017.jpg",
+          "webp": "/samples/jebel_jais/2017.webp",
+          "v": "2be1bb41"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2018.jpg",
+          "webp": "/samples/jebel_jais/2018.webp",
+          "v": "ac54b5a0"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2019.jpg",
+          "webp": "/samples/jebel_jais/2019.webp",
+          "v": "8190e296"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2020.jpg",
+          "webp": "/samples/jebel_jais/2020.webp",
+          "v": "83864e7f"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2021.jpg",
+          "webp": "/samples/jebel_jais/2021.webp",
+          "v": "98014bc7"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2022.jpg",
+          "webp": "/samples/jebel_jais/2022.webp",
+          "v": "42c81e71"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2023.jpg",
+          "webp": "/samples/jebel_jais/2023.webp",
+          "v": "6b8f436b"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2024.jpg",
+          "webp": "/samples/jebel_jais/2024.webp",
+          "v": "d27508a0"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2025.jpg",
+          "webp": "/samples/jebel_jais/2025.webp",
+          "v": "a552ca07"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/jebel_jais/2026.jpg",
+          "webp": "/samples/jebel_jais/2026.webp",
+          "v": "40552a96"
+        }
+      ],
+      "video": "/samples/jebel_jais/timelapse_1986_2026.mp4",
+      "thumb": "/samples/jebel_jais/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
       "id": "fujairah_port",
       "title": "Fujairah Port",
       "emirate": "fujairah",
@@ -9918,6 +13522,319 @@
       ],
       "video": "/samples/dibba/timelapse_1986_2026.mp4",
       "thumb": "/samples/dibba/thumb.webp",
+      "defaultBefore": 1986,
+      "defaultAfter": 2026
+    },
+    {
+      "id": "wadi_wurayah",
+      "title": "Wadi Wurayah",
+      "emirate": "fujairah",
+      "bbox": [
+        56.2,
+        25.36,
+        56.31,
+        25.44
+      ],
+      "frames": [
+        {
+          "year": 1986,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1986.jpg",
+          "webp": "/samples/wadi_wurayah/1986.webp",
+          "v": "703b5b4e"
+        },
+        {
+          "year": 1987,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1987.jpg",
+          "webp": "/samples/wadi_wurayah/1987.webp",
+          "v": "3f5aa56f"
+        },
+        {
+          "year": 1988,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1988.jpg",
+          "webp": "/samples/wadi_wurayah/1988.webp",
+          "v": "d0ddb5ed"
+        },
+        {
+          "year": 1989,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1989.jpg",
+          "webp": "/samples/wadi_wurayah/1989.webp",
+          "v": "68f5999e"
+        },
+        {
+          "year": 1990,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1990.jpg",
+          "webp": "/samples/wadi_wurayah/1990.webp",
+          "v": "c5bb57da"
+        },
+        {
+          "year": 1991,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1991.jpg",
+          "webp": "/samples/wadi_wurayah/1991.webp",
+          "v": "7c9383b3"
+        },
+        {
+          "year": 1992,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1992.jpg",
+          "webp": "/samples/wadi_wurayah/1992.webp",
+          "v": "4cab0907"
+        },
+        {
+          "year": 1993,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1993.jpg",
+          "webp": "/samples/wadi_wurayah/1993.webp",
+          "v": "d90ba39a"
+        },
+        {
+          "year": 1994,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1994.jpg",
+          "webp": "/samples/wadi_wurayah/1994.webp",
+          "v": "0e4a7749"
+        },
+        {
+          "year": 1995,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1995.jpg",
+          "webp": "/samples/wadi_wurayah/1995.webp",
+          "v": "9abf88f6"
+        },
+        {
+          "year": 1996,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1996.jpg",
+          "webp": "/samples/wadi_wurayah/1996.webp",
+          "v": "d73ac303"
+        },
+        {
+          "year": 1997,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1997.jpg",
+          "webp": "/samples/wadi_wurayah/1997.webp",
+          "v": "dc491469"
+        },
+        {
+          "year": 1999,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/1999.jpg",
+          "webp": "/samples/wadi_wurayah/1999.webp",
+          "v": "75c09ec1"
+        },
+        {
+          "year": 2000,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2000.jpg",
+          "webp": "/samples/wadi_wurayah/2000.webp",
+          "v": "12a18ace"
+        },
+        {
+          "year": 2001,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2001.jpg",
+          "webp": "/samples/wadi_wurayah/2001.webp",
+          "v": "d8800967"
+        },
+        {
+          "year": 2002,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2002.jpg",
+          "webp": "/samples/wadi_wurayah/2002.webp",
+          "v": "f1dd0bbc"
+        },
+        {
+          "year": 2004,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2004.jpg",
+          "webp": "/samples/wadi_wurayah/2004.webp",
+          "v": "ff3730ee"
+        },
+        {
+          "year": 2005,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2005.jpg",
+          "webp": "/samples/wadi_wurayah/2005.webp",
+          "v": "35149de4"
+        },
+        {
+          "year": 2006,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2006.jpg",
+          "webp": "/samples/wadi_wurayah/2006.webp",
+          "v": "02bb8248"
+        },
+        {
+          "year": 2007,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2007.jpg",
+          "webp": "/samples/wadi_wurayah/2007.webp",
+          "v": "08969c67"
+        },
+        {
+          "year": 2008,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2008.jpg",
+          "webp": "/samples/wadi_wurayah/2008.webp",
+          "v": "6ab25bb1"
+        },
+        {
+          "year": 2009,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2009.jpg",
+          "webp": "/samples/wadi_wurayah/2009.webp",
+          "v": "e612d49f"
+        },
+        {
+          "year": 2010,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2010.jpg",
+          "webp": "/samples/wadi_wurayah/2010.webp",
+          "v": "dae1ecdf"
+        },
+        {
+          "year": 2012,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2012.jpg",
+          "webp": "/samples/wadi_wurayah/2012.webp",
+          "v": "cc7f00f4"
+        },
+        {
+          "year": 2014,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2014.jpg",
+          "webp": "/samples/wadi_wurayah/2014.webp",
+          "v": "64002b16"
+        },
+        {
+          "year": 2015,
+          "label": "Landsat",
+          "metres": 30,
+          "src": "/samples/wadi_wurayah/2015.jpg",
+          "webp": "/samples/wadi_wurayah/2015.webp",
+          "v": "0d933f32"
+        },
+        {
+          "year": 2016,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2016.jpg",
+          "webp": "/samples/wadi_wurayah/2016.webp",
+          "v": "82da3100"
+        },
+        {
+          "year": 2017,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2017.jpg",
+          "webp": "/samples/wadi_wurayah/2017.webp",
+          "v": "c869e556"
+        },
+        {
+          "year": 2018,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2018.jpg",
+          "webp": "/samples/wadi_wurayah/2018.webp",
+          "v": "7bd54a76"
+        },
+        {
+          "year": 2019,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2019.jpg",
+          "webp": "/samples/wadi_wurayah/2019.webp",
+          "v": "88e159eb"
+        },
+        {
+          "year": 2020,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2020.jpg",
+          "webp": "/samples/wadi_wurayah/2020.webp",
+          "v": "587dfe99"
+        },
+        {
+          "year": 2021,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2021.jpg",
+          "webp": "/samples/wadi_wurayah/2021.webp",
+          "v": "61dd00aa"
+        },
+        {
+          "year": 2022,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2022.jpg",
+          "webp": "/samples/wadi_wurayah/2022.webp",
+          "v": "da1d091f"
+        },
+        {
+          "year": 2023,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2023.jpg",
+          "webp": "/samples/wadi_wurayah/2023.webp",
+          "v": "61baaeb2"
+        },
+        {
+          "year": 2024,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2024.jpg",
+          "webp": "/samples/wadi_wurayah/2024.webp",
+          "v": "09b2f172"
+        },
+        {
+          "year": 2025,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2025.jpg",
+          "webp": "/samples/wadi_wurayah/2025.webp",
+          "v": "e0f76e12"
+        },
+        {
+          "year": 2026,
+          "label": "Sentinel-2",
+          "metres": 10,
+          "src": "/samples/wadi_wurayah/2026.jpg",
+          "webp": "/samples/wadi_wurayah/2026.webp",
+          "v": "cb60460f"
+        }
+      ],
+      "video": "/samples/wadi_wurayah/timelapse_1986_2026.mp4",
+      "thumb": "/samples/wadi_wurayah/thumb.webp",
       "defaultBefore": 1986,
       "defaultAfter": 2026
     }
