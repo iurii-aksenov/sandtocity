@@ -1797,6 +1797,512 @@
       "sourcePage": "/archive/arina_jais_road.jpg",
       "src": "/archive/arina_jais_road.jpg",
       "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "ajman_museum_2007",
+      "year": 2007,
+      "kind": "ground",
+      "title": "Ajman Museum gate, 2007",
+      "note": "The fort of Ajman's rulers, home of the ruling family until 1970 and a museum since 1991, photographed in October 2007.",
+      "shotFrom": {
+        "lat": 25.41344,
+        "lng": 55.44561,
+        "label": "In front of the museum gate"
+      },
+      "subject": {
+        "lat": 25.4138,
+        "lng": 55.4458,
+        "label": "Ajman Museum (Ajman Fort)"
+      },
+      "bearing": null,
+      "credit": "Bahnfrend",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ajman_Museum,_2007_(03).jpg",
+      "src": "/archive/ajman_museum_2007.jpg",
+      "emirate": "ajman"
+    },
+    {
+      "id": "ajman_aerial_2009",
+      "year": 2009,
+      "kind": "aerial",
+      "title": "Ajman and its creek from a plane, January 2009",
+      "note": "Low-rise blocks on the sand around Khor Ajman, the creek that was the old harbour, with the sea beyond. Plane position approximate.",
+      "shotFrom": {
+        "lat": 25.39,
+        "lng": 55.47,
+        "label": "Aircraft over Ajman (approx.)"
+      },
+      "subject": {
+        "lat": 25.405,
+        "lng": 55.445,
+        "label": "Khor Ajman"
+      },
+      "bearing": null,
+      "credit": "Anton Zelenov",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ajman_Aerial_2009.jpg",
+      "src": "/archive/ajman_aerial_2009.jpg",
+      "emirate": "ajman"
+    },
+    {
+      "id": "ajman_skyline",
+      "year": 2010,
+      "kind": "ground",
+      "title": "Ajman towers going up, December 2010",
+      "note": "Corniche towers still in cranes above low villas and palms, seen from a balcony to the south-west.",
+      "shotFrom": {
+        "lat": 25.37067,
+        "lng": 55.40627,
+        "label": "Balcony near the Sharjah–Ajman border"
+      },
+      "subject": {
+        "lat": 25.4,
+        "lng": 55.43,
+        "label": "Ajman Corniche towers (approx.)"
+      },
+      "bearing": 35,
+      "credit": "Mahmoud Farrag",
+      "license": "CC BY 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ajman_city_from_my_balcony_-_panoramio.jpg",
+      "src": "/archive/ajman_skyline.jpg",
+      "emirate": "ajman"
+    },
+    {
+      "id": "ajman_beach_towers",
+      "year": 2007,
+      "kind": "ground",
+      "title": "Towers rising on the Ajman beach, 2007",
+      "note": "Construction on the shore at the end of 2007, with an excavator still on the sand.",
+      "shotFrom": {
+        "lat": 25.42007,
+        "lng": 55.43997,
+        "label": "Ajman beach"
+      },
+      "subject": {
+        "lat": 25.413,
+        "lng": 55.436,
+        "label": "Ajman Corniche (approx.)"
+      },
+      "bearing": 200,
+      "credit": "Sergey Kutuzov",
+      "license": "CC BY 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Construction_near_the_beach_-_panoramio.jpg",
+      "src": "/archive/ajman_beach_towers.jpg",
+      "emirate": "ajman"
+    },
+    {
+      "id": "uaq_old_house",
+      "year": 2018,
+      "kind": "ground",
+      "title": "Wind tower on an old house, Umm Al Quwain",
+      "note": "One of the surviving barjeels in the lanes behind the fort, where the original Al Ali settlement stood. Place approximate.",
+      "shotFrom": {
+        "lat": 25.5848,
+        "lng": 55.5715,
+        "label": "Lanes behind UAQ Fort (approx.)"
+      },
+      "subject": {
+        "lat": 25.5849,
+        "lng": 55.5717,
+        "label": "Old town of Umm Al Quwain"
+      },
+      "bearing": null,
+      "credit": "Alexandermcnabb",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Barjeel_on_old_house,_Umm_Al_Quwain.jpg",
+      "src": "/archive/uaq_old_house.jpg",
+      "emirate": "umm_al_quwain"
+    },
+    {
+      "id": "falaj_al_mualla_tower",
+      "year": 2018,
+      "kind": "ground",
+      "title": "Falaj Al Mualla watchtower",
+      "note": "A mud-brick tower over the inland oasis of Umm Al Quwain, at dawn in September 2018.",
+      "shotFrom": {
+        "lat": 25.34361,
+        "lng": 55.84797,
+        "label": "Falaj Al Mualla"
+      },
+      "subject": {
+        "lat": 25.3438,
+        "lng": 55.8483,
+        "label": "Falaj Al Mualla watchtower"
+      },
+      "bearing": null,
+      "credit": "Runo Zornak",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Falaj_Al_Mualla_Tower_(East).jpg",
+      "src": "/archive/falaj_al_mualla_tower.jpg",
+      "emirate": "umm_al_quwain"
+    },
+    {
+      "id": "rak_al_hamra_2010",
+      "year": 2010,
+      "kind": "ground",
+      "title": "Al Hamra Village lagoon and golf course, 2010",
+      "note": "A dug lagoon, golf course and new villas on the coastal sand south of old Al Jazirah Al Hamra, September 2010.",
+      "shotFrom": {
+        "lat": 25.6973,
+        "lng": 55.77844,
+        "label": "Al Hamra Village"
+      },
+      "subject": {
+        "lat": 25.693,
+        "lng": 55.781,
+        "label": "Al Hamra Village lagoon"
+      },
+      "bearing": null,
+      "credit": "Bob McCaffrey",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Al_Hamra_Village_Ras_Al_Khaimah.jpg",
+      "src": "/archive/rak_al_hamra_2010.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "rak_jazirah_mosque_2001",
+      "year": 2001,
+      "kind": "ground",
+      "title": "Old mosque of Al Jazirah Al Hamra, 2001",
+      "note": "The pearling village was left by its people around 1968; its old mosque in October 2001, before resorts went up along this coast. Place approximate.",
+      "shotFrom": {
+        "lat": 25.7088,
+        "lng": 55.7966,
+        "label": "Al Jazirah Al Hamra old village (approx.)"
+      },
+      "subject": {
+        "lat": 25.709,
+        "lng": 55.7968,
+        "label": "Al Jazirah Al Hamra mosque"
+      },
+      "bearing": null,
+      "credit": "Alexandermcnabb",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_Mosque,_Ras_Al_Khaimah,_United_Arab_Emirates.JPG",
+      "src": "/archive/rak_jazirah_mosque_2001.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "rak_jazirah_old_town",
+      "year": 2026,
+      "kind": "ground",
+      "title": "Al Jazirah Al Hamra old town, January 2026",
+      "note": "Lanes and coral-stone houses of the old pearling town, January 2026.",
+      "shotFrom": {
+        "lat": 25.70908,
+        "lng": 55.79757,
+        "label": "Al Jazirah Al Hamra"
+      },
+      "subject": {
+        "lat": 25.7105,
+        "lng": 55.7955,
+        "label": "Al Jazirah Al Hamra old town"
+      },
+      "bearing": null,
+      "credit": "Karachun",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_2026-01.jpg",
+      "src": "/archive/rak_jazirah_old_town.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "rak_dhayah_fort",
+      "year": 2018,
+      "kind": "ground",
+      "title": "Dhayah Fort on its hilltop",
+      "note": "The hill fort where the last resistance to the British campaign of 1819 ended, above the Dhayah palm groves. Shot from below; place approximate.",
+      "shotFrom": {
+        "lat": 25.8832,
+        "lng": 56.0592,
+        "label": "Below Dhayah Fort (approx.)"
+      },
+      "subject": {
+        "lat": 25.8844,
+        "lng": 56.0604,
+        "label": "Dhayah Fort"
+      },
+      "bearing": 45,
+      "credit": "Alexandermcnabb",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dhayah_Fort_showing_hilltop_location.jpg",
+      "src": "/archive/rak_dhayah_fort.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "rak_corniche_aerial",
+      "year": 2018,
+      "kind": "aerial",
+      "title": "Ras Al Khaimah creek and mangroves from above",
+      "note": "Mangroves in the creek between the old town and the new towers, seen from the height of the Al Qawasim Corniche flagpole, November 2018.",
+      "shotFrom": {
+        "lat": 25.77173,
+        "lng": 55.93787,
+        "label": "Above Al Qawasim Corniche"
+      },
+      "subject": {
+        "lat": 25.78,
+        "lng": 55.955,
+        "label": "Ras Al Khaimah creek mangroves (approx.)"
+      },
+      "bearing": null,
+      "credit": "Stevenmccombe",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_RAK_City_from_Al_Qawasim_Corniche_flagpole.jpg",
+      "src": "/archive/rak_corniche_aerial.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "rak_national_museum",
+      "year": 2018,
+      "kind": "ground",
+      "title": "National Museum of Ras Al Khaimah",
+      "note": "The old fort, seat of the ruling family until 1964 and a museum since 1987.",
+      "shotFrom": {
+        "lat": 25.7907,
+        "lng": 55.9428,
+        "label": "Outside the museum (approx.)"
+      },
+      "subject": {
+        "lat": 25.7911,
+        "lng": 55.9431,
+        "label": "National Museum of Ras Al Khaimah"
+      },
+      "bearing": null,
+      "credit": "Rankin73",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:The_National_Museum_of_Ras_Al_Khaimah.jpg",
+      "src": "/archive/rak_national_museum.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "rak_old_town_2015",
+      "year": 2015,
+      "kind": "ground",
+      "title": "Ras Al Khaimah old town under the Hajar, December 2015",
+      "note": "Rooftops and minarets of the old town at dawn, with the Hajar Mountains behind. Viewpoint approximate.",
+      "shotFrom": {
+        "lat": 25.789,
+        "lng": 55.944,
+        "label": "Rooftop in the old town (approx.)"
+      },
+      "subject": {
+        "lat": 25.79,
+        "lng": 55.95,
+        "label": "Ras Al Khaimah old town"
+      },
+      "bearing": null,
+      "credit": "Vincent Eisfeld",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ras_al-Khaimah_December_2015_by_Vincent_Eisfeld.jpg",
+      "src": "/archive/rak_old_town_2015.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "sharjah_creek_2008",
+      "year": 2008,
+      "kind": "ground",
+      "title": "Old Sharjah across the creek, March 2008",
+      "note": "Low houses packed between the creek and the sea, with dhows and boats on the waterfront, seen from a tower. Place approximate.",
+      "shotFrom": {
+        "lat": 25.352,
+        "lng": 55.388,
+        "label": "Tower across Sharjah Creek (approx.)"
+      },
+      "subject": {
+        "lat": 25.36,
+        "lng": 55.383,
+        "label": "Old Sharjah"
+      },
+      "bearing": null,
+      "credit": "Basil D Soufi",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sharjah,_UAE.jpg",
+      "src": "/archive/sharjah_creek_2008.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "sharjah_khalid_lagoon_2008",
+      "year": 2008,
+      "kind": "ground",
+      "title": "Al Noor Island before the park, January 2008",
+      "note": "Khalid Lagoon and the Buhairah Corniche from a residential tower. The island was still sand and young palms; Al Noor Island park opened on it in 2015. Viewpoint approximate.",
+      "shotFrom": {
+        "lat": 25.3335,
+        "lng": 55.3905,
+        "label": "Tower on the Buhairah Corniche (approx.)"
+      },
+      "subject": {
+        "lat": 25.3357,
+        "lng": 55.3935,
+        "label": "Al Noor Island"
+      },
+      "bearing": null,
+      "credit": "Basil D Soufi",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sharjah_Buhairah_Corniche.jpg",
+      "src": "/archive/sharjah_khalid_lagoon_2008.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "sharjah_skyline_2015",
+      "year": 2015,
+      "kind": "ground",
+      "title": "Sharjah towers over Khalid Lagoon, 2015",
+      "note": "Towers of the lagoon front mirrored in still water, September 2015. Viewpoint approximate.",
+      "shotFrom": {
+        "lat": 25.335,
+        "lng": 55.395,
+        "label": "Khalid Lagoon shore (approx.)"
+      },
+      "subject": {
+        "lat": 25.328,
+        "lng": 55.385,
+        "label": "Khalid Lagoon skyline"
+      },
+      "bearing": null,
+      "credit": "Mueed Ahmed",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sharjah_city_skyline_in_2015.jpg",
+      "src": "/archive/sharjah_skyline_2015.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "sharjah_mahatta_tower",
+      "year": 2015,
+      "kind": "ground",
+      "title": "Control tower of Sharjah's first airport",
+      "note": "Al Mahatta opened in 1932 as a stop for Imperial Airways, became RAF Sharjah until 1971 and closed to traffic in 1977. Its tower now stands among apartment blocks.",
+      "shotFrom": {
+        "lat": 25.34565,
+        "lng": 55.39539,
+        "label": "Al Mahatta Museum"
+      },
+      "subject": {
+        "lat": 25.3458,
+        "lng": 55.3956,
+        "label": "Al Mahatta airfield tower"
+      },
+      "bearing": null,
+      "credit": "Alan Wilson (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:RAF_Sharjah_Control_Tower_(21418654044).jpg",
+      "src": "/archive/sharjah_mahatta_tower.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "kalba_fort",
+      "year": 2018,
+      "kind": "ground",
+      "title": "Kalba Fort",
+      "note": "The fort of Kalba, Sharjah's town on the Gulf of Oman coast.",
+      "shotFrom": {
+        "lat": 25.0805,
+        "lng": 56.3575,
+        "label": "By Kalba Fort (approx.)"
+      },
+      "subject": {
+        "lat": 25.0807,
+        "lng": 56.3578,
+        "label": "Kalba Fort"
+      },
+      "bearing": null,
+      "credit": "Marko (castles.nl)",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kalba_Fort.jpg",
+      "src": "/archive/kalba_fort.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "fujairah_fort_2007",
+      "year": 2007,
+      "kind": "ground",
+      "title": "Fujairah Fort and the old town ruins, 2007",
+      "note": "Crumbling mud-brick houses of the old town in front of the fort, October 2007.",
+      "shotFrom": {
+        "lat": 25.13727,
+        "lng": 56.3375,
+        "label": "Old town of Fujairah"
+      },
+      "subject": {
+        "lat": 25.1387,
+        "lng": 56.3369,
+        "label": "Fujairah Fort"
+      },
+      "bearing": 340,
+      "credit": "Bahnfrend",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Fujairah_Fort,_2007_(01).JPG",
+      "src": "/archive/fujairah_fort_2007.jpg",
+      "emirate": "fujairah"
+    },
+    {
+      "id": "ajman_iss_2010",
+      "year": 2010,
+      "kind": "orbital",
+      "title": "Sharjah, Ajman and Hamriyah coast from the ISS, 2010",
+      "note": "NASA ISS022-E-90735, 11 March 2010. A street grid running inland from the coast and dredged marinas along it; many inland blocks were still bare sand.",
+      "shotFrom": {
+        "lat": 25.4,
+        "lng": 55.5,
+        "label": "From the ISS (scene centre: Ajman)"
+      },
+      "subject": {
+        "lat": 25.4,
+        "lng": 55.5,
+        "label": "Ajman coast"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 22",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS022-E-90735_-_View_of_United_Arab_Emirates.jpg",
+      "src": "/archive/ajman_iss_2010.jpg",
+      "emirate": "ajman"
+    },
+    {
+      "id": "rak_iss_2014",
+      "year": 2014,
+      "kind": "orbital",
+      "title": "Al Hamra coast and Al Marjan Island from the ISS, 2014",
+      "note": "NASA ISS038-E-69026, 9 March 2014. Al Marjan Island, built out into the sea in the late 2000s, off Al Jazirah Al Hamra, with the Ras Al Khaimah mountains inland.",
+      "shotFrom": {
+        "lat": 25.6,
+        "lng": 55.8,
+        "label": "From the ISS (scene centre: Al Jazirah Al Hamra)"
+      },
+      "subject": {
+        "lat": 25.67,
+        "lng": 55.74,
+        "label": "Al Marjan Island"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 38",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS038-E-69026_-_View_of_United_Arab_Emirates.jpg",
+      "src": "/archive/rak_iss_2014.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "uaq_iss_2014",
+      "year": 2014,
+      "kind": "orbital",
+      "title": "Umm Al Quwain lagoon from the ISS, 2014",
+      "note": "NASA ISS039-E-12850, 17 April 2014. The sand peninsula and islands of the Umm Al Quwain lagoon, with Ajman and Sharjah along the coast to the south-west.",
+      "shotFrom": {
+        "lat": 25.5,
+        "lng": 55.6,
+        "label": "From the ISS (scene centre: Umm Al Quwain)"
+      },
+      "subject": {
+        "lat": 25.56,
+        "lng": 55.62,
+        "label": "Umm Al Quwain lagoon"
+      },
+      "bearing": null,
+      "credit": "NASA / Expedition 39",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS039-E-12850_-_View_of_United_Arab_Emirates.jpg",
+      "src": "/archive/uaq_iss_2014.jpg",
+      "emirate": "umm_al_quwain"
     }
   ]
 }
