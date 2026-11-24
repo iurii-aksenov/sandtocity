@@ -10,6 +10,9 @@ import type { Locale } from "./locale";
  */
 const UNTIL = Date.parse("2027-01-01T00:00:00+04:00");
 
+/** Sent on `window` to open the film over the map. */
+export const FILM_EVENT = "stc.film";
+
 /** The film over the map of the whole country, year by year. */
 export type FilmCopy = {
   /** Two lines while it plays: the serif one and the italic one under it. */

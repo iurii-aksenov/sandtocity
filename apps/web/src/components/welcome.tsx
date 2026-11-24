@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { areaById, frameFor, viewSrc } from "@/lib/catalog";
 import { stripLocale } from "@/lib/locale";
+import { FILM_EVENT, useUae55 } from "@/lib/uae55";
+import { filmSrc, LAST } from "@/lib/uae55-film";
 import { ENTERED_KEY } from "@/lib/welcome";
+import { PlayIcon } from "./icons";
 
 /** The winters the welcome runs through: sea and sand, the Palm, the Marina, the city. */
 const YEARS = [1986, 1990, 1994, 1998, 2001, 2003, 2004, 2005, 2007, 2010, 2013, 2016, 2019, 2022, 2026];
@@ -30,6 +33,13 @@ function openedOnHome() {
   const url = new URL(entry.name);
   return stripLocale(url.pathname) === "/" && url.search === "";
 }
+function remember() {
+  try {
+    sessionStorage.setItem(ENTERED_KEY, "1");
+  } catch {
+    // Private mode: the welcome comes back on the next visit to the home page.
+  }
+}
 const noop = () => () => {};
 const readStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -54,15 +64,31 @@ export default function Welcome() {
   const index = still ? frames.length - 1 : step;
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
 
+  const jubilee = useUae55();
+  /** The invitation is under the pointer: the whole country shows behind the words. */
+  const [peek, setPeek] = useState(false);
+  const [peeked, setPeeked] = useState(false);
+  const look = (on: boolean) => {
+    setPeek(on);
+    if (on) setPeeked(true);
+  };
+
   const enter = () => {
-    try {
-      sessionStorage.setItem(ENTERED_KEY, "1");
-    } catch {
-      // Private mode: the welcome comes back on the next visit to the home page.
-    }
+    remember();
     setLeaving(true);
     window.setTimeout(() => setGone(true), 700);
   };
+
+  /** Into the film of the whole country: it comes up over the welcome, which then leaves unseen. */
+  const watch = () => {
+    window.dispatchEvent(new Event(FILM_EVENT));
+    window.setTimeout(enter, 1200);
+  };
+
+  // Already inside (came from another page): stays so for the session, also after a language switch.
+  useEffect(() => {
+    if (entered) remember();
+  }, [entered]);
 
   useEffect(() => {
     if (entered || gone) return;
@@ -118,6 +144,10 @@ export default function Welcome() {
             style={{ objectPosition: "54% 40%", opacity: i === index ? 1 : 0 }}
           />
         ))}
+        {peeked && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={filmSrc("wide", LAST, true)} alt="" className={`welcome-peek absolute inset-0 size-full object-cover ${peek ? "is-on" : ""}`} />
+        )}
         <div className="welcome-grain absolute inset-0" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.25),rgba(0,0,0,0.75))]" />
       </div>
@@ -148,28 +178,57 @@ export default function Welcome() {
         </ol>
       </div>
 
-      <div className="relative z-[1] flex flex-1 flex-col items-center justify-center px-4 text-center">
-        <h2 id="welcome-title" lang="en" dir="ltr" className="font-display text-[4.2rem] leading-[0.9] sm:text-8xl lg:text-9xl">
+      <div className="relative z-[1] flex flex-1 flex-col items-center justify-center px-4 text-center [@media(max-height:700px)]:pb-14 short:pb-0">
+        <h2 id="welcome-title" lang="en" dir="ltr" className="font-display text-[4.2rem] leading-[0.9] sm:text-8xl lg:text-9xl short:text-6xl">
           Welcome
           <span className="font-sub mt-3 block text-balance text-[0.42em] leading-[1.05]">explore how the sand became a city</span>
         </h2>
-        <p lang="ar" dir="rtl" className="welcome-ar mt-8 text-[2.6rem] leading-[1.15] sm:text-6xl">
+        <p lang="ar" dir="rtl" className="welcome-ar mt-8 text-[2.6rem] leading-[1.15] sm:text-6xl short:mt-4 short:text-4xl">
           أهلاً وسهلاً
           <span className="mt-2 block text-[0.45em] text-white/85">اكتشف كيف تحوّلت الرمال إلى مدينة</span>
         </p>
-        <button
-          ref={button}
-          type="button"
-          onClick={enter}
-          className="caps mt-10 inline-flex items-center gap-4 bg-white px-7 py-4 text-[12px] text-black transition hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          <span lang="en">Enter</span>
-          <span aria-hidden className="h-3 w-px bg-black/40" />
-          <span lang="ar" className="welcome-ar text-sm normal-case tracking-normal">
-            ادخل
-          </span>
-          <span aria-hidden>→</span>
-        </button>
+        <div className="welcome-doors relative mt-10 short:mt-5">
+          <button
+            ref={button}
+            type="button"
+            onClick={enter}
+            className="caps inline-flex items-center gap-4 bg-white px-7 py-4 text-[12px] text-black transition hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <span lang="en">Enter</span>
+            <span aria-hidden className="h-3 w-px bg-black/40" />
+            <span lang="ar" className="welcome-ar text-sm normal-case tracking-normal">
+              ادخل
+            </span>
+          </button>
+          {/* Hung under the door, out of the column: it comes in after the page has settled and nothing moves. */}
+          {jubilee && (
+            <button
+              type="button"
+              onClick={watch}
+              onPointerEnter={(e) => e.pointerType === "mouse" && look(true)}
+              onPointerLeave={() => look(false)}
+              onFocus={(e) => e.currentTarget.matches(":focus-visible") && look(true)}
+              onBlur={() => look(false)}
+              className="welcome-film group"
+            >
+              <span aria-hidden className="welcome-ring">
+                <svg viewBox="0 0 44 44">
+                  <circle cx="22" cy="22" r="21" />
+                  <circle cx="22" cy="22" r="21" pathLength="1" className="welcome-ring-run" />
+                </svg>
+                <PlayIcon size={12} />
+              </span>
+              <span className="text-start">
+                <span lang="en" dir="ltr" className="font-sub block text-[1.2rem] leading-tight text-white sm:text-[1.4rem]">
+                  Watch 55 years in half a minute
+                </span>
+                <span lang="ar" dir="rtl" className="welcome-ar mt-1 block text-start text-[0.95rem] leading-tight text-white/65">
+                  شاهد 55 عامًا في نصف دقيقة
+                </span>
+              </span>
+            </button>
+          )}
+        </div>
       </div>
 
     </section>

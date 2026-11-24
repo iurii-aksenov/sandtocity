@@ -21,7 +21,7 @@ import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
 import { lookDirection, viewCone, viewLine } from "@/lib/photo-view";
 import { ogPair } from "@/lib/seo";
-import { uae55Copy } from "@/lib/uae55";
+import { FILM_EVENT, uae55Copy } from "@/lib/uae55";
 import { areaName, emirateName } from "@/lib/messages";
 import { buildShareUrl, readShareParams, type ShareParams } from "@/lib/share-link";
 import {
@@ -52,10 +52,7 @@ const CompareMap = dynamic(() => import("./compare-map"), {
 });
 
 /** Loaded on the first press: most visits never open it. */
-const Uae55Film = dynamic(() => import("./uae55-film"), {
-  ssr: false,
-  loading: () => <div className="film-cover" />,
-});
+const Uae55Film = dynamic(() => import("./uae55-film"), { ssr: false });
 
 const PLAY_MS = 650;
 
@@ -117,6 +114,8 @@ export default function Explorer() {
   const [myYearOpen, setMyYearOpen] = useState(false);
   /** The UAE 55 film over the map: the whole country, year by year. */
   const [filmOpen, setFilmOpen] = useState(false);
+  /** Black under the film from the press on, while it loads and comes up; gone once it starts to dissolve. */
+  const [filmCover, setFilmCover] = useState(false);
   /** A link straight into the film: the map waits until its first picture is up, so they do not fight for the line. */
   const [mapHeld, setMapHeld] = useState(false);
 
@@ -241,6 +240,7 @@ export default function Explorer() {
       // "/?uae55=1" (the badge on the text pages, and a link to send): straight into the film.
       if (new URLSearchParams(search).get("uae55") === "1") {
         setFilmOpen(true);
+        setFilmCover(true);
         setMapHeld(true);
       }
       if (tile) {
@@ -509,9 +509,16 @@ export default function Explorer() {
 
   useEffect(() => {
     if (!urlReady || bootSeq !== latestBoot.current || typeof window === "undefined") return;
+    // A plain address stays plain until the visitor changes something: rewritten at once, a reload or a
+    // bookmark of the home page came back as a shared view, and those skip the welcome page.
+    if (window.location.search === "" && firstArea) {
+      const year = nearestFrame(firstArea, firstArea.defaultBefore).year;
+      const plain = buildShareUrl(`${window.location.origin}${pathname}`, { areaId: firstArea.id, mode: "swipe", year });
+      if (plain === shareUrl) return;
+    }
     syncedSearch.current = new URL(shareUrl).search;
     if (window.location.href !== shareUrl) window.history.replaceState(null, "", shareUrl);
-  }, [urlReady, shareUrl, bootSeq]);
+  }, [urlReady, shareUrl, bootSeq, firstArea, pathname]);
 
   const openShare = () => {
     window.history.replaceState(null, "", shareUrl);
@@ -618,7 +625,17 @@ export default function Explorer() {
   const watchFilm = () => {
     setPlaying(false);
     setFilmOpen(true);
+    setFilmCover(true);
   };
+  // The invitation on the welcome page (welcome.tsx), which lies over the map.
+  useEffect(() => {
+    const open = () => {
+      setFilmOpen(true);
+      setFilmCover(true);
+    };
+    window.addEventListener(FILM_EVENT, open);
+    return () => window.removeEventListener(FILM_EVENT, open);
+  }, []);
   const releaseMap = useCallback(() => setMapHeld(false), []);
   /** The film dissolves into the same view of the map: the first winter on the left, today on the right. */
   const landFromFilm = (view: { lng: number; lat: number; zoom: number }) => {
@@ -755,12 +772,15 @@ export default function Explorer() {
         video={shareVideo}
       />
       <MyYearSheet key={myYearOpen ? "open" : "closed"} open={myYearOpen} initialYear={since} onClose={() => setMyYearOpen(false)} onShow={showEntry} />
+      {filmCover && <div aria-hidden className="film-cover" />}
       {filmOpen && (
         <Uae55Film
           onShown={releaseMap}
+          onLeave={() => setFilmCover(false)}
           onLand={landFromFilm}
           onClose={() => {
             setFilmOpen(false);
+            setFilmCover(false);
             setMapHeld(false);
           }}
         />

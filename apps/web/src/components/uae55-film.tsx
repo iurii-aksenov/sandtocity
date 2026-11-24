@@ -32,6 +32,8 @@ type Props = {
   onShown: () => void;
   /** "Explore the map": the film dissolves into this very view of the map. */
   onLand: (view: View) => void;
+  /** It starts to dissolve: what is behind must be the map by now. */
+  onLeave: () => void;
   /** The film has gone. */
   onClose: () => void;
 };
@@ -167,7 +169,7 @@ function Figures({ value, className = "" }: { value: number; className?: string 
  * from Abu Dhabi to Ajman. The words live on the open water of the Gulf. It ends on the same view the
  * map underneath can take over.
  */
-export default function Uae55Film({ onShown, onLand, onClose }: Props) {
+export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) {
   const { locale, t } = useI18n();
   const copy = uae55Copy(locale);
   const film = copy.film;
@@ -228,10 +230,11 @@ export default function Uae55Film({ onShown, onLand, onClose }: Props) {
       const camera = live.current.camera;
       if (land && camera) onLand(mapView(camera, window.innerWidth));
       play(false);
+      onLeave();
       setLeaving(true);
       window.setTimeout(onClose, LEAVE_MS);
     },
-    [onClose, onLand, play],
+    [onClose, onLand, onLeave, play],
   );
 
   // The browser's own modal: the page behind is inert, focus stays inside and goes back to the badge.

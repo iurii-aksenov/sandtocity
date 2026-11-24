@@ -691,6 +691,127 @@ html[data-entered] .welcome {
 }
 
 /*
+ * The invitation to the UAE 55 film, under the welcome's door: a play mark in a fine ring that draws
+ * itself round like the years, and a line in each language. Pointed at, it lets the whole country
+ * through behind the words.
+ */
+.welcome-film {
+  position: absolute;
+  top: calc(100% + 1.75rem);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  translate: -50% 0;
+  animation: welcome-film 1600ms 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* A phone on its side: beside the door, there is no room under it. */
+@media (max-height: 520px) {
+  .welcome-doors {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .welcome-film {
+    position: static;
+    translate: none;
+  }
+}
+
+.welcome-film:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 0.6rem;
+}
+
+@keyframes welcome-film {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+.welcome-ring {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: #fff;
+  transition:
+    background-color 500ms ease,
+    color 500ms ease;
+}
+
+.welcome-ring > svg:first-child {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.welcome-ring circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1;
+}
+
+.welcome-ring .welcome-ring-run {
+  stroke: #fff;
+  stroke-dasharray: 1;
+  animation: welcome-ring 7s 2s cubic-bezier(0.45, 0, 0.3, 1) infinite both;
+}
+
+@keyframes welcome-ring {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.welcome-film:is(:hover, :focus-visible) .welcome-ring {
+  background: #fff;
+  color: #000;
+}
+
+.welcome-peek {
+  opacity: 0;
+  scale: 1.06;
+  transition:
+    opacity 900ms ease-out,
+    scale 2400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.welcome-peek.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-film,
+  .welcome-ring .welcome-ring-run {
+    animation: none;
+  }
+
+  .welcome-peek {
+    scale: 1;
+    transition: none;
+  }
+}
+
+/*
  * The UAE 55 film (uae55-film.tsx): full screen on black, the words on the open water of the Gulf.
  * It comes up out of black and dissolves into the map behind it.
  */
@@ -711,7 +832,7 @@ html[data-entered] .welcome {
   transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* While the film itself loads. */
+/* Under the film while it loads and comes up (explorer.tsx). */
 .film-cover {
   position: fixed;
   inset: 0;
