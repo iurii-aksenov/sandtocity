@@ -31,6 +31,7 @@ export default function PageShell({
   const width = wide ? "max-w-6xl" : "max-w-3xl";
   const { t, href: to } = useI18n();
   const sections = [
+    { href: "/", label: t.map, current: current === "map" },
     { href: "/places", label: t.places, current: current === "places" },
     { href: "/photos", label: t.modes.photos, current: current === "photos" },
     { href: "/about", label: t.about, current: current === "about" || current === "how" },
@@ -38,15 +39,15 @@ export default function PageShell({
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/20 bg-background/90 backdrop-blur-md">
-        <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} items-center gap-x-2 px-4 py-3`}>
+        <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 px-4 pb-(--bar-pb) pt-3 [--bar-pb:0.75rem]`}>
           {/* One name, no mark: SAND TO CITY / UAE 55, as on the map. */}
           <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-2 text-xl leading-none text-foreground">
             <Wordmark />
             <Uae55Badge slash />
           </Link>
-          {/* Phones: the sections are in the menu row, the wordmark leads to the map. */}
+          {/* Phones: the sections are in the menu. */}
           <nav className="hidden items-center gap-0.5 sm:flex">
-            {[{ href: "/", label: t.map, current: current === "map" }, ...sections].map((l) => (
+            {sections.map((l) => (
               <Link
                 key={l.href}
                 href={to(l.href)}

@@ -402,7 +402,7 @@ export default function CompareMap({
       const box = new maplibregl.LngLatBounds([b[0], b[1]], [b[2], b[3]]);
       backMap.fitBounds(box, {
         padding: {
-          top: Math.min(inset.top, h * 0.42),
+          top: Math.min(inset.fitTop, h * 0.42),
           bottom: Math.min(inset.bottom, h * 0.42),
           left: narrow ? 16 : 56,
           right: narrow ? 56 : 88,

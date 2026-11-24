@@ -948,11 +948,11 @@ export default function Explorer() {
         </aside>
       )}
 
-      {/* No z-index on the header itself: the bar and its menu row sit above the side column (z-30), the cards under the bar below it. */}
+      {/* No z-index on the header itself: the bar sits above the side column (z-30), the cards under the bar below it. */}
       <header className="pointer-events-none absolute inset-x-0 top-0">
         {/* One solid bar edge to edge, one row: the wordmark and UAE 55 after it, the sections, then search and the menu. */}
         <div
-          className={`pointer-events-auto relative z-40 flex items-center gap-3 border-b border-white/12 pb-1 pt-[max(0.25rem,env(safe-area-inset-top))] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:pb-1.5 sm:pt-[max(0.375rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-3 ${BAR}`}
+          className={`pointer-events-auto relative z-40 flex flex-wrap items-center gap-x-3 border-b border-white/12 pb-(--bar-pb) [--bar-pb:0.25rem] pt-[max(0.25rem,env(safe-area-inset-top))] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:[--bar-pb:0.375rem] sm:pt-[max(0.375rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-3 ${BAR}`}
         >
           <div className="flex min-w-0 items-center gap-2 text-base leading-none min-[375px]:text-lg sm:text-xl">
             {/* One name, no mark: SAND TO CITY / UAE 55. */}
@@ -968,12 +968,16 @@ export default function Explorer() {
               </Link>
             ))}
           </nav>
-          <div className="ms-auto flex items-center sm:ms-0">
-            <button type="button" onClick={() => setMyYearOpen(true)} aria-label={myYear.cta} title={myYear.cta} className={ICON_BUTTON}>
-              <SearchIcon size={HEADER_ICON} />
-            </button>
-            <SiteMenu links={sections} />
-          </div>
+          <button
+            type="button"
+            onClick={() => setMyYearOpen(true)}
+            aria-label={myYear.cta}
+            title={myYear.cta}
+            className={`-me-3 ms-auto sm:ms-0 ${ICON_BUTTON}`}
+          >
+            <SearchIcon size={HEADER_ICON} />
+          </button>
+          <SiteMenu links={[{ href: "/", label: t.map, current: true }, ...sections]} />
         </div>
 
         <div className="relative z-20 px-3 sm:px-5">
