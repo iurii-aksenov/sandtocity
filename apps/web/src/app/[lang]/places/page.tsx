@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
-import { Cover, Department, Lede, MapMosaic, RHYTHM } from "@/components/cover";
+import PlacesCover from "@/components/places-cover";
+import { Department, Lede, RHYTHM } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
 import { frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { emirateName, MESSAGES } from "@/lib/messages";
-import { allPlaces, pageMeta, placeInfo, SITE_OG } from "@/lib/seo";
+import { COVER_CUTS, coverCaption, cutName } from "@/lib/places-cover";
+import { allPlaces, pageMeta, placeInfo, placeSlug, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 function copy(locale: Locale) {
@@ -32,23 +34,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/places">):
   });
 }
 
-/**
- * The cover: the map cut into nine squares, the places that read best from above. Row by row:
- * islands, mangroves, a heart; a circle of streets, the Palm in the middle, a track; a beach,
- * towers, the second palm. The two palms sit apart, on the diagonal.
- */
-const MOSAIC: { id: string; position?: string }[] = [
-  { id: "jumeirah_world", position: "28% 50%" },
-  { id: "uaq_creek", position: "50% 50%" },
-  { id: "rak_marjan", position: "45% 40%" },
-  { id: "jvc", position: "50% 50%" },
-  { id: "marina_palm", position: "50% 30%" },
-  { id: "yas_island", position: "50% 50%" },
-  { id: "saadiyat", position: "50% 50%" },
-  { id: "downtown", position: "40% 60%" },
-  { id: "palm_jebel_ali", position: "45% 45%" },
-];
-
 export default async function PlacesPage({ params }: PageProps<"/[lang]/places">) {
   const locale = toLocale((await params).lang);
   const t = MESSAGES[locale];
@@ -71,21 +56,28 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
       url: `${SITE.url}${p.href}`,
     })),
   };
+  const cuts = COVER_CUTS.map((cut) => ({
+    id: cut.id,
+    name: cutName(locale, cut.id),
+    href: localePath(locale, `/places/${placeSlug(cut.place)}`),
+  }));
+  const caption = coverCaption(locale);
   const cover = (
-    <Cover title={<SplitTitle text={title} />}>
-      <MapMosaic
-        tiles={MOSAIC.flatMap(({ id, position }) => {
-          const p = places.find((x) => x.area.id === id);
-          const frame = p && frameFor(p.area, p.last);
-          if (!p || !frame) return [];
-          // The card thumbnail where there is one: the same last winter, half the bytes, and cached for the cards below.
-          return [{ href: p.href, src: p.area.thumb ? mediaUrl(p.area.thumb) : viewSrc(frame), alt: t.placesPage.cardAlt(p.name, p.emirate, p.last), name: p.name, position }];
-        })}
-      />
-    </Cover>
+    <PlacesCover
+      title={<SplitTitle text={title} />}
+      cuts={cuts}
+      caption={
+        <div className="mx-auto max-w-6xl px-4 pt-3 text-xs leading-relaxed text-white/60">
+          <p>{caption.what}</p>
+          <p dir="ltr" className="rtl:text-right">
+            {caption.credit}
+          </p>
+        </div>
+      }
+    />
   );
   return (
-    <PageShell current="places" wide cover={cover}>
+    <PageShell current="places" wide cover={cover} bleed>
       <JsonLd data={structured} />
       <Lede label={t.places}>{description}</Lede>
       {/* Grouped by emirate: one long list of cards was hard to scan, on a phone above all. */}

@@ -1,0 +1,241 @@
+{
+  "id": "bu_tinah",
+  "title": "Bu Tinah Shoals",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    52.975,
+    24.545,
+    53.145,
+    24.695
+  ],
+  "frames": [
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1988.jpg",
+      "webp": "/samples/bu_tinah/1988.webp",
+      "v": "c11f9f7b"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1989.jpg",
+      "webp": "/samples/bu_tinah/1989.webp",
+      "v": "de4bc921"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1991.jpg",
+      "webp": "/samples/bu_tinah/1991.webp",
+      "v": "616081a9"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1992.jpg",
+      "webp": "/samples/bu_tinah/1992.webp",
+      "v": "ab1bb85b"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1993.jpg",
+      "webp": "/samples/bu_tinah/1993.webp",
+      "v": "4e3ff926"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1994.jpg",
+      "webp": "/samples/bu_tinah/1994.webp",
+      "v": "97e1a2f7"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1995.jpg",
+      "webp": "/samples/bu_tinah/1995.webp",
+      "v": "49ddaa20"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1996.jpg",
+      "webp": "/samples/bu_tinah/1996.webp",
+      "v": "0a521ece"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1997.jpg",
+      "webp": "/samples/bu_tinah/1997.webp",
+      "v": "6183a464"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1998.jpg",
+      "webp": "/samples/bu_tinah/1998.webp",
+      "v": "87cead48"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/1999.jpg",
+      "webp": "/samples/bu_tinah/1999.webp",
+      "v": "6b6b81bf"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2000.jpg",
+      "webp": "/samples/bu_tinah/2000.webp",
+      "v": "582aeff1"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2001.jpg",
+      "webp": "/samples/bu_tinah/2001.webp",
+      "v": "d038fad4"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2002.jpg",
+      "webp": "/samples/bu_tinah/2002.webp",
+      "v": "f97bc5e6"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2005.jpg",
+      "webp": "/samples/bu_tinah/2005.webp",
+      "v": "7d7136f6"
+    },
+    {
+      "year": 2009,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2009.jpg",
+      "webp": "/samples/bu_tinah/2009.webp",
+      "v": "9e025432"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2010.jpg",
+      "webp": "/samples/bu_tinah/2010.webp",
+      "v": "cd06e276"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2012.jpg",
+      "webp": "/samples/bu_tinah/2012.webp",
+      "v": "b80eeffb"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/bu_tinah/2015.jpg",
+      "webp": "/samples/bu_tinah/2015.webp",
+      "v": "6eb812f1"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2016.jpg",
+      "webp": "/samples/bu_tinah/2016.webp",
+      "v": "71401db2"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2018.jpg",
+      "webp": "/samples/bu_tinah/2018.webp",
+      "v": "3e70ae13"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2020.jpg",
+      "webp": "/samples/bu_tinah/2020.webp",
+      "v": "3246b9f6"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2021.jpg",
+      "webp": "/samples/bu_tinah/2021.webp",
+      "v": "635e3efb"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2022.jpg",
+      "webp": "/samples/bu_tinah/2022.webp",
+      "v": "53e51174"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2023.jpg",
+      "webp": "/samples/bu_tinah/2023.webp",
+      "v": "888f9ed8"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2024.jpg",
+      "webp": "/samples/bu_tinah/2024.webp",
+      "v": "6766f19f"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2025.jpg",
+      "webp": "/samples/bu_tinah/2025.webp",
+      "v": "862a51d1"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/bu_tinah/2026.jpg",
+      "webp": "/samples/bu_tinah/2026.webp",
+      "v": "eaa91cfd"
+    }
+  ],
+  "video": "/samples/bu_tinah/timelapse_1988_2026.mp4",
+  "thumb": "/samples/bu_tinah/thumb.webp",
+  "defaultBefore": 1988,
+  "defaultAfter": 2026
+}

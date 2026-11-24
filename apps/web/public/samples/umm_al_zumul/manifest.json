@@ -1,0 +1,313 @@
+{
+  "id": "umm_al_zumul",
+  "title": "Umm Al Zumul Dunes",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    54.94,
+    22.66,
+    55.1,
+    22.8
+  ],
+  "frames": [
+    {
+      "year": 1986,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1986.jpg",
+      "webp": "/samples/umm_al_zumul/1986.webp",
+      "v": "7dbc721b"
+    },
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1987.jpg",
+      "webp": "/samples/umm_al_zumul/1987.webp",
+      "v": "f4bcf6b7"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1988.jpg",
+      "webp": "/samples/umm_al_zumul/1988.webp",
+      "v": "975fa161"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1989.jpg",
+      "webp": "/samples/umm_al_zumul/1989.webp",
+      "v": "4b207f66"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1990.jpg",
+      "webp": "/samples/umm_al_zumul/1990.webp",
+      "v": "4a1ff3cb"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1991.jpg",
+      "webp": "/samples/umm_al_zumul/1991.webp",
+      "v": "d6af143c"
+    },
+    {
+      "year": 1992,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1992.jpg",
+      "webp": "/samples/umm_al_zumul/1992.webp",
+      "v": "c90ad2da"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1993.jpg",
+      "webp": "/samples/umm_al_zumul/1993.webp",
+      "v": "80907a49"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1994.jpg",
+      "webp": "/samples/umm_al_zumul/1994.webp",
+      "v": "803d27a9"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1995.jpg",
+      "webp": "/samples/umm_al_zumul/1995.webp",
+      "v": "73a028e8"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1996.jpg",
+      "webp": "/samples/umm_al_zumul/1996.webp",
+      "v": "1e32df0a"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1997.jpg",
+      "webp": "/samples/umm_al_zumul/1997.webp",
+      "v": "60e01c0d"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1998.jpg",
+      "webp": "/samples/umm_al_zumul/1998.webp",
+      "v": "bf6f2c75"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/1999.jpg",
+      "webp": "/samples/umm_al_zumul/1999.webp",
+      "v": "d48b104e"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2000.jpg",
+      "webp": "/samples/umm_al_zumul/2000.webp",
+      "v": "41d98af8"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2001.jpg",
+      "webp": "/samples/umm_al_zumul/2001.webp",
+      "v": "e2f8be98"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2002.jpg",
+      "webp": "/samples/umm_al_zumul/2002.webp",
+      "v": "11a35b45"
+    },
+    {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2003.jpg",
+      "webp": "/samples/umm_al_zumul/2003.webp",
+      "v": "2f216787"
+    },
+    {
+      "year": 2004,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2004.jpg",
+      "webp": "/samples/umm_al_zumul/2004.webp",
+      "v": "884599fd"
+    },
+    {
+      "year": 2005,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2005.jpg",
+      "webp": "/samples/umm_al_zumul/2005.webp",
+      "v": "dea53c3c"
+    },
+    {
+      "year": 2007,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2007.jpg",
+      "webp": "/samples/umm_al_zumul/2007.webp",
+      "v": "8b797f66"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2008.jpg",
+      "webp": "/samples/umm_al_zumul/2008.webp",
+      "v": "899e42fb"
+    },
+    {
+      "year": 2009,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2009.jpg",
+      "webp": "/samples/umm_al_zumul/2009.webp",
+      "v": "e3dc451d"
+    },
+    {
+      "year": 2012,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2012.jpg",
+      "webp": "/samples/umm_al_zumul/2012.webp",
+      "v": "3b5fe29b"
+    },
+    {
+      "year": 2014,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2014.jpg",
+      "webp": "/samples/umm_al_zumul/2014.webp",
+      "v": "de178392"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/umm_al_zumul/2015.jpg",
+      "webp": "/samples/umm_al_zumul/2015.webp",
+      "v": "5565dd94"
+    },
+    {
+      "year": 2016,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2016.jpg",
+      "webp": "/samples/umm_al_zumul/2016.webp",
+      "v": "8c993fc5"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2017.jpg",
+      "webp": "/samples/umm_al_zumul/2017.webp",
+      "v": "f14d2bf2"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2018.jpg",
+      "webp": "/samples/umm_al_zumul/2018.webp",
+      "v": "e575e09c"
+    },
+    {
+      "year": 2019,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2019.jpg",
+      "webp": "/samples/umm_al_zumul/2019.webp",
+      "v": "c4f3f197"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2020.jpg",
+      "webp": "/samples/umm_al_zumul/2020.webp",
+      "v": "ecf06580"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2021.jpg",
+      "webp": "/samples/umm_al_zumul/2021.webp",
+      "v": "517c78bc"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2022.jpg",
+      "webp": "/samples/umm_al_zumul/2022.webp",
+      "v": "408c5ac0"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2023.jpg",
+      "webp": "/samples/umm_al_zumul/2023.webp",
+      "v": "616fe169"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2024.jpg",
+      "webp": "/samples/umm_al_zumul/2024.webp",
+      "v": "0699a75a"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2025.jpg",
+      "webp": "/samples/umm_al_zumul/2025.webp",
+      "v": "9feedb94"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/umm_al_zumul/2026.jpg",
+      "webp": "/samples/umm_al_zumul/2026.webp",
+      "v": "55979333"
+    }
+  ],
+  "video": "/samples/umm_al_zumul/timelapse_1986_2026.mp4",
+  "thumb": "/samples/umm_al_zumul/thumb.webp",
+  "defaultBefore": 1986,
+  "defaultAfter": 2026
+}

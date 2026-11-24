@@ -49,11 +49,17 @@ STORY = [
     "al_wathba",
     "jubail",
     "jebel_hafeet",
+    "khalifa_port",
+    "noor_solar",
+    "barakah",
+    "bu_tinah",
+    "umm_al_zumul",
     "sharjah_creek",
     "sharjah_aljada",
     "khor_fakkan",
     "al_dhaid",
     "mleiha",
+    "jebel_faya",
     "khor_kalba",
     "ajman_corniche",
     "al_zorah",
@@ -165,6 +171,14 @@ SKIP_YEARS = {
     "rak_farms": {1992, 2003, 2004, 2006, 2008, 2011},
     "jebel_jais": {2003, 2004, 2006, 2008, 2011, 2013},
     "wadi_wurayah": {1998, 2003, 2011, 2013},
+    # Circles of the Places cover, reviewed by eye on 25 Nov 2026. Landsat from the layers; Sentinel-2
+    # from fetch_missing.sh where the layer had smoothed the shoals away or showed chunk seams.
+    "khalifa_port": {1986, 1991, 1993, 1996, 2002, 2003, 2004, 2010, 2014, 2015, 2019},
+    "noor_solar": {1986, 1999, 2004, 2011, 2013, 2016, 2017},
+    "barakah": {1986, 1992, 2004, 2005, 2006, 2007, 2009, 2010, 2012, 2013, 2014, 2016, 2019},
+    "bu_tinah": {1986, 1987, 1990, 2003, 2004, 2006, 2007, 2008, 2011, 2013, 2014, 2017, 2019},
+    "umm_al_zumul": {2006, 2010, 2011, 2013},
+    "jebel_faya": {1992, 1998, 2003, 2004, 2006, 2007, 2008, 2009, 2010, 2011, 2013},
 }
 
 MIN_VALID = 0.7

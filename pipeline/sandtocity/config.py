@@ -102,6 +102,13 @@ AREAS: dict[str, Area] = {
         Area("rak_farms", "Digdaga + Al Hamraniyah Farms", (55.89, 25.60, 55.98, 25.69)),
         Area("jebel_jais", "Jebel Jais", (56.08, 25.90, 56.19, 25.99)),
         Area("wadi_wurayah", "Wadi Wurayah", (56.20, 25.36, 56.31, 25.44)),
+        # Added 25 Nov 2026 for the circles on the cover of Places (places_cover.py).
+        Area("khalifa_port", "Khalifa Port + Al Taweelah", (54.62, 24.76, 54.745, 24.865)),
+        Area("noor_solar", "Noor Abu Dhabi Solar Plant", (55.38, 24.49, 55.515, 24.58)),
+        Area("barakah", "Barakah Nuclear Plant", (52.18, 23.925, 52.30, 24.01)),
+        Area("bu_tinah", "Bu Tinah Shoals", (52.975, 24.545, 53.145, 24.695)),
+        Area("umm_al_zumul", "Umm Al Zumul Dunes", (54.94, 22.66, 55.10, 22.80)),
+        Area("jebel_faya", "Jebel Faya", (55.775, 25.05, 55.865, 25.14)),
         # --- Emirate-scale (mosaic targets) ---
         Area(
             "dubai",
@@ -171,6 +178,12 @@ AREA_EMIRATE: dict[str, str] = {
     "rak_farms": "ras_al_khaimah",
     "jebel_jais": "ras_al_khaimah",
     "wadi_wurayah": "fujairah",
+    "khalifa_port": "abu_dhabi",
+    "noor_solar": "abu_dhabi",
+    "barakah": "abu_dhabi",
+    "bu_tinah": "abu_dhabi",
+    "umm_al_zumul": "abu_dhabi",
+    "jebel_faya": "sharjah",
 }
 
 
