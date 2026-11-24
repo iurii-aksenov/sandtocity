@@ -89,7 +89,7 @@ export function BrandMark({ className = "" }: { className?: string }) {
 }
 
 /**
- * SANDTOCITY: the name alone, one word, in Inter Tight capitals, in the colour of the text around it. No mark
+ * SANDTOCITY: the name alone, one word, in Instrument Serif capitals, in the colour of the text around it. No mark
  * beside it on the pages (the mark stays the favicon and app icon). Never translated.
  */
 export function Wordmark({ className = "" }: { className?: string }) {

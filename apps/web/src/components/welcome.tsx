@@ -110,8 +110,8 @@ export default function Welcome() {
 
       {/* Four corners, as a magazine runs its folio: name and issue on top, the year and the place below. */}
       <div dir="ltr" className="pointer-events-none absolute inset-0 z-[2] text-white/80">
-        <span translate="no" className="caps absolute start-4 top-[1.15rem] sm:start-7 sm:top-[1.6rem]">
-          SandToCity
+        <span translate="no" className="absolute start-4 top-[1rem] text-lg leading-none sm:start-7 sm:top-[1.45rem]">
+          <span className="font-brand uppercase">SandToCity</span>
         </span>
         <span className="caps absolute end-4 top-[1.15rem] sm:end-7 sm:top-[1.6rem]">
           Vol. {first}–{last}
