@@ -29,7 +29,7 @@ export function Uae55Badge({ onWatch, className = "", slash = false }: { onWatch
   const shared = {
     title: copy.line,
     "aria-label": `${copy.show}: ${copy.line}`,
-    className: `group inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-white/55 transition hover:text-white ${className}`,
+    className: `uae55-badge group inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-white/55 transition hover:text-white ${className}`,
   };
   const inner = (
     <>

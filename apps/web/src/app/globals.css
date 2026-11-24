@@ -83,24 +83,28 @@ html {
   --font-sub: var(--font-serif), var(--font-serif-cyr), "Times New Roman", serif;
 }
 
+/*
+ * Latin words and figures (Landsat, LinkedIn, 1986) are Inter Tight in the other scripts too. It comes
+ * first and by name: the script fonts bring a Latin of their own, whatever `subsets` says (that only
+ * picks what is preloaded), and var(--font-body) also lists an Arial, which would take the Arabic.
+ */
 html[lang="ar"] {
-  --font-ui: var(--font-ar), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-ar), ui-sans-serif, system-ui, sans-serif;
-  --font-sub: var(--font-ar), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter Tight", var(--font-ar), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", var(--font-ar), ui-sans-serif, system-ui, sans-serif;
+  --font-sub: "Inter Tight", var(--font-ar), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Script fonts below carry no Latin; Latin words (the logo, Landsat, LinkedIn) fall back to Inter Tight. */
 html[lang="hi"] {
-  --font-ui: var(--font-deva), var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-deva), var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-sub: var(--font-deva), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter Tight", var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+  --font-sub: "Inter Tight", var(--font-deva), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Nastaliq is what Urdu readers expect. It sits tall, so give lines more room. */
 html[lang="ur"] {
-  --font-ui: var(--font-urdu), var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-urdu), var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-sub: var(--font-urdu), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter Tight", var(--font-urdu), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", var(--font-urdu), ui-sans-serif, system-ui, sans-serif;
+  --font-sub: "Inter Tight", var(--font-urdu), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.9;
 }
 
@@ -185,6 +189,25 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Joined scripts: tracking pulls apart letters that connect (Arabic, Nastaliq) or hang from one line (Devanagari). */
+html:is([lang="ar"], [lang="ur"], [lang="hi"]) :is(.caps, .font-display, .font-sub, .uae55-badge, .film-seat b) {
+  letter-spacing: 0;
+}
+
+/* Marks above and below the letters need more than a Latin serif title's leading. */
+html:is([lang="ar"], [lang="hi"]) :is(.font-display, .font-sub) {
+  line-height: 1.2;
+}
+
+/* Nastaliq slopes down across a word: at the tight leading of a serif title its lines run into each other. */
+html[lang="ur"] :is(.font-display, .font-sub) {
+  line-height: 1.65;
+}
+
+html[lang="ur"] main :is(p, li, dd, dt):not(.font-display, .font-sub, .caps) {
+  line-height: 1.9;
 }
 
 /* Years and figures: the interface sans with even-width digits, so columns and counters stay still. */
