@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { uae55Copy, useUae55 } from "@/lib/uae55";
 import { PlayIcon } from "./icons";
 import { useI18n } from "./language";
@@ -17,38 +18,36 @@ function Flag({ className = "" }: { className?: string }) {
 }
 
 /**
- * "UAE 55" in small capitals under the wordmark while the jubilee lasts. With `onWatch` it is a
- * button that plays every winter from the first one ("55 years, and a city rose from the sand"),
- * marked by a small play glyph; without, a label.
+ * "UAE 55" in small capitals after the wordmark while the jubilee lasts: the way into the film of the
+ * whole country, year by year. On the map it opens it in place (`onWatch`); on the text pages it is a
+ * link that goes to the map and opens it there.
  */
 export function Uae55Badge({ onWatch, className = "", slash = false }: { onWatch?: () => void; className?: string; slash?: boolean }) {
-  const { locale } = useI18n();
+  const { locale, href } = useI18n();
   if (!useUae55()) return null;
   const copy = uae55Copy(locale);
-  const base = `inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-white/55 ${className}`;
-  // `slash`: set right after the wordmark as one name, "SAND TO CITY / UAE 55", a slash in place of the flag.
-  const lead = slash ? <span aria-hidden className="text-white/35">/</span> : <Flag className="h-[6px] w-3" />;
-  if (!onWatch) {
-    return (
-      <span className={base} title={copy.line}>
-        {lead}
-        {copy.badge}
-      </span>
-    );
-  }
-  return (
-    <button
-      type="button"
-      onClick={onWatch}
-      title={copy.line}
-      aria-label={`${copy.show}: ${copy.line}`}
-      className={`${base} group transition hover:text-white`}
-    >
-      {lead}
+  const shared = {
+    title: copy.line,
+    "aria-label": `${copy.show}: ${copy.line}`,
+    className: `group inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-white/55 transition hover:text-white ${className}`,
+  };
+  const inner = (
+    <>
+      {/* `slash`: set right after the wordmark as one name, "SAND TO CITY / UAE 55", a slash in place of the flag. */}
+      {slash ? <span aria-hidden className="text-white/35">/</span> : <Flag className="h-[6px] w-3" />}
       {copy.badge}
       <span className="opacity-70 transition group-hover:translate-x-px group-hover:opacity-100 rtl:-scale-x-100">
         <PlayIcon size={9} />
       </span>
+    </>
+  );
+  return onWatch ? (
+    <button type="button" onClick={onWatch} {...shared}>
+      {inner}
     </button>
+  ) : (
+    <Link href={href("/?uae55=1")} {...shared}>
+      {inner}
+    </Link>
   );
 }

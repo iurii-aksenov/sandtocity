@@ -41,10 +41,12 @@ export default function PageShell({
       <header className="sticky top-0 z-10 border-b border-white/20 bg-background/90 backdrop-blur-md">
         <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 px-4 pb-(--bar-pb) pt-3 [--bar-pb:0.75rem]`}>
           {/* One name, no mark: SAND TO CITY / UAE 55, as on the map. */}
-          <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-2 text-xl leading-none text-foreground">
-            <Wordmark />
+          <div className="me-auto flex items-center gap-2 text-xl leading-none text-foreground">
+            <Link href={to("/")} aria-label={SITE.title}>
+              <Wordmark />
+            </Link>
             <Uae55Badge slash />
-          </Link>
+          </div>
           {/* Phones: the sections are in the menu. */}
           <nav className="hidden items-center gap-0.5 sm:flex">
             {sections.map((l) => (

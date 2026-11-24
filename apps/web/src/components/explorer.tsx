@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ARCHIVE,
   nearbyPhotos,
@@ -49,6 +49,12 @@ import YearTrack from "./year-track";
 const CompareMap = dynamic(() => import("./compare-map"), {
   ssr: false,
   loading: () => <div className="absolute inset-0 bg-[#0a0a0a]" />,
+});
+
+/** Loaded on the first press: most visits never open it. */
+const Uae55Film = dynamic(() => import("./uae55-film"), {
+  ssr: false,
+  loading: () => <div className="film-cover" />,
 });
 
 const PLAY_MS = 650;
@@ -103,12 +109,16 @@ export default function Explorer() {
   const [areaId, setAreaId] = useState(firstArea?.id ?? "marina_palm");
   const [mode, setMode] = useState<ViewMode>("swipe");
   const [sharpNow, setSharpNow] = useState(true);
-  const [lookAt, setLookAt] = useState<{ lng: number; lat: number; soft?: boolean } | null>(null);
+  const [lookAt, setLookAt] = useState<{ lng: number; lat: number; soft?: boolean; zoom?: number } | null>(null);
   const [photoFilter, setPhotoFilter] = useState<string | "all">("all");
   const [since, setSince] = useState<number | null>(null);
   // false: the year came with someone else's link, so the card speaks about them, not the viewer.
   const [sinceOwn, setSinceOwn] = useState(false);
   const [myYearOpen, setMyYearOpen] = useState(false);
+  /** The UAE 55 film over the map: the whole country, year by year. */
+  const [filmOpen, setFilmOpen] = useState(false);
+  /** A link straight into the film: the map waits until its first picture is up, so they do not fight for the line. */
+  const [mapHeld, setMapHeld] = useState(false);
 
   const area = useMemo(() => {
     try {
@@ -228,6 +238,11 @@ export default function Explorer() {
       setSinceOwn(false);
       // "/?my=1" (the About page button) opens the question straight away.
       if (new URLSearchParams(search).get("my") === "1") setMyYearOpen(true);
+      // "/?uae55=1" (the badge on the text pages, and a link to send): straight into the film.
+      if (new URLSearchParams(search).get("uae55") === "1") {
+        setFilmOpen(true);
+        setMapHeld(true);
+      }
       if (tile) {
         if (tile.id !== areaId) {
           setQueuedShare(shared);
@@ -600,18 +615,23 @@ export default function Explorer() {
   // In the year menu there is room for the detail: the year and how sharp that winter is.
   const yearLabel = (f: { year: number; metres: number }) => `${f.year} · ${f.metres} ${unit}`;
 
-  /** Sand to city: every winter from the first, so something visibly happens (the UAE 55 badge). */
-  const watchAll =
-    frames.length > 0
-      ? () => {
-          // From Photos too: the same map, back on the timeline.
-          setMode("swipe");
-          setPhotoId(null);
-          setSince(null);
-          setBefore(frames[0].year);
-          setPlaying(true);
-        }
-      : undefined;
+  const watchFilm = () => {
+    setPlaying(false);
+    setFilmOpen(true);
+  };
+  const releaseMap = useCallback(() => setMapHeld(false), []);
+  /** The film dissolves into the same view of the map: the first winter on the left, today on the right. */
+  const landFromFilm = (view: { lng: number; lat: number; zoom: number }) => {
+    setMode("swipe");
+    setPhotoId(null);
+    setListOpen(false);
+    setSince(null);
+    setSinceOwn(false);
+    setPlace(null);
+    setSharpNow(true);
+    if (frames[0]) setBefore(frames[0].year);
+    setLookAt(view);
+  };
   const pickArea = (id: string) => {
     if (id !== areaId) {
       clearPlace();
@@ -735,11 +755,21 @@ export default function Explorer() {
         video={shareVideo}
       />
       <MyYearSheet key={myYearOpen ? "open" : "closed"} open={myYearOpen} initialYear={since} onClose={() => setMyYearOpen(false)} onShow={showEntry} />
+      {filmOpen && (
+        <Uae55Film
+          onShown={releaseMap}
+          onLand={landFromFilm}
+          onClose={() => {
+            setFilmOpen(false);
+            setMapHeld(false);
+          }}
+        />
+      )}
       <h1 className="sr-only">{t.srTitle}</h1>
       <div className="atmosphere" aria-hidden />
 
       <div className="absolute inset-0 z-0">
-        {booted && area && beforeFrame && afterFrame && (
+        {booted && !mapHeld && area && beforeFrame && afterFrame && (
           <CompareMap
             beforeSrc={viewSrc(beforeFrame)}
             afterSrc={viewSrc(afterFrame)}
@@ -959,7 +989,7 @@ export default function Explorer() {
             <Link href={href("/")} aria-label={SITE.title} className="min-w-0 truncate text-white">
               <Wordmark />
             </Link>
-            <Uae55Badge onWatch={watchAll} slash className="h-9" />
+            <Uae55Badge onWatch={watchFilm} slash className="h-9" />
           </div>
           <nav className="ms-auto hidden items-center gap-6 pe-3 sm:flex">
             {sections.map((l) => (

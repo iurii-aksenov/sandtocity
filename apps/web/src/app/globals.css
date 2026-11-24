@@ -689,3 +689,352 @@ html[data-entered] .welcome {
     transition: none;
   }
 }
+
+/*
+ * The UAE 55 film (uae55-film.tsx): full screen on black, the words on the open water of the Gulf.
+ * It comes up out of black and dissolves into the map behind it.
+ */
+.film {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  animation: film-in 700ms ease-out both;
+  transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* While the film itself loads. */
+.film-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: #000;
+  animation: film-in 400ms ease-out both;
+}
+
+.film::backdrop {
+  background: none;
+}
+
+.film.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes film-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.film canvas {
+  opacity: 0;
+  transition:
+    opacity 2200ms ease-out,
+    filter 2600ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.film.is-shown canvas {
+  opacity: 1;
+}
+
+/* Until the first picture from space: the desert as a memory, in black and white. */
+.film-grey {
+  filter: grayscale(1) contrast(1.05) brightness(0.42);
+}
+
+.film-colour {
+  filter: none;
+}
+
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A blend over a moving picture is dear on a phone, and too fine to see there. */
+@media (pointer: coarse) {
+  .film-grain {
+    display: none;
+  }
+}
+
+/* Behind the words and the timeline only; the land stays bright. */
+.film-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 16%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.3) 14%, transparent 26%),
+    radial-gradient(ellipse 60% 62% at 0% 30%, rgba(0, 0, 0, 0.55), transparent 75%);
+}
+
+.film-bar {
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+}
+
+.film-foot {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0 max(1rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+.film-words {
+  position: absolute;
+  top: calc(4.75rem + env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  width: min(34rem, 100% - 2rem);
+}
+
+.film-figures {
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+}
+
+/* Optically flush with the lines under it: the figures' own side bearing hangs out. */
+.film-year {
+  margin-left: -0.015em;
+  /* The age beside it stays put whatever the figures. */
+  min-width: 1.62em;
+  font-size: clamp(5.25rem, 25vw, 8rem);
+}
+
+[dir="rtl"] > * > .film-year {
+  justify-content: flex-end;
+}
+
+/* The run-up to 1986 is fast: the figures only flick. */
+.film-quick .film-figure {
+  animation-duration: 120ms;
+}
+
+.film-age {
+  padding-bottom: 0.1rem;
+}
+
+.film-age-figures {
+  margin-top: 0.6rem;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+}
+
+/* A figure that changes comes up out of a blur. */
+.film-figure {
+  display: inline-block;
+  text-align: center;
+  animation: film-figure 460ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes film-figure {
+  from {
+    opacity: 0;
+    filter: blur(0.06em);
+    transform: translateY(0.14em);
+  }
+}
+
+.film-lines {
+  display: grid;
+  margin-top: clamp(1.25rem, 3vh, 2.25rem);
+}
+
+/* The opening lines and the closing ones share one place and cross over. */
+.film-line {
+  grid-area: 1 / 1;
+  /* The one that is away lies over the other's button. */
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 900ms ease-out,
+    transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.film-line.is-on {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition-delay: 250ms;
+}
+
+.film-title {
+  font-size: clamp(2.1rem, 9vw, 2.75rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.film-sub {
+  margin-top: 0.6rem;
+  max-width: 27rem;
+  font-size: clamp(1.15rem, 5vw, 1.4rem);
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: balance;
+}
+
+.film-since {
+  margin-top: 1.1rem;
+  max-width: 22rem;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 0;
+  transition: opacity 1200ms ease-out;
+}
+
+.film.is-shown .film-since.is-on {
+  opacity: 1;
+  transition-delay: 1300ms;
+}
+
+/* First appearance, one after the other. */
+.film-rise {
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 1300ms ease-out,
+    translate 1500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.film.is-shown .film-rise {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* A seat: a fine ring on the coast, its name on the water side (Fujairah's water is to the east). */
+.film-seat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.film-seat i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.22),
+    0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.film-seat b {
+  position: absolute;
+  top: 0;
+  right: 11px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow:
+    0 0 10px rgba(0, 0, 0, 0.85),
+    0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.film-seat.is-east b {
+  right: auto;
+  left: 11px;
+}
+
+@media (min-width: 640px) {
+  .film-bar {
+    padding: 1rem 1.25rem 0 1.75rem;
+  }
+
+  .film-foot {
+    padding: 0 1.75rem 1rem;
+  }
+
+  .film-words {
+    top: clamp(5rem, 15vh, 9rem);
+    left: clamp(1.75rem, 5vw, 5.5rem);
+  }
+
+  .film-year {
+    font-size: clamp(7rem, min(14vw, 24vh), 15rem);
+  }
+
+  .film-age {
+    padding-bottom: 0.5vw;
+  }
+
+  .film-age-figures {
+    font-size: clamp(2.25rem, 4vw, 4rem);
+  }
+
+  .film-title {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .film-sub {
+    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  }
+}
+
+/* A phone on its side: little height, so the lines go beside the year. */
+@media (max-height: 520px) {
+  .film-words {
+    top: 3.5rem;
+    width: 20rem;
+  }
+
+  .film-year {
+    font-size: 5rem;
+  }
+
+  .film-age-figures {
+    font-size: 1.75rem;
+  }
+
+  .film-lines {
+    margin-top: 0.9rem;
+  }
+
+  .film-title {
+    font-size: 1.6rem;
+  }
+
+  .film-sub {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .film-since {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film,
+  .film-figure {
+    animation: none;
+  }
+
+  .film-rise,
+  .film-line {
+    translate: none;
+    transform: none;
+  }
+}

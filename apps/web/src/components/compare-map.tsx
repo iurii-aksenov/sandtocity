@@ -70,9 +70,10 @@ type Props = {
   pin?: { lng: number; lat: number; label: string } | null;
   /**
    * Fly here on the live layer, including addresses with no winter frame. `soft`: a photo just
-   * picked, glided to beside its card without zooming out from where the visitor was.
+   * picked, glided to beside its card without zooming out from where the visitor was. `zoom`: this
+   * exact view at once, with no flight (the film over the map ends on it).
    */
-  lookAt?: { lng: number; lat: number; soft?: boolean } | null;
+  lookAt?: { lng: number; lat: number; soft?: boolean; zoom?: number } | null;
   /** Archive photos of this place, pinned where they were taken. */
   photos?: SwipePhoto[];
   activePhoto?: string | null;
@@ -483,6 +484,7 @@ export default function CompareMap({
     // so the knob does not cover it.
     const go = () => {
       framing.current = false;
+      if (lookAt.zoom != null) return void map.jumpTo({ center: [lookAt.lng, lookAt.lat], zoom: lookAt.zoom });
       if (!lookAt.soft) return void map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 });
       // The photo card covers the start side on wide screens and the lower part on phones.
       const wide = window.matchMedia("(min-width: 640px)").matches;
