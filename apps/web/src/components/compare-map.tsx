@@ -108,6 +108,9 @@ export type SwipePhoto = {
   peekBelow: boolean;
 };
 
+/** Two photo dots closer than this (pixels) would cover each other: only one is drawn. */
+const DOT_GAP = 18;
+
 /** The open photo's view: a wedge from the camera and a dashed line to what it shows. */
 export type PhotoView = { cone: ViewFeature | null; line: ViewFeature } | null;
 
@@ -723,71 +726,110 @@ export default function CompareMap({
     onPhotoRef.current = onPhoto;
   }, [onPhoto]);
   const photosKey = photos.map((p) => p.id).join(",");
+  const activePhotoRef = useRef(activePhoto);
+  const updateDotsRef = useRef<(() => void) | null>(null);
 
   // Photo dots, one set per map for the same reason as the place pin. Only the back map takes the
   // pointer: hovering a dot there shows the thumbnail on its twin on the front map too, which is the
   // one seen on the old side.
   useEffect(() => {
     if (photos.length === 0) return;
+    const lead = back.current;
     const frontEl = front.current?.getContainer();
     const twin = (id: string) => frontEl?.querySelector<HTMLElement>(`.photo-dot[data-id="${CSS.escape(id)}"]`);
-    const markers = [back.current, front.current].flatMap((map) => {
-      if (!map) return [];
-      return photos.map((p) => {
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = "photo-dot";
-        if (p.peekBelow) el.classList.add("peek-below");
-        el.dataset.id = p.id;
-        el.setAttribute("aria-label", p.label);
-        el.style.setProperty("--pin", p.color);
-        if (p.bearing != null) {
-          el.style.setProperty("--bearing", `${p.bearing}deg`);
-          const tick = document.createElement("i");
-          tick.className = "photo-dot-tick";
-          el.append(tick);
+    const dot = (p: SwipePhoto, map: maplibregl.Map) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "photo-dot";
+      if (p.peekBelow) el.classList.add("peek-below");
+      el.dataset.id = p.id;
+      el.classList.toggle("is-active", p.id === activePhotoRef.current);
+      el.setAttribute("aria-label", p.label);
+      el.style.setProperty("--pin", p.color);
+      if (p.bearing != null) {
+        el.style.setProperty("--bearing", `${p.bearing}deg`);
+        const tick = document.createElement("i");
+        tick.className = "photo-dot-tick";
+        el.append(tick);
+      }
+      const core = document.createElement("b");
+      core.className = "photo-dot-core";
+      const peek = document.createElement("span");
+      peek.className = "photo-dot-peek";
+      const img = document.createElement("img");
+      img.alt = "";
+      img.draggable = false;
+      // The thumbnail loads once someone looks at it: a picture per dot for one hover is waste.
+      img.dataset.src = p.src;
+      peek.append(img);
+      el.append(core, peek);
+      const load = (node: HTMLElement | null | undefined) => {
+        const pic = node?.querySelector<HTMLImageElement>("img[data-src]");
+        if (pic?.dataset.src) {
+          pic.src = pic.dataset.src;
+          pic.removeAttribute("data-src");
         }
-        const core = document.createElement("b");
-        core.className = "photo-dot-core";
-        const peek = document.createElement("span");
-        peek.className = "photo-dot-peek";
-        const img = document.createElement("img");
-        img.alt = "";
-        img.draggable = false;
-        // The thumbnail loads once someone looks at it: 42 pictures for one hover is waste.
-        img.dataset.src = p.src;
-        peek.append(img);
-        el.append(core, peek);
-        const load = (node: HTMLElement | null | undefined) => {
-          const pic = node?.querySelector<HTMLImageElement>("img[data-src]");
-          if (pic?.dataset.src) {
-            pic.src = pic.dataset.src;
-            pic.removeAttribute("data-src");
-          }
-        };
-        if (map === back.current) {
-          el.addEventListener("pointerenter", () => {
-            load(el);
-            load(twin(p.id));
-            twin(p.id)?.classList.add("is-hover");
-          });
-          el.addEventListener("pointerleave", () => twin(p.id)?.classList.remove("is-hover"));
-          el.addEventListener("click", (e) => {
-            e.stopPropagation();
-            onPhotoRef.current?.(p.id);
-          });
+      };
+      if (map === back.current) {
+        el.addEventListener("pointerenter", () => {
+          load(el);
+          load(twin(p.id));
+          twin(p.id)?.classList.add("is-hover");
+        });
+        el.addEventListener("pointerleave", () => twin(p.id)?.classList.remove("is-hover"));
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          onPhotoRef.current?.(p.id);
+        });
+      }
+      return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([p.lng, p.lat]).addTo(map);
+    };
+    const markers = new Map<string, maplibregl.Marker[]>();
+    // Hundreds of photos: a dot only where it does not sit on another one, and only near the screen.
+    // Zooming in opens the rest; the picked photo always has its dot. The list order (oldest first)
+    // decides who stays. The photos of one spot are also in the card's "Nearby".
+    const update = () => {
+      if (!lead) return;
+      const { width, height } = lead.getCanvas().getBoundingClientRect();
+      const kept: { x: number; y: number }[] = [];
+      const shown = new Set<string>();
+      const active = activePhotoRef.current;
+      const ordered = active ? [...photos].sort((a, b) => Number(b.id === active) - Number(a.id === active)) : photos;
+      for (const p of ordered) {
+        const { x, y } = lead.project([p.lng, p.lat]);
+        if (p.id !== active) {
+          if (x < -width / 2 || y < -height / 2 || x > width * 1.5 || y > height * 1.5) continue;
+          if (kept.some((k) => Math.abs(k.x - x) < DOT_GAP && Math.abs(k.y - y) < DOT_GAP)) continue;
         }
-        return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([p.lng, p.lat]).addTo(map);
-      });
-    });
+        kept.push({ x, y });
+        shown.add(p.id);
+        if (!markers.has(p.id)) {
+          markers.set(p.id, [back.current, front.current].flatMap((map) => (map ? [dot(p, map)] : [])));
+        }
+      }
+      for (const [id, pair] of markers) {
+        if (shown.has(id)) continue;
+        for (const marker of pair) marker.remove();
+        markers.delete(id);
+      }
+    };
+    update();
+    updateDotsRef.current = update;
+    lead?.on("moveend", update);
+    lead?.on("resize", update);
     return () => {
-      for (const marker of markers) marker.remove();
+      lead?.off("moveend", update);
+      lead?.off("resize", update);
+      updateDotsRef.current = null;
+      for (const pair of markers.values()) for (const marker of pair) marker.remove();
     };
     // photosKey stands for the list; the objects are rebuilt on every render
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [photosKey]);
 
   useEffect(() => {
+    activePhotoRef.current = activePhoto;
+    updateDotsRef.current?.();
     for (const map of [back.current, front.current]) {
       map?.getContainer().querySelectorAll<HTMLElement>(".photo-dot").forEach((el) => {
         el.classList.toggle("is-active", el.dataset.id === activePhoto);

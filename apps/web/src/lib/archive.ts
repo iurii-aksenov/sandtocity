@@ -23,6 +23,14 @@ export type ArchivePhoto = {
   sourcePage: string;
   src: string;
   emirate?: string;
+  /** Photos captioned from shared words (lib/photo-places.ts): the camera's place, what it looked at, the scene. */
+  place?: string;
+  at?: string;
+  scene?: string;
+  /** The day it was taken, "2010-11-22". */
+  date?: string;
+  /** No GPS in the photo: the place was recognised by eye. */
+  approx?: boolean;
 };
 
 export type ArchiveManifest = {
@@ -33,8 +41,10 @@ export type ArchiveManifest = {
 
 export const ARCHIVE = archiveJson as ArchiveManifest;
 
+const BY_ID = new Map(ARCHIVE.photos.map((p) => [p.id, p]));
+
 export function photoById(id: string): ArchivePhoto | undefined {
-  return ARCHIVE.photos.find((p) => p.id === id);
+  return BY_ID.get(id);
 }
 
 export function photosForEmirate(emirateId: string | "all"): ArchivePhoto[] {
@@ -96,7 +106,7 @@ export function yearColor(year: number): string {
 }
 
 /** Up to `count` other photos whose subject is closest to this one's, within `maxKm`. */
-export function nearbyPhotos(photo: ArchivePhoto, count = 4, maxKm = 6): ArchivePhoto[] {
+export function nearbyPhotos(photo: ArchivePhoto, count = 12, maxKm = 6): ArchivePhoto[] {
   const kx = 111.32 * Math.cos((photo.subject.lat * Math.PI) / 180);
   return ARCHIVE.photos
     .filter((p) => p.id !== photo.id)

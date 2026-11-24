@@ -74,7 +74,8 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
     description,
     url: `${SITE.url}${localePath(locale, "/photos")}`,
     inLanguage: locale,
-    image: ARCHIVE.photos.map((p) => ({
+    // Not the photos captioned from shared words: hundreds of near-equal names would double the page. The sitemap lists every image.
+    image: ARCHIVE.photos.filter((p) => !p.place).map((p) => ({
       "@type": "ImageObject",
       contentUrl: `${SITE.url}${p.src}`,
       name: photoCopy(locale, p.id)?.title ?? p.title,
@@ -138,7 +139,8 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
               const name = nameOf(p);
               return (
                 <li key={p.id} className={ZIGZAG_CARD} style={zigzag(i)}>
-                  <Link href={onMap(p)} title={name} className="group block">
+                  {/* No prefetch: scrolling past hundreds of cards would render hundreds of map pages on the Worker. */}
+                  <Link href={onMap(p)} prefetch={false} title={name} className="group block">
                     <div className="overflow-hidden bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -152,7 +154,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
                         className={`${ZIGZAG_PICTURE} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
                       />
                     </div>
-                    <p className="mt-2.5 line-clamp-1 text-[13px] text-white/60 transition-colors group-hover:text-white">{caption(p)}</p>
+                    <p className="mt-2.5 line-clamp-2 text-[13px] text-white/60 transition-colors group-hover:text-white">{caption(p)}</p>
                   </Link>
                 </li>
               );

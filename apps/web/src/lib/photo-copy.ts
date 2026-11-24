@@ -1,4 +1,6 @@
+import { photoById, type ArchivePhoto } from "./archive";
 import type { Locale } from "./locale";
+import { PLACE_NAMES, SCENE_NAMES } from "./photo-places";
 
 type Copy = { title: string; note: string; from: string; at: string };
 
@@ -4262,10 +4264,43 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
   },
 };
 
-export function photoCopy(
-  locale: Locale,
-  id: string,
-): Copy | undefined {
+/** "The place on the map is approximate." */
+const APPROX: Record<Exclude<Locale, "en">, string> = {
+  ru: "Место на карте приблизительное.",
+  ar: "الموقع على الخريطة تقريبي.",
+  hi: "नक्शे पर जगह अनुमानित है।",
+  ur: "نقشے پر جگہ تخمینی ہے۔",
+  zh: "地图位置为大致。",
+  es: "El lugar en el mapa es aproximado.",
+  fr: "L’emplacement sur la carte est approximatif.",
+};
+
+/** Scenes that describe what the camera looked at; the rest describe where it stood ("Deira: from a plane"). */
+const OF_SUBJECT = new Set(["sunset", "dusk", "night", "daytime", "fireworks", "lights"]);
+
+/** A photo captioned from shared words; the same rule wrote its English title in the manifest. */
+function placeCopy(locale: Exclude<Locale, "en">, photo: ArchivePhoto): Copy | undefined {
+  const from = photo.place ? PLACE_NAMES[photo.place]?.[locale] : undefined;
+  if (!from) return undefined;
+  const at = (photo.at ? PLACE_NAMES[photo.at]?.[locale] : undefined) ?? from;
+  const scene = photo.scene ? SCENE_NAMES[photo.scene]?.[locale] : undefined;
+  const main = !photo.scene || OF_SUBJECT.has(photo.scene) ? at : from;
+  const day = photo.date
+    ? new Intl.DateTimeFormat(`${locale}-u-ca-gregory-nu-latn`, { dateStyle: "long", timeZone: "UTC" }).format(new Date(photo.date))
+    : String(photo.year);
+  const end = locale === "zh" ? "。" : locale === "hi" ? "।" : locale === "ur" ? "۔" : ".";
+  return {
+    title: scene ? `${main}${locale === "zh" ? "：" : ": "}${scene}` : main,
+    note: `${day}${day.endsWith(".") ? "" : end}${photo.approx ? ` ${APPROX[locale]}` : ""}`,
+    from,
+    at,
+  };
+}
+
+export function photoCopy(locale: Locale, id: string): Copy | undefined {
   if (locale === "en") return undefined;
-  return COPY[locale][id];
+  const own = COPY[locale][id];
+  if (own) return own;
+  const photo = photoById(id);
+  return photo && placeCopy(locale, photo);
 }
