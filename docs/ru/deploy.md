@@ -27,6 +27,8 @@
 
 Секреты GitHub для деплоя (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (шаблон **Edit Cloudflare Workers**, только этот аккаунт), `CLOUDFLARE_ACCOUNT_ID` и значения сборки из `apps/web/.env.production.local` / `.env.local`: `NEXT_PUBLIC_MEDIA_URL` (обязательно), `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SATELLITE_PROVIDER`, `NEXT_PUBLIC_TILES_URL`, `NEXT_PUBLIC_ARCGIS_KEY`, `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_CF_BEACON_TOKEN`.
 
+С ноутбука тот же деплой без CI: `scripts/media.sh r2` (медиа) и `scripts/deploy.sh` (сайт). Скрипт публикует ровно запушенный `origin/main` из worktree `../_worktrees/deploy`, а не рабочую папку, и делает ту же проверку R2. Один раз нужен `wrangler login`.
+
 Не запускайте `pnpm --filter web run deploy` на ноутбуке: он выкладывает всё, что лежит на диске, вместе с недоделанными правками. Откатить неудачную версию: `pnpm --filter web exec wrangler rollback`.
 
 Проверка: сравнение открывается, справа живой спутник, слева зимний JPEG выбранного года, в режиме фото есть пины, адрес внутри ОАЭ переносит карту к точке.

@@ -25,6 +25,8 @@ New photos or a redrawn site card: `scripts/media.sh r2` first, then push. The s
 
 GitHub secrets the job needs (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, this account only), `CLOUDFLARE_ACCOUNT_ID`, and the build values from `apps/web/.env.production.local` / `.env.local`: `NEXT_PUBLIC_MEDIA_URL` (required), `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SATELLITE_PROVIDER`, `NEXT_PUBLIC_TILES_URL`, `NEXT_PUBLIC_ARCGIS_KEY`, `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_CF_BEACON_TOKEN`. A changed value goes live with the next deploy.
 
+From the laptop, the same deploy without CI: `scripts/media.sh r2` (media) and `scripts/deploy.sh` (site). The script publishes exactly the pushed `origin/main` from the worktree `../_worktrees/deploy`, never the working tree, and runs the same R2 check. Needs `wrangler login` once.
+
 Do not run `pnpm --filter web run deploy` on the laptop: it ships whatever is on disk, unfinished edits included. Roll back a bad version: `pnpm --filter web exec wrangler rollback`.
 
 Check it: swipe opens, the right side is the live satellite, a year on the left is a winter JPEG, Photos shows pins, and an address inside the UAE flies to a point.
