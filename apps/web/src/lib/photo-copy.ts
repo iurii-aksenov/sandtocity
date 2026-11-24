@@ -605,6 +605,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "С МКС (в центре кадра Умм-эль-Кайвайн)",
       at: "Лагуна Умм-эль-Кайвайна",
     },
+    trucial_coast_gemini_1966: {
+      title: "Договорный берег с «Джемини-12», ноябрь 1966",
+      note: "NASA S66-63486, 13 ноября 1966. Берег будущих Эмиратов, полуостров Мусандам и Ормузский пролив; ни одного города с орбиты ещё не видно.",
+      from: "С «Джемини-12» (в центре кадра Ормузский пролив, прибл.)",
+      at: "Договорный берег и Мусандам",
+    },
+    deira_al_ras_1960s: {
+      title: "Эр-Рас, Дейра, середина 1960-х",
+      note: "Доу у берега Дейры возле новой направляющей стенки в устье Крика, за ними низкие дома из кораллового камня и ветряные башни. Дата и точка съёмки приблизительные.",
+      from: "Над устьем Крика (прибл.)",
+      at: "Эр-Рас, Дейра",
+    },
+    union_house_1971: {
+      title: "Юнион-хаус в день создания ОАЭ, 2 декабря 1971",
+      note: "Шейх Заид и правители Шарджи, Дубая, Аджмана и Фуджейры с наследным принцем Умм-эль-Кайвайна после первого подъёма флага ОАЭ. Вилла у пляжа теперь входит в музей Этихад.",
+      from: "Терраса Юнион-хауса",
+      at: "Юнион-хаус",
+    },
   },
   ar: {
     palm_iss_2005: {
@@ -1206,6 +1224,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "ناسا ISS039-E-12850، 17 أبريل 2014. شبه الجزيرة الرملية وجزر خور أم القيوين، وعجمان والشارقة على الساحل جنوباً غرباً.",
       from: "من محطة الفضاء الدولية (مركز المشهد: أم القيوين)",
       at: "خور أم القيوين",
+    },
+    trucial_coast_gemini_1966: {
+      title: "الساحل المتصالح من جيميني 12، نوفمبر 1966",
+      note: "ناسا S66-63486، 13 نوفمبر 1966. ساحل الإمارات المستقبلية وشبه جزيرة مسندم ومضيق هرمز، ولا مدينة تُرى بعد من المدار.",
+      from: "من جيميني 12 (مركز المشهد: مضيق هرمز، موقع تقريبي)",
+      at: "الساحل المتصالح ومسندم",
+    },
+    deira_al_ras_1960s: {
+      title: "الراس، ديرة، منتصف الستينيات",
+      note: "مراكب على شاطئ ديرة قرب الجدار التوجيهي الجديد عند مصبّ الخور، وخلفها بيوت منخفضة من الحجر المرجاني وبراجيل. التاريخ ونقطة التصوير تقريبيان.",
+      from: "فوق مصبّ الخور (موقع تقريبي)",
+      at: "الراس، ديرة",
+    },
+    union_house_1971: {
+      title: "دار الاتحاد يوم قيام الإمارات، 2 ديسمبر 1971",
+      note: "الشيخ زايد وحكام الشارقة ودبي وعجمان والفجيرة مع ولي عهد أم القيوين بعد رفع علم الإمارات لأول مرة. الفيلا المطلة على الشاطئ اليوم جزء من متحف الاتحاد.",
+      from: "شرفة دار الاتحاد",
+      at: "دار الاتحاد",
     },
   },
   es: {
@@ -1809,6 +1845,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Desde la ISS (centro de la escena: Umm al Qaywayn)",
       at: "Laguna de Umm al Qaywayn",
     },
+    trucial_coast_gemini_1966: {
+      title: "La Costa de la Tregua desde el Gemini XII, noviembre de 1966",
+      note: "NASA S66-63486, 13 de noviembre de 1966. La costa de los futuros Emiratos, la península de Musandam y el estrecho de Ormuz, sin ninguna ciudad visible aún desde la órbita.",
+      from: "Desde el Gemini XII (centro de la escena: estrecho de Ormuz, ubicación aproximada)",
+      at: "Costa de la Tregua y Musandam",
+    },
+    deira_al_ras_1960s: {
+      title: "Al Ras, Deira, mediados de los años sesenta",
+      note: "Dhows en la orilla de Deira junto al nuevo muro de encauzamiento de la boca de la ría, con casas bajas de piedra coralina y torres de viento detrás. Fecha y punto de vista aproximados.",
+      from: "Sobre la boca de la ría (ubicación aproximada)",
+      at: "Al Ras, Deira",
+    },
+    union_house_1971: {
+      title: "Union House el día en que nacieron los EAU, 2 de diciembre de 1971",
+      note: "El jeque Zayed y los gobernantes de Sharjah, Dubái, Ajmán y Fuyaira, con el príncipe heredero de Umm al Qaywayn, tras izar por primera vez la bandera de los EAU. La villa junto a la playa forma parte hoy del Museo Etihad.",
+      from: "Terraza de Union House",
+      at: "Union House",
+    },
   },
   fr: {
     palm_iss_2005: {
@@ -2410,6 +2464,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "NASA ISS039-E-12850, 17 avril 2014. La presqu’île de sable et les îles de la lagune d’Oumm al Qaïwaïn, avec Ajman et Charjah le long de la côte au sud-ouest.",
       from: "Depuis l’ISS (centre de la scène : Oumm al Qaïwaïn)",
       at: "Lagune d’Oumm al Qaïwaïn",
+    },
+    trucial_coast_gemini_1966: {
+      title: "La Côte de la Trêve vue de Gemini XII, novembre 1966",
+      note: "NASA S66-63486, 13 novembre 1966. La côte des futurs Émirats, la péninsule de Musandam et le détroit d’Ormuz ; aucune ville n’est encore visible depuis l’orbite.",
+      from: "Depuis Gemini XII (centre de la scène : détroit d’Ormuz, emplacement approximatif)",
+      at: "Côte de la Trêve et Musandam",
+    },
+    deira_al_ras_1960s: {
+      title: "Al Ras, Deira, milieu des années 1960",
+      note: "Boutres sur la rive de Deira près du nouveau mur de guidage à l’embouchure de la crique, avec des maisons basses en pierre de corail et des tours à vent derrière. Date et point de vue approximatifs.",
+      from: "Au-dessus de l’embouchure de la crique (emplacement approximatif)",
+      at: "Al Ras, Deira",
+    },
+    union_house_1971: {
+      title: "Union House le jour de la naissance des Émirats, 2 décembre 1971",
+      note: "Cheikh Zayed et les souverains de Charjah, Dubaï, Ajman et Foujaïrah, avec le prince héritier d’Oumm al Qaïwaïn, après la première levée du drapeau des Émirats. La villa en bord de plage fait aujourd’hui partie du musée Etihad.",
+      from: "Terrasse d’Union House",
+      at: "Union House",
     },
   },
   hi: {
@@ -3013,6 +3085,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "ISS से (दृश्य का केंद्र: उम्म अल क़ुवैन)",
       at: "उम्म अल क़ुवैन लैगून",
     },
+    trucial_coast_gemini_1966: {
+      title: "जेमिनी XII से ट्रूशियल तट, नवंबर 1966",
+      note: "NASA S66-63486, 13 नवंबर 1966। भविष्य के अमीरात का तट, मुसंदम प्रायद्वीप और होर्मुज़ जलडमरूमध्य; कक्षा से अभी कोई शहर नहीं दिखता।",
+      from: "जेमिनी XII से (दृश्य का केंद्र: होर्मुज़ जलडमरूमध्य, अनुमानित)",
+      at: "ट्रूशियल तट और मुसंदम",
+    },
+    deira_al_ras_1960s: {
+      title: "अल रास, देइरा, 1960 के दशक का मध्य",
+      note: "क्रीक के मुहाने पर नई दीवार के पास देइरा तट पर ढो नावें, पीछे मूँगा-पत्थर के नीचे घर और पवन-मीनारें। तारीख़ और देखने की जगह अनुमानित।",
+      from: "क्रीक के मुहाने के ऊपर (अनुमानित)",
+      at: "अल रास, देइरा",
+    },
+    union_house_1971: {
+      title: "यूएई के गठन के दिन यूनियन हाउस, 2 दिसंबर 1971",
+      note: "शेख़ ज़ायद और शारजाह, दुबई, अजमान व फ़ुजैरा के शासक, उम्म अल क़ुवैन के युवराज के साथ, यूएई का झंडा पहली बार फहराए जाने के बाद। समुद्र-तट वाला यह विला अब इतिहाद संग्रहालय का हिस्सा है।",
+      from: "यूनियन हाउस की छत",
+      at: "यूनियन हाउस",
+    },
   },
   ur: {
     palm_iss_2005: {
@@ -3615,6 +3705,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "ISS سے (منظر کا مرکز: ام القوین)",
       at: "ام القوین لیگون",
     },
+    trucial_coast_gemini_1966: {
+      title: "جیمنی XII سے ساحلِ متصالح، نومبر 1966",
+      note: "NASA S66-63486، 13 نومبر 1966۔ مستقبل کے امارات کا ساحل، مسندم جزیرہ نما اور آبنائے ہرمز؛ مدار سے ابھی کوئی شہر نظر نہیں آتا۔",
+      from: "جیمنی XII سے (منظر کا مرکز: آبنائے ہرمز، تخمینی)",
+      at: "ساحلِ متصالح اور مسندم",
+    },
+    deira_al_ras_1960s: {
+      title: "الراس، دیرہ، 1960 کی دہائی کا وسط",
+      note: "کریک کے دہانے پر نئی دیوار کے قریب دیرہ کے ساحل پر دھاؤ، پیچھے مرجانی پتھر کے نیچے گھر اور برجیل۔ تاریخ اور تصویر لینے کا مقام تخمینی۔",
+      from: "کریک کے دہانے کے اوپر (تخمینی)",
+      at: "الراس، دیرہ",
+    },
+    union_house_1971: {
+      title: "متحدہ عرب امارات کے قیام کے دن یونین ہاؤس، 2 دسمبر 1971",
+      note: "شیخ زاید اور شارجہ، دبئی، عجمان اور فجیرہ کے حکمران، ام القوین کے ولی عہد کے ساتھ، امارات کا پرچم پہلی بار لہرائے جانے کے بعد۔ ساحل کنارے کا یہ ولا اب اتحاد میوزیم کا حصہ ہے۔",
+      from: "یونین ہاؤس کی چھت",
+      at: "یونین ہاؤس",
+    },
   },
   zh: {
     palm_iss_2005: {
@@ -4216,6 +4324,24 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "NASA ISS039-E-12850，2014 年 4 月 17 日。乌姆盖万潟湖的沙质半岛和岛屿，西南方沿岸是阿治曼和沙迦。",
       from: "从国际空间站拍摄（画面中心：乌姆盖万）",
       at: "乌姆盖万潟湖",
+    },
+    trucial_coast_gemini_1966: {
+      title: "从双子座 12 号看特鲁西尔海岸，1966 年 11 月",
+      note: "NASA S66-63486，1966 年 11 月 13 日。未来阿联酋的海岸、穆桑代姆半岛和霍尔木兹海峡，从轨道上还看不到任何城市。",
+      from: "从双子座 12 号拍摄（画面中心：霍尔木兹海峡，大致）",
+      at: "特鲁西尔海岸与穆桑代姆",
+    },
+    deira_al_ras_1960s: {
+      title: "迪拉的拉斯区，1960 年代中期",
+      note: "迪拉岸边停靠在海湾口新导流墙旁的独桅帆船，后面是珊瑚石低矮房屋和风塔。日期和拍摄点为大致。",
+      from: "海湾口上方（大致）",
+      at: "迪拉拉斯区",
+    },
+    union_house_1971: {
+      title: "阿联酋成立当天的联邦大厦，1971 年 12 月 2 日",
+      note: "扎耶德酋长与沙迦、迪拜、阿治曼和富查伊拉的统治者，以及乌姆盖万王储，在首次升起阿联酋国旗之后。这座海滨别墅如今是联邦博物馆的一部分。",
+      from: "联邦大厦露台",
+      at: "联邦大厦",
     },
   },
 };

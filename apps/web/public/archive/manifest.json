@@ -2303,6 +2303,75 @@
       "sourcePage": "https://commons.wikimedia.org/wiki/File:ISS039-E-12850_-_View_of_United_Arab_Emirates.jpg",
       "src": "/archive/uaq_iss_2014.jpg",
       "emirate": "umm_al_quwain"
+    },
+    {
+      "id": "trucial_coast_gemini_1966",
+      "year": 1966,
+      "kind": "orbital",
+      "title": "The Trucial Coast from Gemini XII, November 1966",
+      "note": "NASA S66-63486, 13 November 1966. The coast of the future Emirates, the Musandam peninsula and the Strait of Hormuz, with no city yet visible from orbit.",
+      "shotFrom": {
+        "lat": 26.0,
+        "lng": 56.0,
+        "label": "From Gemini XII (scene centre: Strait of Hormuz, approx.)"
+      },
+      "subject": {
+        "lat": 25.9,
+        "lng": 56.0,
+        "label": "Trucial Coast and Musandam"
+      },
+      "bearing": null,
+      "credit": "NASA / Gemini XII",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:GT-12_-_EARTH_SKY_-_IRAN,_TRUCIAL_COAST_(s66-63486).jpg",
+      "src": "/archive/trucial_coast_gemini_1966.jpg",
+      "emirate": "ras_al_khaimah"
+    },
+    {
+      "id": "deira_al_ras_1960s",
+      "year": 1965,
+      "kind": "historical",
+      "title": "Al Ras, Deira, mid-1960s",
+      "note": "Dhows on the Deira shore by the new training wall at the Creek mouth, with low coral-stone houses and wind towers behind. Date and viewpoint approximate.",
+      "shotFrom": {
+        "lat": 25.268,
+        "lng": 55.293,
+        "label": "Above the Creek mouth (approx.)"
+      },
+      "subject": {
+        "lat": 25.2715,
+        "lng": 55.2975,
+        "label": "Al Ras, Deira"
+      },
+      "bearing": 45,
+      "credit": "Noor Ali",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:AlRas_Deira_Mid1960s.jpg",
+      "src": "/archive/deira_al_ras_1960s.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "union_house_1971",
+      "year": 1971,
+      "kind": "historical",
+      "title": "Union House on the day the UAE was formed, 2 December 1971",
+      "note": "Sheikh Zayed and the rulers of Sharjah, Dubai, Ajman and Fujairah, with the Crown Prince of Umm Al Quwain, after the first raising of the UAE flag. The beach-side villa is now part of the Etihad Museum.",
+      "shotFrom": {
+        "lat": 25.2434,
+        "lng": 55.2795,
+        "label": "Union House terrace"
+      },
+      "subject": {
+        "lat": 25.2436,
+        "lng": 55.2797,
+        "label": "Union House"
+      },
+      "bearing": null,
+      "credit": "Noor Ali Rashid",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:After_the_flag_raising_ceremony_at_the_Union_House_in_Dubai.jpg",
+      "src": "/archive/union_house_1971.jpg",
+      "emirate": "dubai"
     }
   ]
 }
