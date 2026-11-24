@@ -63,7 +63,10 @@ export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
   const { locale, setLocale, href } = useI18n();
   const theme = useThemeToggle();
   const open = useSyncExternalStore(subscribe, readPinned, () => false);
-  /** Roll out only for a click here, not on every page the open menu follows the visitor to. */
+  /**
+   * Roll out only for a click here, not on every page the open menu follows the visitor to. Cleared once
+   * it has run: Next keeps visited pages hidden, and a page shown again would play it again.
+   */
   const [clicked, setClicked] = useState(false);
   const label = LABELS[locale];
 
@@ -72,6 +75,7 @@ export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
       {open && (
         <div
           id="site-menu"
+          onAnimationEnd={() => setClicked(false)}
           className={`flex h-11 min-w-0 shrink-0 basis-full items-center gap-2 overflow-hidden min-[360px]:gap-3 min-[390px]:gap-4 max-md:order-last max-md:-mb-(--bar-pb) max-md:mt-(--bar-pb) max-md:before:absolute max-md:before:inset-x-0 max-md:before:h-px max-md:before:self-start max-md:before:bg-white/12 md:h-9 md:basis-auto ${clicked ? "menu-row" : ""}`}
         >
           {links.length > 0 && (
