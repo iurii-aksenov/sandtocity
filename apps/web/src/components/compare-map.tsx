@@ -60,6 +60,8 @@ type Props = {
   bbox: Corner;
   /** Year of the left frame: picks the whole-country layer shown around it. */
   beforeYear: number;
+  /** Year of the right frame: around it the regional layers of that year, unless `sharpNow`. */
+  afterYear: number;
   beforeLabel: string;
   afterLabel: string;
   /** The labels beside the line open a year menu: the left winter, and "now" or a winter on the right. */
@@ -126,28 +128,22 @@ const COUNTRY_BOUNDS: [[number, number], [number, number]] = [
 ];
 
 /**
- * Outside a winter frame there are no old pixels. Showing today's picture there in full
- * colour reads as "1990 already had the Palm", so it is greyed as context only. Opaque and only
- * slightly dimmed: at 35 % over the dark background it read as a black hole around the frames.
+ * The live picture in full colour over a dark background, on both sides: the map is never greyed
+ * or dimmed. Around a winter frame the regional layers of that year (`putCity`) cover it.
  */
-type RasterPaint = { "raster-saturation": number; "raster-opacity": number; "raster-brightness-max": number };
-const CONTEXT_PAINT: RasterPaint = { "raster-saturation": -1, "raster-opacity": 1, "raster-brightness-max": 0.8 };
-const LIVE_PAINT: RasterPaint = { "raster-saturation": 0, "raster-opacity": 1, "raster-brightness-max": 1 };
-
-/** The live picture over a dark background; the country layer is added later by `putCountry`. */
-function styleWith(paint: RasterPaint): maplibregl.StyleSpecification {
+function liveStyle(): maplibregl.StyleSpecification {
   const base = SATELLITE_STYLE as maplibregl.StyleSpecification;
   return {
     ...base,
     layers: [
       { id: "bg", type: "background", paint: { "background-color": "#0a0a0a" } },
-      { id: "satellite", type: "raster", source: "satellite", paint },
+      { id: "satellite", type: "raster", source: "satellite" },
     ],
   };
 }
 
 /**
- * The old side gets the whole-country Landsat winter over the greyed context, so outside the
+ * The old side gets the whole-country Landsat winter over the live picture, so outside the
  * place's frame it still shows the past (a different year, said in a caption), not today.
  * It replaces any older one and sits under the place's frame.
  */
@@ -172,7 +168,8 @@ function firstAbove(map: maplibregl.Map, kind: "country" | "city"): string | und
         (kind === "country" && l.id.startsWith("city-")) ||
         l.id.startsWith("nbimg-") ||
         l.id === "nb-fill" ||
-        l.id === "before",
+        l.id === "before" ||
+        l.id === "after",
     )?.id;
 }
 
@@ -252,6 +249,7 @@ export default function CompareMap({
   sharpNow,
   bbox,
   beforeYear,
+  afterYear,
   beforeLabel,
   afterLabel,
   beforePick,
@@ -269,6 +267,8 @@ export default function CompareMap({
   const countryYear = countryThenYear(beforeYear);
   // Drawn wherever it has tiles, whatever the place.
   const cityYear = cityThenYear(beforeYear);
+  // The right side around its winter frame: the same year's regional layers; live picture for "now".
+  const afterCityYear = sharpNow ? null : cityThenYear(afterYear);
   const { t } = useI18n();
   const inset = useChromeInset();
   const backRef = useRef<HTMLDivElement>(null);
@@ -280,6 +280,7 @@ export default function CompareMap({
   const sharpRef = useRef(sharpNow);
   const countryYearRef = useRef(countryYear);
   const cityYearRef = useRef(cityYear);
+  const afterCityYearRef = useRef(afterCityYear);
   // Set once the first idle has put the then-layers; year changes before that wait for it.
   const thenReady = useRef(false);
   const bboxKey = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
@@ -344,14 +345,14 @@ export default function CompareMap({
     const backMap = new maplibregl.Map({
       ...shared,
       container: backEl,
-      style: styleWith(sharpRef.current ? LIVE_PAINT : CONTEXT_PAINT),
+      style: liveStyle(),
     });
     const frontMap = new maplibregl.Map({
       ...shared,
       container: frontEl,
       // The country layer comes once the map has drawn: its first PMTiles reads are slow on a cold
       // edge and should not hold back the place's own frame.
-      style: styleWith(CONTEXT_PAINT),
+      style: liveStyle(),
     });
     back.current = backMap;
     front.current = frontMap;
@@ -383,6 +384,7 @@ export default function CompareMap({
       thenReady.current = true;
     });
     if (!sharpRef.current) placeImage(backMap, "after", afterUrl.current);
+    backMap.once("idle", () => putCity(backMap, afterCityYearRef.current));
 
     const sync = () => {
       frontMap.jumpTo({
@@ -502,6 +504,13 @@ export default function CompareMap({
   }, [cityYear]);
 
   useEffect(() => {
+    const map = back.current;
+    if (!map || afterCityYearRef.current === afterCityYear) return;
+    afterCityYearRef.current = afterCityYear;
+    whenLoaded(map, () => putCity(map, afterCityYear));
+  }, [afterCityYear]);
+
+  useEffect(() => {
     const map = front.current;
     if (!map) return;
     const apply = () => {
@@ -519,10 +528,6 @@ export default function CompareMap({
     const apply = () => {
       if (map.getLayer("after")) map.removeLayer("after");
       if (map.getSource("after")) map.removeSource("after");
-      const paint = sharpNow ? LIVE_PAINT : CONTEXT_PAINT;
-      for (const key of Object.keys(paint) as (keyof RasterPaint)[]) {
-        map.setPaintProperty("satellite", key, paint[key]);
-      }
       if (sharpNow) return;
       map.addSource("after", { type: "image", url: afterSrc, coordinates: corners(bboxRef.current) });
       // Under the photo pins and outlines, over the live picture.

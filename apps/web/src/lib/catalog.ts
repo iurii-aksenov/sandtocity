@@ -56,8 +56,8 @@ export const HAS_COUNTRY_THEN = COUNTRY_THEN_BASE !== "";
 /**
  * The whole-country layers (1990, 2000) around frames on the swipe map. Off: at 30 m with one
  * stretch they look blurry and green next to the frames. Dubai has its own layer for every year,
- * drawn with the same look as its frames (`--look`); elsewhere the old side shows today's picture,
- * greyed, and the frames are windows into the past. The photo map keeps its own "map of 1990".
+ * drawn with the same look as its frames (`--look`); elsewhere the map shows today's picture
+ * in colour, and the frames are windows into the past. The photo map keeps its own "map of 1990".
  */
 export const COUNTRY_AROUND = false;
 

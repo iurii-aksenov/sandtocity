@@ -746,6 +746,7 @@ export default function Explorer() {
             sharpNow={sharpNow}
             bbox={[area.bbox[0], area.bbox[1], area.bbox[2], area.bbox[3]]}
             beforeYear={beforeFrame.year}
+            afterYear={afterFrame.year}
             beforeLabel={`${beforeFrame.year}`}
             afterLabel={`${afterFrame.year}`}
             beforePick={beforePick}
