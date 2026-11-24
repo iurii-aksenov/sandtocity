@@ -948,10 +948,11 @@ export default function Explorer() {
         </aside>
       )}
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20">
+      {/* No z-index on the header itself: the bar and its menu row sit above the side column (z-30), the cards under the bar below it. */}
+      <header className="pointer-events-none absolute inset-x-0 top-0">
         {/* One solid bar edge to edge, one row: the wordmark and UAE 55 after it, the sections, then search and the menu. */}
         <div
-          className={`pointer-events-auto relative flex items-center gap-3 border-b border-white/12 pb-1 pt-[max(0.25rem,env(safe-area-inset-top))] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:pb-1.5 sm:pt-[max(0.375rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-3 ${BAR}`}
+          className={`pointer-events-auto relative z-40 flex items-center gap-3 border-b border-white/12 pb-1 pt-[max(0.25rem,env(safe-area-inset-top))] ps-[max(1rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] sm:pb-1.5 sm:pt-[max(0.375rem,env(safe-area-inset-top))] sm:ps-5 sm:pe-3 ${BAR}`}
         >
           <div className="flex min-w-0 items-center gap-2 text-base leading-none min-[375px]:text-lg sm:text-xl">
             {/* One name, no mark: SAND TO CITY / UAE 55. */}
@@ -975,7 +976,7 @@ export default function Explorer() {
           </div>
         </div>
 
-        <div className="px-3 sm:px-5">
+        <div className="relative z-20 px-3 sm:px-5">
         {mine != null && beforeFrame && (
           <div className="pointer-events-auto mt-2 flex max-w-md items-start gap-2 border border-sand/35 bg-ink px-3.5 py-2.5 animate-fade">
             <div className="min-w-0 flex-1">

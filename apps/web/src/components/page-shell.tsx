@@ -30,33 +30,36 @@ export default function PageShell({
 }) {
   const width = wide ? "max-w-6xl" : "max-w-3xl";
   const { t, href: to } = useI18n();
-  const link = (href: string, id: "how" | "about" | "places" | "photos" | "map", label: string) => (
-    <Link
-      href={to(href)}
-      aria-current={current === id ? "page" : undefined}
-      className={`caps whitespace-nowrap px-3 py-1.5 underline-offset-[6px] transition ${
-        current === id ? "text-white underline decoration-1" : "text-white/60 hover:text-white"
-      }`}
-    >
-      {label}
-    </Link>
-  );
+  const sections = [
+    { href: "/places", label: t.places, current: current === "places" },
+    { href: "/photos", label: t.modes.photos, current: current === "photos" },
+    { href: "/about", label: t.about, current: current === "about" || current === "how" },
+  ];
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-white/20 bg-background/90 backdrop-blur-md">
-        <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3`}>
+        <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} items-center gap-x-2 px-4 py-3`}>
           {/* One name, no mark: SAND TO CITY / UAE 55, as on the map. */}
           <Link href={to("/")} aria-label={SITE.title} className="me-auto flex items-center gap-2 text-xl leading-none text-foreground">
             <Wordmark />
             <Uae55Badge slash />
           </Link>
-          <nav className="order-last -ms-3 flex w-full items-center gap-0.5 sm:order-none sm:ms-0 sm:w-auto">
-            {link("/", "map", t.map)}
-            {link("/places", "places", t.places)}
-            {link("/photos", "photos", t.modes.photos)}
-            {link("/about", current === "how" ? "how" : "about", t.about)}
+          {/* Phones: the sections are in the menu row, the wordmark leads to the map. */}
+          <nav className="hidden items-center gap-0.5 sm:flex">
+            {[{ href: "/", label: t.map, current: current === "map" }, ...sections].map((l) => (
+              <Link
+                key={l.href}
+                href={to(l.href)}
+                aria-current={l.current ? "page" : undefined}
+                className={`caps whitespace-nowrap px-3 py-1.5 underline-offset-[6px] transition ${
+                  l.current ? "text-white underline decoration-1" : "text-white/60 hover:text-white"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
           </nav>
-          <SiteMenu />
+          <SiteMenu links={sections} />
         </div>
       </header>
       {cover && (bleed ? cover : <div className="mx-auto max-w-6xl sm:px-4 sm:pt-4">{cover}</div>)}

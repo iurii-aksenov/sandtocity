@@ -210,6 +210,17 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
   animation: fade-in 480ms ease-out both;
 }
 
+/* The site menu's row rolls out from under the header bar (site-menu.tsx clips it). */
+@keyframes menu-row {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.menu-row {
+  animation: menu-row 220ms ease-out;
+}
+
 /*
  * Magazine covers (cover.tsx). The text sits on photographs, so it keeps the dark theme's colours
  * in the light theme too.
@@ -320,7 +331,8 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
   .collage-loop,
   .swipe-clip,
   .swipe-unclip,
-  .swipe-track {
+  .swipe-track,
+  .menu-row {
     animation: none;
   }
 }
