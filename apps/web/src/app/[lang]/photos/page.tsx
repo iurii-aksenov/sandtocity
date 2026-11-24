@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
-import { CollageLoop, Department, Lede, RHYTHM } from "@/components/cover";
+import { CollageLoop, Department, Lede } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
 import {
   ARCHIVE,
@@ -133,24 +133,24 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
 
       {groups.map((g, gi) => (
         <Department key={g.id} id={g.id} index={gi + 1} title={g.name} count={g.photos.length}>
-          {/* Columns, not rows: pictures of different shapes, so the cards fall out of step as in a journal. */}
-          <ul className="columns-2 gap-x-3 sm:columns-3 sm:gap-x-5">
-            {g.photos.map((p, i) => {
+          {/* Rows of one shape, not columns: read across, the years only go up. */}
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-9">
+            {g.photos.map((p) => {
               const name = nameOf(p);
               return (
-                <li key={p.id} className="mb-7 break-inside-avoid sm:mb-9">
+                <li key={p.id}>
                   <Link href={onMap(p)} title={name} className="group block">
                     <div className="overflow-hidden bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photoThumb(p)}
-                        // Portrait crops of a 4:3 thumbnail blur on a wide card: the 1200 px copy covers those.
+                        // The 240 px thumbnail blurs on a wide card: the 1200 px copy covers those.
                         srcSet={`${photoThumb(p)} 240w, ${photoLarge(p)} 1200w`}
                         sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 50vw"
                         alt={titleWithYears(name, p, ", ", rtl)}
                         loading="lazy"
                         decoding="async"
-                        className={`${RHYTHM[i % RHYTHM.length]} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
+                        className="aspect-[4/3] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
                       />
                     </div>
                     <p className="mt-2.5 line-clamp-1 text-[13px] text-white/60 transition-colors group-hover:text-white">{caption(p)}</p>
