@@ -1,0 +1,241 @@
+{
+  "id": "barakah",
+  "title": "Barakah Nuclear Plant",
+  "emirate": "abu_dhabi",
+  "bbox": [
+    52.18,
+    23.925,
+    52.3,
+    24.01
+  ],
+  "frames": [
+    {
+      "year": 1987,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1987.jpg",
+      "webp": "/samples/barakah/1987.webp",
+      "v": "dd4552be"
+    },
+    {
+      "year": 1988,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1988.jpg",
+      "webp": "/samples/barakah/1988.webp",
+      "v": "b2b74807"
+    },
+    {
+      "year": 1989,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1989.jpg",
+      "webp": "/samples/barakah/1989.webp",
+      "v": "bbb30a01"
+    },
+    {
+      "year": 1990,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1990.jpg",
+      "webp": "/samples/barakah/1990.webp",
+      "v": "967850da"
+    },
+    {
+      "year": 1991,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1991.jpg",
+      "webp": "/samples/barakah/1991.webp",
+      "v": "8ff5b453"
+    },
+    {
+      "year": 1993,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1993.jpg",
+      "webp": "/samples/barakah/1993.webp",
+      "v": "1596e29d"
+    },
+    {
+      "year": 1994,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1994.jpg",
+      "webp": "/samples/barakah/1994.webp",
+      "v": "d0d8b75a"
+    },
+    {
+      "year": 1995,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1995.jpg",
+      "webp": "/samples/barakah/1995.webp",
+      "v": "b2c1212a"
+    },
+    {
+      "year": 1996,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1996.jpg",
+      "webp": "/samples/barakah/1996.webp",
+      "v": "e6001d86"
+    },
+    {
+      "year": 1997,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1997.jpg",
+      "webp": "/samples/barakah/1997.webp",
+      "v": "7470c43c"
+    },
+    {
+      "year": 1998,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1998.jpg",
+      "webp": "/samples/barakah/1998.webp",
+      "v": "36d2d3fe"
+    },
+    {
+      "year": 1999,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/1999.jpg",
+      "webp": "/samples/barakah/1999.webp",
+      "v": "99775255"
+    },
+    {
+      "year": 2000,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/2000.jpg",
+      "webp": "/samples/barakah/2000.webp",
+      "v": "eabcc68c"
+    },
+    {
+      "year": 2001,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/2001.jpg",
+      "webp": "/samples/barakah/2001.webp",
+      "v": "72d75ba9"
+    },
+    {
+      "year": 2002,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/2002.jpg",
+      "webp": "/samples/barakah/2002.webp",
+      "v": "71b24598"
+    },
+    {
+      "year": 2003,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/2003.jpg",
+      "webp": "/samples/barakah/2003.webp",
+      "v": "a8b27664"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/2008.jpg",
+      "webp": "/samples/barakah/2008.webp",
+      "v": "d4ba55d7"
+    },
+    {
+      "year": 2011,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/2011.jpg",
+      "webp": "/samples/barakah/2011.webp",
+      "v": "887554d4"
+    },
+    {
+      "year": 2015,
+      "label": "Landsat",
+      "metres": 30,
+      "src": "/samples/barakah/2015.jpg",
+      "webp": "/samples/barakah/2015.webp",
+      "v": "6da25bb8"
+    },
+    {
+      "year": 2017,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2017.jpg",
+      "webp": "/samples/barakah/2017.webp",
+      "v": "bd6c6117"
+    },
+    {
+      "year": 2018,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2018.jpg",
+      "webp": "/samples/barakah/2018.webp",
+      "v": "93249d13"
+    },
+    {
+      "year": 2020,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2020.jpg",
+      "webp": "/samples/barakah/2020.webp",
+      "v": "aeea717f"
+    },
+    {
+      "year": 2021,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2021.jpg",
+      "webp": "/samples/barakah/2021.webp",
+      "v": "ceb13c10"
+    },
+    {
+      "year": 2022,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2022.jpg",
+      "webp": "/samples/barakah/2022.webp",
+      "v": "a7a41841"
+    },
+    {
+      "year": 2023,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2023.jpg",
+      "webp": "/samples/barakah/2023.webp",
+      "v": "f098fe3f"
+    },
+    {
+      "year": 2024,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2024.jpg",
+      "webp": "/samples/barakah/2024.webp",
+      "v": "6af4cce1"
+    },
+    {
+      "year": 2025,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2025.jpg",
+      "webp": "/samples/barakah/2025.webp",
+      "v": "14effbd0"
+    },
+    {
+      "year": 2026,
+      "label": "Sentinel-2",
+      "metres": 10,
+      "src": "/samples/barakah/2026.jpg",
+      "webp": "/samples/barakah/2026.webp",
+      "v": "285ee8c7"
+    }
+  ],
+  "video": "/samples/barakah/timelapse_1987_2026.mp4",
+  "thumb": "/samples/barakah/thumb.webp",
+  "defaultBefore": 1987,
+  "defaultAfter": 2026
+}

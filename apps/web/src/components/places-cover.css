@@ -1,0 +1,208 @@
+/*
+ * The cover of Places (places-cover.tsx). Everything is laid out in hundredths of the cover's width
+ * (cqw), so the circles, their holes in the map and the flight between them scale together.
+ * Each circle carries its place three times: --p* on a phone, --d* on a desktop, --m* on the map.
+ */
+.pc-stage {
+  container-type: inline-size;
+  position: relative;
+  max-width: 120rem;
+  margin-inline: auto;
+}
+
+.pc-inner {
+  --pile: calc(var(--ph) * 1cqw);
+  --gap: 6cqw;
+  /* The map is wider than a phone: the phone looks at its middle. */
+  --map-w: calc(100cqw / var(--span));
+  --map-x: calc(var(--from) * var(--map-w) * -1);
+  --hole: 0.1;
+  position: relative;
+  /* A layer of its own: the circles stay under the sticky header, the line inverts the paper too. */
+  isolation: isolate;
+  padding-top: calc(var(--pile) + var(--gap));
+  background: var(--background);
+}
+
+.pc-map {
+  position: relative;
+  overflow: hidden;
+  height: calc(var(--map-w) / var(--ratio));
+  background: #16222c;
+}
+
+.pc-map img {
+  position: absolute;
+  top: 0;
+  left: var(--map-x);
+  width: var(--map-w);
+  max-width: none;
+  height: 100%;
+}
+
+.pc-cut,
+.pc-hole,
+.pc-chip {
+  --x: var(--px);
+  --y: var(--py);
+  --r: var(--pr);
+  --hx: calc(var(--map-x) + var(--mx) * var(--map-w) / 100);
+  --hy: calc(var(--pile) + var(--gap) + var(--my) * var(--map-w) / var(--ratio) / 100);
+}
+
+.pc-cut {
+  position: absolute;
+  left: calc((var(--x) - var(--r)) * 1cqw);
+  top: calc((var(--y) - var(--r)) * 1cqw);
+  z-index: var(--z);
+  width: calc(var(--r) * 2cqw);
+  height: calc(var(--r) * 2cqw);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--tint);
+  outline-offset: 2px;
+  animation: pc-rise 1.25s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 45ms + 150ms);
+  /* The flight holds `transform`; the hover uses `scale`, so neither waits for the other. */
+  transition: scale 0.35s ease-out;
+}
+
+.pc-cut img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease-out;
+}
+
+/* Each circle leaves its hole in the map and comes up to its place in the pile. */
+@keyframes pc-rise {
+  from {
+    transform: translate(calc(var(--hx) - var(--x) * 1cqw), calc(var(--hy) - var(--y) * 1cqw)) scale(var(--hole));
+  }
+}
+
+.pc-hole {
+  position: absolute;
+  left: calc(var(--hx) - var(--r) * var(--hole) * 1cqw);
+  top: calc(var(--hy) - var(--r) * var(--hole) * 1cqw);
+  z-index: 1;
+  width: calc(var(--r) * var(--hole) * 2cqw);
+  height: calc(var(--r) * var(--hole) * 2cqw);
+  border-radius: 50%;
+  background: var(--background);
+  transition:
+    scale 0.35s ease-out,
+    opacity 0.35s ease-out;
+}
+
+/* A finger needs more than a hole of seven pixels. */
+.pc-hole::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+
+/* The picture fades to paper, not the circle: overlapping circles would show through each other. */
+.pc-inner[data-active] .pc-cut:not([data-on]) {
+  background: var(--background);
+}
+
+.pc-inner[data-active] .pc-cut:not([data-on]) img {
+  opacity: 0.35;
+}
+
+.pc-inner[data-active] .pc-hole:not([data-on]) {
+  opacity: 0.55;
+}
+
+.pc-cut[data-on] {
+  z-index: 40;
+  scale: 1.08;
+}
+
+.pc-hole[data-on] {
+  z-index: 2;
+  scale: 1.5;
+}
+
+/* From the circle to its hole. Inverts what it crosses, so it reads on paper, sea and sand. */
+.pc-line {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.pc-line line {
+  stroke: #fff;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.pc-desk {
+  display: none;
+}
+
+.pc-chip {
+  position: absolute;
+  z-index: 50;
+  padding: 0.3rem 0.55rem;
+  background: var(--foreground);
+  color: var(--background);
+  white-space: nowrap;
+  pointer-events: none;
+  /* Slides from its left end to its right end across the cover, so it never leaves it. */
+  translate: calc(var(--side) * -1%) 0;
+}
+
+.pc-chip[data-at="cut"] {
+  left: calc(var(--x) * 1cqw);
+  top: calc((var(--y) + var(--r) * 1.08) * 1cqw + 0.4rem);
+}
+
+.pc-chip[data-at="hole"] {
+  left: var(--hx);
+  top: calc(var(--hy) + var(--r) * var(--hole) * 1.5cqw + 0.5rem);
+}
+
+@media (min-width: 640px) {
+  .pc-inner {
+    --pile: calc(var(--dh) * 1cqw);
+    --gap: 3cqw;
+    --map-w: 100cqw;
+    --map-x: 0px;
+    --hole: 0.12;
+  }
+
+  .pc-cut,
+  .pc-hole,
+  .pc-chip {
+    --x: var(--dx);
+    --y: var(--dy);
+    --r: var(--dr);
+  }
+
+  .pc-desk {
+    display: block;
+  }
+
+  .pc-phone {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-cut {
+    animation: none;
+    transition: none;
+  }
+
+  .pc-cut img,
+  .pc-hole {
+    transition: none;
+  }
+}

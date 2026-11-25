@@ -1,8 +1,7 @@
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * The magazine spread that opens Places, Photos, How it works and About: a text page on one side
+ * The magazine spread that opens How it works and About: a text page on one side
  * (kicker, the title in the serif, an optional strip under it) and a square picture on the other.
  * On a phone the picture comes first, then the title. The picture box keeps the dark theme's text
  * colours (`.on-photo`), whatever the theme: its labels sit on photographs.
@@ -235,38 +234,6 @@ export function CollageLoop({ title, items }: { title: ReactNode; items: Collage
         </ul>
       </div>
     </section>
-  );
-}
-
-export type MosaicTile = { href: string; src: string; alt: string; name: string; position?: string };
-
-/**
- * The cover of Places: the map cut into squares, nine places from above in their latest winter,
- * set edge to edge with a hairline between them like prints on a light table. Each square opens its
- * place; its name shows on hover. The squares come up one after another.
- */
-export function MapMosaic({ tiles }: { tiles: MosaicTile[] }) {
-  return (
-    <ul dir="ltr" className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-px bg-black">
-      {tiles.map((tile, i) => (
-        <li key={tile.href} className="relative overflow-hidden">
-          <Link href={tile.href} className="group block size-full">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={tile.src}
-              alt={tile.alt}
-              fetchPriority={i < 3 ? "high" : "auto"}
-              decoding="async"
-              className="strip-band absolute inset-0 size-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.06]"
-              style={{ objectPosition: tile.position, animationDelay: `${i * 90}ms` }}
-            />
-            <span className="caps absolute bottom-2 start-2 bg-black/60 px-1.5 py-0.5 text-[10px] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-              {tile.name}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 
