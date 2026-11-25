@@ -1,9 +1,9 @@
 // Tells Bing, Yandex and the other IndexNow engines (Bing's index is also what Copilot reads) that pages changed.
 // Run by hand after a deploy that adds or rewrites pages:
-//   node scripts/indexnow.mjs            every page of the live sitemap
+//   node scripts/indexnow.mjs            every page, in every language
 //   node scripts/indexnow.mjs /places    only the pages whose path contains the word
 // The key is public by design: the engines check that the site serves it as /<key>.txt, so it is read from there (public/).
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const SITE = "https://sandtocity.ae";
@@ -15,13 +15,23 @@ if (!file) {
 }
 const KEY = path.basename(file, ".txt");
 
-const xml = await (await fetch(`${SITE}/sitemap.xml`, { headers: { "User-Agent": "Mozilla/5.0" } })).text();
-const only = process.argv[2];
-const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => !only || new URL(u).pathname.includes(only));
-if (!urlList.length) {
-  console.error("indexnow: no pages found in the sitemap");
-  process.exit(1);
+// The pages of src/app/sitemap.ts, from the same data: the live sitemap is behind the bot check, and a script must not pose as a browser.
+const read = (file) => readFile(path.resolve(PUBLIC, "..", file), "utf8");
+const locales = JSON.parse((await read("src/lib/locale.ts")).match(/LOCALES = (\[[^\]]+\])/)[1]);
+const emirates = [...(await read("src/lib/emirates.ts")).matchAll(/{ id: "([a-z_]+)"/g)].map((m) => m[1]);
+const areas = JSON.parse(await read("public/samples/catalog.json")).areas.map((a) => a.id);
+const slug = (id) => id.replace(/_/g, "-");
+const paths = ["/", "/places", "/photos", "/how-it-works", "/about", ...emirates.map((e) => `/emirates/${slug(e)}`), ...areas.map((a) => `/places/${slug(a)}`)];
+const only = process.argv.slice(2).find((a) => !a.startsWith("--"));
+const urlList = locales
+  .flatMap((l) => paths.map((p) => (l === "en" ? p : p === "/" ? `/${l}` : `/${l}${p}`)))
+  .filter((p) => !only || p.includes(only))
+  .map((p) => `${SITE}${p === "/" ? "" : p}`);
+if (process.argv.includes("--dry")) {
+  console.log(`indexnow: would send ${urlList.length} pages\n${urlList.slice(0, 12).join("\n")}`);
+  process.exit(0);
 }
+
 const res = await fetch("https://api.indexnow.org/indexnow", {
   method: "POST",
   headers: { "Content-Type": "application/json; charset=utf-8" },
