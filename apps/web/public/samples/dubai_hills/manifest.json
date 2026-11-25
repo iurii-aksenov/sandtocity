@@ -324,6 +324,6 @@
   ],
   "video": "/samples/dubai_hills/timelapse_1986_2026.mp4",
   "thumb": "/samples/dubai_hills/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

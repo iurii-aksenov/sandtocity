@@ -219,7 +219,7 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
       </section>
 
       <div className="mt-12">
-        <MapButton label={page.open} to={`/?area=${lead.area.id}&mode=swipe&year=${lead.first}`} />
+        <MapButton label={page.open} to={`/?area=${lead.area.id}&mode=swipe&year=${lead.area.defaultBefore}`} />
       </div>
       <p className="mt-12 border-t border-white/8 pt-6 text-sm text-mist">{ATTRIBUTION}.</p>
     </PageShell>

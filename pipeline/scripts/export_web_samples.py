@@ -74,6 +74,10 @@ STORY = [
     "wadi_wurayah",
 ]
 
+# The winter a place opens on, next to today (the nearest one it has): the first that every place has without
+# holes, with the 15 m band and before the Palm. The years before it are 30 m and stay on the timeline.
+OPEN_YEAR = 2001
+
 # Years checked by eye and rejected.
 SKIP_YEARS = {
     "marina_palm": {2009},  # 18 Nov 2026: Landsat 7 stripes and cloud-mask patches on the sea
@@ -446,10 +450,7 @@ def main() -> None:
             "frames": years,
             "video": f"/samples/{name}/{video_name}",
             "thumb": f"/samples/{name}/thumb.webp",
-            # Open on the first 30 m frame. A 60 m MSS swath is a rough intro, not the first impression.
-            "defaultBefore": next(
-                (y["year"] for y in years if y["metres"] <= 30), years[0]["year"]
-            ),
+            "defaultBefore": min((y["year"] for y in years), key=lambda y: abs(y - OPEN_YEAR)),
             "defaultAfter": years[-1]["year"],
         }
         (dest / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")

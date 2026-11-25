@@ -308,6 +308,6 @@
   ],
   "video": "/samples/rak_old_town/timelapse_1986_2026.mp4",
   "thumb": "/samples/rak_old_town/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

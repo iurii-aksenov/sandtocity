@@ -316,6 +316,6 @@
   ],
   "video": "/samples/ajman_corniche/timelapse_1986_2026.mp4",
   "thumb": "/samples/ajman_corniche/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

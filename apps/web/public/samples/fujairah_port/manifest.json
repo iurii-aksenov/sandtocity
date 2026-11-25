@@ -284,6 +284,6 @@
   ],
   "video": "/samples/fujairah_port/timelapse_1986_2026.mp4",
   "thumb": "/samples/fujairah_port/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

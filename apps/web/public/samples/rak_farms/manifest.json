@@ -308,6 +308,6 @@
   ],
   "video": "/samples/rak_farms/timelapse_1986_2026.mp4",
   "thumb": "/samples/rak_farms/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

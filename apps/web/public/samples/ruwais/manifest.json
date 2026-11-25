@@ -260,6 +260,6 @@
   ],
   "video": "/samples/ruwais/timelapse_1986_2026.mp4",
   "thumb": "/samples/ruwais/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

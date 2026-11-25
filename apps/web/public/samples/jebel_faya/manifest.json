@@ -252,6 +252,6 @@
   ],
   "video": "/samples/jebel_faya/timelapse_1986_2026.mp4",
   "thumb": "/samples/jebel_faya/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

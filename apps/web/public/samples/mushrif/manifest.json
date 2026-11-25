@@ -324,6 +324,6 @@
   ],
   "video": "/samples/mushrif/timelapse_1986_2026.mp4",
   "thumb": "/samples/mushrif/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

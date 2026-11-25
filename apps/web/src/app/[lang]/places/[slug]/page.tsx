@@ -196,10 +196,10 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
 
       <div className="mt-6 flex flex-wrap gap-3">
         <QuietLink
-          href={mapHref({ mode: "swipe", year: info.first, after: info.last })}
+          href={mapHref({ mode: "swipe", year: area.defaultBefore, after: info.last })}
           className="inline-flex items-center gap-2 rounded-none bg-sand px-5 py-2.5 caps text-ink hover:brightness-105"
         >
-          {page.swipe(info.first, info.last)}
+          {page.swipe(area.defaultBefore, info.last)}
         </QuietLink>
         <QuietLink
           href={mapHref({ mode: "animate", year: info.first })}
@@ -331,7 +331,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       </section>
 
       <div className="mt-10">
-        <MapButton label={page.open} to={`/?area=${area.id}&mode=swipe&year=${info.first}`} />
+        <MapButton label={page.open} to={`/?area=${area.id}&mode=swipe&year=${area.defaultBefore}`} />
       </div>
       <p className="mt-12 border-t border-white/8 pt-6 text-sm text-mist">{ATTRIBUTION}.</p>
     </PageShell>

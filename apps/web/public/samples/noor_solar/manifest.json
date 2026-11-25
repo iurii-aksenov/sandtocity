@@ -284,6 +284,6 @@
   ],
   "video": "/samples/noor_solar/timelapse_1987_2026.mp4",
   "thumb": "/samples/noor_solar/thumb.webp",
-  "defaultBefore": 1987,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }

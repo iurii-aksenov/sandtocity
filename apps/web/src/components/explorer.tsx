@@ -99,8 +99,12 @@ function yearsForArea(id: string, shared: ShareParams | null, since: number | nu
   // A shared year that is not (or no longer) a frame opens the nearest one, as the link preview
   // does (seo.ogPair), not the first winter: rejected years leave gaps in the list.
   const sharedYear = shared?.year != null && current.frames.length ? nearestFrame(current, shared.year).year : undefined;
+  // An old `mode=animate` link without a year plays every winter.
+  const start = shared?.mode === "animate" ? current.frames[0]?.year : undefined;
+  const before = since != null ? nearestFrame(current, since).year : (sharedYear ?? start ?? current.defaultBefore);
   return {
-    before: since != null ? nearestFrame(current, since).year : (sharedYear ?? current.defaultBefore),
+    before,
+    opening: since == null && before === current.defaultBefore,
     after: yearOk(shared?.after) ? shared!.after! : current.defaultAfter,
     sharpNow: !(shared && yearOk(shared.after)),
   };
@@ -138,6 +142,8 @@ export default function Explorer() {
   const [before, setBefore] = useState(area?.defaultBefore ?? 1990);
   const [after, setAfter] = useState(area?.defaultAfter ?? 2026);
   const [playing, setPlaying] = useState(false);
+  /** The left year is the one the place opens on, not one the visitor picked: play starts at the first winter. */
+  const [opening, setOpening] = useState(true);
   const [creditsOpen, setCreditsOpen] = useState(false);
   /** The emirate chips over the place list, as over the photo list. */
   const [placeFilter, setPlaceFilter] = useState<string | "all">("all");
@@ -213,6 +219,7 @@ export default function Explorer() {
     if (shared) setQueuedShare(null);
     if (next) {
       setBefore(next.before);
+      setOpening(next.opening);
       setAfter(next.after);
       setSharpNow(next.sharpNow);
       setPlaying(queuedPlay);
@@ -258,6 +265,7 @@ export default function Explorer() {
           const next = yearsForArea(tile.id, shared, shared.since ?? null);
           if (next) {
             setBefore(next.before);
+            setOpening(next.opening);
             setAfter(next.after);
             setSharpNow(next.sharpNow);
           }
@@ -408,6 +416,7 @@ export default function Explorer() {
     // Another tile: the area-change block above picks the frame from `since`.
     if (tile && tile.id !== areaId) setAreaId(tile.id);
     else if (area) setBefore(nearestFrame(area, year).year);
+    setOpening(false);
   };
 
   /** The place in the photo on the Swipe map: its nearest winter on the left, today on the right. */
@@ -499,8 +508,9 @@ export default function Explorer() {
       setPlaying(false);
       return;
     }
-    // From the last winter, start again at the first.
-    if (beforeIdx >= frames.length - 1 && frames[0]) setBefore(frames[0].year);
+    // From the last winter or the year the place opened on, start at the first.
+    if ((opening || beforeIdx >= frames.length - 1) && frames[0]) setBefore(frames[0].year);
+    setOpening(false);
     setSince(null);
     setPlaying(true);
   };
@@ -748,6 +758,7 @@ export default function Explorer() {
         onChange: (v: string) => {
           setPlaying(false);
           setSince(null);
+          setOpening(false);
           setBefore(Number(v));
         },
       }
@@ -1159,6 +1170,7 @@ export default function Explorer() {
                     onPick={(i) => {
                       setPlaying(false);
                       setSince(null);
+                      setOpening(false);
                       setBefore(frames[i].year);
                     }}
                   />

@@ -292,6 +292,6 @@
   ],
   "video": "/samples/jumeirah_world/timelapse_1986_2026.mp4",
   "thumb": "/samples/jumeirah_world/thumb.webp",
-  "defaultBefore": 1986,
+  "defaultBefore": 2001,
   "defaultAfter": 2026
 }
