@@ -13,7 +13,7 @@ import {
   titleWithYears,
   yearColor,
 } from "@/lib/archive";
-import { CATALOG, areaAt, areaById, areasForEmirate, detailUrl, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
+import { CATALOG, areaAt, areaById, areasForEmirate, detailUrls, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
 import { BAR, barLink, HEADER_ICON, ICON_BUTTON, useChromeInset } from "@/lib/chrome";
 import { EMIRATES } from "@/lib/emirates";
 import { dirFor, type Locale } from "@/lib/locale";
@@ -593,7 +593,7 @@ export default function Explorer() {
   const coords = geo ? `${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)}` : null;
   const showsEsri = sharpNow;
   const showsDetail =
-    mode !== "photos" && [beforeFrame?.year, sharpNow ? undefined : afterFrame?.year].some((y) => y != null && detailUrl(y) != null);
+    mode !== "photos" && [beforeFrame?.year, sharpNow ? undefined : afterFrame?.year].some((y) => y != null && detailUrls(y).length > 0);
   const notice = [
     mode === "photos" && selectedPhoto ? `${selectedPhoto.credit}. ${selectedPhoto.license}` : "",
     ATTRIBUTION,

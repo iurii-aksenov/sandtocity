@@ -186,20 +186,12 @@
       "v": "1c9a0444"
     },
     {
-      "year": 2010,
-      "label": "Landsat + ALOS",
-      "metres": 10,
-      "src": "/samples/liwa/2010.jpg",
-      "webp": "/samples/liwa/2010.webp",
-      "v": "077a83f4"
-    },
-    {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,
       "src": "/samples/liwa/2012.jpg",
       "webp": "/samples/liwa/2012.webp",
-      "v": "f1384102"
+      "v": "0ce00e9d"
     },
     {
       "year": 2013,

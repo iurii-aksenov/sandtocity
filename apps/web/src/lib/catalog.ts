@@ -106,11 +106,14 @@ export function cityThenUrl(layer: CityLayer, year: number): string {
  */
 export const DETAIL = { year: 2023, minZoom: 12.5, version: "2026-11-25" } as const;
 
-/** The 1 m layer for a frame year, or null when that winter has none. */
-export function detailUrl(frameYear: number): string | null {
-  if (!HAS_COUNTRY_THEN || frameYear !== DETAIL.year) return null;
-  return `${COUNTRY_THEN_BASE}/satellogic_2022.pmtiles?v=${DETAIL.version}`;
+/** The 1 m layer's files for a frame year (two: R2 takes up to 300 MB a file), or none. */
+export function detailUrls(frameYear: number): readonly string[] {
+  return HAS_COUNTRY_THEN && frameYear === DETAIL.year ? DETAIL_URLS : NO_URLS;
 }
+const NO_URLS: readonly string[] = [];
+const DETAIL_URLS: readonly string[] = ["west", "east"].map(
+  (part) => `${COUNTRY_THEN_BASE}/satellogic_2022_${part}.pmtiles?v=${DETAIL.version}`,
+);
 
 /**
  * Frame, video, thumbnail or link-preview path → the URL the browser loads. `/samples/` and

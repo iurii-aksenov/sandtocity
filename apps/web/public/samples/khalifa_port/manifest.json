@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1987.jpg",
       "webp": "/samples/khalifa_port/1987.webp",
-      "v": "e95ea0d2"
+      "v": "d088bc2a"
     },
     {
       "year": 1988,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1988.jpg",
       "webp": "/samples/khalifa_port/1988.webp",
-      "v": "7eaf7a9d"
+      "v": "0f791302"
     },
     {
       "year": 1989,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1989.jpg",
       "webp": "/samples/khalifa_port/1989.webp",
-      "v": "3a438348"
+      "v": "bf2207c3"
     },
     {
       "year": 1990,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1990.jpg",
       "webp": "/samples/khalifa_port/1990.webp",
-      "v": "cb1d5204"
+      "v": "6807ae30"
     },
     {
       "year": 1992,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1992.jpg",
       "webp": "/samples/khalifa_port/1992.webp",
-      "v": "e0e40087"
+      "v": "27c3289b"
     },
     {
       "year": 1994,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1994.jpg",
       "webp": "/samples/khalifa_port/1994.webp",
-      "v": "b260d30d"
+      "v": "3fbc916c"
     },
     {
       "year": 1995,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1995.jpg",
       "webp": "/samples/khalifa_port/1995.webp",
-      "v": "580196c1"
+      "v": "1e390ef6"
     },
     {
       "year": 1997,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1997.jpg",
       "webp": "/samples/khalifa_port/1997.webp",
-      "v": "f96c238b"
+      "v": "419eb399"
     },
     {
       "year": 1998,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1998.jpg",
       "webp": "/samples/khalifa_port/1998.webp",
-      "v": "a11ca679"
+      "v": "efde8cdc"
     },
     {
       "year": 1999,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/1999.jpg",
       "webp": "/samples/khalifa_port/1999.webp",
-      "v": "6ded40e7"
+      "v": "96ecf5da"
     },
     {
       "year": 2000,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/2000.jpg",
       "webp": "/samples/khalifa_port/2000.webp",
-      "v": "10000f7d"
+      "v": "acc8a7b3"
     },
     {
       "year": 2001,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/2001.jpg",
       "webp": "/samples/khalifa_port/2001.webp",
-      "v": "5935d684"
+      "v": "7a730049"
     },
     {
       "year": 2005,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/2005.jpg",
       "webp": "/samples/khalifa_port/2005.webp",
-      "v": "2f114301"
+      "v": "1906f61d"
     },
     {
       "year": 2006,
@@ -119,31 +119,31 @@
       "metres": 30,
       "src": "/samples/khalifa_port/2006.jpg",
       "webp": "/samples/khalifa_port/2006.webp",
-      "v": "2fd24a65"
+      "v": "146a4370"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/khalifa_port/2007.jpg",
       "webp": "/samples/khalifa_port/2007.webp",
-      "v": "b5abcce2"
+      "v": "dd3d1182"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/khalifa_port/2008.jpg",
       "webp": "/samples/khalifa_port/2008.webp",
-      "v": "1e71db72"
+      "v": "068b3ab2"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/khalifa_port/2009.jpg",
       "webp": "/samples/khalifa_port/2009.webp",
-      "v": "659563ea"
+      "v": "821c0b19"
     },
     {
       "year": 2011,
@@ -151,7 +151,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/2011.jpg",
       "webp": "/samples/khalifa_port/2011.webp",
-      "v": "888dbbcb"
+      "v": "c7a62381"
     },
     {
       "year": 2012,
@@ -159,7 +159,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/2012.jpg",
       "webp": "/samples/khalifa_port/2012.webp",
-      "v": "df2d68f7"
+      "v": "0dda7e3c"
     },
     {
       "year": 2013,
@@ -167,7 +167,7 @@
       "metres": 30,
       "src": "/samples/khalifa_port/2013.jpg",
       "webp": "/samples/khalifa_port/2013.webp",
-      "v": "982a8d51"
+      "v": "9f97dea9"
     },
     {
       "year": 2016,
@@ -175,7 +175,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2016.jpg",
       "webp": "/samples/khalifa_port/2016.webp",
-      "v": "dabb72f5"
+      "v": "d005a2bf"
     },
     {
       "year": 2017,
@@ -183,7 +183,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2017.jpg",
       "webp": "/samples/khalifa_port/2017.webp",
-      "v": "8d44c13c"
+      "v": "bde90e1e"
     },
     {
       "year": 2018,
@@ -191,7 +191,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2018.jpg",
       "webp": "/samples/khalifa_port/2018.webp",
-      "v": "a6178949"
+      "v": "0758c37a"
     },
     {
       "year": 2020,
@@ -199,7 +199,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2020.jpg",
       "webp": "/samples/khalifa_port/2020.webp",
-      "v": "8b826ed9"
+      "v": "c3b2c31a"
     },
     {
       "year": 2021,
@@ -207,7 +207,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2021.jpg",
       "webp": "/samples/khalifa_port/2021.webp",
-      "v": "ed982f16"
+      "v": "72cdfd88"
     },
     {
       "year": 2022,
@@ -215,7 +215,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2022.jpg",
       "webp": "/samples/khalifa_port/2022.webp",
-      "v": "61073583"
+      "v": "80458656"
     },
     {
       "year": 2023,
@@ -223,7 +223,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2023.jpg",
       "webp": "/samples/khalifa_port/2023.webp",
-      "v": "b03f869a"
+      "v": "b50788cb"
     },
     {
       "year": 2024,
@@ -231,7 +231,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2024.jpg",
       "webp": "/samples/khalifa_port/2024.webp",
-      "v": "8575eeeb"
+      "v": "fca96817"
     },
     {
       "year": 2025,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2025.jpg",
       "webp": "/samples/khalifa_port/2025.webp",
-      "v": "24fe6521"
+      "v": "8d4cb2f9"
     },
     {
       "year": 2026,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/khalifa_port/2026.jpg",
       "webp": "/samples/khalifa_port/2026.webp",
-      "v": "66bdaa7c"
+      "v": "d02a0c90"
     }
   ],
   "video": "/samples/khalifa_port/timelapse_1987_2026.mp4",

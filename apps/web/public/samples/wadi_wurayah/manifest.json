@@ -194,14 +194,6 @@
       "v": "9a56fa73"
     },
     {
-      "year": 2011,
-      "label": "Landsat + ALOS",
-      "metres": 10,
-      "src": "/samples/wadi_wurayah/2011.jpg",
-      "webp": "/samples/wadi_wurayah/2011.webp",
-      "v": "7283d3d4"
-    },
-    {
       "year": 2012,
       "label": "Landsat",
       "metres": 30,

@@ -360,6 +360,7 @@ BLOCK = 256 * 2 ** (Z - BLOCK_Z)
 EDGE = 256  # px around a block, so fades and blurs meet at its border
 SLIT = 14  # px
 FADE = 48  # px over which the layer ends
+SHORE = 26  # zoom-14 px, about 250 m
 COLOUR_SIGMA = 6  # zoom-14 px (about 55 m): coarser than this the colours are Sentinel-2's
 
 
@@ -426,6 +427,13 @@ def _block(job: tuple) -> list[tuple[int, int, int, bytes]]:
     blank = ndimage.binary_opening(ref.max(-1) == 0, iterations=4)  # single black pixels are shadow
     blank = np.repeat(np.repeat(blank, k, 0), k, 1)
     alpha[blank] = 0
+    # Open sea has no detail, only the squares' own brightness: the layer ends SHORE px off the land.
+    water = (ref[..., 0] < 75) & (ref[..., 2] > ref[..., 0] + 8)
+    water = ndimage.binary_opening(water, iterations=5)  # building shadows are small
+    near = ndimage.gaussian_filter(
+        (ndimage.distance_transform_edt(water) < SHORE).astype("float32"), 6
+    )
+    alpha *= ndimage.zoom(near, k, order=1, grid_mode=True, mode="nearest")
     rgba = np.dstack([np.clip(img, 0, 255), alpha * 255])[EDGE:-EDGE, EDGE:-EDGE].astype("uint8")
     out = []
     cur = Image.fromarray(rgba, "RGBA")
@@ -450,8 +458,7 @@ def _block(job: tuple) -> list[tuple[int, int, int, bytes]]:
 def tiles(todo: list[dict], target: Path) -> None:
     from concurrent.futures import ProcessPoolExecutor
 
-    from pmtiles.tile import Compression, TileType, zxy_to_tileid
-    from pmtiles.writer import Writer
+    from pmtiles.tile import zxy_to_tileid
 
     shifts = json.loads((OUT / "shifts.json").read_text())
     todo = [s for s in todo if key(s) in shifts]
@@ -480,7 +487,31 @@ def tiles(todo: list[dict], target: Path) -> None:
                 done[zxy_to_tileid(z, x, y)] = data
             if i % 50 == 0:
                 print(i, "/", len(jobs), len(done), "tiles", flush=True)
-    lons, lats = [s["lon"] for s in todo], [s["lat"] for s in todo]
+    for part, (lon0, lon1) in PARTS.items():
+        lo = int((lon0 + 180) / 360 * 2**BLOCK_Z)
+        hi = int((lon1 + 180) / 360 * 2**BLOCK_Z)
+        mine = {t: d for t, d in done.items() if lo <= _block_x(t) < hi}
+        if mine:
+            out = target.with_name(f"{target.stem}_{part}.pmtiles")
+            _write(out, mine, [s for s in todo if lon0 - 0.1 <= s["lon"] < lon1 + 0.1])
+
+
+# Two files: wrangler uploads to R2 up to 300 MB a file.
+PARTS = {"west": (50.0, 54.95), "east": (54.95, 57.0)}
+
+
+def _block_x(tile_id: int) -> int:
+    from pmtiles.tile import tileid_to_zxy
+
+    z, x, _ = tileid_to_zxy(tile_id)
+    return x >> (z - BLOCK_Z)
+
+
+def _write(target: Path, done: dict[int, bytes], squares: list[dict]) -> None:
+    from pmtiles.tile import Compression, TileType
+    from pmtiles.writer import Writer
+
+    lons, lats = [s["lon"] for s in squares], [s["lat"] for s in squares]
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("wb") as f:
         w = Writer(f)
@@ -497,8 +528,8 @@ def tiles(todo: list[dict], target: Path) -> None:
                 "max_lon_e7": int((max(lons) + 0.004) * 1e7),
                 "max_lat_e7": int(max(lats) * 1e7),
                 "center_zoom": 14,
-                "center_lon_e7": int(55.27 * 1e7),
-                "center_lat_e7": int(25.2 * 1e7),
+                "center_lon_e7": int(sum(lons) / len(lons) * 1e7),
+                "center_lat_e7": int(sum(lats) / len(lats) * 1e7),
             },
             {
                 "name": "Satellogic EarthView 2022",

@@ -146,14 +146,6 @@
       "v": "ea114165"
     },
     {
-      "year": 2008,
-      "label": "Landsat + ALOS",
-      "metres": 10,
-      "src": "/samples/dibba/2008.jpg",
-      "webp": "/samples/dibba/2008.webp",
-      "v": "1ee44aa6"
-    },
-    {
       "year": 2009,
       "label": "Landsat + ALOS",
       "metres": 10,

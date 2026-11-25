@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { CITY_LAYERS, COUNTRY_AROUND, DETAIL, HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, detailUrl } from "@/lib/catalog";
+import { CITY_LAYERS, COUNTRY_AROUND, DETAIL, HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, detailUrls } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import type { ViewFeature } from "@/lib/photo-view";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
@@ -238,16 +238,21 @@ function putCity(map: maplibregl.Map, year: number | null) {
  * The 1 m picture over the frame of its winter. Called again whenever a frame is put back, which
  * lands on top: the layer moves above it, and stays under the open photo's view (`look-`).
  */
-function putDetail(map: maplibregl.Map, url: string | null) {
-  if (!url) {
-    if (map.getLayer("detail")) map.removeLayer("detail");
-    if (map.getSource("detail")) map.removeSource("detail");
-    return;
-  }
+function putDetail(map: maplibregl.Map, urls: readonly string[]) {
   const under = map.getStyle().layers.find((l) => l.id.startsWith("look-"))?.id;
-  if (map.getLayer("detail")) return void map.moveLayer("detail", under);
-  map.addSource("detail", { type: "raster", url, tileSize: 256 });
-  map.addLayer({ id: "detail", type: "raster", source: "detail", minzoom: DETAIL.minZoom }, under);
+  for (const i of [0, 1]) {
+    const id = `detail-${i}`;
+    const url = urls[i];
+    if (!url) {
+      if (map.getLayer(id)) map.removeLayer(id);
+      if (map.getSource(id)) map.removeSource(id);
+    } else if (map.getLayer(id)) {
+      map.moveLayer(id, under);
+    } else {
+      map.addSource(id, { type: "raster", url, tileSize: 256 });
+      map.addLayer({ id, type: "raster", source: id, minzoom: DETAIL.minZoom }, under);
+    }
+  }
 }
 
 /** Neighbour frames load only when this close: at country zoom they would be dozens of images. */
@@ -568,8 +573,8 @@ export default function CompareMap({
   }, [afterSrc, sharpNow, bboxKey]);
 
   // After the effects that put the frames, so it ends up over them.
-  const beforeDetail = detailUrl(beforeYear);
-  const afterDetail = sharpNow ? null : detailUrl(afterYear);
+  const beforeDetail = detailUrls(beforeYear);
+  const afterDetail = detailUrls(sharpNow ? 0 : afterYear);
   useEffect(() => {
     const map = front.current;
     if (map) whenLoaded(map, () => putDetail(map, beforeDetail));
