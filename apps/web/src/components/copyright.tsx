@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { useI18n } from "./language";
+import QuietLink from "./quiet-link";
 
 /** First year of the project: the line reads "© 2026" and later "© 2026–2027". */
 const FIRST_YEAR = 2026;
@@ -33,9 +33,9 @@ export default function Copyright({ className = "" }: { className?: string }) {
         © {years} SANDTOCITY.
       </span>{" "}
       {t.rightsReserved}{" "}
-      <Link href={`${href("/how-it-works")}#license`} className="underline underline-offset-2 hover:text-foreground">
+      <QuietLink href={`${href("/how-it-works")}#license`} className="underline underline-offset-2 hover:text-foreground">
         CC BY 4.0
-      </Link>
+      </QuietLink>
       .
     </p>
   );
@@ -49,9 +49,9 @@ export function CopyrightShort() {
     <>
       <span dir="ltr" className="whitespace-nowrap">© {years} SANDTOCITY</span>
       {" · "}
-      <Link href={`${href("/how-it-works")}#license`} className="underline-offset-2 hover:underline">
+      <QuietLink href={`${href("/how-it-works")}#license`} className="underline-offset-2 hover:underline">
         CC BY 4.0
-      </Link>
+      </QuietLink>
     </>
   );
 }

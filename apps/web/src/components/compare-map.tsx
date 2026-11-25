@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as maplibregl from "maplibre-gl";
-import { Protocol } from "pmtiles";
 import { CITY_LAYERS, COUNTRY_AROUND, DETAIL, HAS_COUNTRY_THEN, cityThenTiles, cityThenYear, cityThenZooms, countryThenUrl, countryThenYear, detailUrls } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
+import { SOFT, soft, softProtocol, tileProtocol } from "@/lib/map-sources";
 import type { ViewFeature } from "@/lib/photo-view";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { WIDE_BOX, filmSrc } from "@/lib/uae55-film";
@@ -19,7 +19,8 @@ function ensureMapLibreWorker() {
   // Two maps share the queue (old side and new side): the default 16 left tiles waiting.
   maplibregl.setMaxParallelImageRequests(32);
   maplibregl.setWorkerUrl(`/maplibre/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
-  if (HAS_COUNTRY_THEN) maplibregl.addProtocol("pmtiles", new Protocol().tile);
+  if (HAS_COUNTRY_THEN) maplibregl.addProtocol("pmtiles", tileProtocol());
+  maplibregl.addProtocol(SOFT.replace("://", ""), softProtocol);
   workerUrlSet = true;
 }
 
@@ -458,7 +459,7 @@ export default function CompareMap({
 
     // The old side's own frame. The country, the regions and the right side: effects below.
     whenLoaded(frontMap, () => {
-      frontMap.addSource("before", { type: "image", url: beforeUrl.current, coordinates: corners(bboxRef.current) });
+      frontMap.addSource("before", { type: "image", url: soft(beforeUrl.current), coordinates: corners(bboxRef.current) });
       frontMap.addLayer({ id: "before", type: "raster", source: "before" });
       putCountry(frontMap, countryYearRef.current);
     });
@@ -614,7 +615,9 @@ export default function CompareMap({
     const apply = () => {
       const src = map.getSource("before") as maplibregl.ImageSource | undefined;
       if (!src) return;
-      src.updateImage({ url: beforeSrc, coordinates: corners(bboxRef.current) });
+      // Already coming in (the first render): asked again, it would be loaded twice.
+      if (src.url === soft(beforeSrc)) return;
+      src.updateImage({ url: soft(beforeSrc), coordinates: corners(bboxRef.current) });
     };
     // Not on "idle": while tiles kept coming, the label moved on and the picture stayed behind.
     whenLoaded(map, apply);
@@ -627,7 +630,7 @@ export default function CompareMap({
       if (map.getLayer("after")) map.removeLayer("after");
       if (map.getSource("after")) map.removeSource("after");
       if (sharpNow) return;
-      map.addSource("after", { type: "image", url: afterSrc, coordinates: corners(bboxRef.current) });
+      map.addSource("after", { type: "image", url: soft(afterSrc), coordinates: corners(bboxRef.current) });
       // Under the photo pins and outlines, over the live picture.
       map.addLayer({ id: "after", type: "raster", source: "after" }, ["nb-fill"].find((l) => map.getLayer(l)));
     };
@@ -779,6 +782,8 @@ export default function CompareMap({
       if (!loadedMaps.has(map)) return;
       const bounds = map.getBounds();
       const close = map.getZoom() >= NEIGHBOUR_MIN_ZOOM;
+      // The open place's picture first: five neighbours beside it, each as heavy, made it wait on a slow line.
+      const ownIn = !map.getSource("before") || map.isSourceLoaded("before");
       // The place that just opened is no neighbour now: its own frame takes over.
       const ids = new Set(neighboursRef.current.map((n) => `nbimg-${n.id}`));
       for (const layer of map.getStyle().layers) {
@@ -795,18 +800,25 @@ export default function CompareMap({
             map.removeSource(id);
           }
         } else if (src) {
-          if (src.url !== n.src) src.updateImage({ url: n.src, coordinates: corners(n.bbox) });
-        } else if (close && intersects(n.bbox, bounds)) {
-          map.addSource(id, { type: "image", url: n.src, coordinates: corners(n.bbox) });
+          if (src.url !== soft(n.src)) src.updateImage({ url: soft(n.src), coordinates: corners(n.bbox) });
+        } else if (close && ownIn && intersects(n.bbox, bounds)) {
+          map.addSource(id, { type: "image", url: soft(n.src), coordinates: corners(n.bbox) });
           // Under the outlines and the open place's frame.
           map.addLayer({ id, type: "raster", source: id }, ["nb-fill", "before"].find((l) => map.getLayer(l)));
         }
       }
     };
+    const onOwn = (e: maplibregl.MapSourceDataEvent) => {
+      if (e.sourceId !== "before" || !map.isSourceLoaded("before")) return;
+      map.off("sourcedata", onOwn);
+      refresh();
+    };
     whenLoaded(map, refresh);
     map.on("moveend", refresh);
+    map.on("sourcedata", onOwn);
     return () => {
       map.off("moveend", refresh);
+      map.off("sourcedata", onOwn);
     };
   }, [framesKey, bboxKey]);
 

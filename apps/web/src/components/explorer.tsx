@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -43,12 +42,15 @@ import MyYearSheet from "./my-year-sheet";
 import { Wordmark } from "./page-shell";
 import PhotoCard from "./photo-card";
 import type { PlaceHit } from "./place-search";
+import QuietLink from "./quiet-link";
 import ShareSheet from "./share-sheet";
 import SiteMenu from "./site-menu";
 import { Uae55Badge } from "./uae55";
 import YearTrack from "./year-track";
 
-const CompareMap = dynamic(() => import("./compare-map"), {
+// Asked for as soon as this file runs, not once the page has come to life: the map is the page.
+const mapCode = typeof window === "undefined" ? null : import("./compare-map");
+const CompareMap = dynamic(() => mapCode ?? import("./compare-map"), {
   ssr: false,
   loading: () => <div className="absolute inset-0 bg-[#0a0a0a]" />,
 });
@@ -937,9 +939,9 @@ export default function Explorer() {
           style={{ top: inset.top - 12, bottom: inset.bottom - 12 }}
         >
           <div className="flex items-center gap-2 border-b border-white/12 py-2 ps-3.5 pe-2">
-            <Link href={href("/places")} className="min-w-0 flex-1 truncate caps text-white/60 hover:text-sand">
+            <QuietLink href={href("/places")} className="min-w-0 flex-1 truncate caps text-white/60 hover:text-sand">
               {t.places}
-            </Link>
+            </QuietLink>
             <button
               type="button"
               onClick={() => setListOpen(false)}
@@ -1023,16 +1025,16 @@ export default function Explorer() {
         >
           <div className="flex min-w-0 items-center gap-2 text-base leading-none min-[375px]:text-lg sm:text-xl">
             {/* One name, no mark: SAND TO CITY / UAE 55. */}
-            <Link href={href("/")} aria-label={SITE.title} className="min-w-0 truncate text-white">
+            <QuietLink href={href("/")} aria-label={SITE.title} className="min-w-0 truncate text-white">
               <Wordmark />
-            </Link>
+            </QuietLink>
             <Uae55Badge onWatch={watchFilm} slash className="h-9" />
           </div>
           <nav className="ms-auto hidden items-center gap-6 pe-3 sm:flex">
             {sections.map((l) => (
-              <Link key={l.href} href={href(l.href)} className={barLink(false)}>
+              <QuietLink key={l.href} href={href(l.href)} className={barLink(false)}>
                 {l.label}
-              </Link>
+              </QuietLink>
             ))}
           </nav>
           <button

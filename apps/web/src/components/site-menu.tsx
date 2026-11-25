@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { barLink, HEADER_ICON, ICON_BUTTON } from "@/lib/chrome";
 import type { Locale } from "@/lib/locale";
 import { CloseIcon, MenuIcon } from "./icons";
 import { useI18n } from "./language";
 import LanguageSelect from "./language-select";
+import QuietLink from "./quiet-link";
 import { useThemeToggle } from "./theme";
 
 /** Texts other than en and ru were written without a native speaker. */
@@ -82,14 +82,14 @@ export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
           {links.length > 0 && (
             <nav className="flex h-full min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none] min-[360px]:gap-3 min-[390px]:gap-4 sm:hidden [&::-webkit-scrollbar]:hidden">
               {links.map((l) => (
-                <Link
+                <QuietLink
                   key={l.href}
                   href={href(l.href)}
                   aria-current={l.current ? "page" : undefined}
                   className={`flex h-full shrink-0 items-center ${barLink(l.current ?? false)}`}
                 >
                   {l.label}
-                </Link>
+                </QuietLink>
               ))}
             </nav>
           )}
