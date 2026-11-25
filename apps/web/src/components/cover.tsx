@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 /**
@@ -107,25 +108,47 @@ export function SwipeCover({
 /**
  * A department of the archive, the way an architecture bureau lists its years: a hairline, the
  * number and name in a column of their own (sticky on a desktop), the squares beside them.
+ * With a link, the name itself leads on, with a thin arrow after it.
  */
 export function Department({
   id,
   index,
   title,
   count,
+  link,
   children,
 }: {
   id: string;
   index: number;
   title: string;
   count: number;
+  /** Where the name leads, and the words for it (a tooltip). */
+  link?: { href: string; label: string };
   children: ReactNode;
 }) {
+  const cut = Math.max(title.lastIndexOf(" "), title.lastIndexOf("-")) + 1;
+  const head = title.slice(0, cut);
+  const tail = title.slice(cut);
   return (
     <section id={id} className="mt-14 scroll-mt-20 border-t border-white/25 pt-4 md:grid md:grid-cols-[12rem_1fr] md:gap-8">
       <div className="flex items-baseline gap-3 self-start md:sticky md:top-20 md:block">
         <span className="font-num text-sm text-white/60">{String(index).padStart(2, "0")}</span>
-        <h2 className="font-display text-3xl leading-none text-white sm:text-4xl md:mt-2">{title}</h2>
+        <h2 className="font-display text-3xl leading-none text-white sm:text-4xl md:mt-2">
+          {link ? (
+            <Link href={link.href} title={link.label} prefetch={false} className="group">
+              {/* The arrow stays with the last word, never on a line of its own. */}
+              {head}
+              <span className="whitespace-nowrap">
+                {tail}
+                <span aria-hidden className="ms-[0.5em] inline-block font-sans text-[0.55em] text-white/60 transition duration-300 ease-out group-hover:translate-x-1 group-hover:text-white rtl:-scale-x-100 rtl:group-hover:-translate-x-1">
+                  →
+                </span>
+              </span>
+            </Link>
+          ) : (
+            title
+          )}
+        </h2>
         <span className="font-num ms-auto text-sm text-white/60 md:ms-0 md:mt-3 md:block">({count})</span>
       </div>
       <div className="mt-6 md:mt-0">{children}</div>

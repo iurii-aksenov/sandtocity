@@ -90,7 +90,14 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
         ))}
       </nav>
       {groups.map((g, gi) => (
-        <Department key={g.id} id={g.id} index={gi + 1} title={g.name} count={g.places.length}>
+        <Department
+          key={g.id}
+          id={g.id}
+          index={gi + 1}
+          title={g.name}
+          count={g.places.length}
+          link={{ href: localePath(locale, emiratePath(g.id)), label: SEARCH[locale].emirate.link(g.name) }}
+        >
           {/* The zigzag of the Photos page: out of step as in a journal, but still rows, in order. */}
           <ul className={ZIGZAG_LG.grid}>
             {g.places.map((p, i) => {
@@ -119,13 +126,6 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
               );
             })}
           </ul>
-          <Link
-            href={localePath(locale, emiratePath(g.id))}
-            prefetch={false}
-            className="caps inline-block text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
-          >
-            {SEARCH[locale].emirate.link(g.name)}
-          </Link>
         </Department>
       ))}
     </PageShell>
