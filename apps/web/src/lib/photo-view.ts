@@ -53,3 +53,27 @@ export function viewLine(photo: ArchivePhoto): ViewFeature {
     },
   };
 }
+
+export type ViewBounds = { box: [[number, number], [number, number]]; maxZoom: number };
+
+/**
+ * What the map frames for an open photo: its wedge and its dashed line. A wedge is worth coming close
+ * for (zoom 15: a 30 m winter pixel is still readable); a photo with no direction keeps more around it.
+ */
+export function viewBounds(photo: ArchivePhoto): ViewBounds {
+  const cone = viewCone(photo)?.geometry;
+  const points = [
+    [photo.shotFrom.lng, photo.shotFrom.lat],
+    [photo.subject.lng, photo.subject.lat],
+    ...(cone?.type === "Polygon" ? cone.coordinates[0] : []),
+  ];
+  const lng = points.map((p) => p[0]);
+  const lat = points.map((p) => p[1]);
+  return {
+    box: [
+      [Math.min(...lng), Math.min(...lat)],
+      [Math.max(...lng), Math.max(...lat)],
+    ],
+    maxZoom: cone ? 15 : 13,
+  };
+}

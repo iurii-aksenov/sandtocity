@@ -18,7 +18,7 @@ import { EMIRATES } from "@/lib/emirates";
 import { dirFor, type Locale } from "@/lib/locale";
 import { myYearCopy, ogMine, yearsSince } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
-import { lookDirection, viewCone, viewLine } from "@/lib/photo-view";
+import { lookDirection, viewBounds, viewCone, viewLine } from "@/lib/photo-view";
 import { ogPair } from "@/lib/seo";
 import { FILM_EVENT, uae55Copy } from "@/lib/uae55";
 import { areaName, emirateName } from "@/lib/messages";
@@ -40,6 +40,7 @@ import { ChevronIcon, CloseIcon, InfoIcon, PauseIcon, PlayIcon, SearchIcon, Shar
 import { useI18n } from "./language";
 import MyYearSheet from "./my-year-sheet";
 import { Wordmark } from "./page-shell";
+import type { LookAt } from "./compare-map";
 import PhotoCard from "./photo-card";
 import type { PlaceHit } from "./place-search";
 import QuietLink from "./quiet-link";
@@ -112,7 +113,7 @@ export default function Explorer() {
   const [areaId, setAreaId] = useState(firstArea?.id ?? "marina_palm");
   const [mode, setMode] = useState<ViewMode>("swipe");
   const [sharpNow, setSharpNow] = useState(true);
-  const [lookAt, setLookAt] = useState<{ lng: number; lat: number; soft?: boolean; zoom?: number } | null>(null);
+  const [lookAt, setLookAt] = useState<LookAt | null>(null);
   const [photoFilter, setPhotoFilter] = useState<string | "all">("all");
   const [since, setSince] = useState<number | null>(null);
   // false: the year came with someone else's link, so the card speaks about them, not the viewer.
@@ -281,7 +282,7 @@ export default function Explorer() {
       } else {
         // A link into the map without a pin: drop the pin of an earlier address search.
         setPlace(null);
-        setLookAt(photo ? { lng: photo.subject.lng, lat: photo.subject.lat, soft: true } : null);
+        setLookAt(photo ? viewBounds(photo) : null);
       }
     }
   };
@@ -419,8 +420,7 @@ export default function Explorer() {
     setPhotoId(id);
     setListOpen(false);
     setPlaying(false);
-    // Halfway between the camera and what it shows: the dot and its wedge both in view.
-    setLookAt({ lng: (next.shotFrom.lng + next.subject.lng) / 2, lat: (next.shotFrom.lat + next.subject.lat) / 2, soft: true });
+    setLookAt(viewBounds(next));
   };
   /** The old side jumps to the photo's time, on the same map; the card stays open. */
   const showFromSpace = () => {
@@ -429,8 +429,8 @@ export default function Explorer() {
     setSince(null);
     setSinceOwn(false);
     setSharpNow(true);
-    // Orbital shots show the whole frame; a street photo glides to what it shows, beside its card.
-    setLookAt(selectedPhoto.kind === "orbital" ? null : { lng: selectedPhoto.subject.lng, lat: selectedPhoto.subject.lat, soft: true });
+    // Orbital shots show the whole frame; a street photo its wedge, beside its card.
+    setLookAt(selectedPhoto.kind === "orbital" ? null : viewBounds(selectedPhoto));
     if (spaceArea.id !== areaId) {
       setQueuedShare({ year: spaceYear });
       setAreaId(spaceArea.id);

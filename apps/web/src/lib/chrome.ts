@@ -42,6 +42,9 @@ export function useChromeInset() {
   return inset;
 }
 
+/** The photo card folded to one row on phones (photo-card.tsx): the map keeps what it frames above it. */
+export const PHOTO_CARD_ROW = 84;
+
 /** Every icon in the header and the map panel is this size. */
 export const HEADER_ICON = 16;
 /** An icon-only button on a bar: no frame, a faint wash on hover. Header search and menu, the panel's share, pins, hide. */

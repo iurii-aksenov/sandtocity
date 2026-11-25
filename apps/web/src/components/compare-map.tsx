@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as maplibregl from "maplibre-gl";
 import { CITY_LAYERS, COUNTRY_AROUND, DETAIL, HAS_COUNTRY_THEN, cityThenTiles, cityThenYear, cityThenZooms, countryThenUrl, countryThenYear, detailUrls } from "@/lib/catalog";
-import { readChromeInset, useChromeInset } from "@/lib/chrome";
+import { PHOTO_CARD_ROW, readChromeInset, useChromeInset } from "@/lib/chrome";
 import { SOFT, soft, softProtocol, tileProtocol } from "@/lib/map-sources";
-import type { ViewFeature } from "@/lib/photo-view";
+import type { ViewBounds, ViewFeature } from "@/lib/photo-view";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { WIDE_BOX, filmSrc } from "@/lib/uae55-film";
 import Compass from "./compass";
@@ -75,11 +75,11 @@ type Props = {
   afterPick?: SidePick;
   pin?: { lng: number; lat: number; label: string } | null;
   /**
-   * Fly here on the live layer, including addresses with no winter frame. `soft`: a photo just
-   * picked, glided to beside its card without zooming out from where the visitor was. `zoom`: this
-   * exact view at once, with no flight (the film over the map ends on it).
+   * Fly here on the live layer, including addresses with no winter frame. `zoom`: this exact view at
+   * once, with no flight (the film over the map ends on it). A `box`: an open photo's view, framed
+   * beside its card.
    */
-  lookAt?: { lng: number; lat: number; soft?: boolean; zoom?: number } | null;
+  lookAt?: LookAt | null;
   /** Archive photos of this place, pinned where they were taken. */
   photos?: SwipePhoto[];
   activePhoto?: string | null;
@@ -98,6 +98,8 @@ type Props = {
   onSettled?: (year: number) => void;
 };
 
+
+export type LookAt = { lng: number; lat: number; zoom?: number } | ViewBounds;
 
 /** Dashed outlines of the neighbouring places. Off for now: they read as seams. */
 const SHOW_OUTLINES = false;
@@ -336,6 +338,38 @@ function whenLoaded(map: maplibregl.Map, fn: () => void) {
   else map.once("style.load", fn);
 }
 
+/**
+ * An open photo's wedge and line, whole, in the part of the map its card leaves free: above the folded
+ * row on phones, beside the column on wide screens. A closer view of the visitor's own is kept if it fits.
+ */
+function frameView(map: maplibregl.Map, { box, maxZoom }: ViewBounds) {
+  const inset = readChromeInset();
+  const h = map.getContainer().clientHeight;
+  const wide = window.matchMedia("(min-width: 640px)").matches;
+  const rtl = document.documentElement.dir === "rtl";
+  // The card's column (24rem from the edge, photo-card.tsx) and the zoom buttons.
+  const [start, end] = wide ? [428, 88] : [24, 24];
+  // Under the year menus in the top corners.
+  const top = inset.top + 44;
+  const bottom = inset.bottom + (wide ? 12 : PHOTO_CARD_ROW + 24);
+  map.fitBounds(
+    box,
+    {
+      padding: {
+        top,
+        // A phone on its side has little height: with no room left at all the map would not move.
+        bottom: Math.min(bottom, Math.max(0, h - top - 40)),
+        left: rtl ? end : start,
+        right: rtl ? start : end,
+      },
+      maxZoom: Math.max(maxZoom, map.getZoom()),
+      bearing: map.getBearing(),
+      duration: 900,
+    },
+    ASKED,
+  );
+}
+
 /** Winter frame on the left, live satellite (or another winter) on the right. Both zoom together. */
 export default function CompareMap({
   beforeSrc,
@@ -552,21 +586,9 @@ export default function CompareMap({
     // Zoom 15: a 30 m winter pixel is still readable. The point sits above the handle,
     // so the knob does not cover it.
     const go = () => {
+      if ("box" in lookAt) return frameView(map, lookAt);
       if (lookAt.zoom != null) return void map.jumpTo({ center: [lookAt.lng, lookAt.lat], zoom: lookAt.zoom }, ASKED);
-      if (!lookAt.soft) return void map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 }, ASKED);
-      // The photo card covers the start side on wide screens and the lower part on phones.
-      const wide = window.matchMedia("(min-width: 640px)").matches;
-      const rtl = document.documentElement.dir === "rtl";
-      const h = map.getContainer().clientHeight;
-      map.flyTo(
-        {
-          center: [lookAt.lng, lookAt.lat],
-          zoom: Math.max(map.getZoom(), 13),
-          offset: wide ? [rtl ? -200 : 200, 0] : [0, -h * 0.22],
-          duration: 900,
-        },
-        ASKED,
-      );
+      map.flyTo({ center: [lookAt.lng, lookAt.lat], zoom: 15, offset: [0, -90], duration: 800 }, ASKED);
     };
     whenLoaded(map, go);
   }, [lookAt]);
@@ -995,6 +1017,13 @@ export default function CompareMap({
           source: "look-cone",
           layout: { "line-join": "round" },
           paint: { "line-color": "#ffffff", "line-width": 2 },
+        });
+        map.addLayer({
+          id: "look-line-halo",
+          type: "line",
+          source: "look-line",
+          // Half the dash of a line half as wide: the dashes coincide.
+          paint: { "line-color": "#0a0a0a", "line-width": 4, "line-dasharray": [1, 1], "line-opacity": 0.6 },
         });
         map.addLayer({
           id: "look-line",
