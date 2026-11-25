@@ -78,6 +78,9 @@ STORY = [
 # holes, with the 15 m band and before the Palm. The years before it are 30 m and stay on the timeline.
 OPEN_YEAR = 2001
 
+# Holes left in this share of a frame or less are filled from the years around, not left to the layer.
+SMALL_HOLES = 0.05
+
 # Years checked by eye and rejected.
 SKIP_YEARS = {
     "marina_palm": {2009},  # 18 Nov 2026: Landsat 7 stripes and cloud-mask patches on the sea
@@ -99,6 +102,8 @@ SKIP_YEARS = {
         2016,
     },  # 2005: faint Landsat 7 stripes over the sea; 18 Nov 2026 full-year review: Landsat 7 stripes on the sea
     "rak_old_town": {
+        1990,
+        1998,  # 26 Nov 2026: cloud-mask blocks on the sea
         2003,
         2004,
         2006,
@@ -136,6 +141,7 @@ SKIP_YEARS = {
     "al_zorah": {1999, 2016},  # 18 Nov 2026: 1999 artefact patch / cloud-mask blobs
     "rak_marjan": {
         1990,
+        1998,  # 26 Nov 2026: muddy sea in blocks, land burnt out
         2003,
         2004,
         2006,
@@ -147,6 +153,7 @@ SKIP_YEARS = {
     "masdar_city": {2016, 2017},  # 2017: cloud-mask holes at the east edge
     "mina_al_arab": {
         1990,
+        1998,  # 26 Nov 2026: muddy sea in blocks, land burnt out
         2003,
         2004,
         2006,
@@ -164,7 +171,7 @@ SKIP_YEARS = {
     # 25 Nov 2026: Landsat 7 stripes (2003-2011), cloud remains, 2013 haze, blots on the sea.
     "al_qudra": {1998, 2004, 2006, 2011},
     "mushrif": {2003, 2007, 2010},
-    "sir_bani_yas": {2006, 2007, 2010, 2013},
+    "sir_bani_yas": {2004, 2006, 2007, 2010, 2013},  # 2004: black sea, ragged shore
     "liwa": {2004, 2009, 2010, 2011},
     "al_wathba": {2003, 2011, 2013},
     "jubail": {2002, 2004, 2005, 2007, 2008, 2009, 2012, 2013, 2015},
@@ -420,8 +427,10 @@ def main() -> None:
             # JPEG: downloads, link previews and search engines. WebP: what the page shows,
             # about 40 % lighter on mobile data.
             rgb.save(dest / f"{year}.jpg", quality=92)
-            # RGBA for frames inside the Dubai layer: their holes are transparent (gif.render).
-            im.save(dest / f"{year}.webp", "WEBP", quality=80, method=6)
+            # RGBA for frames inside a layer: their holes are transparent (gif.render). Small ones are
+            # filled as in the JPEG: the cover of a place has no layer behind it and showed them dark.
+            solid = _holes(im).mean() < SMALL_HOLES
+            (rgb if solid else im).save(dest / f"{year}.webp", "WEBP", quality=80, method=6)
             fine = _is_fine(f)
             years.append(
                 {

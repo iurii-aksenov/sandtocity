@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 from . import detail
 from . import look as look_mod
 from . import rasterops as ro
+from . import tone as tone_mod
 from .config import DOMAIN, Area, Settings
 from .io import band, read_raster
 
@@ -207,6 +208,8 @@ def render(
         valid = np.isfinite(rgb).all(axis=0) & (rgb > 0).all(axis=0)
         # Holes get their nearest pixel until the edges are done, so none rings around a hole.
         full, _ = detail.fill_nearest(np.where(valid, rgb, np.nan))
+        if look is not None and bbox is not None and f["sensor"] != "mss":
+            full = tone_mod.even_out(full, look, f["year"], bbox)
         arr = ro.stretch_rgb(full, lo, hi, gamma=gamma)
         # Unsharp on a 60 m frame rings the swath edge into yellow and blue stripes.
         # Cut from layer tiles (place_from_layer.py): sharpened there.

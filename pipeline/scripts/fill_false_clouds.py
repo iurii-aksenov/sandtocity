@@ -8,9 +8,9 @@ A real cloud is bright on a few dates only. So the holes, and only the holes, ta
 of the clearest scenes without any mask. Writes data/<place>/fill/<sensor>_<year>.tif (RGB, only the
 hole pixels), which gif.render lays under the composite.
 
-A Landsat winter with too few scenes for that takes the same year of the regional layer, where its
-chunks are on disk: the layer has its holes filled already, from the rest of that year, then the
-winters either side (country.build_chunk). On the map the layer showed through these holes anyway.
+What that leaves (too few scenes, holes too large for it) comes from the same year of the regional
+layer, where its chunks are on disk: the layer has its holes filled already, from the rest of that year,
+then the winters either side (country.build_chunk). On the map it showed through these holes anyway.
 """
 
 from __future__ import annotations
@@ -43,6 +43,7 @@ PERCENTILE = 30
 # Fewer hole pixels than this is nothing to see; more than this share is a missing swath, not a
 # bright roof, and the place's own rules (SKIP_YEARS, _fill_holes) deal with it.
 MIN_PX, MAX_SHARE = 10, 0.15
+LAYER_SHARE = 0.25  # the layer's own pixels, next to the frame's, may fill more
 
 
 def _s2(area, window: str, gbox) -> np.ndarray | None:
@@ -126,8 +127,6 @@ def _layer(area, year: int, grid, shape, settings: Settings) -> np.ndarray | Non
 def build(name: str, path: Path, settings: Settings) -> str:
     sensor, year = path.stem.split("_")
     target = settings.data_dir / name / "fill" / path.name
-    if target.exists():
-        return "skip"
     data, grid, names, tags = read_raster(path)
     if "layer" in tags:  # cut from a regional layer: no holes by construction
         return "skip"
@@ -135,28 +134,41 @@ def build(name: str, path: Path, settings: Settings) -> str:
     holes = ~np.isfinite(rgb).all(axis=0)
     if holes.sum() < MIN_PX:
         return "skip"
-    if holes.mean() > MAX_SHARE:
+    if holes.mean() > LAYER_SHARE:
         return f"holes {holes.mean():.0%}, left"
     area = get_area(name)
-    gbox = src.geobox_for(area, 10 if sensor == "s2" else 30)
-    if (gbox.shape.y, gbox.shape.x) != holes.shape:
-        return "other grid, left"
     window = tags.get("season") or season_range(int(year))
-    stack = (_s2 if sensor == "s2" else _landsat)(area, window, gbox)
-    tags = {"season": window, "percentile": PERCENTILE}
-    if stack is None:
-        fill = _layer(area, int(year), grid, holes.shape, settings) if sensor == "landsat" else None
-        if fill is None or not np.isfinite(fill[:, holes]).any():
-            return "too few scenes"
-        tags = {"season": window, "source": "layer"}
-    else:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            fill = np.nanpercentile(stack, PERCENTILE, axis=1).astype("float32")
+    made = {"season": window}
+    fill = np.full(rgb.shape, np.nan, "float32")
+    if target.exists():
+        fill = read_raster(target)[0]
+    elif holes.mean() <= MAX_SHARE:
+        gbox = src.geobox_for(area, 10 if sensor == "s2" else 30)
+        if (gbox.shape.y, gbox.shape.x) != holes.shape:
+            return "other grid, left"
+        stack = (_s2 if sensor == "s2" else _landsat)(area, window, gbox)
+        if stack is not None:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                fill = np.nanpercentile(stack, PERCENTILE, axis=1).astype("float32")
+            made["percentile"] = PERCENTILE
+    left = holes & ~np.isfinite(fill).all(axis=0)
+    added = 0
+    if left.sum() >= MIN_PX:
+        layer = _layer(area, int(year), grid, holes.shape, settings)
+        if layer is not None:
+            got = left & np.isfinite(layer).all(axis=0)
+            fill[:, got] = layer[:, got]
+            added = int(got.sum())
+            made["layer"] = str(added)
+    if target.exists() and not added:
+        return "skip"
     fill[:, ~holes] = np.nan
     fill[:, ~np.isfinite(fill).all(axis=0)] = np.nan
-    write_cog(target, fill, grid, RGB, tags=tags)
-    return f"{holes.sum()} px"
+    if not np.isfinite(fill).any():
+        return "nothing to fill from"
+    write_cog(target, fill, grid, RGB, tags=made)
+    return f"{np.isfinite(fill[0]).sum()} of {holes.sum()} px, {added} from the layer"
 
 
 def main() -> None:
