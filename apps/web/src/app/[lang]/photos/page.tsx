@@ -24,7 +24,7 @@ import { dirFor, localePath, toLocale, type Locale } from "@/lib/locale";
 import { emirateName, MESSAGES } from "@/lib/messages";
 import { photoCopy } from "@/lib/photo-copy";
 import { SEARCH } from "@/lib/search-copy";
-import { pageMeta, photoPath, photoRights, SITE_OG, STORY_PHOTOS } from "@/lib/seo";
+import { emiratePath, pageMeta, photoPath, photoRights, SITE_OG, STORY_PHOTOS } from "@/lib/seo";
 import { CONTACT_URL, SITE } from "@/lib/site";
 
 function copy(locale: Locale) {
@@ -142,7 +142,14 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
 
       <style>{ZIGZAG_CSS}</style>
       {groups.map((g, gi) => (
-        <Department key={g.id} id={g.id} index={gi + 1} title={g.name} count={g.photos.length}>
+        <Department
+          key={g.id}
+          id={g.id}
+          index={gi + 1}
+          title={g.name}
+          count={g.photos.length}
+          link={{ href: localePath(locale, emiratePath(g.id)), label: SEARCH[locale].emirate.link(g.name) }}
+        >
           {/* Out of step as in a journal, but still rows: read across, the years only go up. */}
           <ul className={ZIGZAG_GRID}>
             {g.photos.map((p, i) => (
