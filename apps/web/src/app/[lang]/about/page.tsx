@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   const t = MESSAGES[locale];
   return pageMeta({
     locale,
-    title: t.aboutPage.title,
+    title: SEARCH[locale].aboutTitle,
     description: SEARCH[locale].aboutDescription,
     path: "/about",
     image: SITE_OG,

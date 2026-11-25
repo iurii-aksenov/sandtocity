@@ -45,6 +45,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/places/[sl
   });
 }
 
+/** When the frames and the timelapses were last redrawn (VideoObject needs a date). */
+const FRAMES_UPDATED = "2026-11-25T08:00:00+04:00";
+
 export default async function PlacePage({ params }: PageProps<"/[lang]/places/[slug]">) {
   const { lang, slug } = await params;
   const locale = toLocale(lang);
@@ -102,6 +105,30 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           })),
         ],
       },
+      {
+        "@type": "VideoObject",
+        "@id": `${url}#video`,
+        name: `${info.name}, ${info.first}–${info.last}: ${t.downloadVideo}`,
+        description: `${info.description} ${info.note}`.trim(),
+        thumbnailUrl: [absoluteMedia(ogImage(area.id))],
+        uploadDate: FRAMES_UPDATED,
+        contentUrl: absoluteMedia(area.video),
+        inLanguage: locale,
+        license: DATA_LICENSE,
+        creator: PUBLISHER,
+        isPartOf: { "@id": `${url}#dataset` },
+      },
+      // The two frames on the page, with their licence: Google shows it under the picture.
+      ...[firstFrame, lastFrame].map((f) => ({
+        "@type": "ImageObject",
+        contentUrl: absoluteMedia(f.src),
+        name: page.frameAlt(info.name, info.emirate, f.year, f.label, f.metres),
+        creator: { "@type": "Organization", name: "SANDTOCITY", url: SITE.url },
+        creditText: LICENSE_NOTE,
+        copyrightNotice: `SANDTOCITY, CC BY 4.0. ${LICENSE_NOTE}`,
+        license: DATA_LICENSE,
+        acquireLicensePage: `${SITE.url}${localePath(locale, "/how-it-works")}#license`,
+      })),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -175,6 +202,25 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           {page.downloadVideo}
         </a>
       </div>
+
+      <section className="mt-10">
+        <h2 className="font-display text-3xl text-white">
+          {info.name}, <span dir="ltr">{info.first}–{info.last}</span>
+        </h2>
+        {/* The timelapse itself on the page, not only a download: it plays here, and video search finds it. */}
+        <video
+          controls
+          playsInline
+          muted
+          loop
+          preload="none"
+          poster={viewSmall(lastFrame)}
+          src={mediaUrl(area.video)}
+          aria-label={`${info.name}, ${info.first}–${info.last}: ${t.downloadVideo}`}
+          className="mt-4 max-h-[80vh] w-full max-w-xl bg-black object-contain"
+          style={{ aspectRatio: String(((x1 - x0) * Math.cos((((y0 + y1) / 2) * Math.PI) / 180)) / (y1 - y0)) }}
+        />
+      </section>
 
       <section className="mt-10">
         <h2 className="font-display text-3xl text-white">{page.everyWinter}</h2>
