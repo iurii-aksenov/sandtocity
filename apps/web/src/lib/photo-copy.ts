@@ -67,12 +67,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Самолёт над Дубай Саут",
       at: "Международный аэропорт Аль-Мактум",
     },
-    dwc_2: {
-      title: "Лётное поле Dubai World Central",
-      note: "Аэросъёмка Имре Шолта.",
-      from: "Самолёт над Дубай Саут",
-      at: "Международный аэропорт Аль-Мактум",
-    },
     abudhabi_corniche_2013: {
       title: "Корниш Абу-Даби",
       note: "Набережная Абу-Даби.",
@@ -379,12 +373,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Восточные мангры (прибл.)",
       at: "Восточные мангры",
     },
-    arina_abu_dhabi_dusk: {
-      title: "Абу-Даби в сумерках",
-      note: "Башни центра, когда зажигаются огни, декабрь 2024.",
-      from: "Улица на острове Абу-Даби",
-      at: "Центр Абу-Даби",
-    },
     arina_abu_dhabi_sunset: {
       title: "Закат на набережной Абу-Даби",
       note: "Вечер на променаде, ноябрь 2024.",
@@ -672,12 +660,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     dwc_1: {
       title: "آل مكتوم / دبي وورلد سنترال قيد الإنشاء",
       note: "تصوير جوي للمطار الجنوبي الجديد وممر إكسبو.",
-      from: "طائرة فوق دبي الجنوب",
-      at: "مطار آل مكتوم الدولي",
-    },
-    dwc_2: {
-      title: "مهبط دبي وورلد سنترال",
-      note: "تصوير جوي لإيمري شولت.",
       from: "طائرة فوق دبي الجنوب",
       at: "مطار آل مكتوم الدولي",
     },
@@ -987,12 +969,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "القرم الشرقي (تقريبي)",
       at: "القرم الشرقي",
     },
-    arina_abu_dhabi_dusk: {
-      title: "مدينة أبوظبي عند الغسق",
-      note: "أبراج وسط المدينة مع بدء إضاءة الأنوار، ديسمبر 2024.",
-      from: "شارع في جزيرة أبوظبي",
-      at: "وسط مدينة أبوظبي",
-    },
     arina_abu_dhabi_sunset: {
       title: "الغروب على واجهة أبوظبي البحرية",
       note: "مساء على الممشى، نوفمبر 2024.",
@@ -1280,12 +1256,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     dwc_1: {
       title: "Al Maktoum / Dubai World Central en obras",
       note: "Foto aérea del nuevo aeropuerto del sur y del corredor de la Expo.",
-      from: "Avión sobre Dubai South",
-      at: "Aeropuerto Internacional Al Maktoum",
-    },
-    dwc_2: {
-      title: "Pistas de Dubai World Central",
-      note: "Foto aérea de Imre Solt.",
       from: "Avión sobre Dubai South",
       at: "Aeropuerto Internacional Al Maktoum",
     },
@@ -1595,12 +1565,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Eastern Mangroves (aprox.)",
       at: "Eastern Mangroves",
     },
-    arina_abu_dhabi_dusk: {
-      title: "Abu Dabi al anochecer",
-      note: "Torres del centro cuando se encienden las luces, diciembre de 2024.",
-      from: "Calle en la isla de Abu Dabi",
-      at: "Centro de Abu Dabi",
-    },
     arina_abu_dhabi_sunset: {
       title: "Atardecer en el paseo marítimo de Abu Dabi",
       note: "Tarde en el paseo, noviembre de 2024.",
@@ -1888,12 +1852,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     dwc_1: {
       title: "Al Maktoum / Dubai World Central en chantier",
       note: "Vue aérienne du nouvel aéroport sud et du corridor de l’Expo.",
-      from: "Avion au-dessus de Dubai South",
-      at: "Aéroport international Al Maktoum",
-    },
-    dwc_2: {
-      title: "Pistes de Dubai World Central",
-      note: "Photo aérienne d’Imre Solt.",
       from: "Avion au-dessus de Dubai South",
       at: "Aéroport international Al Maktoum",
     },
@@ -2203,12 +2161,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Eastern Mangroves (approx.)",
       at: "Eastern Mangroves",
     },
-    arina_abu_dhabi_dusk: {
-      title: "Abou Dabi au crépuscule",
-      note: "Les tours du centre quand les lumières s’allument, décembre 2024.",
-      from: "Rue de l’île d’Abou Dabi",
-      at: "Centre d’Abou Dabi",
-    },
     arina_abu_dhabi_sunset: {
       title: "Coucher de soleil sur le front de mer d’Abou Dabi",
       note: "Soirée sur la promenade, novembre 2024.",
@@ -2496,12 +2448,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     dwc_1: {
       title: "निर्माणाधीन अल मकतूम / दुबई वर्ल्ड सेंट्रल",
       note: "नए दक्षिणी हवाई अड्डे और एक्सपो गलियारे की हवाई तस्वीर।",
-      from: "दुबई साउथ के ऊपर विमान",
-      at: "अल मकतूम अंतरराष्ट्रीय हवाई अड्डा",
-    },
-    dwc_2: {
-      title: "दुबई वर्ल्ड सेंट्रल का हवाई क्षेत्र",
-      note: "इमरे शोल्ट की हवाई तस्वीर।",
       from: "दुबई साउथ के ऊपर विमान",
       at: "अल मकतूम अंतरराष्ट्रीय हवाई अड्डा",
     },
@@ -2811,12 +2757,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "ईस्टर्न मैंग्रोव्स (लगभग)",
       at: "ईस्टर्न मैंग्रोव्स",
     },
-    arina_abu_dhabi_dusk: {
-      title: "साँझ में अबू धाबी शहर",
-      note: "बत्तियाँ जलते समय शहर के टावर, दिसंबर 2024।",
-      from: "अबू धाबी द्वीप की सड़क",
-      at: "डाउनटाउन अबू धाबी",
-    },
     arina_abu_dhabi_sunset: {
       title: "अबू धाबी के जल-तट पर सूर्यास्त",
       note: "प्रोमेनेड पर शाम, नवंबर 2024।",
@@ -3104,12 +3044,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     dwc_1: {
       title: "زیرِ تعمیر آل مکتوم / دبئی ورلڈ سینٹرل",
       note: "نئے جنوبی ہوائی اڈے اور ایکسپو راہداری کی فضائی تصویر۔",
-      from: "دبئی ساؤتھ کے اوپر طیارہ",
-      at: "آل مکتوم انٹرنیشنل ایئرپورٹ",
-    },
-    dwc_2: {
-      title: "دبئی ورلڈ سینٹرل کا ہوائی میدان",
-      note: "امرے شولٹ کی فضائی تصویر۔",
       from: "دبئی ساؤتھ کے اوپر طیارہ",
       at: "آل مکتوم انٹرنیشنل ایئرپورٹ",
     },
@@ -3419,12 +3353,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "ایسٹرن مینگرووز (تقریباً)",
       at: "ایسٹرن مینگرووز",
     },
-    arina_abu_dhabi_dusk: {
-      title: "شام کے وقت ابوظبی شہر",
-      note: "روشنیاں جلتے وقت شہر کے ٹاور، دسمبر 2024۔",
-      from: "ابوظبی جزیرے کی سڑک",
-      at: "ڈاؤن ٹاؤن ابوظبی",
-    },
     arina_abu_dhabi_sunset: {
       title: "ابوظبی کے ساحل پر غروب",
       note: "ساحلی راستے پر شام، نومبر 2024۔",
@@ -3712,12 +3640,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     dwc_1: {
       title: "施工中的阿勒马克图姆 / 迪拜世界中心",
       note: "新南部机场和世博走廊的航拍。",
-      from: "迪拜南城上空的飞机",
-      at: "阿勒马克图姆国际机场",
-    },
-    dwc_2: {
-      title: "迪拜世界中心机场",
-      note: "伊姆雷·绍尔特航拍。",
       from: "迪拜南城上空的飞机",
       at: "阿勒马克图姆国际机场",
     },
@@ -4026,12 +3948,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "林间一条安静的水道，2024 年 4 月。",
       from: "东部红树林（大致）",
       at: "东部红树林",
-    },
-    arina_abu_dhabi_dusk: {
-      title: "黄昏时的阿布扎比市区",
-      note: "华灯初上时的市中心高楼，2024 年 12 月。",
-      from: "阿布扎比岛上的街道",
-      at: "阿布扎比市中心",
     },
     arina_abu_dhabi_sunset: {
       title: "阿布扎比海滨的日落",
