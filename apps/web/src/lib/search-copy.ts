@@ -10,6 +10,8 @@ type SearchCopy = {
   siteDescription: string;
   placesTitle: (first: number, last: number) => string;
   photosTitle: (first: number, last: number) => string;
+  /** The list of photo pages at the foot of /photos. */
+  photoStories: string;
   aboutTitle: string;
   aboutDescription: string;
   howTitle: string;
@@ -35,6 +37,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       "Dubai, Abu Dhabi and all seven Emirates before and after: satellite pictures for every year since 1986. Swipe between then and now, play the timelapse, see old photos on the map.",
     placesTitle: (first, last) => `Dubai, Abu Dhabi and the UAE before and after, ${first}–${last}`,
     photosTitle: (first, last) => `Old photos of Dubai, Abu Dhabi and the UAE, ${first}–${last}`,
+    photoStories: "Old photos, one by one",
     aboutTitle: "About SANDTOCITY, the map of Dubai and the UAE then and now",
     aboutDescription: "Who made SANDTOCITY, the map of how Dubai, Abu Dhabi and the UAE grew from sand to city: Yurii Aksenov and Arina Borovik, Dubai.",
     howTitle: "How the satellite map of Dubai and the UAE works",
@@ -57,6 +60,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       "Дубай, Абу-Даби и все семь эмиратов до и после: спутниковые снимки за каждый год с 1986-го. Сравните «тогда» и «сейчас», включите таймлапс и найдите старые фото на карте.",
     placesTitle: (first, last) => `Дубай, Абу-Даби и ОАЭ до и после, ${first}–${last}`,
     photosTitle: (first, last) => `Старые фото Дубая, Абу-Даби и ОАЭ, ${first}–${last}`,
+    photoStories: "Старые фото по одному",
     aboutTitle: "О проекте SANDTOCITY: карта Дубая и ОАЭ тогда и сейчас",
     aboutDescription: "Кто сделал SANDTOCITY, карту того, как Дубай, Абу-Даби и ОАЭ выросли из песка: Юрий Аксёнов и Арина Боровик, Дубай.",
     howTitle: "Как устроена спутниковая карта Дубая и ОАЭ",
@@ -79,6 +83,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       "دبي وأبوظبي والإمارات السبع قبل وبعد: صور الأقمار الصناعية لكل عام منذ 1986. قارن بين الماضي والحاضر، وشغّل العرض الزمني، وشاهد الصور القديمة على الخريطة.",
     placesTitle: (first, last) => `دبي وأبوظبي والإمارات قبل وبعد، ${first}–${last}`,
     photosTitle: (first, last) => `صور قديمة لدبي وأبوظبي والإمارات، ${first}–${last}`,
+    photoStories: "الصور القديمة واحدة واحدة",
     aboutTitle: "عن SANDTOCITY، خريطة دبي والإمارات بين الماضي والحاضر",
     aboutDescription: "من أنشأ SANDTOCITY، خريطة تحوّل دبي وأبوظبي والإمارات من رمال إلى مدن: يوري أكسيونوف وأرينا بوروفيك، دبي.",
     howTitle: "كيف تعمل خريطة الأقمار الصناعية لدبي والإمارات",
@@ -101,6 +106,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       "Dubái, Abu Dabi y los siete emiratos, antes y después: imágenes de satélite de cada año desde 1986. Compara antes y ahora, reproduce el timelapse y mira fotos antiguas en el mapa.",
     placesTitle: (first, last) => `Dubái, Abu Dabi y los EAU, antes y después, ${first}–${last}`,
     photosTitle: (first, last) => `Fotos antiguas de Dubái, Abu Dabi y los EAU, ${first}–${last}`,
+    photoStories: "Fotos antiguas, una por una",
     aboutTitle: "Sobre SANDTOCITY, el mapa de Dubái y los EAU antes y ahora",
     aboutDescription: "Quién hizo SANDTOCITY, el mapa de cómo Dubái, Abu Dabi y los EAU pasaron de la arena a la ciudad: Yurii Aksenov y Arina Borovik, Dubái.",
     howTitle: "Cómo funciona el mapa de satélite de Dubái y los EAU",
@@ -123,6 +129,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       "Dubaï, Abou Dabi et les sept émirats avant et après\u00a0: des images satellite de chaque année depuis 1986. Comparez hier et aujourd’hui, lancez le timelapse, voyez de vieilles photos sur la carte.",
     placesTitle: (first, last) => `Dubaï, Abou Dabi et les EAU avant et après, ${first}–${last}`,
     photosTitle: (first, last) => `Photos anciennes de Dubaï, d’Abou Dabi et des EAU, ${first}–${last}`,
+    photoStories: "Les photos anciennes, une par une",
     aboutTitle: "À propos de SANDTOCITY, la carte de Dubaï et des EAU hier et aujourd’hui",
     aboutDescription: "Qui a fait SANDTOCITY, la carte de Dubaï, d’Abou Dabi et des EAU passés du sable à la ville\u00a0: Yurii Aksenov et Arina Borovik, Dubaï.",
     howTitle: "Comment fonctionne la carte satellite de Dubaï et des EAU",
@@ -145,6 +152,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       "दुबई, अबू धाबी और सातों अमीरात, पहले और बाद में: 1986 से हर साल की सैटेलाइट तस्वीरें। तब और अब की तुलना करें, टाइमलैप्स चलाएँ और नक्शे पर पुरानी तस्वीरें देखें।",
     placesTitle: (first, last) => `दुबई, अबू धाबी और यूएई पहले और बाद में, ${first}–${last}`,
     photosTitle: (first, last) => `दुबई, अबू धाबी और यूएई की पुरानी तस्वीरें, ${first}–${last}`,
+    photoStories: "पुरानी तस्वीरें, एक-एक करके",
     aboutTitle: "SANDTOCITY के बारे में: दुबई और यूएई का तब और अब का नक्शा",
     aboutDescription: "SANDTOCITY किसने बनाया, यानी दुबई, अबू धाबी और यूएई के रेत से शहर बनने का नक्शा: यूरी अक्सेनोव और अरीना बोरोविक, दुबई।",
     howTitle: "दुबई और यूएई का सैटेलाइट नक्शा कैसे काम करता है",
@@ -167,6 +175,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       "دبئی، ابوظہبی اور ساتوں امارات، پہلے اور بعد میں: 1986 سے ہر سال کی سیٹلائٹ تصاویر۔ تب اور اب کا موازنہ کریں، ٹائم لیپس چلائیں اور نقشے پر پرانی تصاویر دیکھیں۔",
     placesTitle: (first, last) => `دبئی، ابوظہبی اور یو اے ای پہلے اور بعد میں، ${first}–${last}`,
     photosTitle: (first, last) => `دبئی، ابوظہبی اور یو اے ای کی پرانی تصاویر، ${first}–${last}`,
+    photoStories: "پرانی تصاویر، ایک ایک کر کے",
     aboutTitle: "SANDTOCITY کے بارے میں: دبئی اور یو اے ای کا تب اور اب کا نقشہ",
     aboutDescription: "SANDTOCITY کس نے بنایا، یعنی دبئی، ابوظہبی اور یو اے ای کے ریت سے شہر بننے کا نقشہ: یوری اکسینوف اور ارینا بوروویک، دبئی۔",
     howTitle: "دبئی اور یو اے ای کا سیٹلائٹ نقشہ کیسے کام کرتا ہے",
@@ -188,6 +197,7 @@ export const SEARCH: Record<Locale, SearchCopy> = {
     siteDescription: "迪拜、阿布扎比和七个酋长国的今昔对比：自 1986 年起每年的卫星影像。对比过去与现在，播放延时动画，在地图上查看老照片。",
     placesTitle: (first, last) => `迪拜、阿布扎比和阿联酋今昔对比，${first}–${last}`,
     photosTitle: (first, last) => `迪拜、阿布扎比和阿联酋老照片，${first}–${last}`,
+    photoStories: "老照片，一张一张看",
     aboutTitle: "关于 SANDTOCITY：迪拜和阿联酋今昔地图",
     aboutDescription: "谁做了 SANDTOCITY，这张记录迪拜、阿布扎比和阿联酋从沙漠到城市的地图：尤里·阿克谢诺夫和阿琳娜·博罗维克，迪拜。",
     howTitle: "迪拜和阿联酋卫星地图的工作原理",

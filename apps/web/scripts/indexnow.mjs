@@ -20,8 +20,9 @@ const read = (file) => readFile(path.resolve(PUBLIC, "..", file), "utf8");
 const locales = JSON.parse((await read("src/lib/locale.ts")).match(/LOCALES = (\[[^\]]+\])/)[1]);
 const emirates = [...(await read("src/lib/emirates.ts")).matchAll(/{ id: "([a-z_]+)"/g)].map((m) => m[1]);
 const areas = JSON.parse(await read("public/samples/catalog.json")).areas.map((a) => a.id);
+const photos = JSON.parse(await read("public/archive/manifest.json")).photos.filter((p) => !p.place).map((p) => p.id);
 const slug = (id) => id.replace(/_/g, "-");
-const paths = ["/", "/places", "/photos", "/how-it-works", "/about", ...emirates.map((e) => `/emirates/${slug(e)}`), ...areas.map((a) => `/places/${slug(a)}`)];
+const paths = ["/", "/places", "/photos", "/how-it-works", "/about", ...emirates.map((e) => `/emirates/${slug(e)}`), ...areas.map((a) => `/places/${slug(a)}`), ...photos.map((p) => `/photos/${slug(p)}`)];
 const only = process.argv.slice(2).find((a) => !a.startsWith("--"));
 const urlList = locales
   .flatMap((l) => paths.map((p) => (l === "en" ? p : p === "/" ? `/${l}` : `/${l}${p}`)))

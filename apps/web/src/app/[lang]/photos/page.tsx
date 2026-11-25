@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
+import "@/components/photo-grid.css";
 import PageShell from "@/components/page-shell";
-import { CollageLoop, Department, Lede, ZIGZAG_CARD, ZIGZAG_GRID, ZIGZAG_PICTURE, zigzag } from "@/components/cover";
+import { CollageLoop, Department, Lede, ZIGZAG_GRID, zigzag } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
 import {
   ARCHIVE,
@@ -23,7 +24,7 @@ import { dirFor, localePath, toLocale, type Locale } from "@/lib/locale";
 import { emirateName, MESSAGES } from "@/lib/messages";
 import { photoCopy } from "@/lib/photo-copy";
 import { SEARCH } from "@/lib/search-copy";
-import { pageMeta, photoRights, SITE_OG } from "@/lib/seo";
+import { pageMeta, photoPath, photoRights, SITE_OG, STORY_PHOTOS } from "@/lib/seo";
 import { CONTACT_URL, SITE } from "@/lib/site";
 
 function copy(locale: Locale) {
@@ -58,6 +59,10 @@ const COLLAGE = [
   "al_ain_oasis",
 ];
 
+/** The zigzag repeats after 18 cards (2, 3 columns × 3 heights): classes, not an inline style on each of 680 cards. */
+const ZIGZAGS = 18;
+const ZIGZAG_CSS = Array.from({ length: ZIGZAGS }, (_, i) => `.zz${i}{${Object.entries(zigzag(i)).map(([k, v]) => `${k}:${v}`).join(";")}}`).join("");
+
 /** Every archive photo by emirate, oldest first; each card opens that photo on the map. */
 export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">) {
   const locale = toLocale((await params).lang);
@@ -78,8 +83,9 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
     url: `${SITE.url}${localePath(locale, "/photos")}`,
     inLanguage: locale,
     // Not the photos captioned from shared words: hundreds of near-equal names would double the page. The sitemap lists every image.
-    image: ARCHIVE.photos.filter((p) => !p.place).map((p) => ({
+    image: STORY_PHOTOS.map((p) => ({
       "@type": "ImageObject",
+      url: `${SITE.url}${localePath(locale, photoPath(p.id))}`,
       contentUrl: `${SITE.url}${p.src}`,
       name: photoCopy(locale, p.id)?.title ?? p.title,
       ...photoRights(p, locale),
@@ -134,37 +140,49 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
         ))}
       </nav>
 
+      <style>{ZIGZAG_CSS}</style>
       {groups.map((g, gi) => (
         <Department key={g.id} id={g.id} index={gi + 1} title={g.name} count={g.photos.length}>
           {/* Out of step as in a journal, but still rows: read across, the years only go up. */}
           <ul className={ZIGZAG_GRID}>
-            {g.photos.map((p, i) => {
-              const name = nameOf(p);
-              return (
-                <li key={p.id} className={ZIGZAG_CARD} style={zigzag(i)}>
-                  {/* No prefetch: scrolling past hundreds of cards would render hundreds of map pages on the Worker. */}
-                  <Link href={onMap(p)} prefetch={false} title={name} className="group block">
-                    <div className="overflow-hidden bg-ink">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={photoThumb(p)}
-                        // Portrait crops of a 4:3 thumbnail blur on a wide card: the 600 px copy covers those.
-                        srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
-                        sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 48vw"
-                        alt={titleWithYears(name, p, ", ", rtl)}
-                        loading="lazy"
-                        decoding="async"
-                        className={`${ZIGZAG_PICTURE} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
-                      />
-                    </div>
-                    <p className="mt-2.5 line-clamp-2 text-[13px] text-white/60 transition-colors group-hover:text-white">{caption(p)}</p>
-                  </Link>
-                </li>
-              );
-            })}
+            {g.photos.map((p, i) => (
+              <li key={p.id} className={`pg-card zz${i % ZIGZAGS}`}>
+                {/* No prefetch: scrolling past hundreds of cards would render hundreds of map pages on the Worker. */}
+                <Link href={onMap(p)} prefetch={false}>
+                  <div>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photoThumb(p)}
+                      // Portrait crops of a 4:3 thumbnail blur on a wide card: the 600 px copy covers those.
+                      srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
+                      sizes="(min-width:1024px) 18vw,(min-width:640px) 30vw,48vw"
+                      alt={titleWithYears(nameOf(p), p, ", ", rtl)}
+                      loading="lazy"
+                    />
+                  </div>
+                  <p>{caption(p)}</p>
+                </Link>
+              </li>
+            ))}
           </ul>
         </Department>
       ))}
+
+      {/* The photos with a story of their own, oldest first: each opens its page. */}
+      <section className="mt-14 border-t border-white/25 pt-4">
+        <h2 className="font-display text-3xl leading-none text-white">{SEARCH[locale].photoStories}</h2>
+        <ul className="mt-5 gap-x-8 text-sm sm:columns-2 lg:columns-3">
+          {STORY_PHOTOS.slice()
+            .sort((x, y) => x.year - y.year)
+            .map((p) => (
+              <li key={p.id} className="mb-1.5 break-inside-avoid">
+                <Link href={localePath(locale, photoPath(p.id))} prefetch={false} className="text-white/80 underline-offset-4 hover:text-white hover:underline">
+                  {titleWithYears(nameOf(p), p, ", ", rtl)}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </section>
 
       <p className="mt-10 text-xs text-white/60">{t.photoCredit}</p>
       {/* The cover photos have no caption card of their own, so their credits close the page. */}

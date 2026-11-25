@@ -9,8 +9,9 @@ import { CATALOG, withEmirate } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
 import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
+import { photoCopy } from "@/lib/photo-copy";
 import { myYearCopy, ogMine } from "@/lib/my-year";
-import { allPlaces, DATA_LICENSE, EMIRATE_WIKI, emiratePath, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
+import { allPlaces, DATA_LICENSE, EMIRATE_WIKI, emiratePath, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, photoPath, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
 import { SEARCH } from "@/lib/search-copy";
 import { readShareParams } from "@/lib/share-link";
 import { LAST_YEAR, SITE } from "@/lib/site";
@@ -34,12 +35,13 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   if (shared.mode === "photos" && shared.photo) {
     const photo = photoById(shared.photo);
     if (photo) {
-      // Photo titles and notes are English catalogue data.
+      const copy = photoCopy(locale, photo.id);
       return pageMeta({
         locale,
-        title: titleWithYears(photo.title, photo, ", "),
-        description: `${photo.note} Pinned on the map where it was taken. Credit: ${photo.credit}, ${photo.license}.`,
-        path: "/",
+        title: titleWithYears(copy?.title ?? photo.title, photo, ", "),
+        description: `${copy?.note ?? photo.note} ${MESSAGES[locale].credit}: ${photo.credit}, ${photo.license}.`,
+        // The photo's own page when it has one; the rest are listed on /photos.
+        path: photo.place ? "/photos" : photoPath(photo.id),
         image: ogPhoto(photo.id),
         imageAlt: photo.title,
       });

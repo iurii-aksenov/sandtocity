@@ -1,0 +1,42 @@
+/* The cards of /photos. Plain classes, not utilities: 680 cards repeat every byte twice (the HTML and React's
+   copy of it), and Googlebot reads the first 2 MB of a page. */
+.pg-card img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: var(--za);
+  transition: transform 700ms ease-out;
+}
+.pg-card {
+  margin: var(--zt) 0 var(--zb);
+}
+.pg-card div {
+  overflow: hidden;
+  background: var(--ink);
+}
+.pg-card a {
+  display: block;
+}
+.pg-card a:hover img {
+  transform: scale(1.04);
+}
+.pg-card p {
+  margin-top: 0.625rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  color: color-mix(in oklab, var(--color-white) 60%, transparent);
+  transition: color 150ms;
+}
+.pg-card a:hover p {
+  color: var(--color-white);
+}
+@media (min-width: 40rem) {
+  .pg-card {
+    margin: var(--wt) 0 var(--wb);
+  }
+  .pg-card img {
+    aspect-ratio: var(--wa);
+  }
+}

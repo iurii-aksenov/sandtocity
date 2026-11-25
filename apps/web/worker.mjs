@@ -38,7 +38,13 @@ const worker = {
    * @param {unknown} ctx
    */
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    // One address for search engines: the www copy answered 200 with every page.
+    if (url.hostname === "www.sandtocity.ae") {
+      url.hostname = "sandtocity.ae";
+      return Response.redirect(url.toString(), 301);
+    }
+    const { pathname } = url;
     if (env.MEDIA && (request.method === "GET" || request.method === "HEAD") && MEDIA_PATH.test(pathname) && !pathname.includes("..")) {
       return fromMedia(request, pathname, env.MEDIA);
     }

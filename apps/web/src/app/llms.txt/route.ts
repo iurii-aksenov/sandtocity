@@ -1,6 +1,7 @@
 import { EMIRATES } from "@/lib/emirates";
 import { LOCALES } from "@/lib/locale";
-import { allPlaces, emiratePath, placeInfo, placesOf } from "@/lib/seo";
+import { titleWithYears } from "@/lib/archive";
+import { allPlaces, emiratePath, photoPath, placeInfo, placesOf, STORY_PHOTOS } from "@/lib/seo";
 import { ATTRIBUTION, SATELLITE_NAME, SITE } from "@/lib/site";
 
 /**
@@ -34,6 +35,13 @@ ${EMIRATES.map((e) => `- [${e.title} then and now](${SITE.url}${emiratePath(e.id
 
 ${places
   .map((p) => `- [${p.title}](${SITE.url}${p.path}): ${p.emirate}. ${p.note} ${p.years.length} yearly frames: ${p.years.join(", ")}.`)
+  .join("\n")}
+
+## Old photos with a page of their own
+
+${STORY_PHOTOS.slice()
+  .sort((a, b) => a.year - b.year)
+  .map((p) => `- [${titleWithYears(p.title, p, ", ")}](${SITE.url}${photoPath(p.id)}): ${p.note} Credit: ${p.credit}, ${p.license}.`)
   .join("\n")}
 
 ## Deep links

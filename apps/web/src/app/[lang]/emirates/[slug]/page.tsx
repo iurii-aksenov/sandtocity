@@ -13,7 +13,7 @@ import { emirateName, MESSAGES } from "@/lib/messages";
 import { photoCopy } from "@/lib/photo-copy";
 import { SEARCH } from "@/lib/search-copy";
 import { absoluteMedia } from "@/lib/media";
-import { emiratePath, emirateSlug, EMIRATE_WIKI, ogImage, pageMeta, placesOf } from "@/lib/seo";
+import { emiratePath, emirateSlug, EMIRATE_WIKI, ogImage, pageMeta, photoHref, placesOf } from "@/lib/seo";
 import { ATTRIBUTION, SITE } from "@/lib/site";
 
 /**
@@ -173,7 +173,7 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
           <ul className={`mt-5 ${ZIGZAG_GRID_4}`}>
             {photos.map((p, i) => (
               <li key={p.id} className={ZIGZAG_CARD} style={zigzag(i, 4)}>
-                <Link href={localePath(locale, `/?mode=photos&photo=${encodeURIComponent(p.id)}`)} prefetch={false} className="group block">
+                <Link href={photoHref(p, locale)} prefetch={false} className="group block">
                   <div className="overflow-hidden bg-ink">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img

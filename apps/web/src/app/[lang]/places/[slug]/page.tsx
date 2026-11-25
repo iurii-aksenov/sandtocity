@@ -6,10 +6,13 @@ import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
 import QuietLink from "@/components/quiet-link";
 import { SplitTitle } from "@/components/split-title";
+import { ARCHIVE, photoMedium, photoThumb, titleWithYears } from "@/lib/archive";
 import { absoluteMedia, frameFor, mediaUrl, viewSmall, viewSrcSet } from "@/lib/catalog";
-import { localePath, toLocale } from "@/lib/locale";
+import { dirFor, localePath, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { allPlaces, areaBySlug, DATA_LICENSE, emiratePath, LICENSE_NOTE, ogImage, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
+import { photoCopy } from "@/lib/photo-copy";
+import { SEARCH } from "@/lib/search-copy";
+import { allPlaces, areaBySlug, DATA_LICENSE, emiratePath, LICENSE_NOTE, ogImage, pageMeta, photoHref, placeInfo, PUBLISHER } from "@/lib/seo";
 import { ATTRIBUTION, SITE } from "@/lib/site";
 
 /**
@@ -72,6 +75,11 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
     .filter((a) => a.id !== area.id)
     .map((a) => placeInfo(a, locale));
   const url = `${SITE.url}${info.href}`;
+  // Photos of what lies inside the frame: those with a page of their own first, then oldest first.
+  const photos = ARCHIVE.photos
+    .filter(({ subject: s }) => s.lng >= x0 && s.lng <= x1 && s.lat >= y0 && s.lat <= y1)
+    .sort((a, b) => Number(!!a.place) - Number(!!b.place) || a.year - b.year)
+    .slice(0, 8);
 
   const structured = {
     "@context": "https://schema.org",
@@ -265,6 +273,33 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           <dd>{page.frameYearBody(info.last)}</dd>
         </dl>
       </section>
+
+      {photos.length > 0 && (
+        <section className="mt-10">
+          <h2 className="font-display text-3xl text-white">{SEARCH[locale].emirate.photos(info.name)}</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4">
+            {photos.map((p) => {
+              const name = titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", dirFor(locale) === "rtl");
+              return (
+                <li key={p.id}>
+                  <Link href={photoHref(p, locale)} prefetch={false} className="group block">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photoThumb(p)}
+                      srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
+                      sizes="(min-width: 768px) 170px, 46vw"
+                      alt={name}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full bg-ink object-cover"
+                    />
+                    <p className="mt-2 line-clamp-2 text-[13px] text-white/70 group-hover:text-white">{name}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-10">
         <h2 className="font-display text-3xl text-white">{page.more}</h2>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ArchivePhoto } from "./archive";
+import { ARCHIVE, type ArchivePhoto } from "./archive";
 import { CATALOG, mediaUrl, nearestFrame, ogUrl, withEmirate, type AreaSample } from "./catalog";
 import { languageAlternates, localePath, LOCALES, OG_LOCALE, type Locale } from "./locale";
 import { areaName, emirateName, MESSAGES, placeNote } from "./messages";
@@ -79,6 +79,23 @@ export const EMIRATE_WIKI: Record<string, string> = {
   ras_al_khaimah: "https://en.wikipedia.org/wiki/Emirate_of_Ras_Al_Khaimah",
   fujairah: "https://en.wikipedia.org/wiki/Emirate_of_Fujairah",
 };
+
+/** Photos with words of their own: each has a page, /photos/<slug>. */
+export const STORY_PHOTOS = ARCHIVE.photos.filter((p) => !p.place);
+const STORY_BY_SLUG = new Map(STORY_PHOTOS.map((p) => [photoSlug(p.id), p]));
+export function photoSlug(id: string): string {
+  return id.replace(/_/g, "-");
+}
+export function photoBySlug(slug: string): ArchivePhoto | undefined {
+  return STORY_BY_SLUG.get(slug);
+}
+export function photoPath(id: string): string {
+  return `/photos/${photoSlug(id)}`;
+}
+/** A photo's own page, or the photo on the map when it has none. */
+export function photoHref(photo: ArchivePhoto, locale: Locale): string {
+  return localePath(locale, photo.place ? `/?mode=photos&photo=${encodeURIComponent(photo.id)}` : photoPath(photo.id));
+}
 
 export type PlaceInfo = {
   area: AreaSample;

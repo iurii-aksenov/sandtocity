@@ -3,7 +3,7 @@ import { languageAlternates, localePath, LOCALES } from "@/lib/locale";
 import { ARCHIVE } from "@/lib/archive";
 import { absoluteMedia } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
-import { allPlaces, emiratePath, ogImage, placeInfo } from "@/lib/seo";
+import { allPlaces, emiratePath, ogImage, photoPath, placeInfo, STORY_PHOTOS } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 /** Bump when frames or texts change, so search engines re-crawl. */
@@ -19,7 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Every page in every language, each listing the others as hreflang alternates.
   const page = (path: string, extra: Omit<Entry, "url" | "alternates">): Entry[] => {
     const languages = Object.fromEntries(Object.entries(languageAlternates(path)).map(([lang, href]) => [lang, at(href)]));
-    return LOCALES.map((locale) => ({ url: at(localePath(locale, path)), lastModified: UPDATED, alternates: { languages }, ...extra }));
+    // Pictures and videos once, on the English page: the same files in all eight languages made the sitemap 3 MB.
+    const { images, videos, ...rest } = extra;
+    return LOCALES.map((locale) => ({ url: at(localePath(locale, path)), lastModified: UPDATED, alternates: { languages }, ...rest, ...(locale === "en" ? { images, videos } : {}) }));
   };
   return [
     ...page("/", { changeFrequency: "monthly", priority: 1 }),
@@ -47,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       images: ARCHIVE.photos.map((p) => at(p.src)),
     }),
+    ...STORY_PHOTOS.flatMap((p) => page(photoPath(p.id), { changeFrequency: "yearly", priority: 0.6, images: [at(p.src)] })),
     ...page("/how-it-works", { changeFrequency: "yearly", priority: 0.5 }),
     ...page("/about", { changeFrequency: "yearly", priority: 0.4 }),
   ];
