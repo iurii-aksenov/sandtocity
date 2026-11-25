@@ -52,5 +52,5 @@ export const BAR = "bg-ink text-white";
 /** A section link or a tab on a bar: small capitals, the current one underlined (like the text pages' nav). */
 export const barLink = (current: boolean) =>
   `caps whitespace-nowrap underline-offset-[6px] transition ${
-    current ? "text-white underline decoration-1" : "text-white/55 hover:text-white"
+    current ? "text-white underline decoration-1" : "text-white/60 hover:text-white"
   }`;

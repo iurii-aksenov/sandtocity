@@ -2,11 +2,12 @@ import type { MetadataRoute } from "next";
 import { languageAlternates, localePath, LOCALES } from "@/lib/locale";
 import { ARCHIVE } from "@/lib/archive";
 import { absoluteMedia } from "@/lib/catalog";
-import { allPlaces, ogImage, placeInfo } from "@/lib/seo";
+import { EMIRATES } from "@/lib/emirates";
+import { allPlaces, emiratePath, ogImage, placeInfo } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 /** Bump when frames or texts change, so search engines re-crawl. */
-const UPDATED = new Date("2026-11-15");
+const UPDATED = new Date("2026-11-25");
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...page("/", { changeFrequency: "monthly", priority: 1 }),
     ...page("/places", { changeFrequency: "monthly", priority: 0.9 }),
+    ...EMIRATES.flatMap((e) => page(emiratePath(e.id), { changeFrequency: "monthly", priority: 0.9 })),
     ...allPlaces().flatMap((area) =>
       page(placeInfo(area).path, {
         changeFrequency: "yearly",

@@ -542,7 +542,7 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
                 aria-hidden
                 className={`absolute top-[26px] whitespace-nowrap font-num text-[10px] leading-none transition-colors duration-500 ${
                   i === 0 ? "" : i === TICKS.length - 1 ? "-translate-x-full" : "-translate-x-1/2"
-                } ${year >= y ? "text-white/85" : "text-white/40"}`}
+                } ${year >= y ? "text-white/85" : "text-white/60"}`}
                 style={{ left: `${at(y)}%` }}
               >
                 {y}
@@ -551,7 +551,7 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
             <span ref={knob} aria-hidden className="absolute top-[19.5px] size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_5px_rgba(255,255,255,0.18)]" />
           </div>
         </div>
-        <p className="mt-2 truncate text-[9.5px] leading-snug text-white/40">{ATTRIBUTION}</p>
+        <p className="mt-2 truncate text-[9.5px] leading-snug text-white/60">{ATTRIBUTION}</p>
       </div>
     </dialog>
   );

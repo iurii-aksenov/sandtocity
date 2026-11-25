@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { areaById, frameFor, viewSrc } from "@/lib/catalog";
 import { howCopy } from "@/lib/how-copy";
 import { Figure, useWidth } from "./how-visuals";
 import { useI18n } from "./language";
@@ -10,8 +9,6 @@ import { useI18n } from "./language";
 /** scripts/pixel-history.mjs: the red of a grid of points in every yearly frame of one place. */
 type History = { width: number; height: number; step: number; top: number; cols: number; rows: number; years: number[]; data: string };
 
-const AREA = areaById("marina_palm");
-const LAST = frameFor(AREA, 2026);
 const DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 /** The grid of scripts/pixel-history.mjs; here too, so the map is laid out before the data arrives. */
 const GRID = { width: 302, height: 408, step: 6, top: 36, cols: 50, rows: 58 };
@@ -46,7 +43,8 @@ function biggestStep(values: number[]) {
  * one colour scale, so sea stays dark, new sand jumps up and a district settles in between. Goes
  * round its four numbered points by itself until someone takes over.
  */
-export function PixelHistory() {
+/** `place`: Dubai Marina and the Palm, the place of scripts/pixel-history.mjs. */
+export function PixelHistory({ place }: { place: { id: string; bbox: number[]; src: string; srcSet?: string } }) {
   const { locale, href } = useI18n();
   const c = howCopy(locale);
   const root = useRef<HTMLDivElement>(null);
@@ -107,7 +105,7 @@ export function PixelHistory() {
   const [col, row] = cell;
   const px = (col + 0.5) * GRID.step;
   const py = GRID.top + (row + 0.5) * GRID.step;
-  const [west, south, east, north] = AREA.bbox;
+  const [west, south, east, north] = place.bbox;
   const lng = west + (px / GRID.width) * (east - west);
   const lat = north - (py / GRID.height) * (north - south);
 
@@ -145,7 +143,9 @@ export function PixelHistory() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={LAST ? viewSrc(LAST) : ""}
+            src={place.src}
+            srcSet={place.srcSet}
+            sizes="(min-width: 768px) 26rem, 100vw"
             alt=""
             loading="lazy"
             draggable={false}
@@ -178,7 +178,7 @@ export function PixelHistory() {
         </div>
 
         <div className="flex min-w-0 flex-col">
-          <p dir="ltr" className="font-num text-xs text-white/55 rtl:text-right">
+          <p dir="ltr" className="font-num text-xs text-white/60 rtl:text-right">
             {lat.toFixed(4)}° N, {lng.toFixed(4)}° E
           </p>
           <p className="mt-1 min-h-[2.4rem] font-display text-2xl leading-tight text-white sm:text-3xl">
@@ -270,7 +270,7 @@ export function PixelHistory() {
             </span>
           </p>
           <Link
-            href={href(`/?area=${AREA.id}&mode=swipe&year=${from}&after=2026&lat=${lat.toFixed(5)}&lng=${lng.toFixed(5)}`)}
+            href={href(`/?area=${place.id}&mode=swipe&year=${from}&after=2026&lat=${lat.toFixed(5)}&lng=${lng.toFixed(5)}`)}
             className="caps mt-5 self-start text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
           >
             {c.pixelOpen}{" "}

@@ -6,10 +6,12 @@ import Welcome from "@/components/welcome";
 import JsonLd from "@/components/json-ld";
 import { photoById, titleWithYears } from "@/lib/archive";
 import { CATALOG, withEmirate } from "@/lib/catalog";
+import { EMIRATES } from "@/lib/emirates";
 import { LOCALES, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { myYearCopy, ogMine } from "@/lib/my-year";
-import { allPlaces, DATA_LICENSE, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
+import { allPlaces, DATA_LICENSE, EMIRATE_WIKI, emiratePath, LICENSE_NOTE, ogPair, ogPhoto, ORGANIZATION, pageMeta, placeInfo, PUBLISHER, SITE_OG } from "@/lib/seo";
+import { SEARCH } from "@/lib/search-copy";
 import { readShareParams } from "@/lib/share-link";
 import { LAST_YEAR, SITE } from "@/lib/site";
 
@@ -66,8 +68,8 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
 
   return pageMeta({
     locale,
-    title: seo.siteTitle,
-    description: seo.siteDescription,
+    title: SEARCH[locale].siteTitle,
+    description: SEARCH[locale].siteDescription,
     path: "/",
     image: SITE_OG,
     imageAlt: seo.ogAlt,
@@ -86,6 +88,10 @@ const STRUCTURED = {
       url: SITE.url,
       description: SITE.description,
       inLanguage: [...LOCALES],
+      about: [
+        { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+        ...EMIRATES.map((e) => ({ "@type": "Place", name: e.title, sameAs: EMIRATE_WIKI[e.id], url: `${SITE.url}${emiratePath(e.id)}` })),
+      ],
       publisher: { "@id": ORGANIZATION["@id"] },
     },
     ORGANIZATION,

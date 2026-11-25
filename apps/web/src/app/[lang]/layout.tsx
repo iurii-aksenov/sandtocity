@@ -16,12 +16,14 @@ import { THEME_SCRIPT } from "@/components/theme";
 import { ENTERED_SCRIPT } from "@/lib/welcome";
 import { dirFor, isLocale, LOCALES } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
+import { SEARCH } from "@/lib/search-copy";
 import { KEYWORDS, pageMeta, SITE_OG } from "@/lib/seo";
 import { SATELLITE_TILES, SITE } from "@/lib/site";
 
 // Brand book v1: titles and interface in Inter Tight (Latin + Cyrillic), the line under a title in Instrument Serif Italic.
 const body = Inter_Tight({
-  subsets: ["latin", "cyrillic"],
+  // Picks what is preloaded, nothing else: the Cyrillic file is in the CSS all the same and comes when a page needs it.
+  subsets: ["latin"],
   variable: "--font-body",
   weight: ["400", "500", "600"],
 });
@@ -50,6 +52,8 @@ const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-ar",
   weight: ["400", "500", "600", "700"],
+  // Not preloaded: four files, 140 KB ahead of the cover picture on every page in every language.
+  preload: false,
 });
 
 // The Arabic greeting on the welcome page: a book Naskh beside the serif titles. Fetched only where it is used.
@@ -89,9 +93,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "en";
   const seo = MESSAGES[locale].seo;
+  const search = SEARCH[locale];
   return {
     metadataBase: new URL(SITE.url),
-    description: seo.siteDescription,
+    description: search.siteDescription,
     applicationName: "SANDTOCITY",
     keywords: KEYWORDS,
     authors: [{ name: "Yurii Aksenov", url: "/about" }, { name: "Arina Borovik", url: "/about" }],
@@ -101,8 +106,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     ...pageMeta({
       locale,
-      title: seo.siteTitle,
-      description: seo.siteDescription,
+      title: search.siteTitle,
+      description: search.siteDescription,
       path: "/",
       image: SITE_OG,
       imageAlt: seo.ogAlt,
@@ -111,7 +116,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     // Canonical is per page; inheriting "/" here would point every page at the home page.
     alternates: undefined,
     // After the spread: pageMeta's `{ absolute }` title would drop the template for every page.
-    title: { default: seo.siteTitle, template: `%s · ${SITE.name}` },
+    title: { default: search.siteTitle, template: `%s · ${SITE.name}` },
   };
 }
 

@@ -47,6 +47,9 @@ export function CoverSub({ children }: { children: ReactNode }) {
   return <span className="font-sub mt-2 block text-[0.8em] leading-[1.05] text-white/70">{children}</span>;
 }
 
+/** A cover picture is a square: the whole width of a phone, half of a desktop, and tall frames fill it by width. */
+export const COVER_SIZES = "(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw";
+
 /** A photo filling its box, with the slow zoom of a cover. */
 export function CoverImage({ src, alt, position, className = "" }: { src: string; alt: string; position?: string; className?: string }) {
   return (
@@ -71,8 +74,8 @@ export function SwipeCover({
   after,
   position,
 }: {
-  before: { src: string; year: number; alt: string };
-  after: { src: string; year: number; alt: string };
+  before: { src: string; srcSet?: string; year: number; alt: string };
+  after: { src: string; srcSet?: string; year: number; alt: string };
   position?: string;
 }) {
   const style: CSSProperties = position ? { objectPosition: position } : {};
@@ -81,10 +84,10 @@ export function SwipeCover({
   return (
     <div dir="ltr" className="absolute inset-0 overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={after.src} alt={after.alt} fetchPriority="high" className="absolute inset-0 size-full object-cover" style={style} />
+      <img src={after.src} srcSet={after.srcSet} sizes={COVER_SIZES} alt={after.alt} fetchPriority="high" className="absolute inset-0 size-full object-cover" style={style} />
       <div className="swipe-clip absolute inset-0 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={before.src} alt={before.alt} fetchPriority="high" className="swipe-unclip absolute inset-0 size-full object-cover" style={style} />
+        <img src={before.src} srcSet={before.srcSet} sizes={COVER_SIZES} alt={before.alt} className="swipe-unclip absolute inset-0 size-full object-cover" style={style} />
       </div>
       <div aria-hidden className="swipe-track pointer-events-none absolute inset-0 z-[1]">
         <div className="absolute inset-y-0 left-0 w-px bg-white">
@@ -121,20 +124,22 @@ export function Department({
   return (
     <section id={id} className="mt-14 scroll-mt-20 border-t border-white/25 pt-4 md:grid md:grid-cols-[12rem_1fr] md:gap-8">
       <div className="flex items-baseline gap-3 self-start md:sticky md:top-20 md:block">
-        <span className="font-num text-sm text-white/50">{String(index).padStart(2, "0")}</span>
+        <span className="font-num text-sm text-white/60">{String(index).padStart(2, "0")}</span>
         <h2 className="font-display text-3xl leading-none text-white sm:text-4xl md:mt-2">{title}</h2>
-        <span className="font-num ms-auto text-sm text-white/50 md:ms-0 md:mt-3 md:block">({count})</span>
+        <span className="font-num ms-auto text-sm text-white/60 md:ms-0 md:mt-3 md:block">({count})</span>
       </div>
       <div className="mt-6 md:mt-0">{children}</div>
     </section>
   );
 }
 
+export type CoverFrame = { src: string; srcSet?: string; year: number };
+
 /**
  * The same place in several years side by side, each year a vertical band of one shared frame,
  * like a contact sheet: how a place is put together winter by winter. Bands open left to right.
  */
-export function StripCover({ frames, label, position }: { frames: { src: string; year: number }[]; label: string; position?: string }) {
+export function StripCover({ frames, label, position }: { frames: CoverFrame[]; label: string; position?: string }) {
   const n = frames.length;
   return (
     <div dir="ltr" role="img" aria-label={label} className="absolute inset-0">
@@ -143,8 +148,9 @@ export function StripCover({ frames, label, position }: { frames: { src: string;
         <img
           key={f.year}
           src={f.src}
+          srcSet={f.srcSet}
+          sizes={COVER_SIZES}
           alt=""
-          fetchPriority="high"
           className="strip-band absolute inset-0 size-full object-cover"
           style={{
             objectPosition: position,
@@ -216,6 +222,9 @@ export function CollageLoop({ title, items }: { title: ReactNode; items: Collage
               srcSet={item.srcSet}
               sizes="(min-width: 640px) 24vw, 42vw"
               alt={twin ? "" : item.alt}
+              // Only what is on screen first; the rest of the belt, and its twin, come as they drift in.
+              loading={twin || i > 3 ? "lazy" : undefined}
+              fetchPriority={!twin && i < 2 ? "high" : undefined}
               decoding="async"
               className="size-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
             />
@@ -245,10 +254,10 @@ export function CollageLoop({ title, items }: { title: ReactNode; items: Collage
 export function Lede({ label, children, note }: { label: string; children: ReactNode; note?: ReactNode }) {
   return (
     <div className="md:grid md:grid-cols-[12rem_1fr] md:gap-8">
-      <p className="caps pt-2 text-white/50">{label}</p>
+      <p className="caps pt-2 text-white/60">{label}</p>
       <div>
         <p className="mt-3 max-w-3xl font-display text-[1.7rem] leading-[1.15] text-white sm:text-4xl md:mt-0">{children}</p>
-        {note && <div className="mt-6 max-w-md text-xs leading-relaxed text-white/50 md:ms-auto">{note}</div>}
+        {note && <div className="mt-6 max-w-md text-xs leading-relaxed text-white/60 md:ms-auto">{note}</div>}
       </div>
     </div>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { preload } from "react-dom";
-import { CATALOG, HAS_COUNTRY_THEN, areaById, frameFor, viewSrc } from "@/lib/catalog";
+import { CATALOG, HAS_COUNTRY_THEN, areaById, frameFor, viewSmall, viewSrcSet } from "@/lib/catalog";
 import { stripLocale } from "@/lib/locale";
 import { FILM_EVENT, useUae55 } from "@/lib/uae55";
 import { FIRST, filmSrc, LAST } from "@/lib/uae55-film";
@@ -142,7 +142,10 @@ export default function Welcome() {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={f.year}
-            src={viewSrc(f)}
+            // A few winters ahead of the reel, not all fifteen at once: the map loads behind the door meanwhile.
+            src={i < loaded.size + 3 ? viewSmall(f) : undefined}
+            srcSet={i < loaded.size + 3 ? viewSrcSet(f) : undefined}
+            sizes="100vw"
             alt=""
             fetchPriority={i === 0 ? "high" : "low"}
             decoding="async"
@@ -171,7 +174,7 @@ export default function Welcome() {
           {year}
           <span className="ms-1 text-[0.5em] text-white/60">/{last}</span>
         </span>
-        <span className="caps absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-white/55 sm:bottom-7 sm:block">Landsat · Sentinel-2</span>
+        <span className="caps absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-white/60 sm:bottom-7 sm:block">Landsat · Sentinel-2</span>
         <span className="caps absolute end-4 bottom-5 flex items-center gap-2 sm:end-7 sm:bottom-7">
           <span className="hidden min-[400px]:inline">Dubai Marina · Palm Jumeirah</span>
           <span className="min-[400px]:hidden">Dubai</span>

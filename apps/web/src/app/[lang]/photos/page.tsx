@@ -10,6 +10,7 @@ import {
   ARCHIVE_LAST_YEAR,
   photoById,
   photoLarge,
+  photoMedium,
   photoThumb,
   photoYears,
   photoYearsText,
@@ -21,6 +22,7 @@ import { EMIRATES } from "@/lib/emirates";
 import { dirFor, localePath, toLocale, type Locale } from "@/lib/locale";
 import { emirateName, MESSAGES } from "@/lib/messages";
 import { photoCopy } from "@/lib/photo-copy";
+import { SEARCH } from "@/lib/search-copy";
 import { pageMeta, photoRights, SITE_OG } from "@/lib/seo";
 import { CONTACT_URL, SITE } from "@/lib/site";
 
@@ -31,7 +33,8 @@ function copy(locale: Locale) {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/photos">): Promise<Metadata> {
   const locale = toLocale((await params).lang);
-  const { title, description } = copy(locale);
+  const { description } = copy(locale);
+  const title = SEARCH[locale].photosTitle(ARCHIVE_FIRST_YEAR, ARCHIVE_LAST_YEAR);
   return pageMeta({
     locale,
     title,
@@ -95,8 +98,8 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
       items={collage.map((p) => ({
         id: p.id,
         href: onMap(p),
-        src: photoLarge(p),
-        srcSet: `${photoThumb(p)} 240w, ${photoLarge(p)} 1200w`,
+        src: photoMedium(p),
+        srcSet: `${photoThumb(p)} 240w, ${photoMedium(p)} 640w, ${photoLarge(p)} 1200w`,
         alt: titleWithYears(nameOf(p), p, ", ", rtl),
       }))}
     />
@@ -145,9 +148,9 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photoThumb(p)}
-                        // Portrait crops of a 4:3 thumbnail blur on a wide card: the 1200 px copy covers those.
-                        srcSet={`${photoThumb(p)} 240w, ${photoLarge(p)} 1200w`}
-                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 50vw"
+                        // Portrait crops of a 4:3 thumbnail blur on a wide card: the 600 px copy covers those.
+                        srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
+                        sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 48vw"
                         alt={titleWithYears(name, p, ", ", rtl)}
                         loading="lazy"
                         decoding="async"
@@ -163,9 +166,9 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
         </Department>
       ))}
 
-      <p className="mt-10 text-xs text-white/45">{t.photoCredit}</p>
+      <p className="mt-10 text-xs text-white/60">{t.photoCredit}</p>
       {/* The cover photos have no caption card of their own, so their credits close the page. */}
-      <p className="mt-2 text-[11px] leading-relaxed text-white/35">{collage.map((p) => `${p.credit} (${p.license})`).join(" · ")}</p>
+      <p className="mt-2 text-[11px] leading-relaxed text-white/60">{collage.map((p) => `${p.credit} (${p.license})`).join(" · ")}</p>
     </PageShell>
   );
 }

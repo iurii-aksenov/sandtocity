@@ -5,12 +5,13 @@ import PageShell from "@/components/page-shell";
 import PlacesCover from "@/components/places-cover";
 import { Department, Lede, RHYTHM } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
-import { frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
+import { frameFor, thumbSources, viewSmall } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { emirateName, MESSAGES } from "@/lib/messages";
 import { COVER_CUTS, coverCaption, cutName } from "@/lib/places-cover";
-import { allPlaces, pageMeta, placeInfo, placeSlug, SITE_OG } from "@/lib/seo";
+import { SEARCH } from "@/lib/search-copy";
+import { allPlaces, emiratePath, pageMeta, placeInfo, placeSlug, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 function copy(locale: Locale) {
@@ -18,12 +19,12 @@ function copy(locale: Locale) {
   const first = Math.min(...places.map((p) => p.first));
   const last = Math.max(...places.map((p) => p.last));
   const page = MESSAGES[locale].placesPage;
-  return { places, title: page.title(first, last), description: page.description };
+  return { places, title: page.title(first, last), searchTitle: SEARCH[locale].placesTitle(first, last), description: page.description };
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/places">): Promise<Metadata> {
   const locale = toLocale((await params).lang);
-  const { title, description } = copy(locale);
+  const { searchTitle: title, description } = copy(locale);
   return pageMeta({
     locale,
     title,
@@ -96,18 +97,19 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
               const last = frameFor(p.area, p.last)!;
               return (
                 <li key={p.slug} className="mb-8 break-inside-avoid sm:mb-10">
-                  <Link href={p.href} className="group block">
+                  <Link href={p.href} prefetch={false} className="group block">
                     <div className="overflow-hidden bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={p.area.thumb ? mediaUrl(p.area.thumb) : viewSrc(last)}
+                        {...(p.area.thumb ? thumbSources(p.area.thumb) : { src: viewSmall(last) })}
+                        sizes="(min-width: 1152px) 290px, (min-width: 768px) 25vw, 50vw"
                         alt={t.placesPage.cardAlt(p.name, p.emirate, p.last)}
                         loading="lazy"
                         decoding="async"
                         className={`${RHYTHM[i % RHYTHM.length]} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
                       />
                     </div>
-                    <p className="caps mt-3 border-t border-white/20 pt-2 text-white/50">
+                    <p className="caps mt-3 border-t border-white/20 pt-2 text-white/60">
                       <span dir="ltr">{p.first}–{p.last}</span> · {t.winters(p.years.length)}
                     </p>
                     <p className="mt-1.5 font-display text-xl leading-tight text-white decoration-1 underline-offset-4 group-hover:underline sm:text-2xl">{p.name}</p>
@@ -117,6 +119,13 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
               );
             })}
           </ul>
+          <Link
+            href={localePath(locale, emiratePath(g.id))}
+            prefetch={false}
+            className="caps inline-block text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+          >
+            {SEARCH[locale].emirate.link(g.name)}
+          </Link>
         </Department>
       ))}
     </PageShell>

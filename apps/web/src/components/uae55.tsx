@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { uae55Copy, useUae55 } from "@/lib/uae55";
 import { PlayIcon } from "./icons";
 import { useI18n } from "./language";
+import QuietLink from "./quiet-link";
 
 /** The UAE flag, drawn rather than an emoji (Windows shows 🇦🇪 as two letters). Never mirrored. */
 function Flag({ className = "" }: { className?: string }) {
@@ -28,13 +28,14 @@ export function Uae55Badge({ onWatch, className = "", slash = false }: { onWatch
   const copy = uae55Copy(locale);
   const shared = {
     title: copy.line,
-    "aria-label": `${copy.show}: ${copy.line}`,
-    className: `uae55-badge group inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-white/55 transition hover:text-white ${className}`,
+    // Starts with the words on the badge, so a voice command finds it.
+    "aria-label": `${copy.badge}. ${copy.show}: ${copy.line}`,
+    className: `uae55-badge group inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-white/60 transition hover:text-white ${className}`,
   };
   const inner = (
     <>
       {/* `slash`: set right after the wordmark as one name, "SAND TO CITY / UAE 55", a slash in place of the flag. */}
-      {slash ? <span aria-hidden className="text-white/35">/</span> : <Flag className="h-[6px] w-3" />}
+      {slash ? <span aria-hidden className="text-white/60">/</span> : <Flag className="h-[6px] w-3" />}
       {copy.badge}
       <span className="opacity-70 transition group-hover:translate-x-px group-hover:opacity-100 rtl:-scale-x-100">
         <PlayIcon size={9} />
@@ -46,8 +47,8 @@ export function Uae55Badge({ onWatch, className = "", slash = false }: { onWatch
       {inner}
     </button>
   ) : (
-    <Link href={href("/?uae55=1")} {...shared}>
+    <QuietLink href={href("/?uae55=1")} {...shared}>
       {inner}
-    </Link>
+    </QuietLink>
   );
 }

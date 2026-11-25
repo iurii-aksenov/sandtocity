@@ -80,7 +80,7 @@ export default function PlaceSearch({ onPick, autoFocus = false, onQuery }: Prop
           void run(q);
         }}
       >
-        <SearchIcon size={15} className="shrink-0 text-white/45" />
+        <SearchIcon size={15} className="shrink-0 text-white/60" />
         <input
           value={q}
           onChange={(e) => {
@@ -97,7 +97,7 @@ export default function PlaceSearch({ onPick, autoFocus = false, onQuery }: Prop
           spellCheck={false}
           placeholder={t.searchPlaceholder}
           aria-label={t.searchPlaceholder}
-          className="min-w-0 flex-1 bg-transparent px-2 py-1 text-base text-white outline-none placeholder:text-white/40 sm:text-sm"
+          className="min-w-0 flex-1 bg-transparent px-2 py-1 text-base text-white outline-none placeholder:text-white/60 sm:text-sm"
         />
         <button
           type="submit"
@@ -108,8 +108,8 @@ export default function PlaceSearch({ onPick, autoFocus = false, onQuery }: Prop
       </form>
       {open && (hits.length > 0 || empty || note) && (
         <ul className="absolute inset-x-0 top-full z-40 mt-1 max-h-56 overflow-auto rounded-2xl border border-white/15 bg-ink/95 p-1 text-sm shadow-xl">
-          {note && <li className="px-3 py-2 text-white/55">{note}</li>}
-          {empty && <li className="px-3 py-2 text-white/55">{t.noMatches}</li>}
+          {note && <li className="px-3 py-2 text-white/60">{note}</li>}
+          {empty && <li className="px-3 py-2 text-white/60">{t.noMatches}</li>}
           {hits.map((h) => (
             <li key={`${h.lat},${h.lng}`}>
               <button

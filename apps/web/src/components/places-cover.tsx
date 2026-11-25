@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
-import { mediaUrl } from "@/lib/catalog";
+import { mediaUrl } from "@/lib/media";
 import { COVER_CUTS, COVER_HEIGHT, COVER_MAP } from "@/lib/places-cover";
 import "./places-cover.css";
 
@@ -118,6 +118,7 @@ export default function PlacesCover({ title, cuts, caption }: { title: ReactNode
               srcSet={`${file("map-s", COVER_MAP.v)} 1440w, ${file("map", COVER_MAP.v)} 2880w`}
               sizes={`(min-width: 640px) 100vw, ${Math.round(100 / PHONE_SPAN)}vw`}
               alt=""
+              fetchPriority="high"
               decoding="async"
             />
           </div>
@@ -158,7 +159,7 @@ export default function PlacesCover({ title, cuts, caption }: { title: ReactNode
                       srcSet={`${file(`${cut.id}-s`, cut.v)} 320w, ${file(cut.id, cut.v)} 640w`}
                       sizes={`(min-width: 640px) ${Math.round(cut.desk[2] * 2)}vw, ${Math.round(cut.phone[2] * 2)}vw`}
                       alt={name}
-                      fetchPriority={cut.desk[2] > 6 ? "high" : "auto"}
+                      fetchPriority="low"
                       decoding="async"
                     />
                   </Link>

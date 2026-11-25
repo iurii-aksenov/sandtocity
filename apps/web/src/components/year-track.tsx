@@ -130,7 +130,7 @@ export default function YearTrack({ frames, index, onPick, label, marker = null,
           {shownMarks.map((y) => (
             <span
               key={y}
-              className="absolute top-[26px] -translate-x-1/2 font-num text-[10px] leading-none tabular-nums text-white/40"
+              className="absolute top-[26px] -translate-x-1/2 font-num text-[10px] leading-none tabular-nums text-white/60"
               style={{ left: `${pos(y)}%` }}
             >
               {y}

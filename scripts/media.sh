@@ -71,7 +71,7 @@ case "${1:-}" in
     # Archive and author photos go too: CI builds the site without them, the Worker reads them from R2.
     # Push the commit only after this: CI refuses to deploy while a photo of the manifest is missing in R2.
     bucket="${SANDTOCITY_R2_BUCKET:-sandtocity-media}"
-    (cd "$root/apps/web" && node scripts/archive-thumbs.mjs)
+    (cd "$root/apps/web" && node scripts/archive-thumbs.mjs && node scripts/small-images.mjs)
     # The site card's ?v= (next.config.ts): the hash of the card now in R2. Commit the file if it changed.
     og_version() {
       local card="$root/apps/web/public/og/site.jpg"

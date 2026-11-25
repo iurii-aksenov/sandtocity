@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { areaById, COVERAGE, frameFor, viewSrc } from "@/lib/catalog";
+import type { ExploreData } from "@/lib/explore-folders";
 import { howCopy } from "@/lib/how-copy";
 import { ARINA_URL, ATTRIBUTION, DATA_LICENSE, withSatelliteName } from "@/lib/site";
 import { areaName, emirateName } from "@/lib/messages";
-import { Cover, CoverSub, Lede, StripCover } from "./cover";
+import { Cover, CoverSub, Lede, StripCover, type CoverFrame } from "./cover";
 import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
 import { useI18n } from "./language";
 import { ColorMatchChart, MedianChart, ScenesChart } from "./how-visuals";
@@ -52,8 +52,6 @@ function Lead({ text }: { text: string }) {
   );
 }
 
-const COVER_YEARS = [1990, 2000, 2003, 2005, 2010, 2026];
-
 /**
  * The pipeline in its own terms, the same in every language (pipeline/sandtocity: composites.py,
  * config.py, rasterops.py, look.py). The labels are `sheetLabels` in lib/how-copy.ts.
@@ -70,15 +68,21 @@ const DATA_SHEET: string[][] = [
   ["odc-stac, rasterio, NumPy, MapLibre GL"],
 ];
 
-export default function HowArticle() {
+/** Prepared by the page on the server: the browser needs neither the catalogue nor the archive. */
+export type HowData = {
+  explore: ExploreData;
+  cover: { id: string; title: string; emirate: string; frames: CoverFrame[] };
+  coverage: { places: number; dubai: number };
+  pixel: { id: string; bbox: number[]; src: string; srcSet?: string };
+};
+
+export default function HowArticle({ data }: { data: HowData }) {
   const { t, locale } = useI18n();
   const page = t.howPage;
   const visuals = howCopy(locale);
   // The cover: the Palm and the Marina in six winters, 1990 sea to 2026 city, side by side.
-  const area = areaById("marina_palm");
-  const frames = COVER_YEARS.map((year) => frameFor(area, year))
-    .filter((f) => f !== undefined)
-    .map((f) => ({ src: viewSrc(f), year: f.year }));
+  const area = data.cover;
+  const frames = area.frames;
   const name = areaName(locale, area.id, area.title);
   const cover = (
     <Cover
@@ -93,7 +97,7 @@ export default function HowArticle() {
       <StripCover
         frames={frames}
         position="54% 34%"
-        label={t.placesPage.cardAlt(name, emirateName(locale, area.emirate ?? "dubai", "Dubai"), frames[0].year)}
+        label={t.placesPage.cardAlt(name, emirateName(locale, area.emirate, "Dubai"), frames[0].year)}
       />
     </Cover>
   );
@@ -108,9 +112,9 @@ export default function HowArticle() {
       <section className={CHAPTER}>
         <SectionHead kicker={visuals.exploreKicker} title={page.modesTitle} sub={visuals.exploreSub} />
         <div className="mt-10 sm:mt-14">
-          <ExploreFigures compare={splitLead(page.swipe)[1]} discover={splitLead(page.photos)[1]} />
+          <ExploreFigures data={data.explore} compare={splitLead(page.swipe)[1]} discover={splitLead(page.photos)[1]} />
         </div>
-        <p className="mt-6 text-xs text-white/55">{visuals.exploreNote}</p>
+        <p className="mt-6 text-xs text-white/60">{visuals.exploreNote}</p>
         <div className="mt-10 grid gap-x-10 gap-y-6 border-t border-white/20 pt-6 text-sm leading-relaxed text-white/80 md:grid-cols-2 lg:gap-x-12">
           {[page.animate, page.around].map((item) => (
             <div key={item} className="max-w-md">
@@ -122,7 +126,7 @@ export default function HowArticle() {
       </section>
 
       <section className={CHAPTER}>
-        <Lede label={page.coverageTitle}>{page.coverageBody(COVERAGE.places, COVERAGE.dubai)}</Lede>
+        <Lede label={page.coverageTitle}>{page.coverageBody(data.coverage.places, data.coverage.dubai)}</Lede>
       </section>
 
       {/* The pipeline, step by step, then the three pictures that explain its choices. */}
@@ -130,7 +134,7 @@ export default function HowArticle() {
         <SectionHead kicker={visuals.madeKicker} title={visuals.pipelineTitle} sub={visuals.howSubtitle} />
         <p className="mt-6 max-w-2xl text-white/80">{visuals.pipelineLede}</p>
         <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-10 lg:gap-16">
-          <CardIndex />
+          <CardIndex prints={data.explore.prints} />
           <StepRows steps={visuals.steps} compact />
         </div>
         <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-2">
@@ -141,7 +145,7 @@ export default function HowArticle() {
           <ColorMatchChart />
         </div>
         <div className="mt-16">
-          <PixelHistory />
+          <PixelHistory place={data.pixel} />
         </div>
       </section>
 

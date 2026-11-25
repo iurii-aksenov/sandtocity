@@ -698,7 +698,7 @@ export default function Explorer() {
   // One short credit line that names the visible imagery (Esri / Mapbox must stay on the map);
   // the info button opens the full list. The full line also goes with every shared picture.
   const creditRow = (className: string) => (
-    <div className={`flex items-start gap-1.5 text-[9.5px] leading-snug text-white/35 short:text-[9px] sm:text-[10px] ${className}`}>
+    <div className={`flex items-start gap-1.5 text-[9.5px] leading-snug text-white/60 short:text-[9px] sm:text-[10px] ${className}`}>
       <p className={`min-w-0 flex-1 ${creditsOpen ? "" : "truncate"}`}>
         {showsEsri && SATELLITE_PROVIDER === "mapbox" ? (
           <>
@@ -731,7 +731,7 @@ export default function Explorer() {
         aria-expanded={creditsOpen}
         aria-label={t.credit}
         title={t.credit}
-        className="-my-0.5 grid size-5 shrink-0 place-items-center rounded-none text-white/45 hover:bg-white/10 hover:text-white"
+        className="-my-1 grid size-6 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white"
       >
         {creditsOpen ? <CloseIcon size={11} /> : <InfoIcon size={12} />}
       </button>
@@ -858,13 +858,13 @@ export default function Explorer() {
           style={{ top: inset.top - 12, bottom: inset.bottom - 12 }}
         >
           <div className="flex items-center gap-2 border-b border-white/12 py-2 ps-3.5 pe-2">
-            <p className="min-w-0 flex-1 truncate caps text-white/55">{t.modes.photos}</p>
+            <p className="min-w-0 flex-1 truncate caps text-white/60">{t.modes.photos}</p>
             <button
               type="button"
               onClick={() => setListOpen(false)}
               aria-label={t.photoListHide}
               title={t.photoListHide}
-              className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white"
+              className="grid size-7 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white"
             >
               <CloseIcon size={14} />
             </button>
@@ -895,7 +895,7 @@ export default function Explorer() {
               {photoGroups.map((g, gi) => (
                 <section key={g.id} data-emirate={g.id} className="scroll-mt-1 pt-4">
                   <h3 className="flex items-baseline gap-2 border-b border-white/20 pb-2">
-                    <span className="font-num text-[11px] text-white/45">{String(gi + 1).padStart(2, "0")}</span>
+                    <span className="font-num text-[11px] text-white/60">{String(gi + 1).padStart(2, "0")}</span>
                     <span className="font-display text-2xl leading-none text-white">{g.title}</span>
                   </h3>
                   <ul className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-4">
@@ -937,7 +937,7 @@ export default function Explorer() {
           style={{ top: inset.top - 12, bottom: inset.bottom - 12 }}
         >
           <div className="flex items-center gap-2 border-b border-white/12 py-2 ps-3.5 pe-2">
-            <Link href={href("/places")} className="min-w-0 flex-1 truncate caps text-white/55 hover:text-sand">
+            <Link href={href("/places")} className="min-w-0 flex-1 truncate caps text-white/60 hover:text-sand">
               {t.places}
             </Link>
             <button
@@ -945,7 +945,7 @@ export default function Explorer() {
               onClick={() => setListOpen(false)}
               aria-label={t.close}
               title={t.close}
-              className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white"
+              className="grid size-7 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white"
             >
               <CloseIcon size={14} />
             </button>
@@ -973,7 +973,7 @@ export default function Explorer() {
               .map((e) => (
                 <section key={e.id} className="mb-1.5 last:mb-0">
                   {placeFilter === "all" && (
-                    <p className="px-2 pb-1 pt-2 caps text-white/45">{emirateName(locale, e.id, e.title)}</p>
+                    <p className="px-2 pb-1 pt-2 caps text-white/60">{emirateName(locale, e.id, e.title)}</p>
                   )}
                   <ul className="space-y-0.5">
                     {areasForEmirate(e.id).map((a) => {
@@ -997,7 +997,7 @@ export default function Explorer() {
                               className="size-12 shrink-0 bg-ink object-cover"
                             />
                             <span className="min-w-0 flex-1">
-                              <span dir="ltr" className="block font-num text-[10px] tabular-nums text-white/50">
+                              <span dir="ltr" className="block font-num text-[10px] tabular-nums text-white/60">
                                 {a.frames[0]?.year}–{a.frames.at(-1)?.year} · {t.winters(a.frames.length)}
                               </span>
                               <span className={`line-clamp-2 text-xs leading-snug ${active ? "text-white underline decoration-1 underline-offset-2" : "text-white/80"}`}>
@@ -1053,8 +1053,8 @@ export default function Explorer() {
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg leading-tight text-sand">{sinceOwn ? myYear.headline(mine) : myYear.theirHeadline(mine)}</p>
               <p className="mt-1 text-xs text-white/75">{sinceOwn ? myYear.body(yearsSince(mine)) : myYear.theirBody}</p>
-              {beforeFrame.year !== mine && <p className="mt-1 text-[11px] text-white/45">{myYear.nearest(beforeFrame.year)}</p>}
-              {place?.label && located && <p className="mt-1 truncate text-[11px] text-white/45">📍 {place.label}</p>}
+              {beforeFrame.year !== mine && <p className="mt-1 text-[11px] text-white/60">{myYear.nearest(beforeFrame.year)}</p>}
+              {place?.label && located && <p className="mt-1 truncate text-[11px] text-white/60">📍 {place.label}</p>}
               {/* The loop: your year → share → a friend sees theirs asked. */}
               <button
                 type="button"
@@ -1071,7 +1071,7 @@ export default function Explorer() {
                 setSince(null);
                 setMarkYear(null);
               }}
-              aria-label={myYear.clear} className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white">
+              aria-label={myYear.clear} className="grid size-7 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white">
               <CloseIcon size={14} />
             </button>
           </div>
@@ -1081,14 +1081,14 @@ export default function Explorer() {
           <div className="pointer-events-auto mt-2 flex max-w-md items-center gap-2 border border-white/12 bg-ink px-3 py-2 text-xs text-white/80">
             <div className="min-w-0 flex-1">
               <p>{located ? t.yourPlace : t.outsideTile}</p>
-              {place.label && <p className="mt-0.5 truncate text-white/45">{place.label}</p>}
+              {place.label && <p className="mt-0.5 truncate text-white/60">{place.label}</p>}
               {nearest && (
                 <button type="button" onClick={openNearest} className="mt-1.5 text-[11px] text-sand underline underline-offset-2">
                   {t.openNearest}: {areaName(locale, nearest.id, nearest.title)}
                 </button>
               )}
             </div>
-            <button type="button" onClick={clearPlace} aria-label={t.close} className="grid size-7 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white">
+            <button type="button" onClick={clearPlace} aria-label={t.close} className="grid size-7 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white">
               <CloseIcon size={14} />
             </button>
           </div>

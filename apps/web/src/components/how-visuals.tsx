@@ -65,7 +65,7 @@ export function Figure({ title, body, tag, children }: { title: string; body: st
     <figure className="min-w-0 border-t border-white/20 pt-4">
       <div className="flex items-baseline gap-3">
         <h3 className="min-w-0 flex-1 font-display text-2xl leading-tight text-white">{title}</h3>
-        {tag && <span className="shrink-0 caps text-white/40">{tag}</span>}
+        {tag && <span className="shrink-0 caps text-white/60">{tag}</span>}
       </div>
       <div className="mt-3">{children}</div>
       <figcaption className="mt-3 text-sm leading-relaxed text-white/65">{body}</figcaption>

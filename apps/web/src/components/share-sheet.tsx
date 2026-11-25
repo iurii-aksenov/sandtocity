@@ -248,7 +248,7 @@ export default function ShareSheet({
           <div className="min-w-0">
             <p className="text-sm font-medium leading-snug text-sand">{title}</p>
             {coords && (
-              <p className="mt-1 flex items-center gap-1 font-num text-[11px] text-white/50" dir="ltr">
+              <p className="mt-1 flex items-center gap-1 font-num text-[11px] text-white/60" dir="ltr">
                 <PinIcon size={12} />
                 {coords}
               </p>
@@ -312,7 +312,7 @@ export default function ShareSheet({
 
         {(still || video) && (
           <div className="mt-5">
-            <p className="caps text-white/40">{t.shareDownload}</p>
+            <p className="caps text-white/60">{t.shareDownload}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {still && (
                 <button
@@ -359,7 +359,7 @@ export default function ShareSheet({
           )}
         </div>
 
-        <details className="mt-4 rounded-2xl bg-white/[0.04] px-3 py-2 text-[11px] text-white/50">
+        <details className="mt-4 rounded-2xl bg-white/[0.04] px-3 py-2 text-[11px] text-white/60">
           <summary className="cursor-pointer select-none text-white/60">{t.shareCredits}</summary>
           <p className="mt-2 whitespace-pre-line leading-relaxed">{notice}</p>
         </details>

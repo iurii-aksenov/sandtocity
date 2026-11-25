@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import Copyright from "./copyright";
 import { useI18n } from "./language";
 import SiteMenu from "./site-menu";
+import QuietLink from "./quiet-link";
 import { Uae55Badge } from "./uae55";
 
 /**
@@ -42,15 +42,15 @@ export default function PageShell({
         <div className={`relative mx-auto flex ${cover ? "max-w-6xl" : width} flex-wrap items-center gap-x-2 px-4 pb-(--bar-pb) pt-3 [--bar-pb:0.75rem]`}>
           {/* One name, no mark: SAND TO CITY / UAE 55, as on the map. */}
           <div className="me-auto flex items-center gap-2 text-xl leading-none text-foreground">
-            <Link href={to("/")} aria-label={SITE.title}>
+            <QuietLink href={to("/")} aria-label={SITE.title}>
               <Wordmark />
-            </Link>
+            </QuietLink>
             <Uae55Badge slash />
           </div>
           {/* Phones: the sections are in the menu. */}
           <nav className="hidden items-center gap-0.5 sm:flex">
             {sections.map((l) => (
-              <Link
+              <QuietLink
                 key={l.href}
                 href={to(l.href)}
                 aria-current={l.current ? "page" : undefined}
@@ -59,7 +59,7 @@ export default function PageShell({
                 }`}
               >
                 {l.label}
-              </Link>
+              </QuietLink>
             ))}
           </nav>
           <SiteMenu links={sections} />
@@ -90,7 +90,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
 export function MapButton({ label, to = "/" }: { label: string; to?: string }) {
   const { href } = useI18n();
   return (
-    <Link
+    <QuietLink
       href={href(to)}
       className="caps inline-flex items-center gap-2 rounded-none bg-sand py-3 ps-4 pe-5 text-ink transition hover:opacity-85"
     >
@@ -99,6 +99,6 @@ export function MapButton({ label, to = "/" }: { label: string; to?: string }) {
       <span aria-hidden className="inline-block rtl:rotate-180">
         →
       </span>
-    </Link>
+    </QuietLink>
   );
 }

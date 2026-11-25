@@ -152,10 +152,7 @@ export type Messages = {
   /** Titles, descriptions and alt text for search and link previews. */
   seo: {
     siteTitle: string;
-    siteDescription: string;
     ogAlt: string;
-    aboutDescription: string;
-    howDescription: string;
     /** FAQ questions for /how-it-works: sources, frame year, sharpness, coverage, reuse. */
     faq: [string, string, string, string, string];
     placeTitle: (name: string, first: number, last: number) => string;
@@ -216,7 +213,7 @@ export type Messages = {
 };
 
 const en: Messages = {
-  srTitle: "SANDTOCITY — all seven Emirates from space, then and now",
+  srTitle: "Dubai, Abu Dhabi and all seven Emirates from space, then and now",
   modes: { swipe: "Swipe", animate: "Animate", photos: "Photos" },
   allUae: "All UAE",
   emiratePicker: "Emirate",
@@ -339,10 +336,7 @@ const en: Messages = {
   },
   seo: {
     siteTitle: SITE.title,
-    siteDescription: SITE.description,
     ogAlt: "Dubai Marina and Palm Jumeirah from space, then and now side by side",
-    aboutDescription: "Who made SANDTOCITY and why: Yurii Aksenov and Arina Borovik, Dubai.",
-    howDescription: "Coverage, resolution and what SANDTOCITY can show across the UAE.",
     faq: [
       "Where do the satellite pictures come from?",
       "What does a frame year mean?",
@@ -350,7 +344,7 @@ const en: Messages = {
       "Which places in the UAE does SANDTOCITY cover?",
       "Can I reuse the pictures?",
     ],
-    placeTitle: (name, first, last) => `${name} from space, ${first} vs ${last}`,
+    placeTitle: (name, first, last) => `${name} before and after: from space, ${first} vs ${last}`,
     placeDescription: (name, emirate, frames, first, last) =>
       `Satellite before/after and timelapse of ${name}, ${emirate}: ${frames} yearly frames from ${first} to ${last}. Landsat 30 m until 2015, Sentinel-2 10 m from 2016. Free to share.`,
     placeImageAlt: (name, first, last) => `${name} from space, ${first} and ${last} side by side`,
@@ -413,7 +407,7 @@ const en: Messages = {
 };
 
 const ru: Messages = {
-  srTitle: "SANDTOCITY — все семь эмиратов из космоса, тогда и сейчас",
+  srTitle: "Дубай, Абу-Даби и все семь эмиратов из космоса, тогда и сейчас",
   modes: { swipe: "Сравнение", animate: "Ролик", photos: "Фото" },
   allUae: "Все ОАЭ",
   emiratePicker: "Эмират",
@@ -536,11 +530,7 @@ const ru: Messages = {
   },
   seo: {
     siteTitle: "SANDTOCITY — все 7 эмиратов из космоса",
-    siteDescription:
-      "Посмотрите, как ОАЭ выросли из пустыни в города, год за годом с 1986-го. Сравните «тогда» и «сейчас», включите таймлапс и найдите старые фото на карте там, где их сняли.",
     ogAlt: "Дубай Марина и Палм-Джумейра из космоса: тогда и сейчас рядом",
-    aboutDescription: "Кто и зачем сделал SANDTOCITY: Юрий Аксёнов и Арина Боровик, Дубай.",
-    howDescription: "Покрытие, разрешение и что SANDTOCITY может показать по всем ОАЭ.",
     faq: [
       "Откуда берутся спутниковые снимки?",
       "Что значит год кадра?",
@@ -548,7 +538,7 @@ const ru: Messages = {
       "Какие места в ОАЭ есть на SANDTOCITY?",
       "Можно ли использовать снимки?",
     ],
-    placeTitle: (name, first, last) => `${name} из космоса, ${first} и ${last}`,
+    placeTitle: (name, first, last) => `${name} до и после: из космоса, ${first} и ${last}`,
     placeDescription: (name, emirate, frames, first, last) =>
       `Спутниковые снимки «до и после» и таймлапс: ${name}, ${emirate}. ${ruFrames(frames)} с ${first} по ${last}. Landsat 30 м до 2015, Sentinel-2 10 м с 2016. Можно свободно делиться.`,
     placeImageAlt: (name, first, last) => `${name} из космоса: ${first} и ${last} рядом`,
@@ -611,7 +601,7 @@ const ru: Messages = {
 };
 
 const ar: Messages = {
-  srTitle: "SANDTOCITY — الإمارات السبع من الفضاء، بين الماضي والحاضر",
+  srTitle: "دبي وأبوظبي والإمارات السبع من الفضاء، بين الماضي والحاضر",
   modes: { swipe: "مقارنة", animate: "عرض زمني متحرك", photos: "الصور" },
   allUae: "كل الإمارات",
   emiratePicker: "الإمارة",
@@ -734,11 +724,7 @@ const ar: Messages = {
   },
   seo: {
     siteTitle: "SANDTOCITY — الإمارات السبع من الفضاء",
-    siteDescription:
-      "شاهد كيف تحوّلت الإمارات من صحراء إلى مدن، عامًا بعد عام منذ 1986. قارن بين الماضي والحاضر، وشغّل العرض الزمني، وتصفّح الصور القديمة على الخريطة في أماكن التقاطها.",
     ogAlt: "دبي مارينا ونخلة جميرا من الفضاء، آنذاك والآن جنبًا إلى جنب",
-    aboutDescription: "من أنشأ SANDTOCITY ولماذا: يوري أكسيونوف وأرينا بوروفيك، دبي.",
-    howDescription: "نطاق التغطية والدقة وما يمكن أن يعرضه SANDTOCITY في أنحاء الإمارات.",
     faq: [
       "من أين تأتي صور الأقمار الصناعية؟",
       "ماذا تعني سنة الإطار؟",
@@ -746,7 +732,7 @@ const ar: Messages = {
       "ما الأماكن التي يغطيها الموقع في الإمارات؟",
       "هل يمكنني إعادة استخدام الصور؟",
     ],
-    placeTitle: (name, first, last) => `${name} من الفضاء، ${first} مقابل ${last}`,
+    placeTitle: (name, first, last) => `${name} قبل وبعد: من الفضاء، ${first} مقابل ${last}`,
     placeDescription: (name, emirate, frames, first, last) =>
       `صور الأقمار الصناعية لـ${name}، ${emirate}، قبل وبعد وفيديو زمني متسارع: ${arFrames(frames)} من ${first} إلى ${last}. لاندسات بدقة 30 م حتى 2015، وسنتينل-2 بدقة 10 م منذ 2016. متاحة للمشاركة مجانًا.`,
     placeImageAlt: (name, first, last) => `${name} من الفضاء، ${first} و${last} جنبًا إلى جنب`,
@@ -812,7 +798,7 @@ const esFrames = (n: number) => (n === 1 ? "1 imagen" : `${n} imágenes`);
 const frFrames = (n: number) => (n <= 1 ? `${n} image` : `${n} images`);
 
 const es: Messages = {
-  srTitle: "SANDTOCITY — los siete emiratos desde el espacio, antes y ahora",
+  srTitle: "Dubái, Abu Dabi y los siete emiratos desde el espacio, antes y ahora",
   modes: { swipe: "Comparar", animate: "Animación", photos: "Fotos" },
   allUae: "Todo el país",
   emiratePicker: "Emirato",
@@ -935,11 +921,7 @@ const es: Messages = {
   },
   seo: {
     siteTitle: "SANDTOCITY — los 7 emiratos desde el espacio",
-    siteDescription:
-      "Mira cómo los EAU pasaron del desierto a la ciudad, año tras año desde 1986. Compara antes y ahora, reproduce el timelapse y encuentra fotos antiguas en el mapa, donde se tomaron.",
     ogAlt: "Dubai Marina y Palm Jumeirah desde el espacio: antes y ahora, en paralelo",
-    aboutDescription: "Quién hizo SANDTOCITY y por qué: Yurii Aksenov y Arina Borovik, Dubái.",
-    howDescription: "Cobertura, resolución y qué puede mostrar SANDTOCITY en todos los EAU.",
     faq: [
       "¿De dónde salen las imágenes de satélite?",
       "¿Qué significa el año de una imagen?",
@@ -947,7 +929,7 @@ const es: Messages = {
       "¿Qué lugares de los EAU incluye SANDTOCITY?",
       "¿Puedo reutilizar las imágenes?",
     ],
-    placeTitle: (name, first, last) => `${name} desde el espacio, ${first} y ${last}`,
+    placeTitle: (name, first, last) => `${name} antes y después: desde el espacio, ${first} y ${last}`,
     placeDescription: (name, emirate, frames, first, last) =>
       `Antes y después por satélite y timelapse de ${name}, ${emirate}: ${esFrames(frames)} de ${first} a ${last}. Landsat 30 m hasta 2015, Sentinel-2 10 m desde 2016. Libre para compartir.`,
     placeImageAlt: (name, first, last) => `${name} desde el espacio: ${first} y ${last} en paralelo`,
@@ -1012,7 +994,7 @@ const es: Messages = {
 
 // French typography: no-break space before ":" and «», narrow no-break space before ; ? !
 const fr: Messages = {
-  srTitle: "SANDTOCITY — les sept émirats vus de l’espace, hier et aujourd’hui",
+  srTitle: "Dubaï, Abou Dabi et les sept émirats vus de l’espace, hier et aujourd’hui",
   modes: { swipe: "Comparer", animate: "Animation", photos: "Photos" },
   allUae: "Tout le pays",
   emiratePicker: "Émirat",
@@ -1137,11 +1119,7 @@ const fr: Messages = {
   },
   seo: {
     siteTitle: "SANDTOCITY — les 7 émirats vus de l’espace",
-    siteDescription:
-      "Voyez les EAU passer du désert à la ville, année après année depuis 1986. Comparez hier et aujourd’hui, lancez le timelapse et retrouvez de vieilles photos sur la carte, là où elles ont été prises.",
     ogAlt: "Dubai Marina et Palm Jumeirah vus de l’espace, hier et aujourd’hui côte à côte",
-    aboutDescription: "Qui a fait SANDTOCITY et pourquoi\u00a0: Yurii Aksenov et Arina Borovik, Dubaï.",
-    howDescription: "Couverture, résolution et ce que SANDTOCITY peut montrer sur tous les EAU.",
     faq: [
       "D’où viennent les images satellite\u202f?",
       "Que signifie l’année d’une image\u202f?",
@@ -1149,7 +1127,7 @@ const fr: Messages = {
       "Quels lieux des EAU SANDTOCITY couvre-t-il\u202f?",
       "Puis-je réutiliser les images\u202f?",
     ],
-    placeTitle: (name, first, last) => `${name} depuis l’espace, ${first} et ${last}`,
+    placeTitle: (name, first, last) => `${name} avant et après\u00a0: vu de l’espace, ${first} et ${last}`,
     placeDescription: (name, emirate, frames, first, last) =>
       `Avant / après satellite et timelapse\u00a0: ${name}, ${emirate}. ${frFrames(frames)} de ${first} à ${last}. Landsat 30\u00a0m jusqu’en 2015, Sentinel-2 10\u00a0m depuis 2016. À partager librement.`,
     placeImageAlt: (name, first, last) => `${name} depuis l’espace\u00a0: ${first} et ${last} côte à côte`,
@@ -1217,7 +1195,7 @@ const urFrames = (n: number) => `${n} فریم`;
 const zhFrames = (n: number) => `${n} 帧画面`;
 
 const hi: Messages = {
-  srTitle: "SANDTOCITY — अंतरिक्ष से सातों अमीरात, तब और अब",
+  srTitle: "अंतरिक्ष से दुबई, अबू धाबी और सातों अमीरात, तब और अब",
   modes: { swipe: "तुलना", animate: "टाइमलैप्स", photos: "तस्वीरें" },
   allUae: "पूरा यूएई",
   emiratePicker: "अमीरात",
@@ -1340,11 +1318,7 @@ const hi: Messages = {
   },
   seo: {
     siteTitle: "SANDTOCITY — अंतरिक्ष से सभी 7 अमीरात",
-    siteDescription:
-      "देखिए कैसे यूएई 1986 से साल-दर-साल रेगिस्तान से शहर बना। तब और अब की तुलना करें, टाइमलैप्स चलाएँ और पुरानी तस्वीरें नक्शे पर उसी जगह देखें जहाँ वे ली गईं।",
     ogAlt: "अंतरिक्ष से दुबई मरीना और पाम जुमेराह, तब और अब साथ-साथ",
-    aboutDescription: "SANDTOCITY किसने और क्यों बनाया: यूरी अक्सेनोव और अरीना बोरोविक, दुबई।",
-    howDescription: "कवरेज, रिज़ॉल्यूशन और SANDTOCITY पूरे यूएई में क्या दिखा सकता है।",
     faq: [
       "सैटेलाइट तस्वीरें कहाँ से आती हैं?",
       "फ़्रेम के साल का क्या मतलब है?",
@@ -1352,7 +1326,7 @@ const hi: Messages = {
       "SANDTOCITY यूएई की किन जगहों को दिखाता है?",
       "क्या मैं ये तस्वीरें दोबारा इस्तेमाल कर सकता हूँ?",
     ],
-    placeTitle: (name, first, last) => `अंतरिक्ष से ${name}, ${first} और ${last}`,
+    placeTitle: (name, first, last) => `${name} पहले और बाद में: अंतरिक्ष से, ${first} और ${last}`,
     placeDescription: (name, emirate, frames, first, last) =>
       `${name}, ${emirate} की सैटेलाइट पहले/बाद की तस्वीरें और टाइमलैप्स: ${first} से ${last} तक ${hiFrames(frames)}। 2015 तक Landsat 30 मी, 2016 से Sentinel-2 10 मी। शेयर करने के लिए मुफ़्त।`,
     placeImageAlt: (name, first, last) => `अंतरिक्ष से ${name}: ${first} और ${last} साथ-साथ`,
@@ -1415,7 +1389,7 @@ const hi: Messages = {
 };
 
 const ur: Messages = {
-  srTitle: "SANDTOCITY — خلا سے ساتوں امارات، تب اور اب",
+  srTitle: "خلا سے دبئی، ابوظہبی اور ساتوں امارات، تب اور اب",
   modes: { swipe: "موازنہ", animate: "ٹائم لیپس", photos: "تصاویر" },
   allUae: "پورا یو اے ای",
   emiratePicker: "امارت",
@@ -1538,11 +1512,7 @@ const ur: Messages = {
   },
   seo: {
     siteTitle: "SANDTOCITY — خلا سے تمام 7 امارات",
-    siteDescription:
-      "دیکھیے کہ 1986 سے سال بہ سال یو اے ای صحرا سے شہر کیسے بنا۔ تب اور اب کا موازنہ کریں، ٹائم لیپس چلائیں اور پرانی تصاویر نقشے پر اسی جگہ دیکھیں جہاں وہ لی گئیں۔",
     ogAlt: "خلا سے دبئی مرینا اور پام جمیرا، تب اور اب ساتھ ساتھ",
-    aboutDescription: "SANDTOCITY کس نے اور کیوں بنایا: یوری اکسینوف اور ارینا بوروویک، دبئی۔",
-    howDescription: "کوریج، ریزولوشن اور SANDTOCITY پورے یو اے ای میں کیا دکھا سکتا ہے۔",
     faq: [
       "سیٹلائٹ تصاویر کہاں سے آتی ہیں؟",
       "فریم کے سال کا کیا مطلب ہے؟",
@@ -1550,7 +1520,7 @@ const ur: Messages = {
       "SANDTOCITY متحدہ عرب امارات کی کون سی جگہیں دکھاتا ہے؟",
       "کیا میں یہ تصاویر دوبارہ استعمال کر سکتا ہوں؟",
     ],
-    placeTitle: (name, first, last) => `خلا سے ${name}، ${first} اور ${last}`,
+    placeTitle: (name, first, last) => `${name} پہلے اور بعد میں: خلا سے، ${first} اور ${last}`,
     placeDescription: (name, emirate, frames, first, last) =>
       `${name}، ${emirate} کی سیٹلائٹ پہلے/بعد کی تصاویر اور ٹائم لیپس: ${first} سے ${last} تک ${urFrames(frames)}۔ 2015 تک Landsat 30 میٹر، 2016 سے Sentinel-2 10 میٹر۔ شیئر کرنے کے لیے مفت۔`,
     placeImageAlt: (name, first, last) => `خلا سے ${name}: ${first} اور ${last} ساتھ ساتھ`,
@@ -1613,7 +1583,7 @@ const ur: Messages = {
 };
 
 const zh: Messages = {
-  srTitle: "SANDTOCITY — 从太空看七个酋长国的今昔",
+  srTitle: "从太空看迪拜、阿布扎比和七个酋长国的今昔",
   modes: { swipe: "对比", animate: "延时", photos: "照片" },
   allUae: "阿联酋全境",
   emiratePicker: "酋长国",
@@ -1736,11 +1706,7 @@ const zh: Messages = {
   },
   seo: {
     siteTitle: "SANDTOCITY — 从太空看全部 7 个酋长国",
-    siteDescription:
-      "看阿联酋如何从沙漠变成城市，自 1986 年起逐年呈现。对比过去与现在，播放延时动画，并在地图上的拍摄地点查看老照片。",
     ogAlt: "从太空看迪拜码头和朱美拉棕榈岛，今昔并排对比",
-    aboutDescription: "谁做了 SANDTOCITY，为什么：尤里·阿克谢诺夫和阿琳娜·博罗维克，迪拜。",
-    howDescription: "SANDTOCITY 在阿联酋的覆盖范围、分辨率和能展示的内容。",
     faq: [
       "卫星影像从哪里来？",
       "画面年份是什么意思？",
@@ -1748,7 +1714,7 @@ const zh: Messages = {
       "SANDTOCITY 覆盖阿联酋哪些地点？",
       "我可以再次使用这些影像吗？",
     ],
-    placeTitle: (name, first, last) => `从太空看 ${name}：${first} 年与 ${last} 年对比`,
+    placeTitle: (name, first, last) => `${name}今昔对比：从太空看 ${first} 年与 ${last} 年`,
     placeDescription: (name, emirate, frames, first, last) =>
       `${name}（${emirate}）的卫星前后对比和延时动画：${first}–${last} 年共 ${zhFrames(frames)}。2015 年前为 Landsat 30 米，2016 年起为 Sentinel-2 10 米。可自由分享。`,
     placeImageAlt: (name, first, last) => `从太空看 ${name}：${first} 年与 ${last} 年的影像并排展示`,

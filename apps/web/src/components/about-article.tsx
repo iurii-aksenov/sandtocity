@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { mediaUrl } from "@/lib/catalog";
 import { howCopy } from "@/lib/how-copy";
 import { dirFor } from "@/lib/locale";
-import { myYearCopy } from "@/lib/my-year";
-import { photoCopy } from "@/lib/photo-copy";
+import type { ExploreData } from "@/lib/explore-folders";
 import { useI18n } from "./language";
 import { CoverSub, Lede } from "./cover";
 import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
@@ -20,10 +18,15 @@ const H2 = "font-display text-3xl leading-tight text-white";
 /** A chapter of the page: a hairline and room above it. */
 const CHAPTER = "mt-20 border-t border-white/20 pt-8 sm:mt-28 sm:pt-10";
 
-/** Where the about pictures live; the satellite frame comes from R2 in production. */
-const ORBIT_SRC = mediaUrl("/samples/dubai_creek/2026.jpg");
-const GROUND_ID = "arina_al_jahili_wall";
-const GROUND_SRC = `/archive/${GROUND_ID}.jpg`;
+/** Prepared by the page on the server: the two cover pictures (src, srcset), the words from the catalogues. */
+export type AboutData = {
+  explore: ExploreData;
+  orbit: CoverPicture;
+  ground: CoverPicture;
+  groundTitle: string;
+  why: string;
+};
+type CoverPicture = { src: string; srcSet?: string };
 
 /** A portrait in the collage: small, grey, the narrow end of its beam. */
 function Portrait({ src, className = "" }: { src: string; className?: string }) {
@@ -40,11 +43,11 @@ function Portrait({ src, className = "" }: { src: string; className?: string }) 
 }
 
 /** The picture a beam carries, with its source in the corner. */
-function Beam({ src, position, clip, credit, creditClass, className }: { src: string; position: string; clip: string; credit: string; creditClass: string; className: string }) {
+function Beam({ picture, first = false, position, clip, credit, creditClass, className }: { picture: CoverPicture; first?: boolean; position: string; clip: string; credit: string; creditClass: string; className: string }) {
   return (
     <div className={`on-photo absolute inset-y-0 overflow-hidden bg-black ${className}`} style={{ clipPath: clip }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" decoding="async" fetchPriority="high" className="cover-drift absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
+      <img {...picture} sizes="(min-width: 768px) 56vw, 80vw" alt="" decoding="async" fetchPriority={first ? "high" : "low"} className="cover-drift absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
       <p className={`pointer-events-none absolute z-[2] max-w-[60%] truncate bg-black/55 px-1.5 py-0.5 text-[10px] text-white/70 ${creditClass}`}>{credit}</p>
     </div>
   );
@@ -63,7 +66,7 @@ function ViewLabel({ label, className }: { label: string; className: string }) {
  * clip-path in physical coordinates, so the collage stays left to right in every language; only
  * the title follows the language's direction.
  */
-function AboutCover({ title, subtitle, views, groundCredit, dir }: { title: string; subtitle: string; views: [string, string]; groundCredit: string; dir: "ltr" | "rtl" }) {
+function AboutCover({ title, subtitle, views, groundCredit, dir, orbit, ground }: { orbit: CoverPicture; ground: CoverPicture; title: string; subtitle: string; views: [string, string]; groundCredit: string; dir: "ltr" | "rtl" }) {
   // --H: a row's height, --h: a portrait's height, --t: how far down the row a portrait sits.
   const sizes = "[--H:11rem] [--h:6rem] sm:[--H:14rem] sm:[--h:7rem] md:[--H:18rem] md:[--h:8.5rem] lg:[--H:21rem] lg:[--h:9.5rem]";
   return (
@@ -79,7 +82,8 @@ function AboutCover({ title, subtitle, views, groundCredit, dir }: { title: stri
         <div className="relative ms-4 h-[var(--H)] shrink-0 [--t:calc((var(--H)-var(--h))*0.6)] md:ms-0 md:flex-1">
           <Portrait src="/about/arina.jpg" className="start-0 top-[var(--t)]" />
           <Beam
-            src={GROUND_SRC}
+            picture={ground}
+            first
             position="50% 62%"
             className="start-[calc(var(--h)*0.8)] end-0"
             clip="polygon(0 var(--t), 100% 0, 100% 90%, 0 calc(var(--t) + var(--h)))"
@@ -93,7 +97,7 @@ function AboutCover({ title, subtitle, views, groundCredit, dir }: { title: stri
       {/* Yurii: the orbit beam from the page's left edge narrowing to his portrait, open space after it. */}
       <div className="relative mt-6 h-[var(--H)] [--s:1rem] [--t:calc((var(--H)-var(--h))*0.4)] md:mt-4 md:[--s:30%]">
         <Beam
-          src={ORBIT_SRC}
+          picture={orbit}
           position="50% 42%"
           className="start-0 end-[calc(var(--s)+var(--h)*0.8)]"
           clip="polygon(0 10%, 100% var(--t), 100% calc(var(--t) + var(--h)), 0 100%)"
@@ -110,28 +114,28 @@ function AboutCover({ title, subtitle, views, groundCredit, dir }: { title: stri
 function Person({ name, role, bio, href, linkLabel }: { name: string; role: string; bio: string; href: string; linkLabel: string }) {
   return (
     <article className="min-w-0">
-      <p className="caps text-white/55">{role}</p>
-      <h3 className={`mt-1 ${H2}`}>{name}</h3>
+      <p className="caps text-white/60">{role}</p>
+      <h2 className={`mt-1 ${H2}`}>{name}</h2>
       <p className="mt-3 text-sm leading-relaxed text-white/75">{bio}</p>
       <a href={href} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-        {linkLabel}
+        {linkLabel} <span className="sr-only">· {name}</span>
       </a>
     </article>
   );
 }
 
-export default function AboutArticle() {
+export default function AboutArticle({ data }: { data: AboutData }) {
   const { t, locale, href } = useI18n();
   const page = t.aboutPage;
-  const myYear = myYearCopy(locale);
   const visuals = howCopy(locale);
-  const ground = photoCopy(locale, GROUND_ID);
   const cover = (
     <AboutCover
       title={page.title}
       subtitle={visuals.aboutSubtitle}
       views={visuals.aboutViews}
-      groundCredit={`${ground?.title ?? "Walls of Al Jahili Fort"} · ${page.arinaName}`}
+      orbit={data.orbit}
+      ground={data.ground}
+      groundCredit={`${data.groundTitle} · ${page.arinaName}`}
       dir={dirFor(locale)}
     />
   );
@@ -148,7 +152,7 @@ export default function AboutArticle() {
       {/* Why: the answer to "why not just Google Earth" — a story, not an archive. */}
       <section className={CHAPTER}>
         <Lede label={page.ideaTitle} note={page.sources}>
-          {myYear.aboutWhy}
+          {data.why}
         </Lede>
       </section>
 
@@ -156,7 +160,7 @@ export default function AboutArticle() {
       <section className={CHAPTER}>
         <SectionHead kicker={visuals.madeKicker} title={visuals.madeTitle} sub={visuals.madeSub} />
         <div className="mt-10 grid gap-12 sm:mt-14 md:grid-cols-2 md:gap-10 lg:gap-16">
-          <CardIndex />
+          <CardIndex prints={data.explore.prints} />
           <div className="md:pt-2">
             <StepRows steps={visuals.madeSteps} />
             <Link href={href("/how-it-works")} className="caps mt-6 inline-block text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white">
@@ -173,12 +177,12 @@ export default function AboutArticle() {
       <section className={CHAPTER}>
         <SectionHead kicker={visuals.exploreKicker} title={visuals.exploreTitle} sub={visuals.exploreSub} />
         <div className="mt-10 sm:mt-14">
-          <ExploreFigures />
+          <ExploreFigures data={data.explore} />
         </div>
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-white/20 pt-5">
           <div>
             <p className="font-sub text-3xl leading-tight text-white sm:text-4xl">{visuals.exploreStart}</p>
-            <p className="mt-1 text-xs text-white/55">{visuals.exploreNote}</p>
+            <p className="mt-1 text-xs text-white/60">{visuals.exploreNote}</p>
           </div>
           <MapButton label={t.howPage.open} />
         </div>

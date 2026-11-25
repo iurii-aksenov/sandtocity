@@ -68,7 +68,7 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
       >
         <div className="flex items-start justify-between gap-3">
           <p className="font-display text-2xl leading-tight text-sand">{copy.title}</p>
-          <button type="button" onClick={onClose} aria-label={copy.close} className="grid size-8 shrink-0 place-items-center rounded-none text-white/55 hover:bg-white/10 hover:text-white">
+          <button type="button" onClick={onClose} aria-label={copy.close} className="grid size-8 shrink-0 place-items-center rounded-none text-white/60 hover:bg-white/10 hover:text-white">
             <CloseIcon size={15} />
           </button>
         </div>
@@ -91,7 +91,7 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
               }}
             />
           </div>
-          {place && <p className="mt-1.5 truncate text-[11px] text-white/45">✓ {place.label}</p>}
+          {place && <p className="mt-1.5 truncate text-[11px] text-white/60">✓ {place.label}</p>}
         </div>
 
 
@@ -113,7 +113,7 @@ export default function MyYearSheet({ open, initialYear, onClose, onShow }: Prop
                 </option>
               ))}
             </select>
-            <ChevronIcon size={16} className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-white/50" />
+            <ChevronIcon size={16} className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-white/60" />
           </span>
         </label>
 

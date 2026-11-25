@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import AboutArticle from "@/components/about-article";
+import AboutArticle, { type AboutData } from "@/components/about-article";
 import JsonLd from "@/components/json-ld";
+import { photoById, photoLarge, photoMedium } from "@/lib/archive";
+import { areaById, frameFor, viewSmall, viewSrcSet } from "@/lib/catalog";
+import { exploreData } from "@/lib/explore-data";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
+import { myYearCopy } from "@/lib/my-year";
+import { photoCopy } from "@/lib/photo-copy";
+import { SEARCH } from "@/lib/search-copy";
 import { pageMeta, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -12,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   return pageMeta({
     locale,
     title: t.aboutPage.title,
-    description: t.seo.aboutDescription,
+    description: SEARCH[locale].aboutDescription,
     path: "/about",
     image: SITE_OG,
     imageAlt: t.seo.ogAlt,
@@ -55,12 +61,25 @@ function structured(locale: Locale) {
   };
 }
 
+/** The cover's two pictures and the words that come from the catalogues, so the browser needs neither. */
+function aboutData(locale: Locale): AboutData {
+  const orbit = frameFor(areaById("dubai_creek"), 2026)!;
+  const ground = photoById("arina_al_jahili_wall")!;
+  return {
+    explore: exploreData(locale),
+    orbit: { src: viewSmall(orbit), srcSet: viewSrcSet(orbit) },
+    ground: { src: photoMedium(ground), srcSet: `${photoMedium(ground)} 800w, ${photoLarge(ground)} 1200w` },
+    groundTitle: photoCopy(locale, ground.id)?.title ?? ground.title,
+    why: myYearCopy(locale).aboutWhy,
+  };
+}
+
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const locale = toLocale((await params).lang);
   return (
     <>
       <JsonLd data={structured(locale)} />
-      <AboutArticle />
+      <AboutArticle data={aboutData(locale)} />
     </>
   );
 }

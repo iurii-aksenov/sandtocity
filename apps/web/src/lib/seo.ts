@@ -13,6 +13,15 @@ export { DATA_LICENSE };
  */
 
 export const KEYWORDS = [
+  "Dubai",
+  "Abu Dhabi",
+  "UAE",
+  "United Arab Emirates",
+  "Dubai then and now",
+  "Abu Dhabi before and after",
+  "old photos of Dubai",
+  "Dubai satellite view",
+  "Dubai history",
   "UAE from space",
   "Dubai before and after",
   "Dubai satellite timelapse",
@@ -27,7 +36,6 @@ export const KEYWORDS = [
   "UAE satellite images by year",
   "Landsat",
   "Sentinel-2",
-  "Abu Dhabi",
   "Sharjah",
   "Ajman",
   "Umm Al Quwain",
@@ -47,6 +55,30 @@ export function areaBySlug(slug: string): AreaSample | undefined {
 export function allPlaces(): AreaSample[] {
   return CATALOG.areas.map(withEmirate);
 }
+
+/** "/emirates/abu-dhabi": one page per emirate. */
+export function emirateSlug(id: string): string {
+  return id.replace(/_/g, "-");
+}
+export function emiratePath(id: string): string {
+  return `/emirates/${emirateSlug(id)}`;
+}
+export function placesOf(emirateId: string, locale: Locale): PlaceInfo[] {
+  return allPlaces()
+    .filter((a) => a.emirate === emirateId)
+    .map((a) => placeInfo(a, locale));
+}
+
+/** Tells search engines which Dubai, Sharjah… a page is about. */
+export const EMIRATE_WIKI: Record<string, string> = {
+  dubai: "https://en.wikipedia.org/wiki/Dubai",
+  abu_dhabi: "https://en.wikipedia.org/wiki/Emirate_of_Abu_Dhabi",
+  sharjah: "https://en.wikipedia.org/wiki/Emirate_of_Sharjah",
+  ajman: "https://en.wikipedia.org/wiki/Emirate_of_Ajman",
+  umm_al_quwain: "https://en.wikipedia.org/wiki/Emirate_of_Umm_Al_Quwain",
+  ras_al_khaimah: "https://en.wikipedia.org/wiki/Emirate_of_Ras_Al_Khaimah",
+  fujairah: "https://en.wikipedia.org/wiki/Emirate_of_Fujairah",
+};
 
 export type PlaceInfo = {
   area: AreaSample;

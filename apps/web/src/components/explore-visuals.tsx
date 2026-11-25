@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import { photoById, photoLarge, titleWithYears } from "@/lib/archive";
-import { areaById, frameFor, viewSrc } from "@/lib/catalog";
+import { FOLDERS, SWIPE_YEARS, type ExploreData } from "@/lib/explore-folders";
 import { howCopy } from "@/lib/how-copy";
 import { dirFor } from "@/lib/locale";
-import { areaName } from "@/lib/messages";
-import { photoCopy } from "@/lib/photo-copy";
-import { sensorFor } from "@/lib/site";
 import { CoverSub } from "./cover";
 import { useI18n } from "./language";
 
@@ -23,7 +19,7 @@ import { useI18n } from "./language";
 export function SectionHead({ kicker, title, sub }: { kicker?: string; title: string; sub: string }) {
   return (
     <header>
-      {kicker && <p className="caps mb-4 text-white/55">{kicker}</p>}
+      {kicker && <p className="caps mb-4 text-white/60">{kicker}</p>}
       <h2 className="font-display text-[2.6rem] leading-none text-white sm:text-6xl lg:text-7xl">
         {title}
         <span className="block text-[0.62em]">
@@ -40,7 +36,7 @@ export function StepRows({ steps, compact = false }: { steps: [string, string][]
     <ol>
       {steps.map(([title, body], i) => (
         <li key={title} className={`grid grid-cols-[2.5rem_1fr] border-b border-white/20 sm:grid-cols-[3.5rem_1fr] ${compact ? "py-4 first:pt-0" : "py-6 first:pt-0"}`}>
-          <span dir="ltr" className={`font-num text-xs text-white/50 rtl:text-right ${compact ? "pt-1.5" : "pt-3"}`}>
+          <span dir="ltr" className={`font-num text-xs text-white/60 rtl:text-right ${compact ? "pt-1.5" : "pt-3"}`}>
             {String(i + 1).padStart(2, "0")}
           </span>
           <div>
@@ -117,22 +113,11 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /* ── Two ways to move through time ─────────────────────────────────────────── */
 
-const SWIPE_AREA = areaById("marina_palm");
-const SWIPE_YEARS = [2001, 2026] as const;
-const VIEW_AREA = areaById("dubai_creek");
-/** Public domain dedication (CC0); taken from the Bur Dubai abra station in November 1991. */
-const VIEW_PHOTO = "creek_abra_1991";
-
-const frameSrc = (area: typeof SWIPE_AREA, year: number) => {
-  const frame = frameFor(area, year);
-  return frame ? viewSrc(frame) : "";
-};
-
 /**
  * The same shore in two winters: sand and water as a negative on black, and as a plan on paper.
  * Only transforms move (the window slides, its picture slides back), as in SwipeCover.
  */
-export function SwipeDiagram() {
+export function SwipeDiagram({ data }: { data: ExploreData }) {
   const { locale } = useI18n();
   const c = howCopy(locale);
   const sway = useSway({ from: 24, to: 76, seconds: 9, pick: (x) => clamp(x, 8, 92) });
@@ -147,14 +132,14 @@ export function SwipeDiagram() {
     >
       <div className="absolute inset-0 bg-[#f2f1ed]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={frameSrc(SWIPE_AREA, SWIPE_YEARS[1])} alt="" loading="lazy" draggable={false} className="diagram-plan absolute inset-0 size-full object-cover object-[50%_13%]" />
+        <img src={data.swipe[1]} alt="" loading="lazy" draggable={false} className="diagram-plan absolute inset-0 size-full object-cover object-[50%_13%]" />
         <span className="font-num absolute top-[7%] right-[5%] text-sm tracking-[0.12em] text-[#0a0a0a] sm:text-lg">{SWIPE_YEARS[1]}</span>
       </div>
       {/* A pixel taller than the box, so no hairline of the plan shows along its edges. */}
       <div className="absolute inset-x-0 -inset-y-px overflow-hidden will-change-transform [transform:translateX(calc(var(--v)-100%))]">
         <div className="absolute inset-0 bg-[#0a0a0a] will-change-transform [transform:translateX(calc(100%-var(--v)))]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={frameSrc(SWIPE_AREA, SWIPE_YEARS[0])} alt="" loading="lazy" draggable={false} className="diagram-negative absolute inset-0 size-full object-cover object-[50%_13%]" />
+          <img src={data.swipe[0]} alt="" loading="lazy" draggable={false} className="diagram-negative absolute inset-0 size-full object-cover object-[50%_13%]" />
           <span className="font-num absolute top-[calc(7%+1px)] left-[5%] text-sm tracking-[0.12em] text-[#fff] sm:text-lg">{SWIPE_YEARS[0]}</span>
         </div>
       </div>
@@ -170,10 +155,9 @@ export function SwipeDiagram() {
 }
 
 /** A camera on the map and what it saw: the view opens and closes, and the photograph with it. */
-export function ViewDiagram() {
+export function ViewDiagram({ data }: { data: ExploreData }) {
   const { locale } = useI18n();
   const c = howCopy(locale);
-  const photo = photoById(VIEW_PHOTO);
   // Half the height of the opening, as a share of the picture's height.
   const sway = useSway({ from: 9, to: 35, seconds: 7.5, pick: (_x, y) => clamp(Math.abs(y - 50), 7, 37) });
   return (
@@ -181,13 +165,13 @@ export function ViewDiagram() {
       {...sway}
       dir="ltr"
       role="img"
-      aria-label={`${c.discoverTitle} ${photoCopy(locale, VIEW_PHOTO)?.title ?? photo?.title ?? ""}`}
+      aria-label={`${c.discoverTitle} ${data.view.title}`}
       className="diagram relative aspect-[5/3] touch-pan-y select-none overflow-hidden bg-[#f2f1ed]"
       style={{ "--v": "30%" } as CSSProperties}
     >
       <div className="absolute inset-y-0 left-0 w-1/2 overflow-hidden bg-[#0a0a0a]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={frameSrc(VIEW_AREA, 1991)} alt="" loading="lazy" draggable={false} className="diagram-negative absolute inset-0 size-full object-cover object-[0%_22%]" />
+        <img src={data.view.frame} alt="" loading="lazy" draggable={false} className="diagram-negative absolute inset-0 size-full object-cover object-[0%_22%]" />
         <span className="caps absolute top-[8%] left-[9%] text-[10px] text-[#fff] sm:text-[11px]">{c.pointOfView}</span>
         <div className="absolute inset-0 bg-[#fff] [clip-path:polygon(31%_50%,100%_calc(50%-var(--v)),100%_calc(50%+var(--v)))]" />
         <span className="absolute top-1/2 left-[31%] size-3 -translate-1/2 rounded-full bg-[#fff] sm:size-4" />
@@ -195,7 +179,7 @@ export function ViewDiagram() {
       <div className="absolute inset-y-0 right-0 w-1/2 overflow-hidden [clip-path:inset(calc(50%-var(--v))_0)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={photo ? photoLarge(photo) : ""}
+          src={data.view.photo}
           alt=""
           loading="lazy"
           draggable={false}
@@ -203,7 +187,7 @@ export function ViewDiagram() {
         />
       </div>
       <span className="caps absolute bottom-[4%] left-[54.5%] text-[10px] text-[#0a0a0a] sm:text-[11px]">
-        {c.archival} <span className="font-num">{photo?.year}</span>
+        {c.archival} <span className="font-num">{data.view.year}</span>
       </span>
     </div>
   );
@@ -215,7 +199,7 @@ function ExploreFigure({ n, label, title, children, body }: { n: string; label: 
     <figure className="min-w-0">
       {children}
       <figcaption className="mt-5">
-        <p className="caps text-white/55">
+        <p className="caps text-white/60">
           <span className="font-num">{n}</span> / {label}
         </p>
         <h3 className="mt-2 font-display text-3xl leading-none text-white sm:text-4xl">{title}</h3>
@@ -226,16 +210,16 @@ function ExploreFigure({ n, label, title, children, body }: { n: string; label: 
 }
 
 /** The two diagrams side by side. How it works has longer words for them. */
-export function ExploreFigures({ compare, discover }: { compare?: string; discover?: string }) {
+export function ExploreFigures({ data, compare, discover }: { data: ExploreData; compare?: string; discover?: string }) {
   const { locale } = useI18n();
   const c = howCopy(locale);
   return (
     <div className="grid gap-12 md:grid-cols-2 md:gap-8 lg:gap-12">
       <ExploreFigure n="01" label={c.compareLabel} title={c.compareTitle} body={compare ?? c.compareBody}>
-        <SwipeDiagram />
+        <SwipeDiagram data={data} />
       </ExploreFigure>
       <ExploreFigure n="02" label={c.discoverLabel} title={c.discoverTitle} body={discover ?? c.discoverBody}>
-        <ViewDiagram />
+        <ViewDiagram data={data} />
       </ExploreFigure>
     </div>
   );
@@ -243,27 +227,6 @@ export function ExploreFigures({ compare, discover }: { compare?: string; discov
 
 /* ── The card index ────────────────────────────────────────────────────────── */
 
-type Folder = {
-  /** One year, or the first year of a decade. */
-  year: number;
-  decade?: boolean;
-  /** Where the tab starts, in percent of the folder. */
-  tab: number;
-  /** The print inside: an archive photo, or that year's satellite frame. */
-  photo?: string;
-  position?: string;
-};
-
-/** Back to front. Photographs before the first satellite year, satellite prints at both ends of the series. */
-const FOLDERS: Folder[] = [
-  { year: 1960, decade: true, tab: 36, photo: "creek_1964", position: "50% 60%" },
-  { year: 1986, tab: 8, position: "50% 12%" },
-  { year: 1990, decade: true, tab: 33, photo: "creek_abra_1991", position: "50% 60%" },
-  { year: 2000, decade: true, tab: 60, photo: "palm_fronds_2007", position: "50% 70%" },
-  { year: 2010, decade: true, tab: 14, photo: "arina_2012_142" },
-  { year: 2020, decade: true, tab: 40, photo: "arina_creek_upstream", position: "50% 65%" },
-  { year: 2026, tab: 63, position: "50% 12%" },
-];
 const FRONT = FOLDERS.length - 1;
 
 // The drawing in its own units: 540 wide, each folder a little narrower and lower than the one behind.
@@ -304,7 +267,7 @@ const STAMP_PATH = stampEdge(STAMP.w, STAMP.h, STAMP.bite);
  * the print from the open folder, trimmed like a postage stamp. The folders open in turn by
  * themselves; a pointer on a tab, or a tap, opens that one.
  */
-export function CardIndex() {
+export function CardIndex({ prints }: { prints: ExploreData["prints"] }) {
   const { locale } = useI18n();
   const c = howCopy(locale);
   const ref = useRef<HTMLDivElement>(null);
@@ -326,17 +289,6 @@ export function CardIndex() {
     const timer = setInterval(() => setOpen((i) => (i + 1) % FOLDERS.length), 3200);
     return () => clearInterval(timer);
   }, [visible, held, picked]);
-
-  const prints = FOLDERS.map((f) => {
-    const photo = f.photo ? photoById(f.photo) : undefined;
-    if (photo) {
-      const title = titleWithYears(photoCopy(locale, photo.id)?.title ?? photo.title, photo, " · ", dirFor(locale) === "rtl");
-      const credit = photo.license.startsWith("CC") ? `${photo.credit}, ${photo.license}` : photo.credit;
-      return { src: photoLarge(photo), caption: `${title} · ${credit}` };
-    }
-    const sensor = sensorFor(f.year);
-    return { src: frameSrc(VIEW_AREA, f.year), caption: `${areaName(locale, VIEW_AREA.id, VIEW_AREA.title)}, ${f.year} · ${sensor.name}` };
-  });
 
   return (
     <div

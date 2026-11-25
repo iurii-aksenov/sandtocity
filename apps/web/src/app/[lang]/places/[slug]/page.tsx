@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import { Cover, SwipeCover } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
+import QuietLink from "@/components/quiet-link";
 import { SplitTitle } from "@/components/split-title";
-import { absoluteMedia, frameFor, mediaUrl, viewSrc } from "@/lib/catalog";
+import { absoluteMedia, frameFor, mediaUrl, viewSmall, viewSrcSet } from "@/lib/catalog";
 import { localePath, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
-import { allPlaces, areaBySlug, DATA_LICENSE, LICENSE_NOTE, ogImage, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
+import { allPlaces, areaBySlug, DATA_LICENSE, emiratePath, LICENSE_NOTE, ogImage, pageMeta, placeInfo, PUBLISHER } from "@/lib/seo";
 import { ATTRIBUTION, SITE } from "@/lib/site";
 
 /**
@@ -106,7 +107,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "SANDTOCITY", item: SITE.url },
           { "@type": "ListItem", position: 2, name: t.places, item: `${SITE.url}${localePath(locale, "/places")}` },
-          { "@type": "ListItem", position: 3, name: info.name, item: url },
+          { "@type": "ListItem", position: 3, name: info.emirate, item: `${SITE.url}${localePath(locale, emiratePath(area.emirate))}` },
+          { "@type": "ListItem", position: 4, name: info.name, item: url },
         ],
       },
     ],
@@ -117,17 +119,20 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
     <Cover
       kicker={
         <nav aria-label="Breadcrumb">
-          <Link href={localePath(locale, "/places")} className="hover:text-white">
+          <Link href={localePath(locale, "/places")} prefetch={false} className="hover:text-white">
             {t.places}
           </Link>{" "}
-          / {info.emirate}
+          /{" "}
+          <Link href={localePath(locale, emiratePath(area.emirate))} prefetch={false} className="hover:text-white">
+            {info.emirate}
+          </Link>
         </nav>
       }
       title={<SplitTitle text={page.h1(info.name, info.first, info.last)} />}
     >
       <SwipeCover
-        before={{ src: viewSrc(firstFrame), year: info.first, alt: page.frameAlt(info.name, info.emirate, info.first, firstFrame.label, firstFrame.metres) }}
-        after={{ src: viewSrc(lastFrame), year: info.last, alt: page.frameAlt(info.name, info.emirate, info.last, lastFrame.label, lastFrame.metres) }}
+        before={{ src: viewSmall(firstFrame), srcSet: viewSrcSet(firstFrame), year: info.first, alt: page.frameAlt(info.name, info.emirate, info.first, firstFrame.label, firstFrame.metres) }}
+        after={{ src: viewSmall(lastFrame), srcSet: viewSrcSet(lastFrame), year: info.last, alt: page.frameAlt(info.name, info.emirate, info.last, lastFrame.label, lastFrame.metres) }}
       />
     </Cover>
   );
@@ -142,7 +147,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         {[firstFrame, lastFrame].map((f) => (
           <div key={f.year} className="flex items-baseline gap-2">
             <dt className="font-display text-2xl text-white">{f.year}</dt>
-            <dd className="text-white/55">
+            <dd className="text-white/60">
               {f.label} · {page.metres(f.metres)}
             </dd>
           </div>
@@ -150,18 +155,18 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       </dl>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link
+        <QuietLink
           href={mapHref({ mode: "swipe", year: info.first, after: info.last })}
           className="inline-flex items-center gap-2 rounded-none bg-sand px-5 py-2.5 caps text-ink hover:brightness-105"
         >
           {page.swipe(info.first, info.last)}
-        </Link>
-        <Link
+        </QuietLink>
+        <QuietLink
           href={mapHref({ mode: "animate", year: info.first })}
           className="inline-flex items-center gap-2 rounded-none border border-white/40 px-5 py-2.5 caps text-white hover:bg-white hover:text-ink"
         >
           {page.play}
-        </Link>
+        </QuietLink>
         <a
           href={mediaUrl(area.video)}
           download={`${area.id}-${info.first}-${info.last}.mp4`}
@@ -178,12 +183,12 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           {/* Every year but the newest: that one is what they are compared with. */}
           {info.years.filter((year) => year !== info.last).map((year) => (
             <li key={year}>
-              <Link
+              <QuietLink
                 href={mapHref({ mode: "swipe", year, after: info.last })}
                 className="inline-block rounded-none border border-white/12 px-3 py-1 font-num text-xs text-white/80 hover:bg-white/10 hover:text-white"
               >
                 {year}
-              </Link>
+              </QuietLink>
             </li>
           ))}
         </ul>
@@ -192,25 +197,25 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       <section className="mt-10">
         <h2 className="font-display text-3xl text-white">{page.facts}</h2>
         <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm text-white/80 sm:grid-cols-[max-content_1fr]">
-          <dt className="text-white/50">{page.emirate}</dt>
+          <dt className="text-white/60">{page.emirate}</dt>
           <dd>{info.emirate}</dd>
-          <dt className="text-white/50">{page.centre}</dt>
+          <dt className="text-white/60">{page.centre}</dt>
           <dd className="font-num" dir="ltr">
             {lat}, {lng}
           </dd>
-          <dt className="text-white/50">{page.years}</dt>
+          <dt className="text-white/60">{page.years}</dt>
           <dd>
             <span dir="ltr">{info.first}–{info.last}</span>, {t.winters(area.frames.length)}
           </dd>
-          <dt className="text-white/50">{page.landsat}</dt>
+          <dt className="text-white/60">{page.landsat}</dt>
           <dd>
             {t.winters(landsat)}, <span dir="ltr">1990–2015</span>
           </dd>
-          <dt className="text-white/50">{page.sentinel}</dt>
+          <dt className="text-white/60">{page.sentinel}</dt>
           <dd>
             {t.winters(sentinel)}, <span dir="ltr">2016–{info.last}</span>
           </dd>
-          <dt className="text-white/50">{page.frameYear}</dt>
+          <dt className="text-white/60">{page.frameYear}</dt>
           <dd>{page.frameYearBody(info.last)}</dd>
         </dl>
       </section>
@@ -220,8 +225,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {others.map((o) => (
             <li key={o.slug}>
-              <Link href={o.href} className="block rounded-xl border border-white/10 px-3 py-2 text-sm text-white/85 hover:bg-white/[0.06]">
-                {o.name} <span className="text-white/45">· {o.emirate}</span>
+              <Link href={o.href} prefetch={false} className="block rounded-xl border border-white/10 px-3 py-2 text-sm text-white/85 hover:bg-white/[0.06]">
+                {o.name} <span className="text-white/60">· {o.emirate}</span>
               </Link>
             </li>
           ))}

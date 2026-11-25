@@ -1,6 +1,8 @@
 import catalogJson from "../../public/samples/catalog.json";
 import { EMIRATES } from "./emirates";
-import { SITE } from "./site";
+import { absoluteMedia, MEDIA_URL, mediaUrl, ogUrl } from "./media";
+
+export { absoluteMedia, mediaUrl, ogUrl };
 
 export type FrameMeta = {
   year: number;
@@ -34,12 +36,6 @@ export type SampleCatalog = {
 };
 
 export const CATALOG = catalogJson as SampleCatalog;
-
-/**
- * Where the frames are served from. Empty: from the site itself (`/samples/...` in the Worker).
- * Set NEXT_PUBLIC_MEDIA_URL (e.g. https://media.sandtocity.ae) once the frames are in R2.
- */
-const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL ?? "").replace(/\/+$/, "");
 
 /**
  * Whole-country Landsat winter (pipeline/scripts/country_layer.py), raster PMTiles in R2. Shown
@@ -124,31 +120,27 @@ const DETAIL_URLS: readonly string[] = ["west", "east"].map(
   (part) => `${COUNTRY_THEN_BASE}/satellogic_2022_${part}.pmtiles?v=${DETAIL.version}`,
 );
 
-/**
- * Frame, video, thumbnail or link-preview path → the URL the browser loads. `/samples/` and
- * `/og/` live in R2 when MEDIA_URL is set; other files stay on the site.
- */
-export function mediaUrl(path: string): string {
-  return MEDIA_URL && /^\/(samples|og)\//.test(path) ? `${MEDIA_URL}${path}` : path;
-}
-
-/** ?v= of the place, "My year" and photo cards: the hash of the script that draws them (next.config.ts). */
-const OG_V = process.env.NEXT_PUBLIC_OG_V;
-/** A link-preview card's URL with the version of the current look, so a redrawn card is fetched again. */
-export function ogUrl(path: string): string {
-  return mediaUrl(path) + (OG_V ? `?v=${OG_V}` : "");
-}
-
-/** Full URL for search engines and structured data, wherever the file is served from. */
-export function absoluteMedia(path: string): string {
-  const url = mediaUrl(path);
-  return /^https?:\/\//.test(url) ? url : `${SITE.url}${url}`;
-}
-
 /** The picture shown on screen: WebP when the export has it. */
 export function viewSrc(frame: FrameMeta): string {
   const url = mediaUrl(frame.webp ?? frame.src);
   return frame.v ? `${url}?v=${frame.v}` : url;
+}
+
+/** The same picture 760 px wide (scripts/small-images.mjs): phones and small boxes. */
+export function viewSmall(frame: FrameMeta): string {
+  return frame.webp ? viewSrc(frame).replace(".webp", "-s.webp") : viewSrc(frame);
+}
+
+/** Both sizes for an <img srcset>. Frames are about 1360 px wide. */
+export function viewSrcSet(frame: FrameMeta): string | undefined {
+  return frame.webp ? `${viewSmall(frame)} 760w, ${viewSrc(frame)} 1360w` : undefined;
+}
+
+/** The card of a place's newest winter: 400 px for phones, the 726 px one for sharp screens. */
+export function thumbSources(thumb: string) {
+  const src = mediaUrl(thumb);
+  const small = src.replace(".webp", "-s.webp");
+  return { src: small, srcSet: `${small} 400w, ${src} 726w` };
 }
 
 /** Places on the site and how many are in Dubai, for the "What it covers" text. */

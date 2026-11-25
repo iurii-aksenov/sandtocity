@@ -104,14 +104,14 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             href={photo.sourcePage}
             target="_blank"
             rel="noreferrer"
-            className="caps text-white/55 underline-offset-4 transition hover:text-white hover:underline"
+            className="caps text-white/60 underline-offset-4 transition hover:text-white hover:underline"
           >
             {sourceLabel} ↗
           </a>
         </div>
         {nearby.length > 0 && onPick && (
           <div>
-            <p className="mb-1.5 caps text-white/45">{t.nearby}</p>
+            <p className="mb-1.5 caps text-white/60">{t.nearby}</p>
             <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {nearby.map((p) => {
                 const name = photoCopy(locale, p.id)?.title ?? p.title;
@@ -132,7 +132,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
             </div>
           </div>
         )}
-        <p className="text-[11px] leading-snug text-white/45">
+        <p className="text-[11px] leading-snug text-white/60">
           {t.credit}: {photo.credit} · {photo.license}
         </p>
       </div>
