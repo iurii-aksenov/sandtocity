@@ -75,5 +75,7 @@ export async function softProtocol({ url }: { url: string }, abort: AbortControl
     ctx.fillStyle = g;
     ctx.fillRect(rx, ry, rw, rh);
   }
-  return { data: canvas.transferToImageBitmap() };
+  // Not transferToImageBitmap(): Safari's keeps its colours unmultiplied, MapLibre takes them as multiplied,
+  // and the soft edges add up to a white frame on an iPhone.
+  return { data: await createImageBitmap(canvas, { premultiplyAlpha: "premultiply" }) };
 }

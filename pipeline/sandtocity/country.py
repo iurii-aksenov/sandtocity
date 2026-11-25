@@ -383,7 +383,7 @@ def _webp(tile: np.ndarray) -> bytes | None:
         return None
     buf = io.BytesIO()
     img = Image.fromarray(tile, "RGBA")
-    if tile[..., 3].all():
+    if (tile[..., 3] == 255).all():  # a tile wholly inside the fading edge keeps its alpha
         img = img.convert("RGB")
     img.save(buf, "WEBP", quality=80, method=6)
     return buf.getvalue()
