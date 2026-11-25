@@ -7,6 +7,10 @@ they never pass the mask and the composite has a hole (Bluewaters bridge, the be
 A real cloud is bright on a few dates only. So the holes, and only the holes, take a low percentile
 of the clearest scenes without any mask. Writes data/<place>/fill/<sensor>_<year>.tif (RGB, only the
 hole pixels), which gif.render lays under the composite.
+
+A Landsat winter with too few scenes for that takes the same year of the regional layer, where its
+chunks are on disk: the layer has its holes filled already, from the rest of that year, then the
+winters either side (country.build_chunk). On the map the layer showed through these holes anyway.
 """
 
 from __future__ import annotations
@@ -21,8 +25,11 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 import rasterio  # noqa: E402
-from export_web_samples import SKIP_YEARS, STORY  # noqa: E402
+from affine import Affine  # noqa: E402
+from export_web_samples import REGION_LOOKS, SKIP_YEARS, STORY, _region_look  # noqa: E402
+from rasterio.warp import Resampling, reproject  # noqa: E402
 
+from sandtocity import country, look  # noqa: E402
 from sandtocity import rasterops as ro  # noqa: E402
 from sandtocity import sources as src  # noqa: E402
 from sandtocity.composites import _item_day  # noqa: E402
@@ -89,6 +96,33 @@ def _landsat(area, window: str, gbox) -> np.ndarray | None:
     return np.concatenate(parts, axis=1)
 
 
+def _layer(area, year: int, grid, shape, settings: Settings) -> np.ndarray | None:
+    """The regional layer's reflectance for that year on the place's own grid."""
+    region = _region_look(area.bbox, {r: r for r in REGION_LOOKS})
+    if region is None:
+        return None
+    folder = look._layer_dir(settings.data_dir / region, year)
+    x0, y0, x1, y1 = look._box(area.bbox, country.MAX_Z)
+    m = 8  # pixels around the box: the place's UTM rectangle is a little bigger
+    layer = look._crop(folder, (x0 - m, y0 - m, x1 + m, y1 + m))
+    res = country.WORLD / (256 * 2**country.MAX_Z)
+    half = country.WORLD / 2
+    out = np.full((3, *shape), np.nan, "float32")
+    reproject(
+        layer,
+        out,
+        src_transform=Affine(res, 0, (x0 - m) * res - half, 0, -res, half - (y0 - m) * res),
+        src_crs="EPSG:3857",
+        src_nodata=np.nan,
+        dst_transform=grid.transform,
+        dst_crs=grid.crs,
+        dst_nodata=np.nan,
+        resampling=Resampling.bilinear,
+    )
+    country.use_landsat()
+    return out
+
+
 def build(name: str, path: Path, settings: Settings) -> str:
     sensor, year = path.stem.split("_")
     target = settings.data_dir / name / "fill" / path.name
@@ -109,14 +143,19 @@ def build(name: str, path: Path, settings: Settings) -> str:
         return "other grid, left"
     window = tags.get("season") or season_range(int(year))
     stack = (_s2 if sensor == "s2" else _landsat)(area, window, gbox)
+    tags = {"season": window, "percentile": PERCENTILE}
     if stack is None:
-        return "too few scenes"
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        fill = np.nanpercentile(stack, PERCENTILE, axis=1).astype("float32")
+        fill = _layer(area, int(year), grid, holes.shape, settings) if sensor == "landsat" else None
+        if fill is None or not np.isfinite(fill[:, holes]).any():
+            return "too few scenes"
+        tags = {"season": window, "source": "layer"}
+    else:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            fill = np.nanpercentile(stack, PERCENTILE, axis=1).astype("float32")
     fill[:, ~holes] = np.nan
     fill[:, ~np.isfinite(fill).all(axis=0)] = np.nan
-    write_cog(target, fill, grid, RGB, tags={"season": window, "percentile": PERCENTILE})
+    write_cog(target, fill, grid, RGB, tags=tags)
     return f"{holes.sum()} px"
 
 
