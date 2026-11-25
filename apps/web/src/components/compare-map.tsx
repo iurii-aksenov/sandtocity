@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
-import { CITY_LAYERS, COUNTRY_AROUND, DETAIL, HAS_COUNTRY_THEN, cityThenUrl, cityThenYear, countryThenUrl, countryThenYear, detailUrls } from "@/lib/catalog";
+import { CITY_LAYERS, COUNTRY_AROUND, DETAIL, HAS_COUNTRY_THEN, cityThenTiles, cityThenYear, cityThenZooms, countryThenUrl, countryThenYear, detailUrls } from "@/lib/catalog";
 import { readChromeInset, useChromeInset } from "@/lib/chrome";
 import type { ViewFeature } from "@/lib/photo-view";
 import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
+import { WIDE_BOX, filmSrc } from "@/lib/uae55-film";
 import Compass from "./compass";
 import { useI18n } from "./language";
 
@@ -89,6 +90,10 @@ type Props = {
   onPickPlace?: (id: string) => void;
   /** The map centre moved over another place: it becomes the open one, the view stays where it is. */
   onEnterPlace?: (id: string) => void;
+  /** The winter that plays next: loaded ahead, unseen. Null when nothing plays. */
+  nextYear?: number | null;
+  /** The old side has everything of this year (and of `nextYear`) on screen. */
+  onSettled?: (year: number) => void;
 };
 
 
@@ -180,6 +185,32 @@ function firstAbove(map: maplibregl.Map, kind: "country" | "city"): string | und
     )?.id;
 }
 
+/**
+ * The whole country in that winter, one small picture (30 KB, from the UAE 55 film), under everything
+ * else of an old side. Until the regional layers come in it is what shows there: today's picture under
+ * the label "1986" turned every slow load into squares of the past over the city of now. With it on,
+ * the live tiles are not drawn or loaded on that side. `year` null: the side shows today.
+ */
+function putBase(map: maplibregl.Map, year: number | null) {
+  // Without the regional layers the blur would be all there is around a frame.
+  if (!HAS_COUNTRY_THEN) return;
+  map.setLayoutProperty("satellite", "visibility", year == null ? "visible" : "none");
+  if (year == null) {
+    if (map.getLayer("base")) map.removeLayer("base");
+    if (map.getSource("base")) map.removeSource("base");
+    return;
+  }
+  const url = filmSrc("wide", year, true);
+  const src = map.getSource("base") as maplibregl.ImageSource | undefined;
+  if (src) {
+    if (src.url !== url) src.updateImage({ url, coordinates: corners(WIDE_BOX) });
+    return;
+  }
+  map.addSource("base", { type: "image", url, coordinates: corners(WIDE_BOX) });
+  const order = map.getStyle().layers.map((l) => l.id);
+  map.addLayer({ id: "base", type: "raster", source: "base" }, order[order.indexOf("satellite") + 1]);
+}
+
 /** City layers whose tiles have come in once: the one on screen while the next year loads. */
 const shownCityByMap = new WeakMap<maplibregl.Map, Set<string>>();
 
@@ -188,9 +219,10 @@ const shownCityByMap = new WeakMap<maplibregl.Map, Set<string>>();
  * A new year is added over the old one, which goes only once the new tiles are in, so playing the
  * timeline does not flash. A year that never finished loading goes at once: kept, playback piled up
  * a dozen 20 MB layers loading side by side, and the burst of tile requests hit the media rate limit.
- * Layers go in CITY_LAYERS order, so Dubai ends up on top.
+ * Layers go in CITY_LAYERS order, so Dubai ends up on top. `next`: the year that plays after this
+ * one, loaded ahead at no opacity.
  */
-function putCity(map: maplibregl.Map, year: number | null) {
+function putCity(map: maplibregl.Map, year: number | null, next: number | null = null) {
   if (!HAS_COUNTRY_THEN) return;
   const shownCity = shownCityByMap.get(map) ?? new Set<string>();
   shownCityByMap.set(map, shownCity);
@@ -201,36 +233,62 @@ function putCity(map: maplibregl.Map, year: number | null) {
     const under =
       map.getStyle().layers.find((l) => later.some((p) => l.id.startsWith(p)))?.id ?? firstAbove(map, "city");
     const old = map.getStyle().layers.filter((l) => l.id.startsWith(prefix)).map((l) => l.id);
-    const remove = (id: string) => {
-      shownCity.delete(id);
-      if (map.getLayer(id)) map.removeLayer(id);
-      if (map.getSource(id)) map.removeSource(id);
+    const has = (y: number | null): y is number => y != null && (layer.last == null || y <= layer.last);
+    const id = has(year) ? `${prefix}${year}` : null;
+    const ahead = has(next) && next !== year ? `${prefix}${next}` : null;
+    const remove = (other: string) => {
+      shownCity.delete(other);
+      if (map.getLayer(other)) map.removeLayer(other);
+      if (map.getSource(other)) map.removeSource(other);
     };
-    const drop = (keep?: string) => {
-      for (const id of old) if (id !== keep) remove(id);
+    const add = (newId: string, y: number, opacity: number) => {
+      map.addSource(newId, {
+        type: "raster",
+        tiles: [cityThenTiles(layer, y)],
+        tileSize: 256,
+        bounds: [...layer.bbox],
+        ...cityThenZooms(y),
+      });
+      map.addLayer(
+        {
+          id: newId,
+          type: "raster",
+          source: newId,
+          paint: { "raster-resampling": "linear", "raster-opacity": opacity, "raster-opacity-transition": { duration: 0, delay: 0 } },
+        },
+        under,
+      );
     };
-    if (year == null || (layer.last != null && year > layer.last)) {
-      drop();
-      continue;
+    // Unseen layers of years that no longer come next, and years passed before they came in.
+    for (const other of old) if (other !== id && other !== ahead && (id == null || !shownCity.has(other))) remove(other);
+    if (id != null && has(year)) {
+      const stale = old.filter((other) => other !== id && other !== ahead && shownCity.has(other));
+      if (map.getLayer(id)) {
+        map.setPaintProperty(id, "raster-opacity", 1);
+        // A year kept from before may sit under the one shown since.
+        map.moveLayer(id, under);
+      } else {
+        add(id, year, 1);
+      }
+      const done = () => {
+        shownCity.add(id);
+        for (const other of stale) remove(other);
+      };
+      if (map.isSourceLoaded(id)) {
+        done();
+      } else {
+        const ready = (e: maplibregl.MapSourceDataEvent) => {
+          if (e.sourceId !== id) return;
+          // Dropped before its tiles came in: stop listening.
+          if (!map.getSource(id)) return void map.off("sourcedata", ready);
+          if (!map.isSourceLoaded(id)) return;
+          map.off("sourcedata", ready);
+          done();
+        };
+        map.on("sourcedata", ready);
+      }
     }
-    const id = `${prefix}${year}`;
-    if (map.getLayer(id)) {
-      drop(id);
-      continue;
-    }
-    for (const stale of old) if (!shownCity.has(stale)) remove(stale);
-    map.addSource(id, { type: "raster", url: cityThenUrl(layer, year), tileSize: 256 });
-    map.addLayer({ id, type: "raster", source: id, paint: { "raster-resampling": "linear" } }, under);
-    const ready = (e: maplibregl.MapSourceDataEvent) => {
-      if (e.sourceId !== id) return;
-      // Dropped before its tiles came in: stop listening.
-      if (!map.getSource(id)) return void map.off("sourcedata", ready);
-      if (!map.isSourceLoaded(id)) return;
-      map.off("sourcedata", ready);
-      shownCity.add(id);
-      drop(id);
-    };
-    map.on("sourcedata", ready);
+    if (ahead != null && has(next) && !map.getLayer(ahead)) add(ahead, next, 0);
   }
 }
 
@@ -255,19 +313,25 @@ function putDetail(map: maplibregl.Map, urls: readonly string[]) {
   }
 }
 
-/** Neighbour frames load only when this close: at country zoom they would be dozens of images. */
-const NEIGHBOUR_MIN_ZOOM = 9;
+/**
+ * Neighbour frames load only when this close. Farther out the regional layers show the same winter just
+ * as sharp, and the frames were dozens of pictures (up to 17 MB), each popping up as a square.
+ */
+const NEIGHBOUR_MIN_ZOOM = 11;
 
 function intersects(a: Corner, b: maplibregl.LngLatBounds): boolean {
   return a[0] <= b.getEast() && a[2] >= b.getWest() && a[1] <= b.getNorth() && a[3] >= b.getSouth();
 }
 
-/** Maps past their "load" event. `isStyleLoaded()` is false again while any tile or image loads. */
+/**
+ * Maps that take sources and layers. Not "load": that one waits for every tile on screen, and on a
+ * phone line the old winter came last. `isStyleLoaded()` is false again while any tile or image loads.
+ */
 const loadedMaps = new WeakSet<maplibregl.Map>();
 
 function whenLoaded(map: maplibregl.Map, fn: () => void) {
   if (loadedMaps.has(map)) fn();
-  else map.once("load", fn);
+  else map.once("style.load", fn);
 }
 
 /** Winter frame on the left, live satellite (or another winter) on the right. Both zoom together. */
@@ -291,6 +355,8 @@ export default function CompareMap({
   neighbours = [],
   onPickPlace,
   onEnterPlace,
+  nextYear = null,
+  onSettled,
 }: Props) {
   const countryYear = countryThenYear(beforeYear);
   // Drawn wherever it has tiles, whatever the place.
@@ -307,10 +373,7 @@ export default function CompareMap({
   const afterUrl = useRef(afterSrc);
   const sharpRef = useRef(sharpNow);
   const countryYearRef = useRef(countryYear);
-  const cityYearRef = useRef(cityYear);
-  const afterCityYearRef = useRef(afterCityYear);
-  // Set once the first idle has put the then-layers; year changes before that wait for it.
-  const thenReady = useRef(false);
+  const nextCityYear = nextYear == null ? null : cityThenYear(nextYear);
   const bboxKey = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
   const bboxRef = useRef(bbox);
   // The swipe line stays where it is when another place opens: panning onto a place opens it.
@@ -351,7 +414,6 @@ export default function CompareMap({
     if (!backEl || !frontEl) return;
     ensureMapLibreWorker();
     holdView.current = false;
-    thenReady.current = false;
 
     const bbox = bboxRef.current;
     framedKey.current = `${bbox[0]}:${bbox[1]}:${bbox[2]}:${bbox[3]}`;
@@ -378,14 +440,12 @@ export default function CompareMap({
     const frontMap = new maplibregl.Map({
       ...shared,
       container: frontEl,
-      // The country layer comes once the map has drawn: its first PMTiles reads are slow on a cold
-      // edge and should not hold back the place's own frame.
       style: liveStyle(),
     });
     back.current = backMap;
     front.current = frontMap;
-    // Registered before any other "load" handler, so whenLoaded sees the flag inside them.
-    for (const map of [backMap, frontMap]) map.once("load", () => loadedMaps.add(map));
+    // Registered before any other "style.load" handler, so whenLoaded sees the flag inside them.
+    for (const map of [backMap, frontMap]) map.once("style.load", () => loadedMaps.add(map));
 
     backMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const corner = backMap.getContainer().querySelector(".maplibregl-ctrl-top-right");
@@ -395,24 +455,12 @@ export default function CompareMap({
       corner.style.transform = "translateY(-50%)";
     }
 
-    const placeImage = (map: maplibregl.Map, id: string, url: string) => {
-      const add = () => {
-        if (map.getSource(id)) return;
-        map.addSource(id, { type: "image", url, coordinates: corners(bboxRef.current) });
-        map.addLayer({ id, type: "raster", source: id });
-      };
-      if (map.isStyleLoaded()) add();
-      else map.once("load", add);
-    };
-
-    placeImage(frontMap, "before", beforeUrl.current);
-    frontMap.once("idle", () => {
+    // The old side's own frame. The country, the regions and the right side: effects below.
+    whenLoaded(frontMap, () => {
+      frontMap.addSource("before", { type: "image", url: beforeUrl.current, coordinates: corners(bboxRef.current) });
+      frontMap.addLayer({ id: "before", type: "raster", source: "before" });
       putCountry(frontMap, countryYearRef.current);
-      putCity(frontMap, cityYearRef.current);
-      thenReady.current = true;
     });
-    if (!sharpRef.current) placeImage(backMap, "after", afterUrl.current);
-    backMap.once("idle", () => putCity(backMap, afterCityYearRef.current));
 
     const sync = () => {
       frontMap.jumpTo({
@@ -440,9 +488,9 @@ export default function CompareMap({
       sync();
     };
     fitRef.current = fit;
-    if (backMap.isStyleLoaded()) fit();
-    else backMap.once("load", fit);
-    frontMap.once("load", sync);
+    // At once, not on "load": that came after the tiles of a view nobody asked for.
+    fit();
+    whenLoaded(backMap, fit);
     backMap.once("idle", sync);
 
     backMap.on("move", sync);
@@ -530,19 +578,33 @@ export default function CompareMap({
 
   useEffect(() => {
     const map = front.current;
-    if (!map || cityYearRef.current === cityYear) return;
-    cityYearRef.current = cityYear;
-    // Before the first idle the init effect puts it; after that, here.
-    whenLoaded(map, () => {
-      if (thenReady.current) putCity(map, cityYear);
-    });
+    if (map) whenLoaded(map, () => putBase(map, cityYear));
   }, [cityYear]);
 
   useEffect(() => {
+    const map = front.current;
+    if (map) whenLoaded(map, () => putCity(map, cityYear, nextCityYear));
+  }, [cityYear, nextCityYear]);
+
+  // The country picture of this winter ahead of the rest (the welcome page's frames may still be
+  // loading), and of the next one, so the old side never waits for it while playing.
+  useEffect(() => {
+    for (const year of [cityYear, nextCityYear]) {
+      if (year == null) continue;
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.fetchPriority = year === cityYear ? "high" : "auto";
+      img.src = filmSrc("wide", year, true);
+    }
+  }, [cityYear, nextCityYear]);
+
+  useEffect(() => {
     const map = back.current;
-    if (!map || afterCityYearRef.current === afterCityYear) return;
-    afterCityYearRef.current = afterCityYear;
-    whenLoaded(map, () => putCity(map, afterCityYear));
+    if (!map) return;
+    whenLoaded(map, () => {
+      putBase(map, afterCityYear);
+      putCity(map, afterCityYear);
+    });
   }, [afterCityYear]);
 
   useEffect(() => {
@@ -553,8 +615,8 @@ export default function CompareMap({
       if (!src) return;
       src.updateImage({ url: beforeSrc, coordinates: corners(bboxRef.current) });
     };
-    if (map.isStyleLoaded() && map.getSource("before")) apply();
-    else map.once("idle", apply);
+    // Not on "idle": while tiles kept coming, the label moved on and the picture stayed behind.
+    whenLoaded(map, apply);
   }, [beforeSrc, bboxKey]);
 
   useEffect(() => {
@@ -583,6 +645,21 @@ export default function CompareMap({
     const map = back.current;
     if (map) whenLoaded(map, () => putDetail(map, afterDetail));
   }, [afterDetail, afterSrc, bboxKey]);
+
+  // After everything that loads for a year. "idle": nothing is loading and all of it is drawn.
+  const onSettledRef = useRef(onSettled);
+  useEffect(() => {
+    onSettledRef.current = onSettled;
+  });
+  useEffect(() => {
+    const map = front.current;
+    if (!map) return;
+    const settled = () => onSettledRef.current?.(beforeYear);
+    map.once("idle", settled);
+    return () => {
+      map.off("idle", settled);
+    };
+  }, [beforeYear, beforeSrc, nextYear, bboxKey]);
 
   useEffect(() => {
     if (!pin) return;

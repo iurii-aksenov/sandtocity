@@ -2,7 +2,9 @@ import { mediaUrl } from "./catalog";
 
 /**
  * The UAE 55 film (components/uae55-film.tsx): the whole country and its coast, one picture per
- * winter, drawn by pipeline/scripts/uae_film.py. Goes with lib/uae55.ts after New Year.
+ * winter, drawn by pipeline/scripts/uae_film.py. Goes with lib/uae55.ts after New Year,
+ * except `filmSrc`, `WIDE_BOX` and the small wide pictures: the map lays them under its old side
+ * while it loads (components/compare-map.tsx, `putBase`).
  */
 
 /** The Union, 2 December 1971: where the counter starts. */
@@ -25,7 +27,8 @@ const rect = (b: Box): Rect => ({ x: mx(b[0]), y: my(b[3]), w: mx(b[2]) - mx(b[0
 export const project = (lng: number, lat: number) => ({ x: mx(lng), y: my(lat) });
 
 /** What each picture covers: PADDED and COAST of uae_film.py. */
-export const WIDE = rect([51.1, 22.3, 57.05, 26.5]);
+export const WIDE_BOX: [number, number, number, number] = [51.1, 22.3, 57.05, 26.5];
+export const WIDE = rect(WIDE_BOX);
 export const COAST = rect([54.05, 24.15, 55.85, 25.65]);
 
 export type Shot = "wide" | "coast";

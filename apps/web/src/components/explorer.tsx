@@ -57,6 +57,8 @@ const CompareMap = dynamic(() => import("./compare-map"), {
 const Uae55Film = dynamic(() => import("./uae55-film"), { ssr: false });
 
 const PLAY_MS = 650;
+/** Play waits for a winter to come in, but no longer than this: a stuck tile must not stop it. */
+const PLAY_WAIT_MS = 5000;
 
 /** The satellite tab of the map panel. Texts other than en and ru were written without a native speaker. */
 const AREA_LABEL: Record<Locale, string> = {
@@ -305,22 +307,29 @@ export default function Explorer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- on mount and on every reveal, not on state changes
   }, []);
 
-  // Play on the Swipe screen: the old side steps through every winter and stops at the last.
+  /** The winter whose pictures are all on the map (compare-map `onSettled`). */
+  const [settledYear, setSettledYear] = useState<number | null>(null);
+  /** When the winter on screen came up while playing. */
+  const stepAt = useRef<{ year: number; at: number } | null>(null);
+
+  // Play on the Swipe screen: the old side steps through every winter and stops at the last. The next
+  // step waits for the pictures of the winter on screen: on mobile data a fixed pace outran them, and
+  // the years went by over a map that never loaded.
+  const shownYear = frames.find((f) => f.year >= before)?.year ?? before;
   useEffect(() => {
-    if (mode !== "swipe" || !playing || frames.length === 0) return;
-    const timer = setInterval(() => {
-      setBefore((year) => {
-        const i = frames.findIndex((f) => f.year >= year);
-        const next = frames[i + 1];
-        if (!next) {
-          setPlaying(false);
-          return year;
-        }
-        return next.year;
-      });
-    }, PLAY_MS);
-    return () => clearInterval(timer);
-  }, [mode, playing, frames]);
+    if (mode !== "swipe" || !playing || frames.length === 0) {
+      stepAt.current = null;
+      return;
+    }
+    if (stepAt.current?.year !== shownYear) stepAt.current = { year: shownYear, at: performance.now() };
+    const wait = settledYear === shownYear ? PLAY_MS : PLAY_WAIT_MS;
+    const timer = setTimeout(() => {
+      const next = frames[frames.findIndex((f) => f.year >= shownYear) + 1];
+      if (next) setBefore(next.year);
+      else setPlaying(false);
+    }, Math.max(0, stepAt.current.at + wait - performance.now()));
+    return () => clearTimeout(timer);
+  }, [mode, playing, frames, shownYear, settledYear]);
 
   const beforeFrame = area ? (frameFor(area, before) ?? nearestFrame(area, before)) : null;
   const afterFrame = area ? (frameFor(area, after) ?? nearestFrame(area, after)) : null;
@@ -816,6 +825,8 @@ export default function Explorer() {
             neighbours={neighbours}
             onPickPlace={pickPlace}
             onEnterPlace={enterPlace}
+            nextYear={mode === "swipe" && playing ? (nextBefore?.year ?? null) : null}
+            onSettled={setSettledYear}
           />
         )}
       </div>

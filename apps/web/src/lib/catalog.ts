@@ -94,8 +94,17 @@ export function cityThenYear(frameYear: number): number | null {
   return frameYear;
 }
 
-export function cityThenUrl(layer: CityLayer, year: number): string {
-  return `${COUNTRY_THEN_BASE}/${layer.id}_${year}.pmtiles?v=${layer.version}`;
+/** Zooms the regional layers are built for, as in their file headers: Sentinel-2 winters go one closer. */
+export function cityThenZooms(year: number): { minzoom: number; maxzoom: number } {
+  return { minzoom: 6, maxzoom: year >= 2016 ? 14 : 13 };
+}
+
+/**
+ * The layer's tiles. Its box and zooms are known here, so the map asks for the file's header only
+ * when a tile is in view: opened by `url`, all four regions cost a read each, wherever the map was.
+ */
+export function cityThenTiles(layer: CityLayer, year: number): string {
+  return `${COUNTRY_THEN_BASE}/${layer.id}_${year}.pmtiles?v=${layer.version}/{z}/{x}/{y}`;
 }
 
 /**

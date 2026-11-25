@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { areaById, frameFor, viewSrc } from "@/lib/catalog";
+import { preload } from "react-dom";
+import { CATALOG, HAS_COUNTRY_THEN, areaById, frameFor, viewSrc } from "@/lib/catalog";
 import { stripLocale } from "@/lib/locale";
 import { FILM_EVENT, useUae55 } from "@/lib/uae55";
-import { filmSrc, LAST } from "@/lib/uae55-film";
+import { FIRST, filmSrc, LAST } from "@/lib/uae55-film";
 import { ENTERED_KEY } from "@/lib/welcome";
 import { PlayIcon } from "./icons";
 
@@ -55,6 +56,12 @@ export default function Welcome() {
   const [gone, setGone] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const reel = useRef<HTMLDivElement>(null);
+
+  // The picture the map lays under its old side first (compare-map `putBase`): in the page's head, ahead
+  // of the frames below, so the map behind the door is not black. Same CORS mode as the map's request.
+  if (HAS_COUNTRY_THEN) {
+    preload(filmSrc("wide", CATALOG.areas[0]?.defaultBefore ?? FIRST, true), { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
+  }
 
   const area = areaById("marina_palm");
   const frames = YEARS.map((y) => frameFor(area, y)).filter((f) => f !== undefined);
