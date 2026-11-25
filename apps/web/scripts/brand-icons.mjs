@@ -13,24 +13,17 @@ import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SVG = await readFile(path.join(ROOT, "src", "app", "icon.svg"));
-const INK = "#0f1d14";
 
 const rounded = (size) => sharp(SVG, { density: 72 * Math.max(1, size / 16) }).resize(size, size).png().toBuffer();
 
-// Square, edge to edge: the same art without the rounded tile, on the page colour.
-const squareSvg = Buffer.from(String(SVG).replace(/ rx="14"/, ""));
-const square = (size) => sharp(squareSvg, { density: 72 * (size / 16) }).resize(size, size).flatten({ background: INK }).png().toBuffer();
+// Square, edge to edge: the same art without the rounded tile.
+const squareSvg = String(SVG).replace(/ rx="14"/, "");
+const draw = (svg, size) => sharp(Buffer.from(svg), { density: 72 * (size / 16) }).resize(size, size).flatten({ background: "#ffffff" }).png().toBuffer();
+const square = (size) => draw(squareSvg, size);
 
-async function maskable(size) {
-  // The safe zone is the central 80 %; the art fills it and the rest is the page colour.
-  const inner = Math.round(size * 0.8);
-  const art = await sharp(squareSvg, { density: 72 * (inner / 16) }).resize(inner, inner).png().toBuffer();
-  const pad = Math.round((size - inner) / 2);
-  return sharp({ create: { width: size, height: size, channels: 4, background: INK } })
-    .composite([{ input: art, left: pad, top: pad }])
-    .png()
-    .toBuffer();
-}
+// The two halves fill the whole icon; the letters shrink into the safe zone (a circle 80 % wide).
+const maskable = (size) =>
+  draw(squareSvg.replace('id="letters"', 'id="letters" transform="translate(32 32) scale(0.85) translate(-32 -32)"'), size);
 
 // ICO with PNG entries (supported everywhere since Windows Vista).
 function ico(entries) {

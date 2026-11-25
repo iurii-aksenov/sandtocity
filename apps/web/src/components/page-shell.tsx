@@ -74,29 +74,9 @@ export default function PageShell({
   );
 }
 
-/** The two arcs of the brand mark "Meet" (brand book v1), on a 64 × 64 grid. Also in src/app/icon.svg. */
-const MARK_PATHS = [
-  "M10 10A22 22 0 0 1 10 54V44A12 12 0 0 0 10 20Z",
-  "M54 10A22 22 0 0 0 54 54V44A12 12 0 0 1 54 20Z",
-];
-
-/**
- * The mark: two arcs back to back, desert on the left and city on the right, touching at one point,
- * the swipe line. Drawn in currentColor; never mirrored in right-to-left languages.
- */
-export function BrandMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="8 8 48 48" aria-hidden className={`shrink-0 ${className}`}>
-      {MARK_PATHS.map((d) => (
-        <path key={d} d={d} fill="currentColor" />
-      ))}
-    </svg>
-  );
-}
-
 /**
  * SANDTOCITY: the name alone, one word, in Instrument Serif capitals, in the colour of the text around it. No mark
- * beside it on the pages (the mark stays the favicon and app icon). Never translated.
+ * beside it on the pages (the mark "S|C", src/app/icon.svg, is the favicon and app icon only). Never translated.
  */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
