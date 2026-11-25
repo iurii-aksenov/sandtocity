@@ -8,6 +8,9 @@ All anonymous unless marked. "Verify" = check on first real run, the endpoint/as
 | Sentinel-2 L2A | 2017–now (older via reprocessing) | 10 m | Planetary Computer `sentinel-2-l2a` | no (SAS token auto-signed) | same |
 | Sentinel-2 L2A (fallback) | 2015–now | 10 m | Copernicus Data Space STAC + S3 | **yes**, S3 keys in `.env` | same |
 | Landsat C2 L2 (TM, ETM+, OLI) | 1984–now | 30 m (thermal 100–120 m resampled) | Planetary Computer `landsat-c2-l2` | no | USGS: public domain; credit appreciated |
+| Landsat 7 / 8 panchromatic (C1 L1) | 1999–2021 | 15 m | Google public bucket `gcp-public-data-landsat` (`fetch_pan.py`) | no | public domain |
+| ALOS AVNIR-2 ORI | 2006–2011 | 10 m | ASF, found through NASA CMR (`fetch_avnir.py`) | **yes**, free NASA Earthdata login in `~/.netrc` | JAXA, [G-Portal terms](https://www.gportal.jaxa.jp/gpr/index/eula): free, name the source; notify JAXA before commercial use |
+| Satellogic EarthView | Jul–Dec 2022 | 1 m | AWS `satellogic-earthview`, anonymous (`satellogic_layer.py`) | no | CC BY 4.0 |
 | Landsat C2 L1 MSS | 1972–2013 | 60 m | Planetary Computer `landsat-c2-l1` | no | public domain |
 | Sentinel-1 RTC | 2014–now | 10 m | Planetary Computer `sentinel-1-rtc` | no (verify) | Copernicus |
 | ESA WorldCover | 2020, 2021 | 10 m | Planetary Computer `esa-worldcover` | no | CC BY 4.0 |
@@ -85,6 +88,20 @@ Running the pipeline and the local site needs **no data key**. Publishing the si
 | Bayanat | CC BY 4.0, attribute “Bayanat Portal – UAE Open Data Platform” | Statistics and links to geo portals, not imagery | Fine for a chart later. No satellite pixels |
 | OpenAerialMap | CC BY 4.0 per scene | 4 local drone scenes in the UAE | Too small to cover a story tile |
 | FGIC `UAE_30cm_Imagery` | Terms not published while the service is down | National 30 cm | Still “not started” |
+
+## How frames get their sharpness
+
+The code and the numbers are in `pipeline/sandtocity/detail.py`. Nothing is invented: every step resamples, raises the contrast of edges that are there, or adds a band a satellite measured.
+
+- **Grid.** Landsat frames are drawn at 10 m, Sentinel-2 at 6.7 m, with a Lanczos warp. At 30 m a frame was 300 px wide and WebP halved its colour again.
+- **Edges.** On brightness only, limited to the neighbours' range plus a few levels (no halos), off over water.
+- **False clouds.** `fill_false_clouds.py` gives back bridges, beaches and roofs the cloud mask takes in nearly every scene: a low percentile of the clearest scenes, in the holes only (`data/<place>/fill`).
+- **2000–2015, 15 m.** `fetch_pan.py` (`data/<place>/pan`). Only the ratio of the band to its own blur is used.
+- **2007–2011, 10 m.** `fetch_avnir.py`, then `build_avnir.py` (`data/<place>/fine`). The place's Landsat winter judges each scene: shift, colours, clouds. Dates are up to 150 days from mid-January. The Landsat frame stays where every date was cloudy; a frame covered by 80 % or more is labelled 10 m.
+- **Winter 2023, 1 m.** `satellogic_layer.py`: one PMTiles file, zoom 13–17, over the frame. Colours and position come from the Sentinel-2 winter. It must be rebuilt when the 2023 layers change.
+- **Layers.** Landsat layers are drawn one zoom finer (13) from the same 38 m chunks. Sentinel-2 layers are unchanged.
+
+Checked and left out: SPOT World Heritage (no UAE scenes in the GEODES L1C catalogue; the raw archive is not ortho-rectified), Maxar Open Data (no UAE event), AI upscaling (draws houses that were not there). Not checked: EO-1 ALI (10 m, EarthExplorer), JERS-1 VNIR and ADEOS AVNIR for the 1990s (G-Portal; the search hung).
 
 ## Gotchas
 

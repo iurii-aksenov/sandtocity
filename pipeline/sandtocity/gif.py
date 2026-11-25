@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from . import detail
 from . import look as look_mod
 from . import rasterops as ro
 from .config import DOMAIN, Area, Settings
@@ -64,15 +65,6 @@ def _platform_label(tags: dict, default: str) -> str:
     return top.replace("landsat-", "Landsat ")
 
 
-def _sharpen(im: Image.Image, metres: int) -> Image.Image:
-    """Edge pop after the stretch. Sentinel-2 can take more; Landsat halos if pushed."""
-    from PIL import ImageFilter
-
-    if metres <= 10:
-        return im.filter(ImageFilter.UnsharpMask(radius=1.3, percent=130, threshold=2))
-    return im.filter(ImageFilter.UnsharpMask(radius=0.6, percent=40, threshold=3))
-
-
 def _stretch_group(frame: dict) -> str:
     """Frames that share one colour stretch.
 
@@ -86,15 +78,31 @@ def _stretch_group(frame: dict) -> str:
     return frame["sensor"]
 
 
+# A 10 m layer (build_avnir.py) over less of the frame than this reads as a patch, not as detail.
+FINE_MIN_COVER = 0.5
+
+
+def fine_cover(path: Path) -> float:
+    """Share of the frame the 10 m layer covers (0 without one)."""
+    if not path.exists():
+        return 0.0
+    import rasterio
+
+    with rasterio.open(path) as src:
+        return float(src.tags().get("cover", 0))
+
+
 def to_map_grid(
-    rgb: np.ndarray, grid, bbox: tuple[float, float, float, float], metres: int
+    rgb: np.ndarray, grid, bbox: tuple[float, float, float, float], metres: float
 ) -> np.ndarray:
     """Warp a UTM frame onto Web Mercator, exactly inside the lon/lat ``bbox``.
 
     The site pins each frame to the four lon/lat corners of its box, and MapLibre stretches an
     image linearly in Web Mercator. A UTM raster is a slightly bigger, slightly rotated
     rectangle (the envelope of the box), so pinned as-is it lands up to a few pixels off the
-    map and off the whole-country layer. Pixel size stays about ``metres`` on the ground.
+    map and off the whole-country layer. Pixel size is about ``metres`` on the ground. Lanczos:
+    bilinear blurred a 30 m pixel into its neighbours. Holes are filled before the warp and cut
+    again after it, so they keep their shape.
     """
     import math
 
@@ -105,19 +113,20 @@ def to_map_grid(
     scale = 1 / math.cos(math.radians((bbox[1] + bbox[3]) / 2))  # ground metres → map metres
     width = max(1, round((x1 - x0) / (metres * scale)))
     height = max(1, round((y1 - y0) / (metres * scale)))
-    dst = np.full((rgb.shape[0], height, width), np.nan, dtype="float32")
-    reproject(
-        rgb.astype("float32"),
-        dst,
+    full, ok = detail.fill_nearest(rgb)
+    to = dict(
         src_transform=grid.transform,
         src_crs=grid.crs,
-        src_nodata=np.nan,
         dst_transform=from_bounds(x0, y0, x1, y1, width, height),
         dst_crs="EPSG:3857",
-        dst_nodata=np.nan,
-        resampling=Resampling.bilinear,
     )
-    return dst
+    dst = np.full((rgb.shape[0], height, width), np.nan, dtype="float32")
+    reproject(full.astype("float32"), dst, dst_nodata=np.nan, resampling=Resampling.lanczos, **to)
+    inside = np.zeros((height, width), dtype="float32")
+    reproject(ok.astype("float32"), inside, resampling=Resampling.bilinear, **to)
+    dst[:, inside < 0.5] = np.nan
+    # Lanczos rings below zero next to bright roofs; zero and below reads as nodata further on.
+    return np.maximum(dst, 1e-4)
 
 
 def render(
@@ -138,7 +147,23 @@ def render(
         data, grid, names, tags = read_raster(f["path"])
         rgb = np.stack([band(data, names, n) for n in f["rgb"]])
         if bbox is not None:
-            rgb = to_map_grid(rgb, grid, bbox, f["res"])
+            fine = f["path"].parent.parent / "fine" / f"fine_{f['year']}.tif"
+            f["fine"] = f["sensor"] == "landsat" and fine_cover(fine) >= FINE_MIN_COVER
+            metres = detail.DISPLAY_M[10 if f["fine"] else f["res"]]
+            patch = f["path"].parent.parent / "fill" / f["path"].name
+            if patch.exists():  # what the cloud mask took by mistake (fill_false_clouds.py)
+                extra = read_raster(patch)[0]
+                rgb = np.where(np.isfinite(rgb), rgb, extra)
+            rgb = to_map_grid(rgb, grid, bbox, metres)
+            pan = f["path"].parent.parent / "pan" / f"pan_{f['year']}.tif"
+            f["pan"] = f["sensor"] == "landsat" and pan.exists()
+            if f["pan"]:
+                band15, pgrid, _, _ = read_raster(pan)
+                rgb = detail.add_pan(rgb, to_map_grid(band15, pgrid, bbox, metres)[0], metres)
+            if f["fine"]:  # ALOS AVNIR-2, 10 m (build_avnir.py), over the 15 m detail
+                layer, fgrid, _, _ = read_raster(fine)
+                layer = to_map_grid(layer, fgrid, bbox, metres)
+                rgb = detail.add_fine(rgb, layer, metres, whole=f.get("whole", False))
         loaded.append([f, rgb, tags])
     # One frame brighter than its neighbours (Landsat 7 2004-2006) flashes in the timelapse.
     # Anchor each frame to the pixels that did not change over the years (ro.stable_gains).
@@ -180,14 +205,19 @@ def render(
         else:
             lo, hi = lims[_stretch_group(f)]
         valid = np.isfinite(rgb).all(axis=0) & (rgb > 0).all(axis=0)
-        arr = ro.stretch_rgb(np.where(valid, rgb, np.nan), lo, hi, gamma=gamma)
+        # Holes get their nearest pixel until the edges are done, so none rings around a hole.
+        full, _ = detail.fill_nearest(np.where(valid, rgb, np.nan))
+        arr = ro.stretch_rgb(full, lo, hi, gamma=gamma)
+        # Unsharp on a 60 m frame rings the swath edge into yellow and blue stripes.
+        # Cut from layer tiles (place_from_layer.py): sharpened there.
+        if sharpen and bbox is not None and int(f["res"]) < 60 and tags.get("sharpened") != "1":
+            edge = detail.FRAME_S2 if f["res"] <= 10 else detail.FRAME_LANDSAT
+            edge = detail.FRAME_PAN if f.get("pan") else edge
+            edge = detail.FRAME_S2 if f.get("fine") else edge
+            arr = detail.sharpen(arr, edge, detail.land_weight(full[0]))
         # The satellite swath is a diagonal. Black nodata reads as a torn photo.
         arr[~valid] = (10, 22, 36)
         im = Image.fromarray(arr)
-        # Unsharp on a 60 m frame rings the swath edge into yellow and blue stripes.
-        # Cut from layer tiles (place_from_layer.py): sharpened there.
-        if sharpen and int(f["res"]) < 60 and tags.get("sharpened") != "1":
-            im = _sharpen(im, int(f["res"]))
         if look is not None and f["sensor"] != "mss":
             # Inside a city layer a hole shows the layer, not a dark blot (cloudy sea, swath edge).
             im.putalpha(Image.fromarray((valid * 255).astype("uint8")))

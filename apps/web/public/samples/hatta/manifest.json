@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/hatta/1986.jpg",
       "webp": "/samples/hatta/1986.webp",
-      "v": "7b74856f"
+      "v": "abfe7a39"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/hatta/1987.jpg",
       "webp": "/samples/hatta/1987.webp",
-      "v": "d72cb38c"
+      "v": "e47a727d"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/hatta/1988.jpg",
       "webp": "/samples/hatta/1988.webp",
-      "v": "357b13fa"
+      "v": "e403985f"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/hatta/1989.jpg",
       "webp": "/samples/hatta/1989.webp",
-      "v": "9fd7c211"
+      "v": "a85b10f0"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/hatta/1990.jpg",
       "webp": "/samples/hatta/1990.webp",
-      "v": "4e7f032b"
+      "v": "2bf22304"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/hatta/1991.jpg",
       "webp": "/samples/hatta/1991.webp",
-      "v": "be9820d1"
+      "v": "13e15e42"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/hatta/1992.jpg",
       "webp": "/samples/hatta/1992.webp",
-      "v": "c5ccaf02"
+      "v": "b7a08f79"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/hatta/1993.jpg",
       "webp": "/samples/hatta/1993.webp",
-      "v": "3021b13f"
+      "v": "2fbdfac9"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/hatta/1994.jpg",
       "webp": "/samples/hatta/1994.webp",
-      "v": "8782e234"
+      "v": "c8e76ab3"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/hatta/1995.jpg",
       "webp": "/samples/hatta/1995.webp",
-      "v": "449ae5bd"
+      "v": "d1f83c79"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/hatta/1996.jpg",
       "webp": "/samples/hatta/1996.webp",
-      "v": "5a179722"
+      "v": "83c3a939"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/hatta/1997.jpg",
       "webp": "/samples/hatta/1997.webp",
-      "v": "3849e699"
+      "v": "8f67dc0b"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/hatta/1998.jpg",
       "webp": "/samples/hatta/1998.webp",
-      "v": "2cc08c7f"
+      "v": "49454688"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/hatta/1999.jpg",
       "webp": "/samples/hatta/1999.webp",
-      "v": "3497bc8a"
+      "v": "9ac14079"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/hatta/2000.jpg",
       "webp": "/samples/hatta/2000.webp",
-      "v": "e4d0c552"
+      "v": "04d33655"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/hatta/2001.jpg",
       "webp": "/samples/hatta/2001.webp",
-      "v": "cfe5c87e"
+      "v": "cda987fc"
     },
     {
       "year": 2002,
@@ -143,31 +143,47 @@
       "metres": 30,
       "src": "/samples/hatta/2002.jpg",
       "webp": "/samples/hatta/2002.webp",
-      "v": "09069625"
+      "v": "3ccce1ca"
+    },
+    {
+      "year": 2007,
+      "label": "Landsat + ALOS",
+      "metres": 10,
+      "src": "/samples/hatta/2007.jpg",
+      "webp": "/samples/hatta/2007.webp",
+      "v": "3e47361e"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat + ALOS",
+      "metres": 10,
+      "src": "/samples/hatta/2008.jpg",
+      "webp": "/samples/hatta/2008.webp",
+      "v": "71b9dbdc"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/hatta/2009.jpg",
       "webp": "/samples/hatta/2009.webp",
-      "v": "3b610e83"
+      "v": "dd8c37c6"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/hatta/2010.jpg",
       "webp": "/samples/hatta/2010.webp",
-      "v": "70b7fbdd"
+      "v": "24202973"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/hatta/2011.jpg",
       "webp": "/samples/hatta/2011.webp",
-      "v": "83bf6c7c"
+      "v": "ff55701f"
     },
     {
       "year": 2014,
@@ -175,7 +191,7 @@
       "metres": 30,
       "src": "/samples/hatta/2014.jpg",
       "webp": "/samples/hatta/2014.webp",
-      "v": "8c3c9083"
+      "v": "7811347a"
     },
     {
       "year": 2015,
@@ -183,7 +199,7 @@
       "metres": 30,
       "src": "/samples/hatta/2015.jpg",
       "webp": "/samples/hatta/2015.webp",
-      "v": "f7b47146"
+      "v": "41394900"
     },
     {
       "year": 2018,
@@ -191,7 +207,7 @@
       "metres": 10,
       "src": "/samples/hatta/2018.jpg",
       "webp": "/samples/hatta/2018.webp",
-      "v": "fca68ac2"
+      "v": "d6c410a0"
     },
     {
       "year": 2019,
@@ -199,7 +215,7 @@
       "metres": 10,
       "src": "/samples/hatta/2019.jpg",
       "webp": "/samples/hatta/2019.webp",
-      "v": "3539b2de"
+      "v": "38550a2c"
     },
     {
       "year": 2020,
@@ -207,7 +223,7 @@
       "metres": 10,
       "src": "/samples/hatta/2020.jpg",
       "webp": "/samples/hatta/2020.webp",
-      "v": "da795c3c"
+      "v": "e30bcd49"
     },
     {
       "year": 2021,
@@ -215,7 +231,7 @@
       "metres": 10,
       "src": "/samples/hatta/2021.jpg",
       "webp": "/samples/hatta/2021.webp",
-      "v": "2720f943"
+      "v": "c8dce59d"
     },
     {
       "year": 2022,
@@ -223,7 +239,7 @@
       "metres": 10,
       "src": "/samples/hatta/2022.jpg",
       "webp": "/samples/hatta/2022.webp",
-      "v": "dae67e20"
+      "v": "ea021abb"
     },
     {
       "year": 2023,
@@ -231,7 +247,7 @@
       "metres": 10,
       "src": "/samples/hatta/2023.jpg",
       "webp": "/samples/hatta/2023.webp",
-      "v": "ba8660ea"
+      "v": "69f5a0cb"
     },
     {
       "year": 2024,
@@ -239,7 +255,7 @@
       "metres": 10,
       "src": "/samples/hatta/2024.jpg",
       "webp": "/samples/hatta/2024.webp",
-      "v": "35b3c806"
+      "v": "c2cfd785"
     },
     {
       "year": 2025,
@@ -247,7 +263,7 @@
       "metres": 10,
       "src": "/samples/hatta/2025.jpg",
       "webp": "/samples/hatta/2025.webp",
-      "v": "57ef6883"
+      "v": "c14ac24b"
     },
     {
       "year": 2026,
@@ -255,7 +271,7 @@
       "metres": 10,
       "src": "/samples/hatta/2026.jpg",
       "webp": "/samples/hatta/2026.webp",
-      "v": "37332ae7"
+      "v": "8f8fa75f"
     }
   ],
   "video": "/samples/hatta/timelapse_1986_2026.mp4",

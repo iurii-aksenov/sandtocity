@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1986.jpg",
       "webp": "/samples/yas_island/1986.webp",
-      "v": "4332abcf"
+      "v": "69f44986"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1987.jpg",
       "webp": "/samples/yas_island/1987.webp",
-      "v": "fd9de9e4"
+      "v": "9e5e1a7f"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1988.jpg",
       "webp": "/samples/yas_island/1988.webp",
-      "v": "38718f04"
+      "v": "490b6d2a"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1989.jpg",
       "webp": "/samples/yas_island/1989.webp",
-      "v": "3578c9ab"
+      "v": "fb051aea"
     },
     {
       "year": 1991,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1991.jpg",
       "webp": "/samples/yas_island/1991.webp",
-      "v": "15c7c76b"
+      "v": "d74474c3"
     },
     {
       "year": 1992,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1992.jpg",
       "webp": "/samples/yas_island/1992.webp",
-      "v": "5e7bfe45"
+      "v": "8729ff09"
     },
     {
       "year": 1993,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1993.jpg",
       "webp": "/samples/yas_island/1993.webp",
-      "v": "7d57f8e6"
+      "v": "cffa9c4f"
     },
     {
       "year": 1994,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1994.jpg",
       "webp": "/samples/yas_island/1994.webp",
-      "v": "ef2777b7"
+      "v": "6d8ab073"
     },
     {
       "year": 1995,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1995.jpg",
       "webp": "/samples/yas_island/1995.webp",
-      "v": "71d9ac2f"
+      "v": "65543f6e"
     },
     {
       "year": 1996,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1996.jpg",
       "webp": "/samples/yas_island/1996.webp",
-      "v": "9ea81621"
+      "v": "968564c0"
     },
     {
       "year": 1997,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1997.jpg",
       "webp": "/samples/yas_island/1997.webp",
-      "v": "265a521d"
+      "v": "54c133ae"
     },
     {
       "year": 1998,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1998.jpg",
       "webp": "/samples/yas_island/1998.webp",
-      "v": "07b182ee"
+      "v": "a0d87768"
     },
     {
       "year": 1999,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/yas_island/1999.jpg",
       "webp": "/samples/yas_island/1999.webp",
-      "v": "00990e20"
+      "v": "01e16b2c"
     },
     {
       "year": 2001,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2001.jpg",
       "webp": "/samples/yas_island/2001.webp",
-      "v": "21075246"
+      "v": "a5b392b9"
     },
     {
       "year": 2003,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2003.jpg",
       "webp": "/samples/yas_island/2003.webp",
-      "v": "fe3dc734"
+      "v": "a283c087"
     },
     {
       "year": 2004,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2004.jpg",
       "webp": "/samples/yas_island/2004.webp",
-      "v": "122779bb"
+      "v": "1d123285"
     },
     {
       "year": 2005,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2005.jpg",
       "webp": "/samples/yas_island/2005.webp",
-      "v": "6418f44d"
+      "v": "3def56ba"
     },
     {
       "year": 2006,
@@ -151,39 +151,39 @@
       "metres": 30,
       "src": "/samples/yas_island/2006.jpg",
       "webp": "/samples/yas_island/2006.webp",
-      "v": "bf5e2cd6"
+      "v": "19e33690"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/yas_island/2007.jpg",
       "webp": "/samples/yas_island/2007.webp",
-      "v": "a9e03c56"
+      "v": "78702a95"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/yas_island/2008.jpg",
       "webp": "/samples/yas_island/2008.webp",
-      "v": "a9194096"
+      "v": "4b0ef42d"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/yas_island/2009.jpg",
       "webp": "/samples/yas_island/2009.webp",
-      "v": "efc14d57"
+      "v": "dbf9ab8c"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/yas_island/2010.jpg",
       "webp": "/samples/yas_island/2010.webp",
-      "v": "7c062448"
+      "v": "67e28ec3"
     },
     {
       "year": 2011,
@@ -191,7 +191,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2011.jpg",
       "webp": "/samples/yas_island/2011.webp",
-      "v": "d985e968"
+      "v": "106ffcfb"
     },
     {
       "year": 2012,
@@ -199,7 +199,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2012.jpg",
       "webp": "/samples/yas_island/2012.webp",
-      "v": "37af726e"
+      "v": "65ce51a6"
     },
     {
       "year": 2014,
@@ -207,7 +207,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2014.jpg",
       "webp": "/samples/yas_island/2014.webp",
-      "v": "f70147cf"
+      "v": "a83b557e"
     },
     {
       "year": 2015,
@@ -215,7 +215,7 @@
       "metres": 30,
       "src": "/samples/yas_island/2015.jpg",
       "webp": "/samples/yas_island/2015.webp",
-      "v": "b4d85f13"
+      "v": "23d094fb"
     },
     {
       "year": 2017,
@@ -223,7 +223,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2017.jpg",
       "webp": "/samples/yas_island/2017.webp",
-      "v": "93f8e026"
+      "v": "2dcbbf7f"
     },
     {
       "year": 2018,
@@ -231,7 +231,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2018.jpg",
       "webp": "/samples/yas_island/2018.webp",
-      "v": "0c147933"
+      "v": "b8a6c80c"
     },
     {
       "year": 2019,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2019.jpg",
       "webp": "/samples/yas_island/2019.webp",
-      "v": "60e08497"
+      "v": "a9e07a7c"
     },
     {
       "year": 2020,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2020.jpg",
       "webp": "/samples/yas_island/2020.webp",
-      "v": "e226c252"
+      "v": "64069b89"
     },
     {
       "year": 2021,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2021.jpg",
       "webp": "/samples/yas_island/2021.webp",
-      "v": "7a616040"
+      "v": "1ef534e6"
     },
     {
       "year": 2022,
@@ -263,7 +263,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2022.jpg",
       "webp": "/samples/yas_island/2022.webp",
-      "v": "0ba48e11"
+      "v": "16ee4874"
     },
     {
       "year": 2023,
@@ -271,7 +271,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2023.jpg",
       "webp": "/samples/yas_island/2023.webp",
-      "v": "ad6ac73d"
+      "v": "581d151b"
     },
     {
       "year": 2024,
@@ -279,7 +279,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2024.jpg",
       "webp": "/samples/yas_island/2024.webp",
-      "v": "7c23cb00"
+      "v": "45025d83"
     },
     {
       "year": 2025,
@@ -287,7 +287,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2025.jpg",
       "webp": "/samples/yas_island/2025.webp",
-      "v": "8b5d1f11"
+      "v": "d24f74da"
     },
     {
       "year": 2026,
@@ -295,7 +295,7 @@
       "metres": 10,
       "src": "/samples/yas_island/2026.jpg",
       "webp": "/samples/yas_island/2026.webp",
-      "v": "c5f65959"
+      "v": "68da7eb0"
     }
   ],
   "video": "/samples/yas_island/timelapse_1986_2026.mp4",

@@ -69,6 +69,7 @@ make all AREA=marina_palm        # everything below in one go
 | `make built-year` | first year a pixel stays built ≥2 epochs, compared with WSF | `pred/built_year_landsat.{tif,png}`, `report_built_year.json` |
 | `make gif` | timelapse of all composites, year + sensor on each frame | `timelapse_<first>_<last>.gif` |
 | `make fetch-missing` | only the missing winters of the landmark tiles (Landsat 1990–2015, Sentinel-2 2016–2026); skips finished files, retries dropped connections, safe to stop and rerun | `landsat/`, `s2/`, log in `fetch.log` |
+| `scripts/fetch_pan.py`, `fetch_avnir.py`, `build_avnir.py`, `fill_false_clouds.py`, `satellogic_layer.py` | finer detail for the frames and the 1 m layer ([data-sources.md](docs/data-sources.md)) | `pan/`, `avnir/`, `fine/`, `fill/`, `data/satellogic/` |
 | `make test` | unit + synthetic end-to-end tests, no network | |
 
 Season `Y` means **1 Nov (Y-1) – 31 Mar Y**: the clearest, least dusty months.
@@ -111,7 +112,7 @@ UI languages: **English**, **Arabic** (RTL), **Hindi**, **Urdu** (RTL), **Russia
 
 ## Data & attribution
 
-Contains modified Copernicus Sentinel data 2015–2026. Landsat imagery courtesy of NASA / U.S. Geological Survey. The live “Now” picture is Esri World Imagery (about 0.5 m in cities, not stored here). Reference layers: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Boundaries and address search © OpenStreetMap contributors (ODbL). What is downloaded, what stays live, and which keys are still optional: [docs/data-sources.md](docs/data-sources.md).
+Contains modified Copernicus Sentinel data 2015–2026. Landsat imagery courtesy of NASA / U.S. Geological Survey. AVNIR-2 data is from Japan Aerospace Exploration Agency. Satellogic EarthView (CC BY 4.0), colours matched to Sentinel-2. The live “Now” picture is Esri World Imagery (about 0.5 m in cities, not stored here). Reference layers: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Boundaries and address search © OpenStreetMap contributors (ODbL). What is downloaded, what stays live, and which keys are still optional: [docs/data-sources.md](docs/data-sources.md).
 
 Not affiliated with any government body.
 

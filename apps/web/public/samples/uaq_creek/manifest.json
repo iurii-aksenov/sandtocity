@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1986.jpg",
       "webp": "/samples/uaq_creek/1986.webp",
-      "v": "95504576"
+      "v": "e67ba9bd"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1987.jpg",
       "webp": "/samples/uaq_creek/1987.webp",
-      "v": "8e874b30"
+      "v": "d688db05"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1988.jpg",
       "webp": "/samples/uaq_creek/1988.webp",
-      "v": "4db6854a"
+      "v": "7931460b"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1989.jpg",
       "webp": "/samples/uaq_creek/1989.webp",
-      "v": "3a79994f"
+      "v": "7ad7c1a7"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1990.jpg",
       "webp": "/samples/uaq_creek/1990.webp",
-      "v": "d6155415"
+      "v": "74ab884b"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1991.jpg",
       "webp": "/samples/uaq_creek/1991.webp",
-      "v": "7653e1e4"
+      "v": "7cffaed1"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1992.jpg",
       "webp": "/samples/uaq_creek/1992.webp",
-      "v": "8624455c"
+      "v": "c823f126"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1993.jpg",
       "webp": "/samples/uaq_creek/1993.webp",
-      "v": "f680c607"
+      "v": "218425f6"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1994.jpg",
       "webp": "/samples/uaq_creek/1994.webp",
-      "v": "b0692c0d"
+      "v": "b7cb598e"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1995.jpg",
       "webp": "/samples/uaq_creek/1995.webp",
-      "v": "dcc1fd9c"
+      "v": "9387670c"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1996.jpg",
       "webp": "/samples/uaq_creek/1996.webp",
-      "v": "56a48d55"
+      "v": "edfc3120"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1997.jpg",
       "webp": "/samples/uaq_creek/1997.webp",
-      "v": "e5142a92"
+      "v": "f938529a"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1998.jpg",
       "webp": "/samples/uaq_creek/1998.webp",
-      "v": "202dd110"
+      "v": "bd8d5764"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/1999.jpg",
       "webp": "/samples/uaq_creek/1999.webp",
-      "v": "0e988da3"
+      "v": "afa392d4"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2000.jpg",
       "webp": "/samples/uaq_creek/2000.webp",
-      "v": "f607a4e6"
+      "v": "4519c204"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2001.jpg",
       "webp": "/samples/uaq_creek/2001.webp",
-      "v": "fcbcac58"
+      "v": "865325f3"
     },
     {
       "year": 2002,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2002.jpg",
       "webp": "/samples/uaq_creek/2002.webp",
-      "v": "26ae2547"
+      "v": "48e839e1"
     },
     {
       "year": 2006,
@@ -151,47 +151,47 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2006.jpg",
       "webp": "/samples/uaq_creek/2006.webp",
-      "v": "11fd80a8"
+      "v": "a9deebb1"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/uaq_creek/2007.jpg",
       "webp": "/samples/uaq_creek/2007.webp",
-      "v": "f723cbbc"
+      "v": "ed2e17fc"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/uaq_creek/2008.jpg",
       "webp": "/samples/uaq_creek/2008.webp",
-      "v": "5d5a0e55"
+      "v": "975b17c3"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/uaq_creek/2009.jpg",
       "webp": "/samples/uaq_creek/2009.webp",
-      "v": "d1792b21"
+      "v": "3df5a2b0"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/uaq_creek/2010.jpg",
       "webp": "/samples/uaq_creek/2010.webp",
-      "v": "6cbdc77c"
+      "v": "53322870"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/uaq_creek/2011.jpg",
       "webp": "/samples/uaq_creek/2011.webp",
-      "v": "6a8cefc6"
+      "v": "6f14136b"
     },
     {
       "year": 2012,
@@ -199,7 +199,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2012.jpg",
       "webp": "/samples/uaq_creek/2012.webp",
-      "v": "8f5eefd2"
+      "v": "518289a6"
     },
     {
       "year": 2013,
@@ -207,7 +207,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2013.jpg",
       "webp": "/samples/uaq_creek/2013.webp",
-      "v": "defd3b1e"
+      "v": "e40b5d7f"
     },
     {
       "year": 2014,
@@ -215,7 +215,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2014.jpg",
       "webp": "/samples/uaq_creek/2014.webp",
-      "v": "cc8e66a8"
+      "v": "f17c427f"
     },
     {
       "year": 2015,
@@ -223,7 +223,7 @@
       "metres": 30,
       "src": "/samples/uaq_creek/2015.jpg",
       "webp": "/samples/uaq_creek/2015.webp",
-      "v": "14fe3636"
+      "v": "a970ca69"
     },
     {
       "year": 2017,
@@ -231,7 +231,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2017.jpg",
       "webp": "/samples/uaq_creek/2017.webp",
-      "v": "0d910450"
+      "v": "bddcb3c9"
     },
     {
       "year": 2018,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2018.jpg",
       "webp": "/samples/uaq_creek/2018.webp",
-      "v": "98963c6a"
+      "v": "cd5d94fa"
     },
     {
       "year": 2019,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2019.jpg",
       "webp": "/samples/uaq_creek/2019.webp",
-      "v": "26223b94"
+      "v": "07c5d44c"
     },
     {
       "year": 2020,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2020.jpg",
       "webp": "/samples/uaq_creek/2020.webp",
-      "v": "0f92f2cf"
+      "v": "33e00ae5"
     },
     {
       "year": 2021,
@@ -263,7 +263,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2021.jpg",
       "webp": "/samples/uaq_creek/2021.webp",
-      "v": "dbc97b50"
+      "v": "53adb114"
     },
     {
       "year": 2022,
@@ -271,7 +271,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2022.jpg",
       "webp": "/samples/uaq_creek/2022.webp",
-      "v": "2aa901f5"
+      "v": "8f28c270"
     },
     {
       "year": 2023,
@@ -279,7 +279,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2023.jpg",
       "webp": "/samples/uaq_creek/2023.webp",
-      "v": "9679aa45"
+      "v": "55c2bfaa"
     },
     {
       "year": 2024,
@@ -287,7 +287,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2024.jpg",
       "webp": "/samples/uaq_creek/2024.webp",
-      "v": "096d1006"
+      "v": "30e5e03a"
     },
     {
       "year": 2025,
@@ -295,7 +295,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2025.jpg",
       "webp": "/samples/uaq_creek/2025.webp",
-      "v": "caa2f506"
+      "v": "d5edb6f6"
     },
     {
       "year": 2026,
@@ -303,7 +303,7 @@
       "metres": 10,
       "src": "/samples/uaq_creek/2026.jpg",
       "webp": "/samples/uaq_creek/2026.webp",
-      "v": "c09af2c7"
+      "v": "1129ed2d"
     }
   ],
   "video": "/samples/uaq_creek/timelapse_1986_2026.mp4",

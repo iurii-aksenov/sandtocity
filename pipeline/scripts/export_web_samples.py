@@ -18,7 +18,7 @@ from PIL import Image  # noqa: E402
 
 from sandtocity import country, look  # noqa: E402
 from sandtocity.config import AREA_EMIRATE, Settings, get_area  # noqa: E402
-from sandtocity.gif import collect_frames, render  # noqa: E402
+from sandtocity.gif import collect_frames, fine_cover, render  # noqa: E402
 
 STORY = [
     "marina_palm",
@@ -167,6 +167,21 @@ SKIP_YEARS = {
     "wadi_wurayah": {1998, 2003, 2011, 2013},
 }
 
+# Winters rejected above (or torn) that AVNIR-2 gives back: its colours and sea instead of the spoilt
+# Landsat 7 ones. Reviewed by eye on 25 Nov 2026; the rest of 2007-2011 came out tinted or holed.
+WHOLE_FINE = {
+    "hatta": {2007, 2008},
+    "al_qudra": {2011},
+    "mushrif": {2010},
+    "ruwais": {2010},
+    "jebel_hafeet": {2008, 2011},
+    "sharjah_aljada": {2008},
+    "khor_fakkan": {2008},
+    "al_zorah": {2008},
+    "rak_farms": {2008, 2011},
+    "fujairah_port": {2007, 2008, 2009, 2011},
+}
+
 MIN_VALID = 0.7
 
 # Timelapse timing: each winter on screen for FRAME_MS, the last one held for HOLD_MS.
@@ -258,6 +273,12 @@ def _frame_ok(path, year: int, skip: set[int]) -> bool:
         return True
 
 
+def _is_fine(frame: dict) -> bool:
+    """AVNIR-2 covers nearly the whole frame, so it counts as 10 m."""
+    path = frame["path"].parent.parent / "fine" / f"fine_{frame['year']}.tif"
+    return frame["sensor"] == "landsat" and fine_cover(path) >= 0.8
+
+
 # Regions with their own layer and look, in the order a place is matched to them.
 REGION_LOOKS = ("dubai", "abu_dhabi", "north", "east")
 
@@ -333,15 +354,18 @@ def main() -> None:
             continue
         area = get_area(name)
         skip = SKIP_YEARS.get(name, set())
+        whole = WHOLE_FINE.get(name, set())
         frames = [
-            f for f in collect_frames(area, settings) if _frame_ok(f["path"], f["year"], skip)
+            {**f, "whole": f["year"] in whole}
+            for f in collect_frames(area, settings)
+            if f["year"] in whole or _frame_ok(f["path"], f["year"], skip)
         ]
         if len(frames) < 2:
             print(f"skip {name}: need ≥2 composites (have {len(frames)})")
             continue
-        # Native pixels, no burned-in caption. The page already labels the year,
-        # and stretching a 960px upsample of a 137px Landsat frame is what made
-        # the swipe look soft. The timelapse video is 720 px wide and captioned.
+        # No burned-in caption: the page labels the year. Drawn finer than the satellite's own pixel
+        # (detail.DISPLAY_M): saved at 30 m, a frame was 300 px wide, WebP halved its colour, and the
+        # browser's stretch made the swipe soft. The timelapse video is 720 px wide and captioned.
         place_look = _region_look(area.bbox, looks)
         images = render(
             frames,
@@ -352,7 +376,7 @@ def main() -> None:
             bbox=area.bbox,
             look=place_look,
         )
-        video_images = render(frames, width=720, bbox=area.bbox)
+        video_images = render(frames, width=720, sharpen=True, bbox=area.bbox)
         holes = [_holes(im) for im in images]
         filled = _fill_holes(images, holes)
         video_images = _fill_holes(
@@ -380,11 +404,12 @@ def main() -> None:
             rgb.save(dest / f"{year}.jpg", quality=92)
             # RGBA for frames inside the Dubai layer: their holes are transparent (gif.render).
             im.save(dest / f"{year}.webp", "WEBP", quality=80, method=6)
+            fine = _is_fine(f)
             years.append(
                 {
                     "year": year,
-                    "label": f["label"],
-                    "metres": f["res"],
+                    "label": "Landsat + ALOS" if fine else f["label"],
+                    "metres": 10 if fine else f["res"],
                     "src": f"/samples/{name}/{year}.jpg",
                     "webp": f"/samples/{name}/{year}.webp",
                     # Changes when either picture does, so browsers drop a cached old frame.

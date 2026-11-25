@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1986.jpg",
       "webp": "/samples/ruwais/1986.webp",
-      "v": "4bd7c9c3"
+      "v": "c700ef55"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1987.jpg",
       "webp": "/samples/ruwais/1987.webp",
-      "v": "c0031a92"
+      "v": "8109596c"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1988.jpg",
       "webp": "/samples/ruwais/1988.webp",
-      "v": "bc7ee254"
+      "v": "d83c002d"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1989.jpg",
       "webp": "/samples/ruwais/1989.webp",
-      "v": "398b5458"
+      "v": "69bb806c"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1990.jpg",
       "webp": "/samples/ruwais/1990.webp",
-      "v": "78860d22"
+      "v": "de4c6571"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1991.jpg",
       "webp": "/samples/ruwais/1991.webp",
-      "v": "7153676a"
+      "v": "effa44d9"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1992.jpg",
       "webp": "/samples/ruwais/1992.webp",
-      "v": "53a11c31"
+      "v": "959c7159"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1993.jpg",
       "webp": "/samples/ruwais/1993.webp",
-      "v": "4e44f405"
+      "v": "6981c76f"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1994.jpg",
       "webp": "/samples/ruwais/1994.webp",
-      "v": "9535bea9"
+      "v": "31894559"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1995.jpg",
       "webp": "/samples/ruwais/1995.webp",
-      "v": "ad7fec5b"
+      "v": "86cf6c32"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1996.jpg",
       "webp": "/samples/ruwais/1996.webp",
-      "v": "d0696382"
+      "v": "f6e9675b"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1997.jpg",
       "webp": "/samples/ruwais/1997.webp",
-      "v": "f3f2abad"
+      "v": "2cc28daa"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1998.jpg",
       "webp": "/samples/ruwais/1998.webp",
-      "v": "36b92c67"
+      "v": "432d2860"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/ruwais/1999.jpg",
       "webp": "/samples/ruwais/1999.webp",
-      "v": "bf2959a7"
+      "v": "a6cae937"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/ruwais/2000.jpg",
       "webp": "/samples/ruwais/2000.webp",
-      "v": "1e88897a"
+      "v": "e4ac5205"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/ruwais/2001.jpg",
       "webp": "/samples/ruwais/2001.webp",
-      "v": "0561c7b2"
+      "v": "06ea8739"
     },
     {
       "year": 2002,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/ruwais/2002.jpg",
       "webp": "/samples/ruwais/2002.webp",
-      "v": "655bfbc0"
+      "v": "4ce345a8"
     },
     {
       "year": 2004,
@@ -151,7 +151,7 @@
       "metres": 30,
       "src": "/samples/ruwais/2004.jpg",
       "webp": "/samples/ruwais/2004.webp",
-      "v": "68dcb58d"
+      "v": "eeb6d3fa"
     },
     {
       "year": 2005,
@@ -159,7 +159,7 @@
       "metres": 30,
       "src": "/samples/ruwais/2005.jpg",
       "webp": "/samples/ruwais/2005.webp",
-      "v": "1427d096"
+      "v": "415c3f6e"
     },
     {
       "year": 2007,
@@ -167,7 +167,15 @@
       "metres": 30,
       "src": "/samples/ruwais/2007.jpg",
       "webp": "/samples/ruwais/2007.webp",
-      "v": "338736e7"
+      "v": "d6aefd5b"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat + ALOS",
+      "metres": 10,
+      "src": "/samples/ruwais/2010.jpg",
+      "webp": "/samples/ruwais/2010.webp",
+      "v": "5b80d542"
     },
     {
       "year": 2014,
@@ -175,7 +183,7 @@
       "metres": 30,
       "src": "/samples/ruwais/2014.jpg",
       "webp": "/samples/ruwais/2014.webp",
-      "v": "d4be8c00"
+      "v": "055c3751"
     },
     {
       "year": 2015,
@@ -183,7 +191,7 @@
       "metres": 30,
       "src": "/samples/ruwais/2015.jpg",
       "webp": "/samples/ruwais/2015.webp",
-      "v": "5d044a8b"
+      "v": "1da54e7b"
     },
     {
       "year": 2018,
@@ -191,7 +199,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2018.jpg",
       "webp": "/samples/ruwais/2018.webp",
-      "v": "4cb10820"
+      "v": "605f93c1"
     },
     {
       "year": 2020,
@@ -199,7 +207,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2020.jpg",
       "webp": "/samples/ruwais/2020.webp",
-      "v": "4ef110be"
+      "v": "30a10e45"
     },
     {
       "year": 2021,
@@ -207,7 +215,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2021.jpg",
       "webp": "/samples/ruwais/2021.webp",
-      "v": "6b5e3844"
+      "v": "44ab70ef"
     },
     {
       "year": 2022,
@@ -215,7 +223,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2022.jpg",
       "webp": "/samples/ruwais/2022.webp",
-      "v": "d4585c6a"
+      "v": "5da62baa"
     },
     {
       "year": 2023,
@@ -223,7 +231,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2023.jpg",
       "webp": "/samples/ruwais/2023.webp",
-      "v": "191e55bd"
+      "v": "444b5501"
     },
     {
       "year": 2024,
@@ -231,7 +239,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2024.jpg",
       "webp": "/samples/ruwais/2024.webp",
-      "v": "78989a3c"
+      "v": "f9381b13"
     },
     {
       "year": 2025,
@@ -239,7 +247,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2025.jpg",
       "webp": "/samples/ruwais/2025.webp",
-      "v": "6f47cc6b"
+      "v": "e982bb64"
     },
     {
       "year": 2026,
@@ -247,7 +255,7 @@
       "metres": 10,
       "src": "/samples/ruwais/2026.jpg",
       "webp": "/samples/ruwais/2026.webp",
-      "v": "261ea8aa"
+      "v": "84505c42"
     }
   ],
   "video": "/samples/ruwais/timelapse_1986_2026.mp4",

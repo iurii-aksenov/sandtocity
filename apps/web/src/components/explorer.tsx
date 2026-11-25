@@ -13,7 +13,7 @@ import {
   titleWithYears,
   yearColor,
 } from "@/lib/archive";
-import { CATALOG, areaAt, areaById, areasForEmirate, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
+import { CATALOG, areaAt, areaById, areasForEmirate, detailUrl, frameFor, mediaUrl, nearestArea, nearestFrame, viewSrc, withEmirate, type AreaSample } from "@/lib/catalog";
 import { BAR, barLink, HEADER_ICON, ICON_BUTTON, useChromeInset } from "@/lib/chrome";
 import { EMIRATES } from "@/lib/emirates";
 import { dirFor, type Locale } from "@/lib/locale";
@@ -27,6 +27,8 @@ import { buildShareUrl, readShareParams, type ShareParams } from "@/lib/share-li
 import {
   ATTRIBUTION,
   ATTRIBUTION_SHORT,
+  DETAIL_ATTRIBUTION,
+  DETAIL_ATTRIBUTION_SHORT,
   MAPBOX_LINKS,
   SATELLITE_ATTRIBUTION,
   SATELLITE_ATTRIBUTION_SHORT,
@@ -590,10 +592,13 @@ export default function Explorer() {
         : null;
   const coords = geo ? `${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)}` : null;
   const showsEsri = sharpNow;
+  const showsDetail =
+    mode !== "photos" && [beforeFrame?.year, sharpNow ? undefined : afterFrame?.year].some((y) => y != null && detailUrl(y) != null);
   const notice = [
     mode === "photos" && selectedPhoto ? `${selectedPhoto.credit}. ${selectedPhoto.license}` : "",
     ATTRIBUTION,
     showsEsri ? SATELLITE_ATTRIBUTION : "",
+    showsDetail ? DETAIL_ATTRIBUTION : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -702,6 +707,7 @@ export default function Explorer() {
         ) : null}
         {showsEsri && SATELLITE_PROVIDER === "esri" ? `${creditsOpen ? SATELLITE_ATTRIBUTION : SATELLITE_ATTRIBUTION_SHORT} · ` : ""}
         {creditsOpen ? ATTRIBUTION : ATTRIBUTION_SHORT}
+        {showsDetail ? ` · ${creditsOpen ? DETAIL_ATTRIBUTION : DETAIL_ATTRIBUTION_SHORT}` : ""}
         {mode === "photos" ? ` · ${t.photoCredit}` : ""}
         {creditsOpen ? (
           <>

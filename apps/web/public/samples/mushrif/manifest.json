@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1986.jpg",
       "webp": "/samples/mushrif/1986.webp",
-      "v": "859b4b57"
+      "v": "33bd8330"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1987.jpg",
       "webp": "/samples/mushrif/1987.webp",
-      "v": "b8670c47"
+      "v": "3aa39750"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1988.jpg",
       "webp": "/samples/mushrif/1988.webp",
-      "v": "0d65f3b8"
+      "v": "2e919ba2"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1989.jpg",
       "webp": "/samples/mushrif/1989.webp",
-      "v": "fcb1fa30"
+      "v": "718bee8b"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1990.jpg",
       "webp": "/samples/mushrif/1990.webp",
-      "v": "31cd559a"
+      "v": "d6eb0be7"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1991.jpg",
       "webp": "/samples/mushrif/1991.webp",
-      "v": "ab8c01bb"
+      "v": "9e8f1813"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1992.jpg",
       "webp": "/samples/mushrif/1992.webp",
-      "v": "a72d5048"
+      "v": "48d96935"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1993.jpg",
       "webp": "/samples/mushrif/1993.webp",
-      "v": "e851380f"
+      "v": "e4a247bb"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1994.jpg",
       "webp": "/samples/mushrif/1994.webp",
-      "v": "26305019"
+      "v": "2518bae9"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1995.jpg",
       "webp": "/samples/mushrif/1995.webp",
-      "v": "92a6dcee"
+      "v": "422eb251"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1996.jpg",
       "webp": "/samples/mushrif/1996.webp",
-      "v": "af4bb9cf"
+      "v": "d97e1b06"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1997.jpg",
       "webp": "/samples/mushrif/1997.webp",
-      "v": "30dcf0e2"
+      "v": "fc3b630c"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1998.jpg",
       "webp": "/samples/mushrif/1998.webp",
-      "v": "c994f258"
+      "v": "92ed85c0"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/mushrif/1999.jpg",
       "webp": "/samples/mushrif/1999.webp",
-      "v": "32428066"
+      "v": "41298ba4"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2000.jpg",
       "webp": "/samples/mushrif/2000.webp",
-      "v": "a3e152ee"
+      "v": "49e2e397"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2001.jpg",
       "webp": "/samples/mushrif/2001.webp",
-      "v": "ab9d62f0"
+      "v": "48ca5ff3"
     },
     {
       "year": 2002,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2002.jpg",
       "webp": "/samples/mushrif/2002.webp",
-      "v": "01e64617"
+      "v": "eff4fd57"
     },
     {
       "year": 2004,
@@ -151,7 +151,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2004.jpg",
       "webp": "/samples/mushrif/2004.webp",
-      "v": "16eaa278"
+      "v": "f459c29f"
     },
     {
       "year": 2005,
@@ -159,7 +159,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2005.jpg",
       "webp": "/samples/mushrif/2005.webp",
-      "v": "5a292103"
+      "v": "1841ff86"
     },
     {
       "year": 2006,
@@ -167,31 +167,39 @@
       "metres": 30,
       "src": "/samples/mushrif/2006.jpg",
       "webp": "/samples/mushrif/2006.webp",
-      "v": "19f5f34b"
+      "v": "9a2e7053"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/mushrif/2008.jpg",
       "webp": "/samples/mushrif/2008.webp",
-      "v": "50c396e1"
+      "v": "f6f090ab"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/mushrif/2009.jpg",
       "webp": "/samples/mushrif/2009.webp",
-      "v": "efd60bea"
+      "v": "a5a37156"
+    },
+    {
+      "year": 2010,
+      "label": "Landsat + ALOS",
+      "metres": 10,
+      "src": "/samples/mushrif/2010.jpg",
+      "webp": "/samples/mushrif/2010.webp",
+      "v": "4a7ceeac"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/mushrif/2011.jpg",
       "webp": "/samples/mushrif/2011.webp",
-      "v": "2267ae49"
+      "v": "909f9d1c"
     },
     {
       "year": 2012,
@@ -199,7 +207,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2012.jpg",
       "webp": "/samples/mushrif/2012.webp",
-      "v": "7e039213"
+      "v": "1696f500"
     },
     {
       "year": 2013,
@@ -207,7 +215,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2013.jpg",
       "webp": "/samples/mushrif/2013.webp",
-      "v": "6c34b5c4"
+      "v": "6fb245be"
     },
     {
       "year": 2014,
@@ -215,7 +223,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2014.jpg",
       "webp": "/samples/mushrif/2014.webp",
-      "v": "0b930657"
+      "v": "566ff15b"
     },
     {
       "year": 2015,
@@ -223,7 +231,7 @@
       "metres": 30,
       "src": "/samples/mushrif/2015.jpg",
       "webp": "/samples/mushrif/2015.webp",
-      "v": "678aaf52"
+      "v": "a0662efe"
     },
     {
       "year": 2016,
@@ -231,7 +239,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2016.jpg",
       "webp": "/samples/mushrif/2016.webp",
-      "v": "94045346"
+      "v": "f4b8658d"
     },
     {
       "year": 2017,
@@ -239,7 +247,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2017.jpg",
       "webp": "/samples/mushrif/2017.webp",
-      "v": "799cdfae"
+      "v": "5f1c44a0"
     },
     {
       "year": 2018,
@@ -247,7 +255,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2018.jpg",
       "webp": "/samples/mushrif/2018.webp",
-      "v": "84bb5252"
+      "v": "ab7e1b66"
     },
     {
       "year": 2019,
@@ -255,7 +263,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2019.jpg",
       "webp": "/samples/mushrif/2019.webp",
-      "v": "3d5b8ebe"
+      "v": "15f735e4"
     },
     {
       "year": 2020,
@@ -263,7 +271,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2020.jpg",
       "webp": "/samples/mushrif/2020.webp",
-      "v": "0bce7168"
+      "v": "b667f46b"
     },
     {
       "year": 2021,
@@ -271,7 +279,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2021.jpg",
       "webp": "/samples/mushrif/2021.webp",
-      "v": "999fcf10"
+      "v": "ebdf4f52"
     },
     {
       "year": 2022,
@@ -279,7 +287,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2022.jpg",
       "webp": "/samples/mushrif/2022.webp",
-      "v": "cfa59a10"
+      "v": "7e0b4e99"
     },
     {
       "year": 2023,
@@ -287,7 +295,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2023.jpg",
       "webp": "/samples/mushrif/2023.webp",
-      "v": "d33aa620"
+      "v": "76d8a218"
     },
     {
       "year": 2024,
@@ -295,7 +303,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2024.jpg",
       "webp": "/samples/mushrif/2024.webp",
-      "v": "ae8a3a65"
+      "v": "4e82e314"
     },
     {
       "year": 2025,
@@ -303,7 +311,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2025.jpg",
       "webp": "/samples/mushrif/2025.webp",
-      "v": "6c0650e9"
+      "v": "fd7db859"
     },
     {
       "year": 2026,
@@ -311,7 +319,7 @@
       "metres": 10,
       "src": "/samples/mushrif/2026.jpg",
       "webp": "/samples/mushrif/2026.webp",
-      "v": "2dc81d66"
+      "v": "601c5aad"
     }
   ],
   "video": "/samples/mushrif/timelapse_1986_2026.mp4",

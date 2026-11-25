@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/dibba/1986.jpg",
       "webp": "/samples/dibba/1986.webp",
-      "v": "8cf16153"
+      "v": "3f0167de"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/dibba/1987.jpg",
       "webp": "/samples/dibba/1987.webp",
-      "v": "d53e1a1f"
+      "v": "23bd7b55"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/dibba/1988.jpg",
       "webp": "/samples/dibba/1988.webp",
-      "v": "3846e574"
+      "v": "75612591"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/dibba/1989.jpg",
       "webp": "/samples/dibba/1989.webp",
-      "v": "2c83f3fe"
+      "v": "2e6b685f"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/dibba/1990.jpg",
       "webp": "/samples/dibba/1990.webp",
-      "v": "22f1a64e"
+      "v": "9bcb5a1f"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/dibba/1991.jpg",
       "webp": "/samples/dibba/1991.webp",
-      "v": "cd493a0d"
+      "v": "34774668"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/dibba/1992.jpg",
       "webp": "/samples/dibba/1992.webp",
-      "v": "77bdca5e"
+      "v": "4f552275"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/dibba/1993.jpg",
       "webp": "/samples/dibba/1993.webp",
-      "v": "51beabb2"
+      "v": "a65214b9"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/dibba/1994.jpg",
       "webp": "/samples/dibba/1994.webp",
-      "v": "e09a91dd"
+      "v": "7fe669ea"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/dibba/1995.jpg",
       "webp": "/samples/dibba/1995.webp",
-      "v": "775a855f"
+      "v": "daeae6ab"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/dibba/1996.jpg",
       "webp": "/samples/dibba/1996.webp",
-      "v": "c47a6a16"
+      "v": "b7e2c2bf"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/dibba/1997.jpg",
       "webp": "/samples/dibba/1997.webp",
-      "v": "721a8993"
+      "v": "1c4232c7"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/dibba/1998.jpg",
       "webp": "/samples/dibba/1998.webp",
-      "v": "b52411ae"
+      "v": "1614e5a8"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/dibba/1999.jpg",
       "webp": "/samples/dibba/1999.webp",
-      "v": "e7548552"
+      "v": "56731c54"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/dibba/2000.jpg",
       "webp": "/samples/dibba/2000.webp",
-      "v": "dbaaaa77"
+      "v": "aaf0e7e9"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/dibba/2001.jpg",
       "webp": "/samples/dibba/2001.webp",
-      "v": "0f7ff0f3"
+      "v": "66a7e8a5"
     },
     {
       "year": 2002,
@@ -143,23 +143,31 @@
       "metres": 30,
       "src": "/samples/dibba/2002.jpg",
       "webp": "/samples/dibba/2002.webp",
-      "v": "22990725"
+      "v": "ea114165"
+    },
+    {
+      "year": 2008,
+      "label": "Landsat + ALOS",
+      "metres": 10,
+      "src": "/samples/dibba/2008.jpg",
+      "webp": "/samples/dibba/2008.webp",
+      "v": "1ee44aa6"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/dibba/2009.jpg",
       "webp": "/samples/dibba/2009.webp",
-      "v": "5761f336"
+      "v": "eb678242"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/dibba/2010.jpg",
       "webp": "/samples/dibba/2010.webp",
-      "v": "f8a18a31"
+      "v": "9f125d03"
     },
     {
       "year": 2014,
@@ -167,7 +175,7 @@
       "metres": 30,
       "src": "/samples/dibba/2014.jpg",
       "webp": "/samples/dibba/2014.webp",
-      "v": "d118f542"
+      "v": "25692b8d"
     },
     {
       "year": 2015,
@@ -175,7 +183,7 @@
       "metres": 30,
       "src": "/samples/dibba/2015.jpg",
       "webp": "/samples/dibba/2015.webp",
-      "v": "06e04d0b"
+      "v": "44fc2b93"
     },
     {
       "year": 2018,
@@ -183,7 +191,7 @@
       "metres": 10,
       "src": "/samples/dibba/2018.jpg",
       "webp": "/samples/dibba/2018.webp",
-      "v": "f206a5d5"
+      "v": "5dc3b7cf"
     },
     {
       "year": 2019,
@@ -191,7 +199,7 @@
       "metres": 10,
       "src": "/samples/dibba/2019.jpg",
       "webp": "/samples/dibba/2019.webp",
-      "v": "b673b10c"
+      "v": "cfce7591"
     },
     {
       "year": 2020,
@@ -199,7 +207,7 @@
       "metres": 10,
       "src": "/samples/dibba/2020.jpg",
       "webp": "/samples/dibba/2020.webp",
-      "v": "a66620b6"
+      "v": "954b544d"
     },
     {
       "year": 2021,
@@ -207,7 +215,7 @@
       "metres": 10,
       "src": "/samples/dibba/2021.jpg",
       "webp": "/samples/dibba/2021.webp",
-      "v": "2d7b1162"
+      "v": "cbc56a47"
     },
     {
       "year": 2022,
@@ -215,7 +223,7 @@
       "metres": 10,
       "src": "/samples/dibba/2022.jpg",
       "webp": "/samples/dibba/2022.webp",
-      "v": "02e58ec2"
+      "v": "d640f8f7"
     },
     {
       "year": 2023,
@@ -223,7 +231,7 @@
       "metres": 10,
       "src": "/samples/dibba/2023.jpg",
       "webp": "/samples/dibba/2023.webp",
-      "v": "29f80579"
+      "v": "c57fe00f"
     },
     {
       "year": 2024,
@@ -231,7 +239,7 @@
       "metres": 10,
       "src": "/samples/dibba/2024.jpg",
       "webp": "/samples/dibba/2024.webp",
-      "v": "fc18a829"
+      "v": "f69815ff"
     },
     {
       "year": 2025,
@@ -239,7 +247,7 @@
       "metres": 10,
       "src": "/samples/dibba/2025.jpg",
       "webp": "/samples/dibba/2025.webp",
-      "v": "fd3578b9"
+      "v": "050e120e"
     },
     {
       "year": 2026,
@@ -247,7 +255,7 @@
       "metres": 10,
       "src": "/samples/dibba/2026.jpg",
       "webp": "/samples/dibba/2026.webp",
-      "v": "ec981d77"
+      "v": "6e83848d"
     }
   ],
   "video": "/samples/dibba/timelapse_1986_2026.mp4",

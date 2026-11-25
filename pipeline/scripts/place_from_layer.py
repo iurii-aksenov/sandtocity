@@ -70,7 +70,7 @@ def from_tiles(path: Path, box, lk: dict, year: int) -> np.ndarray | None:
     return np.where(np.isfinite(rgb), np.maximum((common - b) / a, 1e-4), np.nan)
 
 
-def cut(name: str) -> None:
+def cut(name: str, years=range(1986, 2027)) -> None:
     area = get_area(name)
     region = _region_look(area.bbox, {r: r for r in REGION_LOOKS})
     if region is None:
@@ -78,7 +78,7 @@ def cut(name: str) -> None:
     lk = look.load(DATA / region)
     done = {"chunks": 0, "tiles": 0}
     missing = []
-    for year in range(1986, 2027):
+    for year in years:
         folder = look._layer_dir(DATA / region, year)
         sensor = "s2" if year >= country.S2_FIRST else "landsat"
         x0, y0, x1, y1 = look._box(area.bbox, country.MAX_Z)

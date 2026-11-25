@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/downtown/1986.jpg",
       "webp": "/samples/downtown/1986.webp",
-      "v": "bf3a35e4"
+      "v": "8f3dc47e"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/downtown/1987.jpg",
       "webp": "/samples/downtown/1987.webp",
-      "v": "ad345fb0"
+      "v": "ca49c73a"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/downtown/1988.jpg",
       "webp": "/samples/downtown/1988.webp",
-      "v": "067e88a0"
+      "v": "852c56ff"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/downtown/1989.jpg",
       "webp": "/samples/downtown/1989.webp",
-      "v": "172a7cf8"
+      "v": "d775ecf6"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/downtown/1990.jpg",
       "webp": "/samples/downtown/1990.webp",
-      "v": "4ef26227"
+      "v": "63b96ac0"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/downtown/1991.jpg",
       "webp": "/samples/downtown/1991.webp",
-      "v": "a2887f87"
+      "v": "c5284a36"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/downtown/1992.jpg",
       "webp": "/samples/downtown/1992.webp",
-      "v": "3e2582dc"
+      "v": "0fbb4f01"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/downtown/1993.jpg",
       "webp": "/samples/downtown/1993.webp",
-      "v": "861ab4f3"
+      "v": "0f81cf54"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/downtown/1994.jpg",
       "webp": "/samples/downtown/1994.webp",
-      "v": "48379d44"
+      "v": "fffd102d"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/downtown/1995.jpg",
       "webp": "/samples/downtown/1995.webp",
-      "v": "d5656ef2"
+      "v": "98e69ced"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/downtown/1996.jpg",
       "webp": "/samples/downtown/1996.webp",
-      "v": "c21adb31"
+      "v": "254d0086"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/downtown/1997.jpg",
       "webp": "/samples/downtown/1997.webp",
-      "v": "1ce6875f"
+      "v": "1691a27d"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/downtown/1998.jpg",
       "webp": "/samples/downtown/1998.webp",
-      "v": "391079e0"
+      "v": "7a9361f4"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/downtown/1999.jpg",
       "webp": "/samples/downtown/1999.webp",
-      "v": "d0ad270a"
+      "v": "9e4531bc"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/downtown/2000.jpg",
       "webp": "/samples/downtown/2000.webp",
-      "v": "c8d08a04"
+      "v": "b0b46564"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/downtown/2001.jpg",
       "webp": "/samples/downtown/2001.webp",
-      "v": "27ac45c5"
+      "v": "bb7bf8aa"
     },
     {
       "year": 2002,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/downtown/2002.jpg",
       "webp": "/samples/downtown/2002.webp",
-      "v": "052b25ee"
+      "v": "c18f563e"
     },
     {
       "year": 2003,
@@ -151,7 +151,7 @@
       "metres": 30,
       "src": "/samples/downtown/2003.jpg",
       "webp": "/samples/downtown/2003.webp",
-      "v": "cc07b3e1"
+      "v": "87b04018"
     },
     {
       "year": 2004,
@@ -159,7 +159,7 @@
       "metres": 30,
       "src": "/samples/downtown/2004.jpg",
       "webp": "/samples/downtown/2004.webp",
-      "v": "a27af121"
+      "v": "878674ef"
     },
     {
       "year": 2005,
@@ -167,7 +167,7 @@
       "metres": 30,
       "src": "/samples/downtown/2005.jpg",
       "webp": "/samples/downtown/2005.webp",
-      "v": "ecd25bf7"
+      "v": "1e58412a"
     },
     {
       "year": 2006,
@@ -175,39 +175,39 @@
       "metres": 30,
       "src": "/samples/downtown/2006.jpg",
       "webp": "/samples/downtown/2006.webp",
-      "v": "c4f63e15"
+      "v": "8ffdbe2e"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/downtown/2007.jpg",
       "webp": "/samples/downtown/2007.webp",
-      "v": "dde24a4c"
+      "v": "abda4ced"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/downtown/2008.jpg",
       "webp": "/samples/downtown/2008.webp",
-      "v": "80b3469a"
+      "v": "d8a6c444"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/downtown/2010.jpg",
       "webp": "/samples/downtown/2010.webp",
-      "v": "bcbf289a"
+      "v": "90e8c8d5"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/downtown/2011.jpg",
       "webp": "/samples/downtown/2011.webp",
-      "v": "d1003119"
+      "v": "2ef2dcb7"
     },
     {
       "year": 2012,
@@ -215,7 +215,7 @@
       "metres": 30,
       "src": "/samples/downtown/2012.jpg",
       "webp": "/samples/downtown/2012.webp",
-      "v": "4fa95cd4"
+      "v": "3be89015"
     },
     {
       "year": 2013,
@@ -223,7 +223,7 @@
       "metres": 30,
       "src": "/samples/downtown/2013.jpg",
       "webp": "/samples/downtown/2013.webp",
-      "v": "beab5a2b"
+      "v": "aa3aadbd"
     },
     {
       "year": 2014,
@@ -231,7 +231,7 @@
       "metres": 30,
       "src": "/samples/downtown/2014.jpg",
       "webp": "/samples/downtown/2014.webp",
-      "v": "fad842a5"
+      "v": "bc409768"
     },
     {
       "year": 2015,
@@ -239,7 +239,7 @@
       "metres": 30,
       "src": "/samples/downtown/2015.jpg",
       "webp": "/samples/downtown/2015.webp",
-      "v": "242426f7"
+      "v": "f4bafb97"
     },
     {
       "year": 2016,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/downtown/2016.jpg",
       "webp": "/samples/downtown/2016.webp",
-      "v": "f2c77173"
+      "v": "d59f21e2"
     },
     {
       "year": 2017,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/downtown/2017.jpg",
       "webp": "/samples/downtown/2017.webp",
-      "v": "a50950ae"
+      "v": "8780c86c"
     },
     {
       "year": 2018,
@@ -263,7 +263,7 @@
       "metres": 10,
       "src": "/samples/downtown/2018.jpg",
       "webp": "/samples/downtown/2018.webp",
-      "v": "5ae9abee"
+      "v": "d788daab"
     },
     {
       "year": 2019,
@@ -271,7 +271,7 @@
       "metres": 10,
       "src": "/samples/downtown/2019.jpg",
       "webp": "/samples/downtown/2019.webp",
-      "v": "c4a064cc"
+      "v": "ae85b7b4"
     },
     {
       "year": 2020,
@@ -279,7 +279,7 @@
       "metres": 10,
       "src": "/samples/downtown/2020.jpg",
       "webp": "/samples/downtown/2020.webp",
-      "v": "4a8d982a"
+      "v": "2aa07f1f"
     },
     {
       "year": 2021,
@@ -287,7 +287,7 @@
       "metres": 10,
       "src": "/samples/downtown/2021.jpg",
       "webp": "/samples/downtown/2021.webp",
-      "v": "9982ea31"
+      "v": "fff8d426"
     },
     {
       "year": 2022,
@@ -295,7 +295,7 @@
       "metres": 10,
       "src": "/samples/downtown/2022.jpg",
       "webp": "/samples/downtown/2022.webp",
-      "v": "d2025836"
+      "v": "67c4476f"
     },
     {
       "year": 2023,
@@ -303,7 +303,7 @@
       "metres": 10,
       "src": "/samples/downtown/2023.jpg",
       "webp": "/samples/downtown/2023.webp",
-      "v": "6493d45d"
+      "v": "b342406c"
     },
     {
       "year": 2024,
@@ -311,7 +311,7 @@
       "metres": 10,
       "src": "/samples/downtown/2024.jpg",
       "webp": "/samples/downtown/2024.webp",
-      "v": "826c384f"
+      "v": "2f02f781"
     },
     {
       "year": 2025,
@@ -319,7 +319,7 @@
       "metres": 10,
       "src": "/samples/downtown/2025.jpg",
       "webp": "/samples/downtown/2025.webp",
-      "v": "56e67b2a"
+      "v": "154b97df"
     },
     {
       "year": 2026,
@@ -327,7 +327,7 @@
       "metres": 10,
       "src": "/samples/downtown/2026.jpg",
       "webp": "/samples/downtown/2026.webp",
-      "v": "6902b0de"
+      "v": "b4aca0a8"
     }
   ],
   "video": "/samples/downtown/timelapse_1986_2026.mp4",

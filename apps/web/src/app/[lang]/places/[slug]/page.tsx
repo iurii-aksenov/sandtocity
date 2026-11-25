@@ -62,7 +62,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
   const [x0, y0, x1, y1] = area.bbox;
   const lat = ((y0 + y1) / 2).toFixed(4);
   const lng = ((x0 + x1) / 2).toFixed(4);
-  const landsat = area.frames.filter((f) => f.metres === 30).length;
+  const landsat = area.frames.filter((f) => f.label.startsWith("Landsat")).length;
   const sentinel = area.frames.length - landsat;
   const others = allPlaces()
     .filter((a) => a.id !== area.id)

@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1986.jpg",
       "webp": "/samples/ajman_corniche/1986.webp",
-      "v": "0ddf50cc"
+      "v": "f9e61250"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1987.jpg",
       "webp": "/samples/ajman_corniche/1987.webp",
-      "v": "e7aa4826"
+      "v": "7b885289"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1988.jpg",
       "webp": "/samples/ajman_corniche/1988.webp",
-      "v": "c8cff980"
+      "v": "2f1c275a"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1989.jpg",
       "webp": "/samples/ajman_corniche/1989.webp",
-      "v": "4df43448"
+      "v": "2225a5a7"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1990.jpg",
       "webp": "/samples/ajman_corniche/1990.webp",
-      "v": "de84e5a6"
+      "v": "492bfc52"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1991.jpg",
       "webp": "/samples/ajman_corniche/1991.webp",
-      "v": "cd1683ee"
+      "v": "2b076cd9"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1992.jpg",
       "webp": "/samples/ajman_corniche/1992.webp",
-      "v": "71b45f8e"
+      "v": "86c7b0dc"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1993.jpg",
       "webp": "/samples/ajman_corniche/1993.webp",
-      "v": "c627fad0"
+      "v": "0bc59a6b"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1994.jpg",
       "webp": "/samples/ajman_corniche/1994.webp",
-      "v": "4d531475"
+      "v": "5813bc4f"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1995.jpg",
       "webp": "/samples/ajman_corniche/1995.webp",
-      "v": "ed3d852a"
+      "v": "16ac9d23"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1996.jpg",
       "webp": "/samples/ajman_corniche/1996.webp",
-      "v": "656ff062"
+      "v": "72ac364f"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1997.jpg",
       "webp": "/samples/ajman_corniche/1997.webp",
-      "v": "e9ba9d6f"
+      "v": "a3078b6b"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1998.jpg",
       "webp": "/samples/ajman_corniche/1998.webp",
-      "v": "c80d987f"
+      "v": "07eed452"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/1999.jpg",
       "webp": "/samples/ajman_corniche/1999.webp",
-      "v": "742237dd"
+      "v": "09549ba8"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2000.jpg",
       "webp": "/samples/ajman_corniche/2000.webp",
-      "v": "49694425"
+      "v": "c511602d"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2001.jpg",
       "webp": "/samples/ajman_corniche/2001.webp",
-      "v": "0c55ded5"
+      "v": "aedcf3f5"
     },
     {
       "year": 2002,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2002.jpg",
       "webp": "/samples/ajman_corniche/2002.webp",
-      "v": "93e230b0"
+      "v": "1ccaf3e9"
     },
     {
       "year": 2005,
@@ -151,7 +151,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2005.jpg",
       "webp": "/samples/ajman_corniche/2005.webp",
-      "v": "71e7f7e3"
+      "v": "c57d7745"
     },
     {
       "year": 2006,
@@ -159,47 +159,47 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2006.jpg",
       "webp": "/samples/ajman_corniche/2006.webp",
-      "v": "b6e15c1c"
+      "v": "f4ecfa5c"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/ajman_corniche/2007.jpg",
       "webp": "/samples/ajman_corniche/2007.webp",
-      "v": "18cb0c78"
+      "v": "60e47cef"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/ajman_corniche/2008.jpg",
       "webp": "/samples/ajman_corniche/2008.webp",
-      "v": "34993d1e"
+      "v": "a76ad33d"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/ajman_corniche/2009.jpg",
       "webp": "/samples/ajman_corniche/2009.webp",
-      "v": "fcf1ecf6"
+      "v": "86134a63"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/ajman_corniche/2010.jpg",
       "webp": "/samples/ajman_corniche/2010.webp",
-      "v": "a33d95fc"
+      "v": "bf5ecc0b"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/ajman_corniche/2011.jpg",
       "webp": "/samples/ajman_corniche/2011.webp",
-      "v": "29581c63"
+      "v": "4cf810b1"
     },
     {
       "year": 2012,
@@ -207,7 +207,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2012.jpg",
       "webp": "/samples/ajman_corniche/2012.webp",
-      "v": "eadb5ac2"
+      "v": "cee0fe3a"
     },
     {
       "year": 2013,
@@ -215,7 +215,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2013.jpg",
       "webp": "/samples/ajman_corniche/2013.webp",
-      "v": "7b85d46f"
+      "v": "a632d308"
     },
     {
       "year": 2014,
@@ -223,7 +223,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2014.jpg",
       "webp": "/samples/ajman_corniche/2014.webp",
-      "v": "920994fe"
+      "v": "c6c022b9"
     },
     {
       "year": 2015,
@@ -231,7 +231,7 @@
       "metres": 30,
       "src": "/samples/ajman_corniche/2015.jpg",
       "webp": "/samples/ajman_corniche/2015.webp",
-      "v": "e47ded1e"
+      "v": "06b7b157"
     },
     {
       "year": 2017,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2017.jpg",
       "webp": "/samples/ajman_corniche/2017.webp",
-      "v": "7d9a1c32"
+      "v": "134cb170"
     },
     {
       "year": 2018,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2018.jpg",
       "webp": "/samples/ajman_corniche/2018.webp",
-      "v": "23526607"
+      "v": "418aadac"
     },
     {
       "year": 2019,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2019.jpg",
       "webp": "/samples/ajman_corniche/2019.webp",
-      "v": "248f65a2"
+      "v": "6525d418"
     },
     {
       "year": 2020,
@@ -263,7 +263,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2020.jpg",
       "webp": "/samples/ajman_corniche/2020.webp",
-      "v": "ab473d0a"
+      "v": "d368611c"
     },
     {
       "year": 2021,
@@ -271,7 +271,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2021.jpg",
       "webp": "/samples/ajman_corniche/2021.webp",
-      "v": "f6d0fb73"
+      "v": "45cde084"
     },
     {
       "year": 2022,
@@ -279,7 +279,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2022.jpg",
       "webp": "/samples/ajman_corniche/2022.webp",
-      "v": "f96570d1"
+      "v": "e69898d1"
     },
     {
       "year": 2023,
@@ -287,7 +287,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2023.jpg",
       "webp": "/samples/ajman_corniche/2023.webp",
-      "v": "3617cd0e"
+      "v": "56d856d8"
     },
     {
       "year": 2024,
@@ -295,7 +295,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2024.jpg",
       "webp": "/samples/ajman_corniche/2024.webp",
-      "v": "a4b69944"
+      "v": "26853760"
     },
     {
       "year": 2025,
@@ -303,7 +303,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2025.jpg",
       "webp": "/samples/ajman_corniche/2025.webp",
-      "v": "523cb80f"
+      "v": "5839be90"
     },
     {
       "year": 2026,
@@ -311,7 +311,7 @@
       "metres": 10,
       "src": "/samples/ajman_corniche/2026.jpg",
       "webp": "/samples/ajman_corniche/2026.webp",
-      "v": "9fdbc8f2"
+      "v": "3a406cfb"
     }
   ],
   "video": "/samples/ajman_corniche/timelapse_1986_2026.mp4",

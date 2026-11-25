@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1987.jpg",
       "webp": "/samples/saadiyat/1987.webp",
-      "v": "9d42ffbd"
+      "v": "9870b851"
     },
     {
       "year": 1988,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1988.jpg",
       "webp": "/samples/saadiyat/1988.webp",
-      "v": "77ce5ef1"
+      "v": "16592e04"
     },
     {
       "year": 1989,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1989.jpg",
       "webp": "/samples/saadiyat/1989.webp",
-      "v": "28cf0721"
+      "v": "45cb45c9"
     },
     {
       "year": 1991,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1991.jpg",
       "webp": "/samples/saadiyat/1991.webp",
-      "v": "587a28b9"
+      "v": "2c2d59ab"
     },
     {
       "year": 1992,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1992.jpg",
       "webp": "/samples/saadiyat/1992.webp",
-      "v": "af5e69d0"
+      "v": "cf1a1823"
     },
     {
       "year": 1993,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1993.jpg",
       "webp": "/samples/saadiyat/1993.webp",
-      "v": "51d323ef"
+      "v": "d9a93c2b"
     },
     {
       "year": 1994,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1994.jpg",
       "webp": "/samples/saadiyat/1994.webp",
-      "v": "b9e55f97"
+      "v": "bb127236"
     },
     {
       "year": 1996,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1996.jpg",
       "webp": "/samples/saadiyat/1996.webp",
-      "v": "23412e24"
+      "v": "72aa5729"
     },
     {
       "year": 1997,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1997.jpg",
       "webp": "/samples/saadiyat/1997.webp",
-      "v": "cc7f293b"
+      "v": "577d6db7"
     },
     {
       "year": 1998,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/1998.jpg",
       "webp": "/samples/saadiyat/1998.webp",
-      "v": "f047434a"
+      "v": "9daf8cff"
     },
     {
       "year": 2001,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/2001.jpg",
       "webp": "/samples/saadiyat/2001.webp",
-      "v": "71e2877c"
+      "v": "ae3510ce"
     },
     {
       "year": 2002,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/2002.jpg",
       "webp": "/samples/saadiyat/2002.webp",
-      "v": "a8d72728"
+      "v": "8be1991e"
     },
     {
       "year": 2003,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/2003.jpg",
       "webp": "/samples/saadiyat/2003.webp",
-      "v": "f6cd0136"
+      "v": "6a8135d5"
     },
     {
       "year": 2004,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/2004.jpg",
       "webp": "/samples/saadiyat/2004.webp",
-      "v": "a304276e"
+      "v": "eabdeb49"
     },
     {
       "year": 2006,
@@ -127,15 +127,15 @@
       "metres": 30,
       "src": "/samples/saadiyat/2006.jpg",
       "webp": "/samples/saadiyat/2006.webp",
-      "v": "e936b0ec"
+      "v": "6aa3296e"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/saadiyat/2007.jpg",
       "webp": "/samples/saadiyat/2007.webp",
-      "v": "b7e99ef6"
+      "v": "4141b84e"
     },
     {
       "year": 2009,
@@ -143,15 +143,15 @@
       "metres": 30,
       "src": "/samples/saadiyat/2009.jpg",
       "webp": "/samples/saadiyat/2009.webp",
-      "v": "d7956e0a"
+      "v": "d2b29afb"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/saadiyat/2011.jpg",
       "webp": "/samples/saadiyat/2011.webp",
-      "v": "515365c6"
+      "v": "bbc5a4da"
     },
     {
       "year": 2012,
@@ -159,7 +159,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/2012.jpg",
       "webp": "/samples/saadiyat/2012.webp",
-      "v": "7c8ee382"
+      "v": "99e71e67"
     },
     {
       "year": 2014,
@@ -167,7 +167,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/2014.jpg",
       "webp": "/samples/saadiyat/2014.webp",
-      "v": "000534a6"
+      "v": "19823967"
     },
     {
       "year": 2015,
@@ -175,7 +175,7 @@
       "metres": 30,
       "src": "/samples/saadiyat/2015.jpg",
       "webp": "/samples/saadiyat/2015.webp",
-      "v": "6080e555"
+      "v": "831e20e0"
     },
     {
       "year": 2017,
@@ -183,7 +183,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2017.jpg",
       "webp": "/samples/saadiyat/2017.webp",
-      "v": "21aa4dd2"
+      "v": "6174230a"
     },
     {
       "year": 2018,
@@ -191,7 +191,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2018.jpg",
       "webp": "/samples/saadiyat/2018.webp",
-      "v": "f3ee8dbe"
+      "v": "77ec3003"
     },
     {
       "year": 2019,
@@ -199,7 +199,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2019.jpg",
       "webp": "/samples/saadiyat/2019.webp",
-      "v": "7ef11370"
+      "v": "a9003dc2"
     },
     {
       "year": 2020,
@@ -207,7 +207,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2020.jpg",
       "webp": "/samples/saadiyat/2020.webp",
-      "v": "7bb1a160"
+      "v": "ddee5187"
     },
     {
       "year": 2021,
@@ -215,7 +215,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2021.jpg",
       "webp": "/samples/saadiyat/2021.webp",
-      "v": "8715cc0a"
+      "v": "a9dfd7f4"
     },
     {
       "year": 2022,
@@ -223,7 +223,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2022.jpg",
       "webp": "/samples/saadiyat/2022.webp",
-      "v": "cf0b0b3f"
+      "v": "352b36bc"
     },
     {
       "year": 2023,
@@ -231,7 +231,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2023.jpg",
       "webp": "/samples/saadiyat/2023.webp",
-      "v": "de6a32bd"
+      "v": "542d2feb"
     },
     {
       "year": 2024,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2024.jpg",
       "webp": "/samples/saadiyat/2024.webp",
-      "v": "02c2d15b"
+      "v": "5b6dc921"
     },
     {
       "year": 2025,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2025.jpg",
       "webp": "/samples/saadiyat/2025.webp",
-      "v": "d1dd0d19"
+      "v": "e5ce44bc"
     },
     {
       "year": 2026,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/saadiyat/2026.jpg",
       "webp": "/samples/saadiyat/2026.webp",
-      "v": "b0ed03ff"
+      "v": "0ea5b9f5"
     }
   ],
   "video": "/samples/saadiyat/timelapse_1987_2026.mp4",

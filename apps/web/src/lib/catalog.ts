@@ -80,10 +80,10 @@ export function countryThenUrl(layerYear: number): string {
 /** `last`: the last winter built for that region, when it stops before CITY_THEN_LAST. */
 type CityLayer = { id: string; bbox: readonly [number, number, number, number]; version: string; last?: number };
 export const CITY_LAYERS: readonly CityLayer[] = [
-  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-24b" },
-  { id: "east", bbox: [56.0, 24.65, 56.45, 25.65], version: "2026-11-23" },
-  { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-11-22" },
-  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-22" },
+  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-25" },
+  { id: "east", bbox: [56.0, 24.65, 56.45, 25.65], version: "2026-11-25" },
+  { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-11-25" },
+  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-25" },
 ];
 const CITY_THEN_FIRST = 1986;
 const CITY_THEN_LAST = 2026;
@@ -96,6 +96,20 @@ export function cityThenYear(frameYear: number): number | null {
 
 export function cityThenUrl(layer: CityLayer, year: number): string {
   return `${COUNTRY_THEN_BASE}/${layer.id}_${year}.pmtiles?v=${layer.version}`;
+}
+
+/**
+ * Satellogic EarthView, 1 m (pipeline/scripts/satellogic_layer.py): parts of
+ * Dubai, Abu Dhabi and the east coast, photographed July to December 2022, so it shows on the winter of 2023,
+ * over the frame, once the map is close enough to need it. Holes show the frame underneath.
+ * `version`: bump on every rebuild, as above.
+ */
+export const DETAIL = { year: 2023, minZoom: 12.5, version: "2026-11-25" } as const;
+
+/** The 1 m layer for a frame year, or null when that winter has none. */
+export function detailUrl(frameYear: number): string | null {
+  if (!HAS_COUNTRY_THEN || frameYear !== DETAIL.year) return null;
+  return `${COUNTRY_THEN_BASE}/satellogic_2022.pmtiles?v=${DETAIL.version}`;
 }
 
 /**

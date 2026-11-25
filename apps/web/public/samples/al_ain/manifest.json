@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1986.jpg",
       "webp": "/samples/al_ain/1986.webp",
-      "v": "387e7695"
+      "v": "3243b0f7"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1987.jpg",
       "webp": "/samples/al_ain/1987.webp",
-      "v": "2f942a28"
+      "v": "0f67a1ae"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1988.jpg",
       "webp": "/samples/al_ain/1988.webp",
-      "v": "cd62c9c2"
+      "v": "ec81bf73"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1989.jpg",
       "webp": "/samples/al_ain/1989.webp",
-      "v": "7af0f08f"
+      "v": "de1c354d"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1990.jpg",
       "webp": "/samples/al_ain/1990.webp",
-      "v": "8d624876"
+      "v": "b0b80920"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1991.jpg",
       "webp": "/samples/al_ain/1991.webp",
-      "v": "fe7a8a0b"
+      "v": "0420abea"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1992.jpg",
       "webp": "/samples/al_ain/1992.webp",
-      "v": "12ef255b"
+      "v": "de4a3f81"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1993.jpg",
       "webp": "/samples/al_ain/1993.webp",
-      "v": "d58df511"
+      "v": "1c1457fa"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1994.jpg",
       "webp": "/samples/al_ain/1994.webp",
-      "v": "3b49f17b"
+      "v": "1d9db55b"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1995.jpg",
       "webp": "/samples/al_ain/1995.webp",
-      "v": "c743748e"
+      "v": "02aaba9a"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1996.jpg",
       "webp": "/samples/al_ain/1996.webp",
-      "v": "804cdd3f"
+      "v": "47fd0889"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1997.jpg",
       "webp": "/samples/al_ain/1997.webp",
-      "v": "d6c78bdc"
+      "v": "7e54cdde"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1998.jpg",
       "webp": "/samples/al_ain/1998.webp",
-      "v": "2e2f5319"
+      "v": "fe36acc3"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/al_ain/1999.jpg",
       "webp": "/samples/al_ain/1999.webp",
-      "v": "06bb0c39"
+      "v": "508fd12d"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2000.jpg",
       "webp": "/samples/al_ain/2000.webp",
-      "v": "fdd88ac8"
+      "v": "c18e2f9a"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2001.jpg",
       "webp": "/samples/al_ain/2001.webp",
-      "v": "db70071d"
+      "v": "1a82e181"
     },
     {
       "year": 2002,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2002.jpg",
       "webp": "/samples/al_ain/2002.webp",
-      "v": "44b19132"
+      "v": "a6a81b4e"
     },
     {
       "year": 2003,
@@ -151,7 +151,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2003.jpg",
       "webp": "/samples/al_ain/2003.webp",
-      "v": "ab470f73"
+      "v": "751e9685"
     },
     {
       "year": 2004,
@@ -159,7 +159,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2004.jpg",
       "webp": "/samples/al_ain/2004.webp",
-      "v": "ac495972"
+      "v": "d4db598e"
     },
     {
       "year": 2006,
@@ -167,39 +167,39 @@
       "metres": 30,
       "src": "/samples/al_ain/2006.jpg",
       "webp": "/samples/al_ain/2006.webp",
-      "v": "138b6ad0"
+      "v": "242bdb4f"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_ain/2007.jpg",
       "webp": "/samples/al_ain/2007.webp",
-      "v": "2e0419ff"
+      "v": "17e5c9d5"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_ain/2009.jpg",
       "webp": "/samples/al_ain/2009.webp",
-      "v": "33a37427"
+      "v": "2fe9d58d"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_ain/2010.jpg",
       "webp": "/samples/al_ain/2010.webp",
-      "v": "0c280000"
+      "v": "c97fa9ed"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_ain/2011.jpg",
       "webp": "/samples/al_ain/2011.webp",
-      "v": "f65b718e"
+      "v": "745f7f70"
     },
     {
       "year": 2012,
@@ -207,7 +207,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2012.jpg",
       "webp": "/samples/al_ain/2012.webp",
-      "v": "fa648b89"
+      "v": "fce0d17d"
     },
     {
       "year": 2013,
@@ -215,7 +215,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2013.jpg",
       "webp": "/samples/al_ain/2013.webp",
-      "v": "2e499d28"
+      "v": "fbb5bc45"
     },
     {
       "year": 2014,
@@ -223,7 +223,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2014.jpg",
       "webp": "/samples/al_ain/2014.webp",
-      "v": "4eefbfe4"
+      "v": "6de28d11"
     },
     {
       "year": 2015,
@@ -231,7 +231,7 @@
       "metres": 30,
       "src": "/samples/al_ain/2015.jpg",
       "webp": "/samples/al_ain/2015.webp",
-      "v": "113f802d"
+      "v": "c99cad72"
     },
     {
       "year": 2017,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2017.jpg",
       "webp": "/samples/al_ain/2017.webp",
-      "v": "9e153e29"
+      "v": "95e0a3ea"
     },
     {
       "year": 2018,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2018.jpg",
       "webp": "/samples/al_ain/2018.webp",
-      "v": "1d06a2c1"
+      "v": "3fe8304b"
     },
     {
       "year": 2019,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2019.jpg",
       "webp": "/samples/al_ain/2019.webp",
-      "v": "2e94d8ab"
+      "v": "d2c2143f"
     },
     {
       "year": 2020,
@@ -263,7 +263,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2020.jpg",
       "webp": "/samples/al_ain/2020.webp",
-      "v": "502b2a59"
+      "v": "980a2a74"
     },
     {
       "year": 2021,
@@ -271,7 +271,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2021.jpg",
       "webp": "/samples/al_ain/2021.webp",
-      "v": "a85e63e0"
+      "v": "62a55d5c"
     },
     {
       "year": 2022,
@@ -279,7 +279,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2022.jpg",
       "webp": "/samples/al_ain/2022.webp",
-      "v": "2b89f4b2"
+      "v": "398ccd01"
     },
     {
       "year": 2023,
@@ -287,7 +287,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2023.jpg",
       "webp": "/samples/al_ain/2023.webp",
-      "v": "6e73f276"
+      "v": "c006b5c6"
     },
     {
       "year": 2024,
@@ -295,7 +295,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2024.jpg",
       "webp": "/samples/al_ain/2024.webp",
-      "v": "ba761d6c"
+      "v": "c9e4f345"
     },
     {
       "year": 2025,
@@ -303,7 +303,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2025.jpg",
       "webp": "/samples/al_ain/2025.webp",
-      "v": "74b4360b"
+      "v": "9f7b4e99"
     },
     {
       "year": 2026,
@@ -311,7 +311,7 @@
       "metres": 10,
       "src": "/samples/al_ain/2026.jpg",
       "webp": "/samples/al_ain/2026.webp",
-      "v": "3ce21a26"
+      "v": "d2e24ded"
     }
   ],
   "video": "/samples/al_ain/timelapse_1986_2026.mp4",

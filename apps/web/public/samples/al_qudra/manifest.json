@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1986.jpg",
       "webp": "/samples/al_qudra/1986.webp",
-      "v": "427da945"
+      "v": "f3fba1d3"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1987.jpg",
       "webp": "/samples/al_qudra/1987.webp",
-      "v": "253a98ce"
+      "v": "94f3ac0b"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1988.jpg",
       "webp": "/samples/al_qudra/1988.webp",
-      "v": "78c211eb"
+      "v": "ec2f0584"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1989.jpg",
       "webp": "/samples/al_qudra/1989.webp",
-      "v": "4d95d696"
+      "v": "7f457faf"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1990.jpg",
       "webp": "/samples/al_qudra/1990.webp",
-      "v": "ef223c5c"
+      "v": "ad044e3d"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1991.jpg",
       "webp": "/samples/al_qudra/1991.webp",
-      "v": "92de1b8c"
+      "v": "bd8ede71"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1992.jpg",
       "webp": "/samples/al_qudra/1992.webp",
-      "v": "2f92c3da"
+      "v": "9508eaf1"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1993.jpg",
       "webp": "/samples/al_qudra/1993.webp",
-      "v": "3490910d"
+      "v": "e4f69a01"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1994.jpg",
       "webp": "/samples/al_qudra/1994.webp",
-      "v": "d4702a73"
+      "v": "7b9ef200"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1995.jpg",
       "webp": "/samples/al_qudra/1995.webp",
-      "v": "c22f7d75"
+      "v": "6ffeae42"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1996.jpg",
       "webp": "/samples/al_qudra/1996.webp",
-      "v": "61526309"
+      "v": "fa9b2600"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1997.jpg",
       "webp": "/samples/al_qudra/1997.webp",
-      "v": "1b1e9ad2"
+      "v": "2fadb0e1"
     },
     {
       "year": 1999,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/1999.jpg",
       "webp": "/samples/al_qudra/1999.webp",
-      "v": "af309ce2"
+      "v": "7677e338"
     },
     {
       "year": 2000,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2000.jpg",
       "webp": "/samples/al_qudra/2000.webp",
-      "v": "8680e51d"
+      "v": "296df8fd"
     },
     {
       "year": 2001,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2001.jpg",
       "webp": "/samples/al_qudra/2001.webp",
-      "v": "0a6cd2d5"
+      "v": "65d65601"
     },
     {
       "year": 2002,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2002.jpg",
       "webp": "/samples/al_qudra/2002.webp",
-      "v": "23f49127"
+      "v": "b5ddc848"
     },
     {
       "year": 2003,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2003.jpg",
       "webp": "/samples/al_qudra/2003.webp",
-      "v": "87c973d0"
+      "v": "f7884769"
     },
     {
       "year": 2005,
@@ -151,39 +151,47 @@
       "metres": 30,
       "src": "/samples/al_qudra/2005.jpg",
       "webp": "/samples/al_qudra/2005.webp",
-      "v": "42aeb2d2"
+      "v": "7998e336"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_qudra/2007.jpg",
       "webp": "/samples/al_qudra/2007.webp",
-      "v": "5ff72cc9"
+      "v": "e8b84c46"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_qudra/2008.jpg",
       "webp": "/samples/al_qudra/2008.webp",
-      "v": "5623fc87"
+      "v": "2e37a58b"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_qudra/2009.jpg",
       "webp": "/samples/al_qudra/2009.webp",
-      "v": "d3856195"
+      "v": "3f035447"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/al_qudra/2010.jpg",
       "webp": "/samples/al_qudra/2010.webp",
-      "v": "bb14ba1e"
+      "v": "ace15f44"
+    },
+    {
+      "year": 2011,
+      "label": "Landsat + ALOS",
+      "metres": 10,
+      "src": "/samples/al_qudra/2011.jpg",
+      "webp": "/samples/al_qudra/2011.webp",
+      "v": "ab1fd8e2"
     },
     {
       "year": 2012,
@@ -191,7 +199,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2012.jpg",
       "webp": "/samples/al_qudra/2012.webp",
-      "v": "296c24a0"
+      "v": "679ce656"
     },
     {
       "year": 2013,
@@ -199,7 +207,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2013.jpg",
       "webp": "/samples/al_qudra/2013.webp",
-      "v": "f4642ca0"
+      "v": "a7899783"
     },
     {
       "year": 2014,
@@ -207,7 +215,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2014.jpg",
       "webp": "/samples/al_qudra/2014.webp",
-      "v": "97c28835"
+      "v": "87693cae"
     },
     {
       "year": 2015,
@@ -215,7 +223,7 @@
       "metres": 30,
       "src": "/samples/al_qudra/2015.jpg",
       "webp": "/samples/al_qudra/2015.webp",
-      "v": "78e2f111"
+      "v": "29f673be"
     },
     {
       "year": 2016,
@@ -223,7 +231,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2016.jpg",
       "webp": "/samples/al_qudra/2016.webp",
-      "v": "a1081a74"
+      "v": "cddc9489"
     },
     {
       "year": 2017,
@@ -231,7 +239,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2017.jpg",
       "webp": "/samples/al_qudra/2017.webp",
-      "v": "fa5e628d"
+      "v": "9f67994e"
     },
     {
       "year": 2018,
@@ -239,7 +247,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2018.jpg",
       "webp": "/samples/al_qudra/2018.webp",
-      "v": "25d1a202"
+      "v": "1325e0ea"
     },
     {
       "year": 2019,
@@ -247,7 +255,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2019.jpg",
       "webp": "/samples/al_qudra/2019.webp",
-      "v": "926801fa"
+      "v": "ed092f3e"
     },
     {
       "year": 2020,
@@ -255,7 +263,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2020.jpg",
       "webp": "/samples/al_qudra/2020.webp",
-      "v": "fd96de1a"
+      "v": "7b7aebf6"
     },
     {
       "year": 2021,
@@ -263,7 +271,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2021.jpg",
       "webp": "/samples/al_qudra/2021.webp",
-      "v": "5e1eaa64"
+      "v": "c298a8c6"
     },
     {
       "year": 2022,
@@ -271,7 +279,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2022.jpg",
       "webp": "/samples/al_qudra/2022.webp",
-      "v": "f18434ea"
+      "v": "f6208cc2"
     },
     {
       "year": 2023,
@@ -279,7 +287,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2023.jpg",
       "webp": "/samples/al_qudra/2023.webp",
-      "v": "b2a7b83e"
+      "v": "5f2081d3"
     },
     {
       "year": 2024,
@@ -287,7 +295,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2024.jpg",
       "webp": "/samples/al_qudra/2024.webp",
-      "v": "a148e2f8"
+      "v": "b291eaa1"
     },
     {
       "year": 2025,
@@ -295,7 +303,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2025.jpg",
       "webp": "/samples/al_qudra/2025.webp",
-      "v": "0b1b20c0"
+      "v": "dfd23b2c"
     },
     {
       "year": 2026,
@@ -303,7 +311,7 @@
       "metres": 10,
       "src": "/samples/al_qudra/2026.jpg",
       "webp": "/samples/al_qudra/2026.webp",
-      "v": "4d2c422b"
+      "v": "ecdff64e"
     }
   ],
   "video": "/samples/al_qudra/timelapse_1986_2026.mp4",

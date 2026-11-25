@@ -10,6 +10,9 @@
 | Sentinel-2 L2A | 2017–сейчас (раньше — через перепроцессинг) | 10 м | Planetary Computer `sentinel-2-l2a` | нет (SAS-токен подписывается автоматически) | то же |
 | Sentinel-2 L2A (запасной) | 2015–сейчас | 10 м | Copernicus Data Space STAC + S3 | **да**, S3-ключи в `.env` | то же |
 | Landsat C2 L2 (TM, ETM+, OLI) | 1984–сейчас | 30 м (тепловой 100–120 м, передискретизирован) | Planetary Computer `landsat-c2-l2` | нет | USGS: общественное достояние; упоминание приветствуется |
+| Панхром Landsat 7 / 8 (C1 L1) | 1999–2021 | 15 м | открытый бакет Google `gcp-public-data-landsat` (`fetch_pan.py`) | нет | общественное достояние |
+| ALOS AVNIR-2 ORI | 2006–2011 | 10 м | ASF, поиск через NASA CMR (`fetch_avnir.py`) | **да**, бесплатный логин NASA Earthdata в `~/.netrc` | JAXA, [условия G-Portal](https://www.gportal.jaxa.jp/gpr/index/eula): бесплатно, указать источник; перед коммерческим использованием написать в JAXA |
+| Satellogic EarthView | июль–декабрь 2022 | 1 м | AWS `satellogic-earthview`, без ключа (`satellogic_layer.py`) | нет | CC BY 4.0 |
 | Landsat C2 L1 MSS | 1972–2013 | 60 м | Planetary Computer `landsat-c2-l1` | нет | общественное достояние |
 | Sentinel-1 RTC | 2014–сейчас | 10 м | Planetary Computer `sentinel-1-rtc` | нет (проверить) | Copernicus |
 | ESA WorldCover | 2020, 2021 | 10 м | Planetary Computer `esa-worldcover` | нет | CC BY 4.0 |

@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from . import detail
 from . import rasterops as ro
 from . import sources as src
 from .config import Area, season_range
@@ -384,7 +385,7 @@ def _webp(tile: np.ndarray) -> bytes | None:
     img = Image.fromarray(tile, "RGBA")
     if tile[..., 3].all():
         img = img.convert("RGB")
-    img.save(buf, "WEBP", quality=78, method=6)
+    img.save(buf, "WEBP", quality=80, method=6)
     return buf.getvalue()
 
 
@@ -400,6 +401,36 @@ def _fill_from_years(comp: np.ndarray, out_dir: Path, year: int, name: str) -> n
         if other.exists():
             comp = np.where(holes, np.load(other).astype("float32"), comp)
     return comp
+
+
+# Pixels of the neighbouring chunks drawn with a chunk and cut off: without them the edge filter and
+# the cubic upsampling meet a wall at every chunk border and leave a faint line there.
+MARGIN = 8
+
+
+def _with_margin(out_dir: Path, cx: int, cy: int, year: int) -> np.ndarray:
+    """The chunk, holes filled from the nearest years, with MARGIN px of its neighbours."""
+    name = f"{cx}_{cy}.npy"
+    mid = _fill_from_years(np.load(out_dir / name).astype("float32"), out_dir, year, name)
+    P, m = CHUNK_PX, MARGIN
+    out = np.full((3, P + 2 * m, P + 2 * m), np.nan, "float32")
+    out[:, m:-m, m:-m] = mid
+    take = {-1: slice(P - m, P), 0: slice(0, P), 1: slice(0, m)}
+    put = {-1: slice(0, m), 0: slice(m, m + P), 1: slice(m + P, P + 2 * m)}
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            f = out_dir / f"{cx + dx}_{cy + dy}.npy"
+            if (dx or dy) and f.exists():
+                out[:, put[dy], put[dx]] = np.load(f, mmap_mode="r")[:, take[dy], take[dx]]
+    # No neighbour (the layer's outer edge): repeat the chunk's own border.
+    edge = np.pad(mid, ((0, 0), (m, m), (m, m)), mode="edge")
+    return np.where(np.isfinite(out), out, np.where(_ring(P, m), edge, np.nan))
+
+
+def _ring(p: int, m: int) -> np.ndarray:
+    ring = np.ones((p + 2 * m, p + 2 * m), bool)
+    ring[m:-m, m:-m] = False
+    return ring
 
 
 def write_pmtiles(
@@ -420,7 +451,6 @@ def write_pmtiles(
     from pmtiles.tile import Compression, TileType, zxy_to_tileid
     from pmtiles.writer import Writer
 
-    from .gif import _sharpen
     from .look import limits as look_limits
     from .look import to_common
 
@@ -430,6 +460,10 @@ def write_pmtiles(
     else:
         lo, hi = _limits(limits_from or out_dir)
     log.info("stretch limits lo=%s hi=%s", np.round(lo, 3), np.round(hi, 3))
+    # Landsat is drawn one zoom finer than its chunks: smoother edges, and WebP's half-size colour
+    # is then the chunk's own pixel. Sentinel-2 stays at zoom 14 (one more would be 6 GB).
+    up = 2 if SENSOR == "landsat" else 1
+    top_z = MAX_Z + up - 1
     tiles: dict[int, bytes] = {}
     level9: dict[tuple[int, int], np.ndarray] = {}
 
@@ -447,19 +481,23 @@ def write_pmtiles(
         _tile_lonlat(0, min(c[1] for c in present), CHUNK_Z)[3],
     )
     for cx, cy in present:
-        p = out_dir / f"{cx}_{cy}.npy"
-        comp = _fill_from_years(np.load(p).astype("float32"), out_dir, year, p.name)
+        comp = _with_margin(out_dir, cx, cy, year)
         comp = smooth_sea(comp) if sea else comp
+        if up > 1:
+            comp = detail.upsample(comp, up)
+        red = comp[0]
         if look:
             comp = to_common(look, year, comp)
         img = _rgba(comp, lo, hi, gamma)
         if look:
-            rgb = Image.fromarray(np.ascontiguousarray(img[..., :3]))
-            rgb = _sharpen(rgb, 10 if SENSOR == "s2" else 30)
-            img = np.concatenate([np.asarray(rgb), img[..., 3:]], axis=-1)
+            how = detail.LAYER_S2 if SENSOR == "s2" else detail.LAYER_LANDSAT
+            rgb = detail.sharpen(img[..., :3], how, detail.land_weight(red))
+            img = np.concatenate([rgb, img[..., 3:]], axis=-1)
+        m = MARGIN * up
+        img = img[m:-m, m:-m]
         if feather:
             img[..., 3] = (img[..., 3] * _fade(cx, cy, img.shape[0], edge, feather)).astype("uint8")
-        for z in range(MAX_Z, CHUNK_Z - 1, -1):
+        for z in range(top_z, CHUNK_Z - 1, -1):
             n = img.shape[0] // 256
             k = 2 ** (z - CHUNK_Z)
             for ty in range(n):
@@ -507,7 +545,7 @@ def write_pmtiles(
                 "tile_type": TileType.WEBP,
                 "tile_compression": Compression.NONE,
                 "min_zoom": MIN_Z,
-                "max_zoom": MAX_Z,
+                "max_zoom": top_z,
                 "min_lon_e7": int(lon0 * 1e7),
                 "min_lat_e7": int(lat0 * 1e7),
                 "max_lon_e7": int(lon1 * 1e7),

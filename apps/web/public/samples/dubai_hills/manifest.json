@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1986.jpg",
       "webp": "/samples/dubai_hills/1986.webp",
-      "v": "71e72a8a"
+      "v": "2cdcf307"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1987.jpg",
       "webp": "/samples/dubai_hills/1987.webp",
-      "v": "023fb616"
+      "v": "71d52e08"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1988.jpg",
       "webp": "/samples/dubai_hills/1988.webp",
-      "v": "f24d91b3"
+      "v": "e572e100"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1989.jpg",
       "webp": "/samples/dubai_hills/1989.webp",
-      "v": "5a511ee6"
+      "v": "f37c7b3c"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1990.jpg",
       "webp": "/samples/dubai_hills/1990.webp",
-      "v": "aa307126"
+      "v": "bd4a3c12"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1991.jpg",
       "webp": "/samples/dubai_hills/1991.webp",
-      "v": "a0567484"
+      "v": "5ef69910"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1992.jpg",
       "webp": "/samples/dubai_hills/1992.webp",
-      "v": "708820fb"
+      "v": "2e274d7c"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1993.jpg",
       "webp": "/samples/dubai_hills/1993.webp",
-      "v": "16fc2b6a"
+      "v": "a6bb09dc"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1994.jpg",
       "webp": "/samples/dubai_hills/1994.webp",
-      "v": "4775ce68"
+      "v": "7eba157c"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1995.jpg",
       "webp": "/samples/dubai_hills/1995.webp",
-      "v": "eae0cf59"
+      "v": "05dbd50e"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1996.jpg",
       "webp": "/samples/dubai_hills/1996.webp",
-      "v": "7aac96d5"
+      "v": "b50543c4"
     },
     {
       "year": 1999,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/1999.jpg",
       "webp": "/samples/dubai_hills/1999.webp",
-      "v": "3a5d417f"
+      "v": "e7fe16be"
     },
     {
       "year": 2000,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2000.jpg",
       "webp": "/samples/dubai_hills/2000.webp",
-      "v": "4ee0fcfb"
+      "v": "53e87b94"
     },
     {
       "year": 2001,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2001.jpg",
       "webp": "/samples/dubai_hills/2001.webp",
-      "v": "9ed90c36"
+      "v": "3aff51be"
     },
     {
       "year": 2002,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2002.jpg",
       "webp": "/samples/dubai_hills/2002.webp",
-      "v": "c9e08d29"
+      "v": "10f04222"
     },
     {
       "year": 2003,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2003.jpg",
       "webp": "/samples/dubai_hills/2003.webp",
-      "v": "8b7030eb"
+      "v": "5e8407f5"
     },
     {
       "year": 2004,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2004.jpg",
       "webp": "/samples/dubai_hills/2004.webp",
-      "v": "8cf96c52"
+      "v": "04cf55af"
     },
     {
       "year": 2005,
@@ -151,7 +151,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2005.jpg",
       "webp": "/samples/dubai_hills/2005.webp",
-      "v": "07072df0"
+      "v": "6c706596"
     },
     {
       "year": 2006,
@@ -159,47 +159,47 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2006.jpg",
       "webp": "/samples/dubai_hills/2006.webp",
-      "v": "0e65ea47"
+      "v": "33c2ae1a"
     },
     {
       "year": 2007,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/dubai_hills/2007.jpg",
       "webp": "/samples/dubai_hills/2007.webp",
-      "v": "8934704a"
+      "v": "f75883ec"
     },
     {
       "year": 2008,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/dubai_hills/2008.jpg",
       "webp": "/samples/dubai_hills/2008.webp",
-      "v": "46785c6e"
+      "v": "832283d7"
     },
     {
       "year": 2009,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/dubai_hills/2009.jpg",
       "webp": "/samples/dubai_hills/2009.webp",
-      "v": "8f615d71"
+      "v": "d8a82d38"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/dubai_hills/2010.jpg",
       "webp": "/samples/dubai_hills/2010.webp",
-      "v": "006a39fd"
+      "v": "626c71b8"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/dubai_hills/2011.jpg",
       "webp": "/samples/dubai_hills/2011.webp",
-      "v": "8beff8a3"
+      "v": "2fb29107"
     },
     {
       "year": 2012,
@@ -207,7 +207,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2012.jpg",
       "webp": "/samples/dubai_hills/2012.webp",
-      "v": "bb7b8ff0"
+      "v": "71b490ea"
     },
     {
       "year": 2013,
@@ -215,7 +215,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2013.jpg",
       "webp": "/samples/dubai_hills/2013.webp",
-      "v": "79288e0d"
+      "v": "af51d2ae"
     },
     {
       "year": 2014,
@@ -223,7 +223,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2014.jpg",
       "webp": "/samples/dubai_hills/2014.webp",
-      "v": "ab4e8ce6"
+      "v": "ca8387b8"
     },
     {
       "year": 2015,
@@ -231,7 +231,7 @@
       "metres": 30,
       "src": "/samples/dubai_hills/2015.jpg",
       "webp": "/samples/dubai_hills/2015.webp",
-      "v": "b3949937"
+      "v": "2048bda4"
     },
     {
       "year": 2016,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2016.jpg",
       "webp": "/samples/dubai_hills/2016.webp",
-      "v": "7d406764"
+      "v": "cc922908"
     },
     {
       "year": 2017,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2017.jpg",
       "webp": "/samples/dubai_hills/2017.webp",
-      "v": "7fea373d"
+      "v": "f36b4d94"
     },
     {
       "year": 2018,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2018.jpg",
       "webp": "/samples/dubai_hills/2018.webp",
-      "v": "ed640993"
+      "v": "1956a874"
     },
     {
       "year": 2019,
@@ -263,7 +263,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2019.jpg",
       "webp": "/samples/dubai_hills/2019.webp",
-      "v": "d5aa6d05"
+      "v": "316e3769"
     },
     {
       "year": 2020,
@@ -271,7 +271,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2020.jpg",
       "webp": "/samples/dubai_hills/2020.webp",
-      "v": "23ecf536"
+      "v": "f0a28837"
     },
     {
       "year": 2021,
@@ -279,7 +279,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2021.jpg",
       "webp": "/samples/dubai_hills/2021.webp",
-      "v": "fe2aa416"
+      "v": "ff098de9"
     },
     {
       "year": 2022,
@@ -287,7 +287,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2022.jpg",
       "webp": "/samples/dubai_hills/2022.webp",
-      "v": "619361ab"
+      "v": "a6d1554a"
     },
     {
       "year": 2023,
@@ -295,7 +295,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2023.jpg",
       "webp": "/samples/dubai_hills/2023.webp",
-      "v": "5a1f6e0e"
+      "v": "e55fbb07"
     },
     {
       "year": 2024,
@@ -303,7 +303,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2024.jpg",
       "webp": "/samples/dubai_hills/2024.webp",
-      "v": "e668468b"
+      "v": "799f68dd"
     },
     {
       "year": 2025,
@@ -311,7 +311,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2025.jpg",
       "webp": "/samples/dubai_hills/2025.webp",
-      "v": "a281261a"
+      "v": "d1d1b0a2"
     },
     {
       "year": 2026,
@@ -319,7 +319,7 @@
       "metres": 10,
       "src": "/samples/dubai_hills/2026.jpg",
       "webp": "/samples/dubai_hills/2026.webp",
-      "v": "06763938"
+      "v": "7857363b"
     }
   ],
   "video": "/samples/dubai_hills/timelapse_1986_2026.mp4",

@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/jubail/1986.jpg",
       "webp": "/samples/jubail/1986.webp",
-      "v": "9b70e45d"
+      "v": "39debff8"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/jubail/1987.jpg",
       "webp": "/samples/jubail/1987.webp",
-      "v": "62e8b64d"
+      "v": "de711dd4"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/jubail/1988.jpg",
       "webp": "/samples/jubail/1988.webp",
-      "v": "5e78c4c6"
+      "v": "5ce5a0d5"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/jubail/1989.jpg",
       "webp": "/samples/jubail/1989.webp",
-      "v": "b8da0c84"
+      "v": "840faf16"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/jubail/1990.jpg",
       "webp": "/samples/jubail/1990.webp",
-      "v": "9652dded"
+      "v": "190d1f14"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/jubail/1991.jpg",
       "webp": "/samples/jubail/1991.webp",
-      "v": "f609c137"
+      "v": "beca9643"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/jubail/1992.jpg",
       "webp": "/samples/jubail/1992.webp",
-      "v": "6c6f9da2"
+      "v": "e4f72bc8"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/jubail/1993.jpg",
       "webp": "/samples/jubail/1993.webp",
-      "v": "ddfbfd12"
+      "v": "00cc43f1"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/jubail/1994.jpg",
       "webp": "/samples/jubail/1994.webp",
-      "v": "92c93968"
+      "v": "ae17239d"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/jubail/1995.jpg",
       "webp": "/samples/jubail/1995.webp",
-      "v": "548cbcf4"
+      "v": "bac78760"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/jubail/1996.jpg",
       "webp": "/samples/jubail/1996.webp",
-      "v": "53eff834"
+      "v": "2851afe8"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/jubail/1997.jpg",
       "webp": "/samples/jubail/1997.webp",
-      "v": "228a9cc7"
+      "v": "1d0a7fbf"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/jubail/1998.jpg",
       "webp": "/samples/jubail/1998.webp",
-      "v": "47f70860"
+      "v": "36b158bc"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/jubail/1999.jpg",
       "webp": "/samples/jubail/1999.webp",
-      "v": "fa5c533c"
+      "v": "fcba1f3d"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/jubail/2000.jpg",
       "webp": "/samples/jubail/2000.webp",
-      "v": "9fdac9ff"
+      "v": "b7424afe"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/jubail/2001.jpg",
       "webp": "/samples/jubail/2001.webp",
-      "v": "9824966c"
+      "v": "d48eab41"
     },
     {
       "year": 2003,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/jubail/2003.jpg",
       "webp": "/samples/jubail/2003.webp",
-      "v": "15f7b850"
+      "v": "fe018f65"
     },
     {
       "year": 2006,
@@ -151,23 +151,23 @@
       "metres": 30,
       "src": "/samples/jubail/2006.jpg",
       "webp": "/samples/jubail/2006.webp",
-      "v": "b7def216"
+      "v": "ead3a788"
     },
     {
       "year": 2010,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/jubail/2010.jpg",
       "webp": "/samples/jubail/2010.webp",
-      "v": "be52558d"
+      "v": "e4ed01d9"
     },
     {
       "year": 2011,
-      "label": "Landsat",
-      "metres": 30,
+      "label": "Landsat + ALOS",
+      "metres": 10,
       "src": "/samples/jubail/2011.jpg",
       "webp": "/samples/jubail/2011.webp",
-      "v": "d30c48c0"
+      "v": "dabc5ae0"
     },
     {
       "year": 2014,
@@ -175,7 +175,7 @@
       "metres": 30,
       "src": "/samples/jubail/2014.jpg",
       "webp": "/samples/jubail/2014.webp",
-      "v": "3ec9f336"
+      "v": "fc54c6c3"
     },
     {
       "year": 2016,
@@ -183,7 +183,7 @@
       "metres": 10,
       "src": "/samples/jubail/2016.jpg",
       "webp": "/samples/jubail/2016.webp",
-      "v": "f3680076"
+      "v": "5cd2ee45"
     },
     {
       "year": 2017,
@@ -191,7 +191,7 @@
       "metres": 10,
       "src": "/samples/jubail/2017.jpg",
       "webp": "/samples/jubail/2017.webp",
-      "v": "a6508724"
+      "v": "12963971"
     },
     {
       "year": 2018,
@@ -199,7 +199,7 @@
       "metres": 10,
       "src": "/samples/jubail/2018.jpg",
       "webp": "/samples/jubail/2018.webp",
-      "v": "52e90b63"
+      "v": "df41ae62"
     },
     {
       "year": 2019,
@@ -207,7 +207,7 @@
       "metres": 10,
       "src": "/samples/jubail/2019.jpg",
       "webp": "/samples/jubail/2019.webp",
-      "v": "7974d9fd"
+      "v": "5b84bf82"
     },
     {
       "year": 2020,
@@ -215,7 +215,7 @@
       "metres": 10,
       "src": "/samples/jubail/2020.jpg",
       "webp": "/samples/jubail/2020.webp",
-      "v": "3b701524"
+      "v": "a095dbb3"
     },
     {
       "year": 2021,
@@ -223,7 +223,7 @@
       "metres": 10,
       "src": "/samples/jubail/2021.jpg",
       "webp": "/samples/jubail/2021.webp",
-      "v": "5b8c65d5"
+      "v": "09330ec8"
     },
     {
       "year": 2022,
@@ -231,7 +231,7 @@
       "metres": 10,
       "src": "/samples/jubail/2022.jpg",
       "webp": "/samples/jubail/2022.webp",
-      "v": "e8376400"
+      "v": "20f3df32"
     },
     {
       "year": 2023,
@@ -239,7 +239,7 @@
       "metres": 10,
       "src": "/samples/jubail/2023.jpg",
       "webp": "/samples/jubail/2023.webp",
-      "v": "e2899431"
+      "v": "131c46a8"
     },
     {
       "year": 2024,
@@ -247,7 +247,7 @@
       "metres": 10,
       "src": "/samples/jubail/2024.jpg",
       "webp": "/samples/jubail/2024.webp",
-      "v": "5d879bae"
+      "v": "3df8d7b8"
     },
     {
       "year": 2025,
@@ -255,7 +255,7 @@
       "metres": 10,
       "src": "/samples/jubail/2025.jpg",
       "webp": "/samples/jubail/2025.webp",
-      "v": "bdd78f10"
+      "v": "4c4f1904"
     },
     {
       "year": 2026,
@@ -263,7 +263,7 @@
       "metres": 10,
       "src": "/samples/jubail/2026.jpg",
       "webp": "/samples/jubail/2026.webp",
-      "v": "d4bd167d"
+      "v": "6107468a"
     }
   ],
   "video": "/samples/jubail/timelapse_1986_2026.mp4",

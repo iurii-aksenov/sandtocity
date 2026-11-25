@@ -10,12 +10,18 @@ You may copy, share and adapt it for any purpose, including commercial use, as l
 the credit line:
 
 > Landsat imagery courtesy of NASA / USGS. Contains modified Copernicus Sentinel data.
+> AVNIR-2 data is from Japan Aerospace Exploration Agency (frames of 2007–2011).
 
 ## Source data
 
 - Landsat 4, 5, 7 and 8 (NASA / USGS): public domain.
 - Copernicus Sentinel-2 (ESA): free and open under the
   [Copernicus Sentinel data terms](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice).
+
+- ALOS AVNIR-2 (JAXA), in frames of 2007–2011: free to use with the source named. JAXA asks for a
+  notice before **commercial** use of its data ([G-Portal terms](https://www.gportal.jaxa.jp/gpr/index/eula)),
+  so write to them before you sell something made from these frames.
+- Satellogic EarthView, the 1 m layer on the winter of 2023: CC BY 4.0, colours matched to Sentinel-2.
 
 ## Not covered
 

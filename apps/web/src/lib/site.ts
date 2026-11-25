@@ -11,10 +11,14 @@ export const SITE = {
 export const CONTACT_URL = "https://www.linkedin.com/in/iurii-aksenov/";
 
 export const ATTRIBUTION =
-  "Contains modified Copernicus Sentinel data 2015–2026 · Landsat imagery courtesy of NASA / USGS · © OpenStreetMap contributors";
+  "Contains modified Copernicus Sentinel data 2015–2026 · Landsat imagery courtesy of NASA / USGS · AVNIR-2 data is from Japan Aerospace Exploration Agency (JAXA) · © OpenStreetMap contributors";
 
 /** One line under the map; the full ATTRIBUTION opens from the info button next to it. */
-export const ATTRIBUTION_SHORT = "NASA / USGS · Copernicus · © OpenStreetMap";
+export const ATTRIBUTION_SHORT = "NASA / USGS · Copernicus · JAXA · © OpenStreetMap";
+
+/** Shown while the 1 m layer is on the map (catalog.ts `DETAIL`). CC BY asks to say what was changed. */
+export const DETAIL_ATTRIBUTION = "Satellogic EarthView 2022, CC BY 4.0, colours matched to Sentinel-2";
+export const DETAIL_ATTRIBUTION_SHORT = "Satellogic";
 
 export const FIRST_YEAR = 1985;
 export const LAST_YEAR = 2026;
