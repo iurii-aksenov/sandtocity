@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ArchivePhoto } from "./archive";
 import { CATALOG, mediaUrl, nearestFrame, ogUrl, withEmirate, type AreaSample } from "./catalog";
 import { languageAlternates, localePath, LOCALES, OG_LOCALE, type Locale } from "./locale";
 import { areaName, emirateName, MESSAGES, placeNote } from "./messages";
@@ -193,3 +194,35 @@ export const ORGANIZATION = {
 
 export const LICENSE_NOTE =
   "Landsat imagery courtesy of NASA / USGS (public domain). Contains modified Copernicus Sentinel data (free and open).";
+
+/** Page of the licence a photo card names; undefined for photos shown with their author's permission only. */
+function photoLicenseUrl(license: string): string | undefined {
+  const cc = /^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/.exec(license);
+  if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? `${cc[3]}/` : ""}`;
+  return {
+    CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
+    "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "No known copyright restrictions": "https://www.flickr.com/commons/usage/",
+    GFDL: "https://www.gnu.org/copyleft/fdl.html",
+  }[license];
+}
+
+/** Nobody claims these, so the notice says so instead of "© author". */
+const UNCLAIMED = ["CC0", "Public domain", "No known copyright restrictions"];
+
+/**
+ * Who made a photo and how it may be used, as schema.org ImageObject fields. Google reads them all for image results:
+ * https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata
+ */
+export function photoRights(photo: ArchivePhoto, locale: Locale) {
+  const { credit, license, sourcePage } = photo;
+  const agency = /^(NASA|The National Archives)\b/.test(credit);
+  return {
+    creator: { "@type": agency ? "Organization" : "Person", name: credit },
+    creditText: credit,
+    copyrightNotice: UNCLAIMED.includes(license) ? license : `© ${credit}`,
+    license: photoLicenseUrl(license),
+    // The photo's own page at Commons, Flickr or NASA; our authors are on About, with their contacts.
+    acquireLicensePage: sourcePage.startsWith("https://") ? sourcePage : `${SITE.url}${localePath(locale, "/about")}`,
+  };
+}

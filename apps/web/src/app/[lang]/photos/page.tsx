@@ -21,7 +21,7 @@ import { EMIRATES } from "@/lib/emirates";
 import { dirFor, localePath, toLocale, type Locale } from "@/lib/locale";
 import { emirateName, MESSAGES } from "@/lib/messages";
 import { photoCopy } from "@/lib/photo-copy";
-import { pageMeta, SITE_OG } from "@/lib/seo";
+import { pageMeta, photoRights, SITE_OG } from "@/lib/seo";
 import { CONTACT_URL, SITE } from "@/lib/site";
 
 function copy(locale: Locale) {
@@ -79,7 +79,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
       "@type": "ImageObject",
       contentUrl: `${SITE.url}${p.src}`,
       name: photoCopy(locale, p.id)?.title ?? p.title,
-      creditText: p.credit,
+      ...photoRights(p, locale),
     })),
   };
   const onMap = (p: ArchivePhoto) => localePath(locale, `/?mode=photos&photo=${encodeURIComponent(p.id)}`);
