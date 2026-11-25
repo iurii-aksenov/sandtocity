@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cover, RHYTHM, SwipeCover } from "@/components/cover";
+import { Cover, SwipeCover, ZIGZAG_CARD, ZIGZAG_GRID_4, ZIGZAG_PICTURE, zigzag } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
 import { SplitTitle } from "@/components/split-title";
@@ -168,20 +168,23 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
       {photos.length > 0 && (
         <section className="mt-14">
           <h2 className="font-display text-3xl text-white">{copy.photos(name)}</h2>
-          <ul className="mt-5 grid grid-cols-2 items-start gap-x-3 gap-y-7 sm:grid-cols-4 sm:gap-x-5">
+          {/* The zigzag of the Photos page: out of step, but read across the years only go up. */}
+          <ul className={`mt-5 ${ZIGZAG_GRID_4}`}>
             {photos.map((p, i) => (
-              <li key={p.id}>
+              <li key={p.id} className={ZIGZAG_CARD} style={zigzag(i, 4)}>
                 <Link href={localePath(locale, `/?mode=photos&photo=${encodeURIComponent(p.id)}`)} prefetch={false} className="group block">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photoThumb(p)}
-                    srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
-                    sizes="(min-width: 1152px) 260px, (min-width: 640px) 24vw, 46vw"
-                    alt={`${photoName(p)}, ${name}`}
-                    loading="lazy"
-                    decoding="async"
-                    className={`${RHYTHM[i % RHYTHM.length]} w-full bg-ink object-cover`}
-                  />
+                  <div className="overflow-hidden bg-ink">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photoThumb(p)}
+                      srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
+                      sizes="(min-width: 1152px) 260px, (min-width: 640px) 24vw, 46vw"
+                      alt={`${photoName(p)}, ${name}`}
+                      loading="lazy"
+                      decoding="async"
+                      className={`${ZIGZAG_PICTURE} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
+                    />
+                  </div>
                   <p className="mt-2.5 line-clamp-2 text-[13px] text-white/70 transition-colors group-hover:text-white">{photoName(p)}</p>
                 </Link>
               </li>
@@ -190,7 +193,7 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
           <Link
             href={`${localePath(locale, "/photos")}#${emirate.id}`}
             prefetch={false}
-            className="caps mt-6 inline-block text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+            className="caps mt-4 inline-block text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
           >
             {copy.allPhotos}
           </Link>

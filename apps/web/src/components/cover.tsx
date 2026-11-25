@@ -274,6 +274,7 @@ const ZIGZAG = [
   { start: 0, heights: [1.25, 0.75, 1] },
   { start: 0.32, heights: [0.75, 1, 1.25] },
   { start: 0.12, heights: [1, 1.25, 0.75] },
+  { start: 0.4, heights: [0.75, 1.25, 1] },
 ];
 
 function zigzagCell(i: number, cols: number) {
@@ -287,15 +288,16 @@ function zigzagCell(i: number, cols: number) {
 }
 
 /**
- * Card i of a zigzag in order: two columns on a phone, three from `sm`. The columns hang at different
+ * Card i of a zigzag in order: two columns on a phone, three (or four) from `sm`. The columns hang at different
  * heights and their cards differ in shape, as in a journal, yet every row stays a row: the three
  * heights of a column add up to three squares, and the margins (a percentage of the card's width) take
  * each card from its even place to its own. Left to right, row by row, the order never breaks.
- * Use it as the style of a ZIGZAG_CARD inside a ZIGZAG_GRID, the picture being a ZIGZAG_PICTURE.
+ * Use it as the style of a ZIGZAG_CARD inside a ZIGZAG_GRID (ZIGZAG_GRID_4 for four), the picture being
+ * a ZIGZAG_PICTURE.
  */
-export function zigzag(i: number): CSSProperties {
+export function zigzag(i: number, cols: 3 | 4 = 3): CSSProperties {
   const phone = zigzagCell(i, 2);
-  const wide = zigzagCell(i, 3);
+  const wide = zigzagCell(i, cols);
   return {
     ["--za" as string]: phone.aspect,
     ["--zt" as string]: phone.top,
@@ -308,5 +310,6 @@ export function zigzag(i: number): CSSProperties {
 
 /** The padding holds the cards of the last row, which hang below it. */
 export const ZIGZAG_GRID = "grid grid-cols-2 items-start gap-x-3 gap-y-7 pb-[20%] sm:grid-cols-3 sm:gap-x-5 sm:gap-y-9 sm:pb-[12%]";
+export const ZIGZAG_GRID_4 = "grid grid-cols-2 items-start gap-x-3 gap-y-7 pb-[20%] sm:grid-cols-4 sm:gap-x-5 sm:gap-y-9 sm:pb-[10%]";
 export const ZIGZAG_CARD = "[margin-top:var(--zt)] [margin-bottom:var(--zb)] sm:[margin-top:var(--wt)] sm:[margin-bottom:var(--wb)]";
 export const ZIGZAG_PICTURE = "[aspect-ratio:var(--za)] sm:[aspect-ratio:var(--wa)]";
