@@ -3,7 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
 import PlacesCover from "@/components/places-cover";
-import { Department, Lede, RHYTHM } from "@/components/cover";
+import { Department, Lede, ZIGZAG_LG, zigzag } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
 import { frameFor, thumbSources, viewSmall } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
@@ -91,12 +91,12 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
       </nav>
       {groups.map((g, gi) => (
         <Department key={g.id} id={g.id} index={gi + 1} title={g.name} count={g.places.length}>
-          {/* Columns, not rows: pictures of different shapes, so the cards fall out of step as in a journal. */}
-          <ul className="columns-2 gap-x-3 sm:gap-x-5 lg:columns-3">
+          {/* The zigzag of the Photos page: out of step as in a journal, but still rows, in order. */}
+          <ul className={ZIGZAG_LG.grid}>
             {g.places.map((p, i) => {
               const last = frameFor(p.area, p.last)!;
               return (
-                <li key={p.slug} className="mb-8 break-inside-avoid sm:mb-10">
+                <li key={p.slug} className={ZIGZAG_LG.card} style={zigzag(i)}>
                   <Link href={p.href} prefetch={false} className="group block">
                     <div className="overflow-hidden bg-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -106,7 +106,7 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
                         alt={t.placesPage.cardAlt(p.name, p.emirate, p.last)}
                         loading="lazy"
                         decoding="async"
-                        className={`${RHYTHM[i % RHYTHM.length]} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
+                        className={`${ZIGZAG_LG.picture} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
                       />
                     </div>
                     <p className="caps mt-3 border-t border-white/20 pt-2 text-white/60">

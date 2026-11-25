@@ -263,12 +263,6 @@ export function Lede({ label, children, note }: { label: string; children: React
   );
 }
 
-/**
- * The shapes a journal page cycles its pictures through: portrait, landscape, square. Card i takes
- * RHYTHM[i % RHYTHM.length]; in a column layout the heights differ, so the columns fall out of step.
- */
-export const RHYTHM = ["aspect-[4/5]", "aspect-[4/3]", "aspect-square", "aspect-[3/4]", "aspect-square", "aspect-[4/3]"];
-
 /** One column of the zigzag: how far it starts down, and its three heights (both in card widths). */
 const ZIGZAG = [
   { start: 0, heights: [1.25, 0.75, 1] },
@@ -313,3 +307,9 @@ export const ZIGZAG_GRID = "grid grid-cols-2 items-start gap-x-3 gap-y-7 pb-[20%
 export const ZIGZAG_GRID_4 = "grid grid-cols-2 items-start gap-x-3 gap-y-7 pb-[20%] sm:grid-cols-4 sm:gap-x-5 sm:gap-y-9 sm:pb-[10%]";
 export const ZIGZAG_CARD = "[margin-top:var(--zt)] [margin-bottom:var(--zb)] sm:[margin-top:var(--wt)] sm:[margin-bottom:var(--wb)]";
 export const ZIGZAG_PICTURE = "[aspect-ratio:var(--za)] sm:[aspect-ratio:var(--wa)]";
+/** The same three columns, but only from `lg`: for cards with a title and a note, too narrow in three on a tablet. */
+export const ZIGZAG_LG = {
+  grid: "grid grid-cols-2 items-start gap-x-3 gap-y-8 pb-[20%] sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 lg:pb-[12%]",
+  card: "[margin-top:var(--zt)] [margin-bottom:var(--zb)] lg:[margin-top:var(--wt)] lg:[margin-bottom:var(--wb)]",
+  picture: "[aspect-ratio:var(--za)] lg:[aspect-ratio:var(--wa)]",
+};
