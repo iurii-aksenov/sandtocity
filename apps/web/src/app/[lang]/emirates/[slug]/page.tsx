@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cover, SwipeCover, ZIGZAG_CARD, ZIGZAG_GRID_4, ZIGZAG_PICTURE, zigzag } from "@/components/cover";
+import { Cover, SwipeCover, ZIGZAG_CARD, ZIGZAG_GRID_4, ZIGZAG_LG, ZIGZAG_PICTURE, zigzag } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
 import { SplitTitle } from "@/components/split-title";
@@ -136,9 +136,9 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
 
       <section className="mt-10">
         <h2 className="font-display text-3xl text-white">{copy.places(name)}</h2>
-        <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3">
-          {places.map((p) => (
-            <li key={p.slug}>
+        <ul className={`mt-5 ${ZIGZAG_LG.grid}`}>
+          {places.map((p, i) => (
+            <li key={p.slug} className={ZIGZAG_LG.card} style={zigzag(i)}>
               <Link href={p.href} prefetch={false} className="group block">
                 <div className="overflow-hidden bg-ink">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -148,7 +148,7 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
                     alt={page.cardAlt(p.name, p.emirate, p.last)}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                    className={`${ZIGZAG_LG.picture} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
                   />
                 </div>
                 <p className="caps mt-3 border-t border-white/20 pt-2 text-white/60">
@@ -166,7 +166,8 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
       </section>
 
       {photos.length > 0 && (
-        <section className="mt-14">
+        // Less than the other sections: the zigzag above already ends in its own padding.
+        <section className="mt-6">
           <h2 className="font-display text-3xl text-white">{copy.photos(name)}</h2>
           {/* The zigzag of the Photos page: out of step, but read across the years only go up. */}
           <ul className={`mt-5 ${ZIGZAG_GRID_4}`}>
