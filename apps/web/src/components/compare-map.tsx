@@ -10,6 +10,7 @@ import { SATELLITE_STYLE, UAE_BOUNDS } from "@/lib/site";
 import { WIDE_BOX, filmSrc } from "@/lib/uae55-film";
 import Compass from "./compass";
 import { useI18n } from "./language";
+import "./compare-map.css";
 
 let workerUrlSet = false;
 

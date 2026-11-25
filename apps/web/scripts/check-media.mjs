@@ -22,6 +22,9 @@ for (const area of catalog.areas) {
     if (f.webp && (area.id === "marina_palm" || ends.includes(f.year))) paths.push(f.webp.replace(/\.webp$/, "-s.webp"));
   }
 }
+// The cover of /places on a phone.
+const cover = JSON.parse(await readFile(path.join(PUBLIC, "..", "src", "lib", "places-cover.json"), "utf8"));
+for (const name of ["map-m", ...cover.cuts.map((c) => `${c.id}-xs`)]) paths.push(`/samples/places-cover/${name}.webp`);
 
 const missing = [];
 const queue = [...paths];

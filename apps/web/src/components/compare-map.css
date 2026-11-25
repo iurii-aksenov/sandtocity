@@ -1,0 +1,100 @@
+/*
+ * The map's own stylesheet, loaded with the map (compare-map.tsx) and not on the text pages. In a layer:
+ * it arrives after globals.css, whose rules for the markers must still win.
+ */
+@import "maplibre-gl/dist/maplibre-gl.css" layer(maplibre);
+
+.photo-map .maplibregl-ctrl-top-right {
+  top: 46% !important;
+  right: 0.75rem !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Map +/- (and the compass under them): one square box with a hairline frame, like the bars. No shadow. */
+.maplibregl-ctrl-group:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.maplibregl-ctrl-group button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0 !important;
+  border-radius: 0;
+  background-color: transparent;
+  transition: background-color 160ms ease;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent) !important;
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-group button:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+.maplibregl-ctrl-group button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--gulf);
+}
+
+.maplibregl-ctrl-group button:disabled {
+  opacity: 0.4;
+}
+
+/* Stock icons are dark glyphs; draw them light on the glass. */
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  width: 100%;
+  height: 100%;
+  filter: invert(1);
+}
+
+/* Map credits: same dark glass instead of the stock white strip. */
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: var(--ink);
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+  font-size: 11px;
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 24px;
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact-show {
+  background-color: color-mix(in srgb, var(--ink) 90%, transparent);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: color-mix(in srgb, var(--foreground) 85%, transparent);
+}
+
+.maplibregl-ctrl-attrib a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+  background-color: transparent !important;
+}
+
+/* On paper the stock dark glyphs are right as they are. */
+html:not([data-theme="dark"]) .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+html:not([data-theme="dark"]) .maplibregl-ctrl-attrib-button {
+  filter: none;
+}
+
+/* Phones and tablets pinch to zoom; the +/- buttons there only cover the swipe handle. */
+@media (pointer: coarse) {
+  .compare-map .maplibregl-ctrl-group {
+    display: none;
+  }
+}

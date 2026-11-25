@@ -115,7 +115,7 @@ export default function PlacesCover({ title, cuts, caption }: { title: ReactNode
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={file("map", COVER_MAP.v)}
-              srcSet={`${file("map-s", COVER_MAP.v)} 1440w, ${file("map", COVER_MAP.v)} 2880w`}
+              srcSet={`${file("map-m", COVER_MAP.v)} 960w, ${file("map-s", COVER_MAP.v)} 1440w, ${file("map", COVER_MAP.v)} 2880w`}
               sizes={`(min-width: 640px) 100vw, ${Math.round(100 / PHONE_SPAN)}vw`}
               alt=""
               fetchPriority="high"
@@ -156,7 +156,7 @@ export default function PlacesCover({ title, cuts, caption }: { title: ReactNode
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={file(cut.id, cut.v)}
-                      srcSet={`${file(`${cut.id}-s`, cut.v)} 320w, ${file(cut.id, cut.v)} 640w`}
+                      srcSet={`${file(`${cut.id}-xs`, cut.v)} 160w, ${file(`${cut.id}-s`, cut.v)} 320w, ${file(cut.id, cut.v)} 640w`}
                       sizes={`(min-width: 640px) ${Math.round(cut.desk[2] * 2)}vw, ${Math.round(cut.phone[2] * 2)}vw`}
                       alt={name}
                       fetchPriority="low"

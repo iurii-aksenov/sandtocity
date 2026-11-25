@@ -1815,7 +1815,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     },
     palm_tiara_2007: {
       title: "Tiara Residence sur le tronc de Palm Jumeirah, octobre 2007",
-      note: "Photo prise en hélicoptère lors d’un vol organisé par Nakheel\u202f; Imre Solt.",
+      note: "Photo prise en hélicoptère lors d’un vol organisé par Nakheel\u00a0; Imre Solt.",
       from: "Hélicoptère près du tronc de Palm Jumeirah",
       at: "Chantier de Tiara Residence",
     },
@@ -1935,7 +1935,7 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     },
     dubai_night_2009: {
       title: "Dubaï de nuit, vue de l’ISS",
-      note: "NASA ISS020-E-39932, 11 septembre 2009, vers 2\u00a0h, heure locale. Palm Jumeirah est déjà éclairée\u202f; la spirale à l’intérieur des terres est une piste de courses de chameaux. Domaine public.",
+      note: "NASA ISS020-E-39932, 11 septembre 2009, vers 2\u00a0h, heure locale. Palm Jumeirah est déjà éclairée\u00a0; la spirale à l’intérieur des terres est une piste de courses de chameaux. Domaine public.",
       from: "Depuis l’ISS, centre de la scène",
       at: "Palm Jumeirah",
     },
@@ -2013,25 +2013,25 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     },
     creek_works_1959: {
       title: "Dragage de l’embouchure de Dubai Creek, 1959",
-      note: "Travaux du port, photo d’avancement n° 5, début octobre 1959 : la flèche littorale et le chenal creusé pour la première digue de guidage. Prise depuis le bâtiment des douanes ; emplacement approximatif. Photographies du Colonial Office conservées aux Archives nationales du Royaume-Uni.",
+      note: "Travaux du port, photo d’avancement n° 5, début octobre 1959 : la flèche littorale et le chenal creusé pour la première digue de guidage. Prise depuis le bâtiment des douanes ; emplacement approximatif. Photographies du Colonial Office conservées aux Archives nationales du Royaume-Uni.",
       from: "Bâtiment des douanes, Deira (emplacement approximatif)",
       at: "Embouchure de Dubai Creek",
     },
     creek_walls_1960: {
       title: "Murs d’acier à l’embouchure de Dubai Creek, janvier 1960",
-      note: "Photo d’avancement n° 10 : pose des tirants sur la deuxième digue de guidage, qui a stabilisé l’entrée de Dubai Creek. Prise depuis la jetée de la compagnie pétrolière (PDTC) ; emplacement approximatif.",
+      note: "Photo d’avancement n° 10 : pose des tirants sur la deuxième digue de guidage, qui a stabilisé l’entrée de Dubai Creek. Prise depuis la jetée de la compagnie pétrolière (PDTC) ; emplacement approximatif.",
       from: "Jetée de la PDTC (emplacement approximatif)",
       at: "Digue de guidage n° 2",
     },
     creek_wall_1960: {
       title: "La nouvelle entrée de Dubai Creek, mars 1960",
-      note: "Photo d’avancement n° 11 : la première digue de guidage et le mur de coupure, avec le paysage urbain sur la rive à l’arrière-plan. Prise depuis le bâtiment des douanes ; emplacement approximatif.",
+      note: "Photo d’avancement n° 11 : la première digue de guidage et le mur de coupure, avec le paysage urbain sur la rive à l’arrière-plan. Prise depuis le bâtiment des douanes ; emplacement approximatif.",
       from: "Bâtiment des douanes, Deira (emplacement approximatif)",
       at: "Digue de guidage n° 1",
     },
     creek_spit_1960: {
       title: "Du sable refoulé sur la flèche littorale, avril 1960",
-      note: "Photo d’avancement n° 14 : des bassins remplis de sable issu du dragage sur la flèche littorale à l’embouchure de Dubai Creek, où de nouvelles terres sont créées avec des matériaux prélevés sur le fond marin. Prise depuis le bâtiment des douanes ; emplacement approximatif.",
+      note: "Photo d’avancement n° 14 : des bassins remplis de sable issu du dragage sur la flèche littorale à l’embouchure de Dubai Creek, où de nouvelles terres sont créées avec des matériaux prélevés sur le fond marin. Prise depuis le bâtiment des douanes ; emplacement approximatif.",
       from: "Bâtiment des douanes, Deira (emplacement approximatif)",
       at: "Flèche littorale à l’embouchure de Dubai Creek",
     },

@@ -15,7 +15,7 @@ export const fr: HistoryCopy = {
         "La construction de Palm Jumeirah commence en juin 2001. L’image de 2002 n’a qu’une traînée trouble et un point clair dans la mer\u00a0; un an plus tard, le tronc, presque toutes les palmes et l’essentiel du croissant sont hors de l’eau. Le terrain et les infrastructures de base sont prêts en 2004.",
         "Une image de la NASA de septembre 2006 montre la palme presque achevée. L’hôtel Atlantis ouvre sur le croissant le 24 septembre 2008 et le monorail, long de 5,45 km, le 30 avril 2009.",
         "Les travaux de l’île Bluewaters commencent le 20 mai 2013. Notre image de 2013, prise l’hiver précédent, n’y montre qu’une tache trouble\u00a0; celle de 2014 a une île, reliée à la côte en 2016. Elle ouvre en novembre 2018.",
-        "Des terres nouvelles surgissent entre la Marina et la palme\u00a0: un vieux banc de sable sur l’image de 2018, les premières formes en 2019, le contour achevé en 2020. C’est Dubai Harbour\u00a0; les plans de mai 2018 parlent de 1\u202f100 postes d’amarrage.",
+        "Des terres nouvelles surgissent entre la Marina et la palme\u00a0: un vieux banc de sable sur l’image de 2018, les premières formes en 2019, le contour achevé en 2020. C’est Dubai Harbour\u00a0; les plans de mai 2018 parlent de 1\u00a0100 postes d’amarrage.",
         "La grande roue Ain Dubai, sur Bluewaters, ouvre le 21 octobre 2021, ferme en mars 2022 et rouvre le 26 décembre 2024.",
       ],
     },
@@ -67,7 +67,7 @@ export const fr: HistoryCopy = {
       lede: "Jusqu’en 2005, ce n’étaient que des dunes. La piste de l’aéroport international Al Maktoum a été achevée en 2007\u00a0; les vols cargo ont commencé le 27 juin 2010 et les vols passagers le 27 octobre 2013.",
       items: [
         "Des dunes et quelques pistes pendant près de vingt ans. Sur l’image de 2005 apparaît une première zone dégagée.",
-        "Une fine ligne droite sur l’image de 2006, une piste sombre en 2007\u00a0: elle mesure 4\u202f500 m.",
+        "Une fine ligne droite sur l’image de 2006, une piste sombre en 2007\u00a0: elle mesure 4\u00a0500 m.",
         "Les vols cargo commencent le 27 juin 2010 et les vols passagers le 27 octobre 2013. En 2015, le district, jusque-là Dubai World Central, devient Dubai South. Sur l’image de 2016, des aires de stationnement et des hangars bordent le côté sud de la piste.",
         "Dubaï remporte l’Expo 2020 le 27 novembre 2013. Sur l’image de 2020, le site est en chantier en haut du cadre\u00a0; l’exposition se tient du 1er octobre 2021 au 31 mars 2022 et Expo City Dubai ouvre le 1er octobre 2022.",
         "Au nord de la piste, une zone immense est dégagée et nivelée\u00a0: du sable presque vide sur l’image de 2016, blanc et quadrillé en 2020.",
@@ -79,7 +79,7 @@ export const fr: HistoryCopy = {
       lede: "L’île Lulu et la Corniche actuelle sont des terres gagnées sur la mer\u00a0: l’île en 1986–1992, le front de mer en 2002–2004. Les images montrent chaque étape.",
       items: [
         "L’île Lulu est gagnée sur la mer entre 1986 et 1992. L’image de 1987 n’a que la ligne de son brise-lames, celle de 1989 la première tache de sable, celle de 1990 deux taches, celle de 1991 l’île entière.",
-        "Le projet de la Corniche est lancé en décembre 2001\u00a0: 800 millions de dirhams et 800\u202f000 m² de terres nouvelles. L’image de 2002 a encore l’ancien rivage\u00a0; en 2003, une bande claire longe tout le front de mer et, en 2005, elle est terminée. La plage de la Corniche ouvre le 7 juillet 2008.",
+        "Le projet de la Corniche est lancé en décembre 2001\u00a0: 800 millions de dirhams et 800\u00a0000 m² de terres nouvelles. L’image de 2002 a encore l’ancien rivage\u00a0; en 2003, une bande claire longe tout le front de mer et, en 2005, elle est terminée. La plage de la Corniche ouvre le 7 juillet 2008.",
         "L’île Al Reem est annoncée fin 2004 et les travaux commencent en 2005. Sur nos images, elle est nivelée en sable blanc dès 2004\u00a0; en 2010, des routes la parcourent.",
         "Le rivage d’Al Maryah, l’île étroite entre Al Reem et la ville, est remodelé par dragage et remblai en 2007–2009, et l’île ouvre en 2012.",
         "Le Reem Central Park ouvre en décembre 2018 et le Reem Mall le 30 mai 2024. Entre les images de 2010 et 2024, le sable vide d’Al Reem se couvre de tours et d’îlots.",
