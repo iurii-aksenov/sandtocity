@@ -463,29 +463,6 @@
       "src": "/archive/sharjah_souq.jpg"
     },
     {
-      "id": "fujairah_beach",
-      "year": 2013,
-      "kind": "ground",
-      "emirate": "fujairah",
-      "title": "Fujairah coast",
-      "note": "East coast of the UAE.",
-      "shotFrom": {
-        "lat": 25.128,
-        "lng": 56.35,
-        "label": "Fujairah coast"
-      },
-      "subject": {
-        "lat": 25.13,
-        "lng": 56.352,
-        "label": "Beach"
-      },
-      "bearing": null,
-      "credit": "Rizwan Ullah Wazir",
-      "license": "CC BY 3.0",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File%3AFujairah_UAE_Beach_-_panoramio.jpg",
-      "src": "/archive/fujairah_beach.jpg"
-    },
-    {
       "id": "al_ain_oasis",
       "year": 2024,
       "kind": "ground",
@@ -945,29 +922,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_downtown_haze.jpg",
       "src": "/archive/arina_downtown_haze.jpg",
-      "emirate": "dubai"
-    },
-    {
-      "id": "arina_downtown_night",
-      "year": 2024,
-      "kind": "ground",
-      "title": "Downtown Dubai at night, from Creek Harbour",
-      "note": "Burj Khalifa and the Downtown skyline across the Creek, December 2024.",
-      "shotFrom": {
-        "lat": 25.20647,
-        "lng": 55.3416,
-        "label": "Dubai Creek Harbour"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Downtown Dubai"
-      },
-      "bearing": 254,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_downtown_night.jpg",
-      "src": "/archive/arina_downtown_night.jpg",
       "emirate": "dubai"
     },
     {
@@ -2390,33 +2344,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_011",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Bur Dubai: inside",
-      "note": "November 20, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.252,
-        "lng": 55.293,
-        "label": "Bur Dubai"
-      },
-      "subject": {
-        "lat": 25.252,
-        "lng": 55.293,
-        "label": "Bur Dubai"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_011.jpg",
-      "src": "/archive/arina_2010_011.jpg",
-      "emirate": "dubai",
-      "place": "bur_dubai",
-      "scene": "inside",
-      "date": "2010-11-20",
-      "approx": true
-    },
-    {
       "id": "arina_2010_012",
       "year": 2010,
       "kind": "ground",
@@ -2635,33 +2562,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_021",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Marina: towers",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.08,
-        "lng": 55.14,
-        "label": "Dubai Marina"
-      },
-      "subject": {
-        "lat": 25.08,
-        "lng": 55.14,
-        "label": "Dubai Marina"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_021.jpg",
-      "src": "/archive/arina_2010_021.jpg",
-      "emirate": "dubai",
-      "place": "marina",
-      "scene": "towers",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
       "id": "arina_2010_022",
       "year": 2010,
       "kind": "ground",
@@ -2739,33 +2639,6 @@
       "emirate": "dubai",
       "place": "marina",
       "scene": "towers",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_025",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Marina: under construction",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.08,
-        "lng": 55.14,
-        "label": "Dubai Marina"
-      },
-      "subject": {
-        "lat": 25.08,
-        "lng": 55.14,
-        "label": "Dubai Marina"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_025.jpg",
-      "src": "/archive/arina_2010_025.jpg",
-      "emirate": "dubai",
-      "place": "marina",
-      "scene": "works",
       "date": "2010-11-22",
       "approx": true
     },
@@ -2932,84 +2805,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_035",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Sheikh Zayed Grand Mosque",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4128,
-        "lng": 54.475,
-        "label": "Sheikh Zayed Grand Mosque"
-      },
-      "subject": {
-        "lat": 24.4128,
-        "lng": 54.475,
-        "label": "Sheikh Zayed Grand Mosque"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_035.jpg",
-      "src": "/archive/arina_2010_035.jpg",
-      "emirate": "abu_dhabi",
-      "place": "grand_mosque",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_036",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Sheikh Zayed Grand Mosque",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4128,
-        "lng": 54.475,
-        "label": "Sheikh Zayed Grand Mosque"
-      },
-      "subject": {
-        "lat": 24.4128,
-        "lng": 54.475,
-        "label": "Sheikh Zayed Grand Mosque"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_036.jpg",
-      "src": "/archive/arina_2010_036.jpg",
-      "emirate": "abu_dhabi",
-      "place": "grand_mosque",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_037",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Capital Gate",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4187,
-        "lng": 54.4346,
-        "label": "Capital Gate"
-      },
-      "subject": {
-        "lat": 24.4187,
-        "lng": 54.4346,
-        "label": "Capital Gate"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_037.jpg",
-      "src": "/archive/arina_2010_037.jpg",
-      "emirate": "abu_dhabi",
-      "place": "capital_gate",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
       "id": "arina_2010_039",
       "year": 2010,
       "kind": "ground",
@@ -3037,60 +2832,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_040",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Emirates Palace: facade",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "subject": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_040.jpg",
-      "src": "/archive/arina_2010_040.jpg",
-      "emirate": "abu_dhabi",
-      "place": "emirates_palace",
-      "scene": "facade",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_041",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Emirates Palace: tour bus",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "subject": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_041.jpg",
-      "src": "/archive/arina_2010_041.jpg",
-      "emirate": "abu_dhabi",
-      "place": "emirates_palace",
-      "scene": "bus",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
       "id": "arina_2010_042",
       "year": 2010,
       "kind": "ground",
@@ -3114,60 +2855,6 @@
       "emirate": "abu_dhabi",
       "place": "emirates_palace",
       "scene": "facade",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_043",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Emirates Palace: inside",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "subject": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_043.jpg",
-      "src": "/archive/arina_2010_043.jpg",
-      "emirate": "abu_dhabi",
-      "place": "emirates_palace",
-      "scene": "inside",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_044",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Emirates Palace: inside",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "subject": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_044.jpg",
-      "src": "/archive/arina_2010_044.jpg",
-      "emirate": "abu_dhabi",
-      "place": "emirates_palace",
-      "scene": "inside",
       "date": "2010-11-22",
       "approx": true
     },
@@ -3276,33 +2963,6 @@
       "emirate": "abu_dhabi",
       "place": "emirates_palace",
       "scene": "model_palms",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_049",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Emirates Palace: inside",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "subject": {
-        "lat": 24.4615,
-        "lng": 54.3172,
-        "label": "Emirates Palace"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_049.jpg",
-      "src": "/archive/arina_2010_049.jpg",
-      "emirate": "abu_dhabi",
-      "place": "emirates_palace",
-      "scene": "inside",
       "date": "2010-11-22",
       "approx": true
     },
@@ -3577,86 +3237,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_063",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Ferrari World, Yas Island",
-      "note": "November 22, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4838,
-        "lng": 54.607,
-        "label": "Ferrari World, Yas Island"
-      },
-      "subject": {
-        "lat": 24.4838,
-        "lng": 54.607,
-        "label": "Ferrari World, Yas Island"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_063.jpg",
-      "src": "/archive/arina_2010_063.jpg",
-      "emirate": "abu_dhabi",
-      "place": "ferrari",
-      "date": "2010-11-22",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_064",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Sheikh Zayed Road: towers",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.2165,
-        "lng": 55.28,
-        "label": "Sheikh Zayed Road"
-      },
-      "subject": {
-        "lat": 25.2165,
-        "lng": 55.28,
-        "label": "Sheikh Zayed Road"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_064.jpg",
-      "src": "/archive/arina_2010_064.jpg",
-      "emirate": "dubai",
-      "place": "szr",
-      "scene": "towers",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_065",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Sheikh Zayed Road: towers",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.2165,
-        "lng": 55.28,
-        "label": "Sheikh Zayed Road"
-      },
-      "subject": {
-        "lat": 25.2165,
-        "lng": 55.28,
-        "label": "Sheikh Zayed Road"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_065.jpg",
-      "src": "/archive/arina_2010_065.jpg",
-      "emirate": "dubai",
-      "place": "szr",
-      "scene": "towers",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
       "id": "arina_2010_066",
       "year": 2010,
       "kind": "ground",
@@ -3679,33 +3259,6 @@
       "src": "/archive/arina_2010_066.jpg",
       "emirate": "dubai",
       "place": "emirates_towers",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_067",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Sheikh Zayed Road: towers",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.2165,
-        "lng": 55.28,
-        "label": "Sheikh Zayed Road"
-      },
-      "subject": {
-        "lat": 25.2165,
-        "lng": 55.28,
-        "label": "Sheikh Zayed Road"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_067.jpg",
-      "src": "/archive/arina_2010_067.jpg",
-      "emirate": "dubai",
-      "place": "szr",
-      "scene": "towers",
       "date": "2010-11-23",
       "approx": true
     },
@@ -3759,33 +3312,6 @@
       "src": "/archive/arina_2010_069.jpg",
       "emirate": "dubai",
       "place": "szr",
-      "scene": "road",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_070",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Sheikh Zayed Road, Al Sufouh: road",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1,
-        "lng": 55.169,
-        "label": "Sheikh Zayed Road, Al Sufouh"
-      },
-      "subject": {
-        "lat": 25.1,
-        "lng": 55.169,
-        "label": "Sheikh Zayed Road, Al Sufouh"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_070.jpg",
-      "src": "/archive/arina_2010_070.jpg",
-      "emirate": "dubai",
-      "place": "szr_south",
       "scene": "road",
       "date": "2010-11-23",
       "approx": true
@@ -3872,60 +3398,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_076",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Atlantis The Palm: aquarium",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1305,
-        "lng": 55.1172,
-        "label": "Atlantis The Palm"
-      },
-      "subject": {
-        "lat": 25.1305,
-        "lng": 55.1172,
-        "label": "Atlantis The Palm"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_076.jpg",
-      "src": "/archive/arina_2010_076.jpg",
-      "emirate": "dubai",
-      "place": "atlantis",
-      "scene": "aquarium",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_077",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Atlantis The Palm: aquarium",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1305,
-        "lng": 55.1172,
-        "label": "Atlantis The Palm"
-      },
-      "subject": {
-        "lat": 25.1305,
-        "lng": 55.1172,
-        "label": "Atlantis The Palm"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_077.jpg",
-      "src": "/archive/arina_2010_077.jpg",
-      "emirate": "dubai",
-      "place": "atlantis",
-      "scene": "aquarium",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
       "id": "arina_2010_079",
       "year": 2010,
       "kind": "ground",
@@ -3946,33 +3418,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_2010_079.jpg",
       "src": "/archive/arina_2010_079.jpg",
-      "emirate": "dubai",
-      "place": "atlantis",
-      "scene": "aquarium",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_080",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Atlantis The Palm: aquarium",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1305,
-        "lng": 55.1172,
-        "label": "Atlantis The Palm"
-      },
-      "subject": {
-        "lat": 25.1305,
-        "lng": 55.1172,
-        "label": "Atlantis The Palm"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_080.jpg",
-      "src": "/archive/arina_2010_080.jpg",
       "emirate": "dubai",
       "place": "atlantis",
       "scene": "aquarium",
@@ -4224,61 +3669,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_094",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Burj Khalifa: from above",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_094.jpg",
-      "src": "/archive/arina_2010_094.jpg",
-      "emirate": "dubai",
-      "place": "burj_khalifa",
-      "at": "fountain",
-      "scene": "above",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_096",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Fountain: at night",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_096.jpg",
-      "src": "/archive/arina_2010_096.jpg",
-      "emirate": "dubai",
-      "place": "fountain",
-      "scene": "night",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
       "id": "arina_2010_097",
       "year": 2010,
       "kind": "ground",
@@ -4299,33 +3689,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_2010_097.jpg",
       "src": "/archive/arina_2010_097.jpg",
-      "emirate": "dubai",
-      "place": "fountain",
-      "scene": "night",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_098",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Fountain: at night",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_098.jpg",
-      "src": "/archive/arina_2010_098.jpg",
       "emirate": "dubai",
       "place": "fountain",
       "scene": "night",
@@ -4414,33 +3777,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_102",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Fountain: at night",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_102.jpg",
-      "src": "/archive/arina_2010_102.jpg",
-      "emirate": "dubai",
-      "place": "fountain",
-      "scene": "night",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
       "id": "arina_2010_103",
       "year": 2010,
       "kind": "ground",
@@ -4468,33 +3804,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_104",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Fountain: at night",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_104.jpg",
-      "src": "/archive/arina_2010_104.jpg",
-      "emirate": "dubai",
-      "place": "fountain",
-      "scene": "night",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
       "id": "arina_2010_105",
       "year": 2010,
       "kind": "ground",
@@ -4515,60 +3824,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_2010_105.jpg",
       "src": "/archive/arina_2010_105.jpg",
-      "emirate": "dubai",
-      "place": "fountain",
-      "scene": "night",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_106",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Fountain: at night",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_106.jpg",
-      "src": "/archive/arina_2010_106.jpg",
-      "emirate": "dubai",
-      "place": "fountain",
-      "scene": "night",
-      "date": "2010-11-23",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_107",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Fountain: at night",
-      "note": "November 23, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_107.jpg",
-      "src": "/archive/arina_2010_107.jpg",
       "emirate": "dubai",
       "place": "fountain",
       "scene": "night",
@@ -4819,60 +4074,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_122",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Al Aqah beach: flowers",
-      "note": "November 24, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.4985,
-        "lng": 56.3605,
-        "label": "Al Aqah beach"
-      },
-      "subject": {
-        "lat": 25.4985,
-        "lng": 56.3605,
-        "label": "Al Aqah beach"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_122.jpg",
-      "src": "/archive/arina_2010_122.jpg",
-      "emirate": "fujairah",
-      "place": "al_aqah",
-      "scene": "flowers",
-      "date": "2010-11-24",
-      "approx": true
-    },
-    {
-      "id": "arina_2010_123",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Al Aqah beach: flowers",
-      "note": "November 24, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.4985,
-        "lng": 56.3605,
-        "label": "Al Aqah beach"
-      },
-      "subject": {
-        "lat": 25.4985,
-        "lng": 56.3605,
-        "label": "Al Aqah beach"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_123.jpg",
-      "src": "/archive/arina_2010_123.jpg",
-      "emirate": "fujairah",
-      "place": "al_aqah",
-      "scene": "flowers",
-      "date": "2010-11-24",
-      "approx": true
-    },
-    {
       "id": "arina_2010_125",
       "year": 2010,
       "kind": "ground",
@@ -5062,33 +4263,6 @@
       "approx": true
     },
     {
-      "id": "arina_2010_137",
-      "year": 2010,
-      "kind": "ground",
-      "title": "Dubai Fountain: by day",
-      "note": "November 26, 2010. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "subject": {
-        "lat": 25.1957,
-        "lng": 55.275,
-        "label": "Dubai Fountain"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2010_137.jpg",
-      "src": "/archive/arina_2010_137.jpg",
-      "emirate": "dubai",
-      "place": "fountain",
-      "scene": "daytime",
-      "date": "2010-11-26",
-      "approx": true
-    },
-    {
       "id": "arina_2010_141",
       "year": 2010,
       "kind": "ground",
@@ -5251,33 +4425,6 @@
       "approx": true
     },
     {
-      "id": "arina_2012_149",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Jumeirah Beach: writing on the sand",
-      "note": "December 8, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.231,
-        "lng": 55.259,
-        "label": "Jumeirah Beach"
-      },
-      "subject": {
-        "lat": 25.231,
-        "lng": 55.259,
-        "label": "Jumeirah Beach"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_149.jpg",
-      "src": "/archive/arina_2012_149.jpg",
-      "emirate": "dubai",
-      "place": "jumeirah_beach",
-      "scene": "sand",
-      "date": "2012-12-08",
-      "approx": true
-    },
-    {
       "id": "arina_2012_150",
       "year": 2012,
       "kind": "ground",
@@ -5302,32 +4449,6 @@
       "place": "jumeirah_beach",
       "scene": "beach",
       "date": "2012-12-08",
-      "approx": true
-    },
-    {
-      "id": "arina_2012_151",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Deira Clocktower",
-      "note": "December 10, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.262,
-        "lng": 55.3275,
-        "label": "Deira Clocktower"
-      },
-      "subject": {
-        "lat": 25.262,
-        "lng": 55.3275,
-        "label": "Deira Clocktower"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_151.jpg",
-      "src": "/archive/arina_2012_151.jpg",
-      "emirate": "dubai",
-      "place": "deira_clock",
-      "date": "2012-12-10",
       "approx": true
     },
     {
@@ -5462,33 +4583,6 @@
       "approx": true
     },
     {
-      "id": "arina_2012_160",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Burj Khalifa",
-      "note": "December 11, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.196,
-        "lng": 55.275,
-        "label": "Downtown Dubai"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_160.jpg",
-      "src": "/archive/arina_2012_160.jpg",
-      "emirate": "dubai",
-      "place": "downtown",
-      "at": "burj_khalifa",
-      "date": "2012-12-11",
-      "approx": true
-    },
-    {
       "id": "arina_2012_161",
       "year": 2012,
       "kind": "ground",
@@ -5543,88 +4637,6 @@
       "approx": true
     },
     {
-      "id": "arina_2012_164",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Burj Khalifa: at night",
-      "note": "December 11, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1925,
-        "lng": 55.2768,
-        "label": "Old Town, Downtown Dubai"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_164.jpg",
-      "src": "/archive/arina_2012_164.jpg",
-      "emirate": "dubai",
-      "place": "old_town",
-      "at": "burj_khalifa",
-      "scene": "night",
-      "date": "2012-12-11",
-      "approx": true
-    },
-    {
-      "id": "arina_2012_169",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Dubai Mall: aquarium",
-      "note": "December 11, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1975,
-        "lng": 55.279,
-        "label": "Dubai Mall"
-      },
-      "subject": {
-        "lat": 25.1975,
-        "lng": 55.279,
-        "label": "Dubai Mall"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_169.jpg",
-      "src": "/archive/arina_2012_169.jpg",
-      "emirate": "dubai",
-      "place": "dubai_mall",
-      "scene": "aquarium",
-      "date": "2012-12-11",
-      "approx": true
-    },
-    {
-      "id": "arina_2012_170",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Dubai Mall: aquarium",
-      "note": "December 11, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1975,
-        "lng": 55.279,
-        "label": "Dubai Mall"
-      },
-      "subject": {
-        "lat": 25.1975,
-        "lng": 55.279,
-        "label": "Dubai Mall"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_170.jpg",
-      "src": "/archive/arina_2012_170.jpg",
-      "emirate": "dubai",
-      "place": "dubai_mall",
-      "scene": "aquarium",
-      "date": "2012-12-11",
-      "approx": true
-    },
-    {
       "id": "arina_2012_171",
       "year": 2012,
       "kind": "ground",
@@ -5649,60 +4661,6 @@
       "place": "dubai_mall",
       "scene": "aquarium",
       "date": "2012-12-11",
-      "approx": true
-    },
-    {
-      "id": "arina_2012_172",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Aquaventure, Atlantis: aquarium",
-      "note": "December 12, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1325,
-        "lng": 55.118,
-        "label": "Aquaventure, Atlantis"
-      },
-      "subject": {
-        "lat": 25.1325,
-        "lng": 55.118,
-        "label": "Aquaventure, Atlantis"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_172.jpg",
-      "src": "/archive/arina_2012_172.jpg",
-      "emirate": "dubai",
-      "place": "aquaventure",
-      "scene": "aquarium",
-      "date": "2012-12-12",
-      "approx": true
-    },
-    {
-      "id": "arina_2012_173",
-      "year": 2012,
-      "kind": "ground",
-      "title": "Aquaventure, Atlantis: aquarium",
-      "note": "December 12, 2012. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1325,
-        "lng": 55.118,
-        "label": "Aquaventure, Atlantis"
-      },
-      "subject": {
-        "lat": 25.1325,
-        "lng": 55.118,
-        "label": "Aquaventure, Atlantis"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2012_173.jpg",
-      "src": "/archive/arina_2012_173.jpg",
-      "emirate": "dubai",
-      "place": "aquaventure",
-      "scene": "aquarium",
-      "date": "2012-12-12",
       "approx": true
     },
     {
@@ -5977,33 +4935,6 @@
       "place": "downtown",
       "scene": "lit_animals",
       "date": "2017-04-09",
-      "approx": true
-    },
-    {
-      "id": "arina_2017_190",
-      "year": 2017,
-      "kind": "ground",
-      "title": "Dubai Mall: aquarium",
-      "note": "April 10, 2017. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.1975,
-        "lng": 55.279,
-        "label": "Dubai Mall"
-      },
-      "subject": {
-        "lat": 25.1975,
-        "lng": 55.279,
-        "label": "Dubai Mall"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2017_190.jpg",
-      "src": "/archive/arina_2017_190.jpg",
-      "emirate": "dubai",
-      "place": "dubai_mall",
-      "scene": "aquarium",
-      "date": "2017-04-10",
       "approx": true
     },
     {
@@ -6794,32 +5725,6 @@
       "date": "2023-02-11"
     },
     {
-      "id": "arina_2023_225",
-      "year": 2023,
-      "kind": "ground",
-      "title": "Dubai Marina beach: sunset",
-      "note": "February 11, 2023.",
-      "shotFrom": {
-        "lat": 25.0717,
-        "lng": 55.1238,
-        "label": "Dubai Marina beach"
-      },
-      "subject": {
-        "lat": 25.0713,
-        "lng": 55.1224,
-        "label": "Dubai Marina beach"
-      },
-      "bearing": 254,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2023_225.jpg",
-      "src": "/archive/arina_2023_225.jpg",
-      "emirate": "dubai",
-      "place": "marina_beach",
-      "scene": "sunset",
-      "date": "2023-02-11"
-    },
-    {
       "id": "arina_2023_226",
       "year": 2023,
       "kind": "ground",
@@ -6979,33 +5884,6 @@
       "date": "2023-02-12"
     },
     {
-      "id": "arina_2023_232",
-      "year": 2023,
-      "kind": "ground",
-      "title": "Sea off Dubai Marina: from a yacht",
-      "note": "February 12, 2023.",
-      "shotFrom": {
-        "lat": 25.0825,
-        "lng": 55.125,
-        "label": "Sea off Dubai Marina"
-      },
-      "subject": {
-        "lat": 25.08,
-        "lng": 55.14,
-        "label": "Dubai Marina"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2023_232.jpg",
-      "src": "/archive/arina_2023_232.jpg",
-      "emirate": "dubai",
-      "place": "marina_sea",
-      "at": "marina",
-      "scene": "yacht",
-      "date": "2023-02-12"
-    },
-    {
       "id": "arina_2023_233",
       "year": 2023,
       "kind": "ground",
@@ -7052,32 +5930,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_2023_234.jpg",
       "src": "/archive/arina_2023_234.jpg",
-      "emirate": "dubai",
-      "place": "marina_beach",
-      "scene": "birds",
-      "date": "2023-02-26"
-    },
-    {
-      "id": "arina_2023_236",
-      "year": 2023,
-      "kind": "ground",
-      "title": "Dubai Marina beach: birds",
-      "note": "February 26, 2023.",
-      "shotFrom": {
-        "lat": 25.0714,
-        "lng": 55.1238,
-        "label": "Dubai Marina beach"
-      },
-      "subject": {
-        "lat": 25.0725,
-        "lng": 55.1229,
-        "label": "Dubai Marina beach"
-      },
-      "bearing": 322,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2023_236.jpg",
-      "src": "/archive/arina_2023_236.jpg",
       "emirate": "dubai",
       "place": "marina_beach",
       "scene": "birds",
@@ -12844,32 +11696,6 @@
       "date": "2024-12-20"
     },
     {
-      "id": "arina_2024_479",
-      "year": 2024,
-      "kind": "ground",
-      "title": "Dubai Marina: from a yacht",
-      "note": "December 20, 2024.",
-      "shotFrom": {
-        "lat": 25.0706,
-        "lng": 55.1286,
-        "label": "Dubai Marina"
-      },
-      "subject": {
-        "lat": 25.0712,
-        "lng": 55.1273,
-        "label": "Dubai Marina"
-      },
-      "bearing": 296,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2024_479.jpg",
-      "src": "/archive/arina_2024_479.jpg",
-      "emirate": "dubai",
-      "place": "marina",
-      "scene": "yacht",
-      "date": "2024-12-20"
-    },
-    {
       "id": "arina_2024_480",
       "year": 2024,
       "kind": "ground",
@@ -13030,33 +11856,6 @@
       "date": "2024-12-28"
     },
     {
-      "id": "arina_2025_488",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Burj Khalifa: New Year fireworks",
-      "note": "January 1, 2025.",
-      "shotFrom": {
-        "lat": 25.1927,
-        "lng": 55.2738,
-        "label": "Old Town, Downtown Dubai"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": 30,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_488.jpg",
-      "src": "/archive/arina_2025_488.jpg",
-      "emirate": "dubai",
-      "place": "old_town",
-      "at": "burj_khalifa",
-      "scene": "fireworks",
-      "date": "2025-01-01"
-    },
-    {
       "id": "arina_2025_489",
       "year": 2025,
       "kind": "ground",
@@ -13104,60 +11903,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_2025_490.jpg",
       "src": "/archive/arina_2025_490.jpg",
-      "emirate": "dubai",
-      "place": "old_town",
-      "at": "burj_khalifa",
-      "scene": "fireworks",
-      "date": "2025-01-01"
-    },
-    {
-      "id": "arina_2025_491",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Burj Khalifa: New Year fireworks",
-      "note": "January 1, 2025.",
-      "shotFrom": {
-        "lat": 25.1927,
-        "lng": 55.2738,
-        "label": "Old Town, Downtown Dubai"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": 26,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_491.jpg",
-      "src": "/archive/arina_2025_491.jpg",
-      "emirate": "dubai",
-      "place": "old_town",
-      "at": "burj_khalifa",
-      "scene": "fireworks",
-      "date": "2025-01-01"
-    },
-    {
-      "id": "arina_2025_492",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Burj Khalifa: New Year fireworks",
-      "note": "January 1, 2025.",
-      "shotFrom": {
-        "lat": 25.1929,
-        "lng": 55.274,
-        "label": "Old Town, Downtown Dubai"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": 28,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_492.jpg",
-      "src": "/archive/arina_2025_492.jpg",
       "emirate": "dubai",
       "place": "old_town",
       "at": "burj_khalifa",
@@ -13349,32 +12094,6 @@
       "date": "2025-02-02"
     },
     {
-      "id": "arina_2025_500",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Hajar Mountains, Al Hayl: storm clouds",
-      "note": "February 2, 2025.",
-      "shotFrom": {
-        "lat": 25.1079,
-        "lng": 56.2212,
-        "label": "Hajar Mountains, Al Hayl"
-      },
-      "subject": {
-        "lat": 25.1072,
-        "lng": 56.2199,
-        "label": "Hajar Mountains, Al Hayl"
-      },
-      "bearing": 239,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_500.jpg",
-      "src": "/archive/arina_2025_500.jpg",
-      "emirate": "fujairah",
-      "place": "al_hayl",
-      "scene": "storm",
-      "date": "2025-02-02"
-    },
-    {
       "id": "arina_2025_501",
       "year": 2025,
       "kind": "ground",
@@ -13400,58 +12119,6 @@
       "scene": "mountains",
       "date": "2025-02-02",
       "approx": true
-    },
-    {
-      "id": "arina_2025_502",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Hajar Mountains, Al Hayl: mountains",
-      "note": "February 2, 2025.",
-      "shotFrom": {
-        "lat": 25.1092,
-        "lng": 56.2232,
-        "label": "Hajar Mountains, Al Hayl"
-      },
-      "subject": {
-        "lat": 25.1088,
-        "lng": 56.2246,
-        "label": "Hajar Mountains, Al Hayl"
-      },
-      "bearing": 107,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_502.jpg",
-      "src": "/archive/arina_2025_502.jpg",
-      "emirate": "fujairah",
-      "place": "al_hayl",
-      "scene": "mountains",
-      "date": "2025-02-02"
-    },
-    {
-      "id": "arina_2025_503",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Hajar Mountains, Al Hayl: mountains",
-      "note": "February 2, 2025.",
-      "shotFrom": {
-        "lat": 25.1097,
-        "lng": 56.2233,
-        "label": "Hajar Mountains, Al Hayl"
-      },
-      "subject": {
-        "lat": 25.109,
-        "lng": 56.2246,
-        "label": "Hajar Mountains, Al Hayl"
-      },
-      "bearing": 120,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_503.jpg",
-      "src": "/archive/arina_2025_503.jpg",
-      "emirate": "fujairah",
-      "place": "al_hayl",
-      "scene": "mountains",
-      "date": "2025-02-02"
     },
     {
       "id": "arina_2025_504",
@@ -14363,33 +13030,6 @@
       "approx": true
     },
     {
-      "id": "arina_2025_552",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Al Jaddaf Waterfront: skyline",
-      "note": "August 10, 2025.",
-      "shotFrom": {
-        "lat": 25.2059,
-        "lng": 55.322,
-        "label": "Al Jaddaf Waterfront"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": 260,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_552.jpg",
-      "src": "/archive/arina_2025_552.jpg",
-      "emirate": "dubai",
-      "place": "jaddaf_waterfront",
-      "at": "burj_khalifa",
-      "scene": "skyline",
-      "date": "2025-08-10"
-    },
-    {
       "id": "arina_2025_553",
       "year": 2025,
       "kind": "ground",
@@ -14410,33 +13050,6 @@
       "license": "Used with permission",
       "sourcePage": "/archive/arina_2025_553.jpg",
       "src": "/archive/arina_2025_553.jpg",
-      "emirate": "dubai",
-      "place": "jaddaf_waterfront",
-      "at": "burj_khalifa",
-      "scene": "skyline",
-      "date": "2025-08-10"
-    },
-    {
-      "id": "arina_2025_554",
-      "year": 2025,
-      "kind": "ground",
-      "title": "Al Jaddaf Waterfront: skyline",
-      "note": "August 10, 2025.",
-      "shotFrom": {
-        "lat": 25.2058,
-        "lng": 55.322,
-        "label": "Al Jaddaf Waterfront"
-      },
-      "subject": {
-        "lat": 25.1972,
-        "lng": 55.2744,
-        "label": "Burj Khalifa"
-      },
-      "bearing": 260,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2025_554.jpg",
-      "src": "/archive/arina_2025_554.jpg",
       "emirate": "dubai",
       "place": "jaddaf_waterfront",
       "at": "burj_khalifa",
@@ -16191,32 +14804,6 @@
       "date": "2026-03-28"
     },
     {
-      "id": "arina_2026_634",
-      "year": 2026,
-      "kind": "ground",
-      "title": "Hatta: sunset",
-      "note": "March 28, 2026.",
-      "shotFrom": {
-        "lat": 24.8043,
-        "lng": 56.1348,
-        "label": "Hatta"
-      },
-      "subject": {
-        "lat": 24.8036,
-        "lng": 56.1335,
-        "label": "Hatta"
-      },
-      "bearing": 240,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2026_634.jpg",
-      "src": "/archive/arina_2026_634.jpg",
-      "emirate": "dubai",
-      "place": "hatta",
-      "scene": "sunset",
-      "date": "2026-03-28"
-    },
-    {
       "id": "arina_2026_635",
       "year": 2026,
       "kind": "ground",
@@ -16452,33 +15039,6 @@
       "place": "address_jbr",
       "scene": "infinity",
       "date": "2026-04-27"
-    },
-    {
-      "id": "arina_2026_644",
-      "year": 2026,
-      "kind": "ground",
-      "title": "Abu Dhabi Corniche, east end: through the window",
-      "note": "May 2, 2026. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 24.4985,
-        "lng": 54.3695,
-        "label": "Abu Dhabi Corniche, east end"
-      },
-      "subject": {
-        "lat": 24.4985,
-        "lng": 54.3695,
-        "label": "Abu Dhabi Corniche, east end"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2026_644.jpg",
-      "src": "/archive/arina_2026_644.jpg",
-      "emirate": "abu_dhabi",
-      "place": "ad_corniche_east",
-      "scene": "window",
-      "date": "2026-05-02",
-      "approx": true
     },
     {
       "id": "arina_2026_645",
@@ -16982,60 +15542,6 @@
       "place": "jlt",
       "scene": "lake",
       "date": "2026-06-28"
-    },
-    {
-      "id": "arina_2026_664",
-      "year": 2026,
-      "kind": "ground",
-      "title": "Deira: from a plane",
-      "note": "August 9, 2026. The place on the map is approximate.",
-      "shotFrom": {
-        "lat": 25.272,
-        "lng": 55.318,
-        "label": "Deira"
-      },
-      "subject": {
-        "lat": 25.272,
-        "lng": 55.318,
-        "label": "Deira"
-      },
-      "bearing": null,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2026_664.jpg",
-      "src": "/archive/arina_2026_664.jpg",
-      "emirate": "dubai",
-      "place": "deira",
-      "scene": "plane",
-      "date": "2026-08-09",
-      "approx": true
-    },
-    {
-      "id": "arina_2026_665",
-      "year": 2026,
-      "kind": "ground",
-      "title": "Deira: from a plane",
-      "note": "August 9, 2026.",
-      "shotFrom": {
-        "lat": 25.2778,
-        "lng": 55.3236,
-        "label": "Deira"
-      },
-      "subject": {
-        "lat": 25.196,
-        "lng": 55.275,
-        "label": "Downtown Dubai"
-      },
-      "bearing": 214,
-      "credit": "Arina Borovik",
-      "license": "Used with permission",
-      "sourcePage": "/archive/arina_2026_665.jpg",
-      "src": "/archive/arina_2026_665.jpg",
-      "emirate": "dubai",
-      "place": "deira",
-      "at": "downtown",
-      "scene": "plane",
-      "date": "2026-08-09"
     },
     {
       "id": "arina_2026_666",

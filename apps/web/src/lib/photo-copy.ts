@@ -127,12 +127,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "У Голубого рынка",
       at: "Рынок",
     },
-    fujairah_beach: {
-      title: "Побережье Фуджейры",
-      note: "Восточный берег ОАЭ.",
-      from: "Берег Фуджейры",
-      at: "Пляж",
-    },
     al_ain_oasis: {
       title: "Оазис Аль-Айн",
       note: "Внутри эмирата Абу-Даби: финиковые пальмы и афладж, не побережье.",
@@ -250,12 +244,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     arina_downtown_haze: {
       title: "Даунтаун в дымке, вид из Дубай-Крик-Харбор",
       note: "Бурдж-Халифа и башни Даунтауна за Криком туманным январским утром.",
-      from: "Дубай-Крик-Харбор",
-      at: "Даунтаун Дубая",
-    },
-    arina_downtown_night: {
-      title: "Ночной Даунтаун из Крик-Харбор",
-      note: "Бурдж-Халифа и силуэт Даунтауна за Криком, декабрь 2024.",
       from: "Дубай-Крик-Харбор",
       at: "Даунтаун Дубая",
     },
@@ -723,12 +711,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "قرب السوق الأزرق",
       at: "السوق",
     },
-    fujairah_beach: {
-      title: "ساحل الفجيرة",
-      note: "الساحل الشرقي للإمارات.",
-      from: "ساحل الفجيرة",
-      at: "الشاطئ",
-    },
     al_ain_oasis: {
       title: "واحة العين",
       note: "داخل إمارة أبوظبي: نخيل وأفلاج، لا الساحل.",
@@ -846,12 +828,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     arina_downtown_haze: {
       title: "وسط دبي في الضباب من مرسى خور دبي",
       note: "برج خليفة وأبراج وسط المدينة عبر الخور في صباح ضبابي من يناير.",
-      from: "مرسى خور دبي",
-      at: "وسط مدينة دبي",
-    },
-    arina_downtown_night: {
-      title: "وسط دبي ليلاً من مرسى الخور",
-      note: "برج خليفة وأفق وسط المدينة عبر الخور، ديسمبر 2024.",
       from: "مرسى خور دبي",
       at: "وسط مدينة دبي",
     },
@@ -1319,12 +1295,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Junto al Zoco Azul",
       at: "Zoco",
     },
-    fujairah_beach: {
-      title: "Costa de Fuyaira",
-      note: "La costa este de los EAU.",
-      from: "Costa de Fuyaira",
-      at: "Playa",
-    },
     al_ain_oasis: {
       title: "Oasis de Al Ain",
       note: "En el interior de Abu Dabi: palmeras datileras y aflaj, no la costa.",
@@ -1442,12 +1412,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     arina_downtown_haze: {
       title: "Downtown entre la bruma, desde Dubai Creek Harbour",
       note: "El Burj Khalifa y las torres de Downtown al otro lado de la ría, una mañana brumosa de enero.",
-      from: "Dubai Creek Harbour",
-      at: "Downtown Dubái",
-    },
-    arina_downtown_night: {
-      title: "Downtown Dubái de noche, desde Creek Harbour",
-      note: "El Burj Khalifa y el perfil de Downtown al otro lado de la ría, diciembre de 2024.",
       from: "Dubai Creek Harbour",
       at: "Downtown Dubái",
     },
@@ -1915,12 +1879,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Près du Souk bleu",
       at: "Souk",
     },
-    fujairah_beach: {
-      title: "Côte de Foujaïrah",
-      note: "La côte est des EAU.",
-      from: "Côte de Foujaïrah",
-      at: "Plage",
-    },
     al_ain_oasis: {
       title: "Oasis d’Al Aïn",
       note: "À l’intérieur des terres, émirat d’Abou Dabi\u00a0: palmiers dattiers et aflaj, loin de la côte.",
@@ -2038,12 +1996,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     arina_downtown_haze: {
       title: "Downtown dans la brume, depuis Dubai Creek Harbour",
       note: "Burj Khalifa et les tours de Downtown de l’autre côté de la crique, un matin brumeux de janvier.",
-      from: "Dubai Creek Harbour",
-      at: "Downtown Dubaï",
-    },
-    arina_downtown_night: {
-      title: "Downtown Dubaï la nuit, depuis Creek Harbour",
-      note: "Burj Khalifa et la silhouette de Downtown de l’autre côté de la crique, décembre 2024.",
       from: "Dubai Creek Harbour",
       at: "Downtown Dubaï",
     },
@@ -2511,12 +2463,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "ब्लू सूक़ के पास",
       at: "सूक़",
     },
-    fujairah_beach: {
-      title: "फ़ुजैरा तट",
-      note: "यूएई का पूर्वी तट।",
-      from: "फ़ुजैरा तट",
-      at: "समुद्र तट",
-    },
     al_ain_oasis: {
       title: "अल ऐन ओएसिस",
       note: "अबू धाबी का भीतरी इलाका: खजूर के पेड़ और अफ़लाज, तट नहीं।",
@@ -2634,12 +2580,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     arina_downtown_haze: {
       title: "धुंध में डाउनटाउन, दुबई क्रीक हार्बर से",
       note: "जनवरी की धुंधली सुबह क्रीक के पार बुर्ज ख़लीफ़ा और डाउनटाउन के टावर।",
-      from: "दुबई क्रीक हार्बर",
-      at: "डाउनटाउन दुबई",
-    },
-    arina_downtown_night: {
-      title: "रात में डाउनटाउन दुबई, क्रीक हार्बर से",
-      note: "क्रीक के पार बुर्ज ख़लीफ़ा और डाउनटाउन की स्काईलाइन, दिसंबर 2024।",
       from: "दुबई क्रीक हार्बर",
       at: "डाउनटाउन दुबई",
     },
@@ -3107,12 +3047,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "بلیو سوق کے قریب",
       at: "سوق",
     },
-    fujairah_beach: {
-      title: "فجیرہ کا ساحل",
-      note: "یو اے ای کا مشرقی ساحل۔",
-      from: "فجیرہ کا ساحل",
-      at: "ساحل",
-    },
     al_ain_oasis: {
       title: "العین نخلستان",
       note: "ابوظہبی کا اندرونی علاقہ: کھجور کے درخت اور افلاج، ساحل نہیں۔",
@@ -3230,12 +3164,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     arina_downtown_haze: {
       title: "دھند میں ڈاؤن ٹاؤن، دبئی کریک ہاربر سے",
       note: "جنوری کی دھندلی صبح کریک کے پار برج خلیفہ اور ڈاؤن ٹاؤن کے ٹاور۔",
-      from: "دبئی کریک ہاربر",
-      at: "ڈاؤن ٹاؤن دبئی",
-    },
-    arina_downtown_night: {
-      title: "رات میں ڈاؤن ٹاؤن دبئی، کریک ہاربر سے",
-      note: "کریک کے پار برج خلیفہ اور ڈاؤن ٹاؤن کا منظر، دسمبر 2024۔",
       from: "دبئی کریک ہاربر",
       at: "ڈاؤن ٹاؤن دبئی",
     },
@@ -3703,12 +3631,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "蓝色集市附近",
       at: "集市",
     },
-    fujairah_beach: {
-      title: "富查伊拉海岸",
-      note: "阿联酋东海岸。",
-      from: "富查伊拉海岸",
-      at: "海滩",
-    },
     al_ain_oasis: {
       title: "艾因绿洲",
       note: "阿布扎比内陆：椰枣林和法拉吉水渠，不在海边。",
@@ -3826,12 +3748,6 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
     arina_downtown_haze: {
       title: "从迪拜河港远眺薄雾中的市中心",
       note: "一月的雾霭清晨，隔着迪拜河望见哈利法塔和市中心的高楼。",
-      from: "迪拜河港",
-      at: "迪拜市中心",
-    },
-    arina_downtown_night: {
-      title: "从迪拜河港看夜色中的迪拜市中心",
-      note: "隔河望见哈利法塔和市中心的天际线，2024 年 12 月。",
       from: "迪拜河港",
       at: "迪拜市中心",
     },
