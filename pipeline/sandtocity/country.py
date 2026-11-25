@@ -427,6 +427,35 @@ def _with_margin(out_dir: Path, cx: int, cy: int, year: int) -> np.ndarray:
     return np.where(np.isfinite(out), out, np.where(_ring(P, m), edge, np.nan))
 
 
+def _pan_margin(pan_dir: Path, cx: int, cy: int, m: int) -> np.ndarray | None:
+    """The chunk's 15 m band (pan.py, twice the chunk grid) with ``m`` px round it. Its own, mirrored:
+    every chunk's band has its own brightness scale, so a neighbour's pixels drew a line there."""
+    f = pan_dir / f"{cx}_{cy}.npy"
+    return np.pad(np.load(f), m, mode="reflect") if f.exists() else None
+
+
+def _fine_chunk(fine_dir: Path, cx: int, cy: int, m: int) -> np.ndarray | None:
+    """The 10 m colour (layer_avnir.py: zoom-11 chunks, zoom-14 pixels) under one zoom-9 chunk, with
+    ``m`` px of its neighbours; None where nothing is built."""
+    n = 2048
+    size = 4 * n
+    out = np.full((3, size + 2 * m, size + 2 * m), np.nan, "float32")
+    found = False
+    for x in range(cx * 4 - 1, cx * 4 + 5):
+        for y in range(cy * 4 - 1, cy * 4 + 5):
+            f = fine_dir / f"{x}_{y}.npy"
+            if not f.exists():
+                continue
+            found = True
+            left, top = (x - cx * 4) * n + m, (y - cy * 4) * n + m
+            x0, y0 = max(left, 0), max(top, 0)
+            x1, y1 = min(left + n, out.shape[2]), min(top + n, out.shape[1])
+            if x1 > x0 and y1 > y0:
+                a = np.load(f, mmap_mode="r")
+                out[:, y0:y1, x0:x1] = a[:, y0 - top : y1 - top, x0 - left : x1 - left]
+    return out if found else None
+
+
 def _ring(p: int, m: int) -> np.ndarray:
     ring = np.ones((p + 2 * m, p + 2 * m), bool)
     ring[m:-m, m:-m] = False
@@ -444,13 +473,12 @@ def write_pmtiles(
     sea: bool = False,
     look: dict | None = None,
     feather: float = 0.0,
+    pan_dir: Path | None = None,
+    fine_dir: Path | None = None,
 ) -> int:
     """``look``: the city's look (look.py), shared with the place frames drawn inside it: the
     year's line onto the common scale, its stretch and the frames' unsharp mask, instead of this
     year's own limits."""
-    from pmtiles.tile import Compression, TileType, zxy_to_tileid
-    from pmtiles.writer import Writer
-
     from .look import limits as look_limits
     from .look import to_common
 
@@ -463,15 +491,9 @@ def write_pmtiles(
     # Landsat is drawn one zoom finer than its chunks: smoother edges, and WebP's half-size colour
     # is then the chunk's own pixel. Sentinel-2 stays at zoom 14 (one more would be 6 GB).
     up = 2 if SENSOR == "landsat" else 1
-    top_z = MAX_Z + up - 1
-    tiles: dict[int, bytes] = {}
-    level9: dict[tuple[int, int], np.ndarray] = {}
-
-    def put(z: int, x: int, y: int, tile: np.ndarray) -> None:
-        data = _webp(tile)
-        if data:
-            tiles[zxy_to_tileid(z, x, y)] = data
-
+    if fine_dir:
+        up = 4  # AVNIR-2 winters: the zoom of the Sentinel-2 ones
+    top_z = MAX_Z + {1: 0, 2: 1, 4: 2}[up]
     present = [(cx, cy) for cx, cy in chunks(bbox) if (out_dir / f"{cx}_{cy}.npy").exists()]
     # The layer's outer edge: the chunks it is cut from, not the region's box.
     edge = (
@@ -480,23 +502,80 @@ def write_pmtiles(
         _tile_lonlat(max(c[0] for c in present), 0, CHUNK_Z)[2],
         _tile_lonlat(0, min(c[1] for c in present), CHUNK_Z)[3],
     )
-    for cx, cy in present:
+
+    def draw(cx: int, cy: int) -> np.ndarray:
         comp = _with_margin(out_dir, cx, cy, year)
         comp = smooth_sea(comp) if sea else comp
         if up > 1:
             comp = detail.upsample(comp, up)
         red = comp[0]
+        metres = WORLD / 2 ** (top_z + 8) * math.cos(math.radians(_tile_lonlat(cx, cy, CHUNK_Z)[1]))
+        band = _pan_margin(pan_dir, cx, cy, MARGIN * 2) if pan_dir and up > 1 else None
+        if band is not None:
+            if up == 4:
+                band = detail.upsample(band[None], 2)[0]
+            comp = detail.add_pan(comp, band, metres)
+        ten = _fine_chunk(fine_dir, cx, cy, MARGIN * up) if fine_dir else None
+        if ten is not None:
+            comp = detail.add_fine(comp, ten, metres)
         if look:
             comp = to_common(look, year, comp)
         img = _rgba(comp, lo, hi, gamma)
         if look:
             how = detail.LAYER_S2 if SENSOR == "s2" else detail.LAYER_LANDSAT
+            if band is not None:
+                how = detail.LAYER_PAN
+            if up == 4:
+                how = detail.LAYER_S2
             rgb = detail.sharpen(img[..., :3], how, detail.land_weight(red))
             img = np.concatenate([rgb, img[..., 3:]], axis=-1)
         m = MARGIN * up
         img = img[m:-m, m:-m]
         if feather:
             img[..., 3] = (img[..., 3] * _fade(cx, cy, img.shape[0], edge, feather)).astype("uint8")
+        return img
+
+    s2 = SENSOR == "s2"
+    return pack(
+        present,
+        draw,
+        top_z,
+        target,
+        bbox,
+        f"{name} {year}",
+        "Contains modified Copernicus Sentinel data"
+        if s2
+        else "Landsat courtesy of the U.S. Geological Survey",
+        f"Sentinel-2 winter {year} median"
+        if s2
+        else f"Landsat winter {year} median, harmonised to OLI",
+    )
+
+
+def pack(
+    present: list[tuple[int, int]],
+    draw,
+    top_z: int,
+    target: Path,
+    bbox,
+    title: str,
+    attribution: str,
+    description: str,
+) -> int:
+    """Cut every chunk's picture (``draw(cx, cy)``: RGBA at ``top_z``) into tiles down to MIN_Z."""
+    from pmtiles.tile import Compression, TileType, zxy_to_tileid
+    from pmtiles.writer import Writer
+
+    tiles: dict[int, bytes] = {}
+    level9: dict[tuple[int, int], np.ndarray] = {}
+
+    def put(z: int, x: int, y: int, tile: np.ndarray) -> None:
+        data = _webp(tile)
+        if data:
+            tiles[zxy_to_tileid(z, x, y)] = data
+
+    for cx, cy in present:
+        img = draw(cx, cy)
         for z in range(top_z, CHUNK_Z - 1, -1):
             n = img.shape[0] // 256
             k = 2 ** (z - CHUNK_Z)
@@ -555,13 +634,9 @@ def write_pmtiles(
                 "center_lat_e7": int((lat0 + lat1) / 2 * 1e7),
             },
             {
-                "name": f"{name} {year}",
-                "attribution": "Contains modified Copernicus Sentinel data"
-                if SENSOR == "s2"
-                else "Landsat courtesy of the U.S. Geological Survey",
-                "description": f"Sentinel-2 winter {year} median"
-                if SENSOR == "s2"
-                else f"Landsat winter {year} median, harmonised to OLI",
+                "name": title,
+                "attribution": attribution,
+                "description": description,
             },
         )
     log.info("→ %s: %d tiles, %.0f MB", target, len(tiles), target.stat().st_size / 1e6)

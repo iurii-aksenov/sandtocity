@@ -37,6 +37,7 @@ FRAME_LANDSAT = Edge(2.2, 1.6, 1.5, 10, 7)
 FRAME_PAN = Edge(1.6, 1.2, 1.5, 10, 5)
 FRAME_S2 = Edge(1.6, 1.4, 1.0, 10, 5)
 LAYER_LANDSAT = Edge(1.5, 1.6, 1.5, 12, 3)  # drawn at twice the chunk grid
+LAYER_PAN = Edge(1.3, 1.2, 1.5, 10, 5)  # the same with the 15 m band: less to add
 LAYER_S2 = Edge(1.2, 1.0, 1.0, 10, 3)
 
 
@@ -99,7 +100,10 @@ def add_pan(rgb: np.ndarray, pan: np.ndarray, metres: float) -> np.ndarray:
     p = np.maximum(full[0], 1e-6)
     low = ndimage.gaussian_filter(p, PAN_SIGMA_M / metres)
     ratio = np.clip(p / np.maximum(low, 1e-6), *PAN_LIMITS)
-    return rgb * (1 + (ratio - 1) * land_weight(rgb[0]) * ok)
+    # Fading in from the shore: at full strength the waterline came out as a string of beads.
+    land = land_weight(rgb[0])
+    land = np.minimum(land, ndimage.gaussian_filter(ndimage.minimum_filter(land, 3), 1.5))
+    return rgb * (1 + (ratio - 1) * land * ok)
 
 
 FINE_SIGMA_M = 45  # coarser than this the colours stay the composite's

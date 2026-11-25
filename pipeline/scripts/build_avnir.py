@@ -40,6 +40,11 @@ MAX_DIFF = 0.045  # reflectance a pixel may differ from Landsat over COARSE
 GROW = 8  # px a cloud is widened by: its thin edge
 MIN_KEEP = 0.2  # a scene that keeps less of the place is a cloudy day
 MIN_CORR = 0.35
+LEVEL = 16  # px
+# Red, green, blue: the sensor's calibration over the sun's irradiance and the air's transmittance, so one
+# number per scene turns its counts into surface reflectance. Fitted freely, a district of grey streets on
+# pink sand came out with teal streets.
+BAND_GAIN = (0.97, 1.0, 1.05)
 
 
 def _warp(a, grid, gbox, how) -> np.ndarray:
@@ -87,7 +92,11 @@ def _fit(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
     return float(k), float(b)
 
 
-def one(path: Path, ref: np.ndarray, gbox) -> tuple[np.ndarray | None, str]:
+def one(
+    path: Path, ref: np.ndarray, gbox, gain: float | None = None, whole: list | None = None
+) -> tuple[np.ndarray | None, str]:
+    """``gain``: the scene's own, the same for the three bands and all over it (layer_avnir.py), instead
+    of a line fitted here per band. ``whole`` gets the scene with nothing masked."""
     with rasterio.open(path) as s:
         a = s.read().astype("float32")
         a[(a == 0)] = np.nan
@@ -113,7 +122,11 @@ def one(path: Path, ref: np.ndarray, gbox) -> tuple[np.ndarray | None, str]:
     out = np.empty_like(a)
     for i in range(3):
         x, y = _smooth(a[i], ok, COARSE), _smooth(ref[i], ok, COARSE)
-        k, b = _fit(x[ok][::7], y[ok][::7])
+        if gain is None:
+            k, b = _fit(x[ok][::7], y[ok][::7])
+        else:
+            k = gain * BAND_GAIN[i]
+            b = float(np.median((y - k * x)[ok][::7]))
         if not 0 < k < 0.02:
             return None, f"gain {k:.4f}"
         out[i] = a[i] * k + b
@@ -125,6 +138,12 @@ def one(path: Path, ref: np.ndarray, gbox) -> tuple[np.ndarray | None, str]:
     share = keep.sum() / ok.sum()
     if share < MIN_KEEP:
         return None, f"cloudy, {share:.0%} left"
+    level = [_smooth(out[i] - ref[i], keep, LEVEL) for i in range(3)] if gain is not None else None
+    if level:
+        # Onto the layer over ~150 m: an offset of its own per chunk showed as a line between two.
+        out -= np.stack(level)
+    if whole is not None:
+        whole.append(np.where(ok, out, np.nan))
     out[:, ~keep] = np.nan
     return out, f"{share:.0%}, off {dx * 10},{dy * 10} m, corr {corr:.2f}"
 

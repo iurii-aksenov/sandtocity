@@ -249,7 +249,7 @@ function putCity(map: maplibregl.Map, year: number | null, next: number | null =
         tiles: [cityThenTiles(layer, y)],
         tileSize: 256,
         bounds: [...layer.bbox],
-        ...cityThenZooms(y),
+        ...cityThenZooms(layer, y),
       });
       map.addLayer(
         {

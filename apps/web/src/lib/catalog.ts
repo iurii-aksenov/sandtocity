@@ -74,12 +74,19 @@ export function countryThenUrl(layerYear: number): string {
  * a cached old layer around new frames looks like a patchwork.
  */
 /** `last`: the last winter built for that region, when it stops before CITY_THEN_LAST. */
-type CityLayer = { id: string; bbox: readonly [number, number, number, number]; version: string; last?: number };
+type CityLayer = {
+  id: string;
+  bbox: readonly [number, number, number, number];
+  version: string;
+  last?: number;
+  /** Winters drawn with AVNIR-2 (10 m), one zoom closer, first and last. */
+  fine?: readonly [number, number];
+};
 export const CITY_LAYERS: readonly CityLayer[] = [
   { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-25" },
   { id: "east", bbox: [56.0, 24.65, 56.45, 25.65], version: "2026-11-25" },
   { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-11-25" },
-  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-25" },
+  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-26", fine: [2007, 2011] },
 ];
 const CITY_THEN_FIRST = 1986;
 const CITY_THEN_LAST = 2026;
@@ -90,9 +97,10 @@ export function cityThenYear(frameYear: number): number | null {
   return frameYear;
 }
 
-/** Zooms the regional layers are built for, as in their file headers: Sentinel-2 winters go one closer. */
-export function cityThenZooms(year: number): { minzoom: number; maxzoom: number } {
-  return { minzoom: 6, maxzoom: year >= 2016 ? 14 : 13 };
+/** Zooms a regional layer is built for, as in its file header: Sentinel-2 and AVNIR-2 winters go one closer. */
+export function cityThenZooms(layer: CityLayer, year: number): { minzoom: number; maxzoom: number } {
+  const fine = layer.fine != null && year >= layer.fine[0] && year <= layer.fine[1];
+  return { minzoom: 6, maxzoom: year >= 2016 || fine ? 14 : 13 };
 }
 
 /**

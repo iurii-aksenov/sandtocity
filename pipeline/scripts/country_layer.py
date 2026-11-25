@@ -7,6 +7,7 @@
     uv run python scripts/country_layer.py 2005 --region dubai --full-year   # for whole-year frames
     uv run python scripts/country_layer.py --region dubai --compute-look   # after all years: look.json
     uv run python scripts/country_layer.py 2005 --region dubai --tiles --look   # as the place frames
+    uv run python scripts/country_layer.py 2005 --region dubai --tiles --look --pan   # with the 15 m band
     uv run python scripts/country_layer.py 2005 --region abu_dhabi --patches   # only the look's patches
 
 Output: apps/web/public/tiles/<region>_<year>.pmtiles (not in git; upload with scripts/media.sh r2).
@@ -34,6 +35,18 @@ def main() -> None:
     ap.add_argument("--region", choices=sorted(country.REGIONS), default="uae")
     ap.add_argument("--max-scenes", type=int, help="least cloudy scenes per window (default: all)")
     ap.add_argument("--s2", action="store_true", help="Sentinel-2 at 10 m (2016 on), zoom 14")
+    ap.add_argument(
+        "--pan",
+        action="store_true",
+        help="with the 15 m band of Landsat 7/8 (2000-2015; data/<region>/pan_<year>, downloaded "
+        "first), on the chunks already built",
+    )
+    ap.add_argument(
+        "--fine",
+        action="store_true",
+        help="with the 10 m AVNIR-2 colour of layer_avnir.py (winters 2007-2011), tiles to zoom 14",
+    )
+    ap.add_argument("--out", type=Path, help="write the PMTiles here instead of public/tiles")
     ap.add_argument(
         "--full-year",
         action="store_true",
@@ -93,9 +106,15 @@ def main() -> None:
     if not args.tiles:
         src.configure_public()
         country.build_chunks(args.year, out_dir, args.workers, bbox)
+    pan_dir = data / f"pan_{args.year}" if args.pan and not args.s2 else None
+    if pan_dir:
+        from sandtocity import pan
+
+        src.configure_public()
+        pan.build_chunks(args.year, pan_dir, bbox)
     if args.chunks_only:
         return
-    target = (
+    target = args.out or (
         ROOT.parent / "apps" / "web" / "public" / "tiles" / f"{args.region}_{args.year}.pmtiles"
     )
     name = "UAE" if args.region == "uae" else args.region.title()
@@ -121,6 +140,8 @@ def main() -> None:
         sea=not args.no_sea,
         look=look,
         feather=country.FEATHER.get(args.region, 0.0),
+        pan_dir=pan_dir,
+        fine_dir=data / f"fine_{args.year}" if args.fine and not args.s2 else None,
     )
 
 
