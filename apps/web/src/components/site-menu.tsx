@@ -4,20 +4,21 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { barLink, HEADER_ICON, ICON_BUTTON } from "@/lib/chrome";
 import type { Locale } from "@/lib/locale";
-import { CloseIcon, GlobeIcon, MenuIcon } from "./icons";
-import { LANGUAGE_NAMES, useI18n } from "./language";
+import { CloseIcon, MenuIcon } from "./icons";
+import { useI18n } from "./language";
+import LanguageSelect from "./language-select";
 import { useThemeToggle } from "./theme";
 
 /** Texts other than en and ru were written without a native speaker. */
-const LABELS: Record<Locale, { menu: string; language: string }> = {
-  en: { menu: "Menu", language: "Language" },
-  ru: { menu: "Меню", language: "Язык" },
-  ar: { menu: "القائمة", language: "اللغة" },
-  es: { menu: "Menú", language: "Idioma" },
-  fr: { menu: "Menu", language: "Langue" },
-  hi: { menu: "मेनू", language: "भाषा" },
-  ur: { menu: "مینو", language: "زبان" },
-  zh: { menu: "菜单", language: "语言" },
+const LABELS: Record<Locale, string> = {
+  en: "Menu",
+  ru: "Меню",
+  ar: "القائمة",
+  es: "Menú",
+  fr: "Menu",
+  hi: "मेनू",
+  ur: "مینو",
+  zh: "菜单",
 };
 
 export type MenuLink = { href: string; label: string; current?: boolean };
@@ -60,7 +61,7 @@ function setPinned(next: boolean) {
  * that padding above itself instead of below, so it adds exactly its own height (chrome.ts counts on it).
  */
 export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
-  const { locale, setLocale, href } = useI18n();
+  const { locale, href } = useI18n();
   const theme = useThemeToggle();
   const open = useSyncExternalStore(subscribe, readPinned, () => false);
   /**
@@ -96,28 +97,7 @@ export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
             <button type="button" onClick={theme.toggle} aria-label={theme.label} title={theme.label} className={ICON_BUTTON}>
               {theme.icon}
             </button>
-            <label
-              title={label.language}
-              className="relative flex h-9 cursor-pointer items-center gap-1.5 px-1 caps text-white/70 transition focus-within:bg-white/[0.07] hover:bg-white/[0.07] hover:text-white min-[360px]:px-2"
-            >
-              <GlobeIcon size={HEADER_ICON} />
-              {/* The narrowest phones have no room for the code beside four sections. */}
-              <span aria-hidden className="hidden min-[375px]:inline">
-                {locale}
-              </span>
-              <select
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as Locale)}
-                aria-label={label.language}
-                className="absolute inset-0 w-full cursor-pointer appearance-none opacity-0"
-              >
-                {(Object.keys(LANGUAGE_NAMES) as Locale[]).map((id) => (
-                  <option key={id} value={id} lang={id}>
-                    {LANGUAGE_NAMES[id]}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <LanguageSelect />
           </div>
         </div>
       )}
@@ -129,8 +109,8 @@ export default function SiteMenu({ links = [] }: { links?: MenuLink[] }) {
         }}
         aria-expanded={open}
         aria-controls="site-menu"
-        aria-label={label.menu}
-        title={label.menu}
+        aria-label={label}
+        title={label}
         className={`${ICON_BUTTON} ${open ? "bg-white/[0.07] text-white" : ""}`}
       >
         {open ? <CloseIcon size={HEADER_ICON} /> : <MenuIcon size={HEADER_ICON} />}

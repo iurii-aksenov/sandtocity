@@ -206,16 +206,6 @@ html:is([lang="ar"], [lang="hi"], [lang="ur"], [lang="zh"]) .font-sub {
   line-height: 1.65;
 }
 
-/* English set as English on a page in another script (the welcome): the Latin serif, as on the English page. */
-html:not([lang="en"]) .font-display:lang(en),
-html:not([lang="en"]) .font-sub:lang(en) {
-  font-family: var(--font-serif), "Times New Roman", serif;
-}
-
-html:not([lang="en"]) .font-sub:lang(en) {
-  font-style: italic;
-}
-
 html[lang="ur"] main :is(p, li, dd, dt):not(.font-display, .font-sub, .caps) {
   line-height: 1.9;
 }
@@ -752,25 +742,57 @@ html[data-entered] .welcome {
   display: none;
 }
 
-/* Black and white, a little contrast: the frames are colour everywhere else. One filter on the stack, not one per frame. */
+/* Black and white: the frames are colour everywhere else. The contrast sinks the sea to black, and with it the ragged edge of its mask in the oldest winters. One filter on the stack, not one per frame. */
 .welcome-reel {
-  filter: grayscale(1) contrast(1.15) brightness(0.9);
+  filter: grayscale(1) contrast(1.5) brightness(0.8);
 }
 
 .welcome-frame {
   transition: opacity 380ms ease-out;
 }
 
-/* Film grain over the upscaled Landsat years. */
-.welcome-grain {
-  opacity: 0.18;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Evenly dark, and darker still behind the words and along the corners' lines, so the Palm reads as a shape and not as detail. */
+.welcome-veil {
+  background:
+    radial-gradient(ellipse 60% 48% at center, rgba(0, 0, 0, 0.45), transparent),
+    linear-gradient(rgba(0, 0, 0, 0.45), transparent 7rem, transparent calc(100% - 9rem), rgba(0, 0, 0, 0.65)),
+    rgba(0, 0, 0, 0.45);
 }
 
-/* The Arabic greeting in a book Naskh, to sit beside the serif. */
-.welcome-ar {
+.welcome-title {
+  font-size: clamp(3.2rem, 15vw, 6.75rem);
+  line-height: 0.95;
+}
+
+.welcome-sub {
+  font-size: clamp(1.3rem, 5.2vw, 2rem);
+  line-height: 1.2;
+}
+
+/* Arabic in a book Naskh rather than the interface sans: it stands where the other languages have a serif. */
+.welcome :is(.font-display, .font-sub):lang(ar) {
   font-family: var(--font-naskh), var(--font-ar), serif;
+}
+
+/* These letters are small for their size, and there are no capitals to lean on. */
+.welcome-doors > .caps:is(:lang(ar), :lang(ur), :lang(hi), :lang(zh)) {
+  font-size: 0.875rem;
+}
+
+/* Nastaliq takes far more height for its size. */
+.welcome-title:lang(ur) {
+  font-size: clamp(2.6rem, 11vw, 4.75rem);
+}
+
+@media (max-height: 520px) {
+  .welcome-title,
+  .welcome-title:lang(ur) {
+    font-size: 3.25rem;
+  }
+
+  .welcome-sub {
+    font-size: 1.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -781,7 +803,7 @@ html[data-entered] .welcome {
 
 /*
  * The invitation to the UAE 55 film, under the welcome's door: a play mark in a fine ring that draws
- * itself round like the years, and a line in each language. Pointed at, it lets the whole country
+ * itself round like the years, and one line. Pointed at, it lets the whole country
  * through behind the words.
  */
 .welcome-film {
@@ -790,7 +812,7 @@ html[data-entered] .welcome {
   left: 50%;
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   width: max-content;
   max-width: calc(100vw - 2rem);
   translate: -50% 0;
@@ -828,8 +850,8 @@ html[data-entered] .welcome {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: 999px;
   color: #fff;
   transition:

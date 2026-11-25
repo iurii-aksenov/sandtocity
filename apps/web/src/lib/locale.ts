@@ -26,7 +26,7 @@ export const OG_LOCALE: Record<Locale, string> = {
 /**
  * Public URL of a page in one language. English is the unprefixed URL, every other language
  * lives under its own prefix (/ru, /ar, /es, /fr, /hi, /ur, /zh) so crawlers (no cookie) can reach them. On unprefixed URLs the
- * language cookie still picks the language (rewrites in next.config.ts).
+ * language cookie, then the browser's language, still picks the language (rewrites in next.config.ts).
  */
 export function localePath(locale: Locale, path: string): string {
   if (locale === "en") return path;

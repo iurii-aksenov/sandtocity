@@ -131,7 +131,7 @@ export const viewport: Viewport = {
 
 /**
  * The language comes from the URL: /ru/*, /ar/*, or English at the root. Unprefixed URLs are
- * rewritten to /en, /ru or /ar by the language cookie (next.config.ts), so this layout never
+ * rewritten to /en, /ru or /ar by the language cookie or the browser's language (next.config.ts), so this layout never
  * reads cookies and every language prerenders.
  */
 /** Hosts the map pulls from on the first screen: open their connections while the page loads. */

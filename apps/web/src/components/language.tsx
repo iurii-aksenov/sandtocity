@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { dirFor, LOCALE_COOKIE, localePath, stripLocale, type Locale } from "@/lib/locale";
 import { MESSAGES, type Messages } from "@/lib/messages";
@@ -28,7 +28,6 @@ export function LanguageProvider({
   initial: Locale;
   children: ReactNode;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const [locale, setLocaleState] = useState<Locale>(initial);
   // The server decides the language (URL, then cookie); follow it after a navigation or refresh.
@@ -43,9 +42,10 @@ export function LanguageProvider({
     persist(next);
     // Move to the URL of that language so it can be shared and indexed. The map keeps its
     // state in the query string, so carry it over. Unprefixed URL already showing another
-    // language by cookie → same URL, the server re-renders with the new cookie.
+    // language (cookie, browser) → same URL, loaded again with the new cookie: router.refresh()
+    // would keep the old language's page, map and all, hidden beside the new one.
     const target = localePath(next, stripLocale(pathname));
-    if (target === pathname) router.refresh();
+    if (target === pathname) window.location.reload();
     // Hard navigation on purpose: the client router may hold pages rendered under the old cookie.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     else window.location.assign(`${target}${window.location.search}`);

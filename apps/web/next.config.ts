@@ -6,6 +6,14 @@ import { LOCALE_COOKIE, LOCALES, type Locale } from "./src/lib/locale";
 /** Any path that does not already start with a locale segment. */
 const UNPREFIXED = "/:path((?!(?:en|ru|ar|es|fr|hi|ur|zh)(?:/|$)).+)";
 
+/**
+ * Accept-Language whose first language of ours is `locale`: "uk,ru;q=0.9,en;q=0.8" is Russian, "de,en;q=0.9" English.
+ * Browsers list languages in order of preference, so the q-values need no reading.
+ */
+const prefers = (locale: Locale) => `(?:(?!(?:${LOCALES.join("|")})(?:[-,;]|$))[^,]*,\\s*)*${locale}(?:[-,;].*)?`;
+/** Crawlers keep English on the unprefixed URLs: YandexBot and Baiduspider ask for their own language everywhere. */
+const CRAWLER = ".*(?:[Bb]ot|[Ss]pider|[Cc]rawl|facebookexternalhit|WhatsApp|Lighthouse).*";
+
 // Version of the site link-preview card (public/og/site.jpg in R2). Its URL never changes otherwise,
 // so messengers keep showing the old picture after it is redrawn. The hash of the uploaded file is
 // written to og-site.version by `scripts/media.sh r2`, so a CI build, which has no media, knows it too.
@@ -54,17 +62,30 @@ const nextConfig: NextConfig = {
       { source: "/en/:path*", destination: "/:path*", permanent: true },
     ];
   },
-  // Unprefixed URLs keep the old behaviour: the language cookie picks any other language, English otherwise.
+  // Unprefixed URLs: the language the visitor picked (cookie), else the browser's, else English.
   // afterFiles runs after public files, API and metadata routes, so only pages are rewritten.
   async rewrites() {
     const byCookie = (locale: Exclude<Locale, "en">) => [
       { source: "/", has: [{ type: "cookie" as const, key: LOCALE_COOKIE, value: locale }], destination: `/${locale}` },
       { source: UNPREFIXED, has: [{ type: "cookie" as const, key: LOCALE_COOKIE, value: locale }], destination: `/${locale}/:path` },
     ];
+    const byBrowser = (locale: Exclude<Locale, "en">) => {
+      const has = [{ type: "header" as const, key: "accept-language", value: prefers(locale) }];
+      const missing = [
+        { type: "cookie" as const, key: LOCALE_COOKIE },
+        { type: "header" as const, key: "user-agent", value: CRAWLER },
+      ];
+      return [
+        { source: "/", has, missing, destination: `/${locale}` },
+        { source: UNPREFIXED, has, missing, destination: `/${locale}/:path` },
+      ];
+    };
+    const others = LOCALES.filter((locale) => locale !== "en");
     return {
       beforeFiles: [],
       afterFiles: [
-        ...LOCALES.filter((locale) => locale !== "en").flatMap((locale) => byCookie(locale)),
+        ...others.flatMap((locale) => byCookie(locale)),
+        ...others.flatMap((locale) => byBrowser(locale)),
         { source: "/", destination: "/en" },
         { source: UNPREFIXED, destination: "/en/:path" },
       ],
