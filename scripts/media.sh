@@ -109,7 +109,7 @@ case "${1:-}" in
     failed=$(xargs -P 8 -I{} sh -c '
       f="$1"
       case "$f" in
-        *.webp) ct=image/webp ;; *.jpg|*.jpeg) ct=image/jpeg ;; *.png) ct=image/png ;;
+        *.webp) ct=image/webp ;; *.avif) ct=image/avif ;; *.jpg|*.jpeg) ct=image/jpeg ;; *.png) ct=image/png ;;
         *.mp4) ct=video/mp4 ;; *.gif) ct=image/gif ;; *) ct=application/octet-stream ;;
       esac
       for i in 1 2 3; do

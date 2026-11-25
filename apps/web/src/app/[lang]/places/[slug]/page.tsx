@@ -8,7 +8,7 @@ import PlaceHistorySection from "@/components/place-history";
 import QuietLink from "@/components/quiet-link";
 import { SplitTitle } from "@/components/split-title";
 import { ARCHIVE, photoMedium, photoThumb, titleWithYears } from "@/lib/archive";
-import { absoluteMedia, frameFor, mediaUrl, viewSmall, viewSrcSet } from "@/lib/catalog";
+import { absoluteMedia, frameFor, mediaUrl, viewAvif, viewSmall, viewSrcSet } from "@/lib/catalog";
 import { placeHistory } from "@/lib/history";
 import { dirFor, localePath, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
@@ -171,8 +171,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       title={<SplitTitle text={page.h1(info.name, info.first, info.last)} />}
     >
       <SwipeCover
-        before={{ src: viewSmall(firstFrame), srcSet: viewSrcSet(firstFrame), year: info.first, alt: page.frameAlt(info.name, info.emirate, info.first, firstFrame.label, firstFrame.metres) }}
-        after={{ src: viewSmall(lastFrame), srcSet: viewSrcSet(lastFrame), year: info.last, alt: page.frameAlt(info.name, info.emirate, info.last, lastFrame.label, lastFrame.metres) }}
+        before={{ src: viewSmall(firstFrame), srcSet: viewSrcSet(firstFrame), avif: viewAvif(firstFrame), year: info.first, alt: page.frameAlt(info.name, info.emirate, info.first, firstFrame.label, firstFrame.metres) }}
+        after={{ src: viewSmall(lastFrame), srcSet: viewSrcSet(lastFrame), avif: viewAvif(lastFrame), year: info.last, alt: page.frameAlt(info.name, info.emirate, info.last, lastFrame.label, lastFrame.metres) }}
       />
     </Cover>
   );
@@ -227,7 +227,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           muted
           loop
           preload="none"
-          poster={viewSmall(lastFrame)}
+          // The cover's own file on most phones: a poster is not lazy, and a second picture would race the cover.
+          poster={viewAvif(lastFrame)?.split(" ")[0] ?? viewSmall(lastFrame)}
           src={mediaUrl(area.video)}
           aria-label={`${info.name}, ${info.first}–${info.last}: ${t.downloadVideo}`}
           className="mt-4 max-h-[80vh] w-full max-w-xl bg-black object-contain"

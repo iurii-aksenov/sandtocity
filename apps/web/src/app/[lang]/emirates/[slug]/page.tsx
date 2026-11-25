@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { Cover, SwipeCover, ZIGZAG_CARD, ZIGZAG_GRID_4, ZIGZAG_LG, ZIGZAG_PICTURE, zigzag } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
+import Picture from "@/components/picture";
 import { SplitTitle } from "@/components/split-title";
 import { photoMedium, photosForEmirate, photoThumb, titleWithYears, type ArchivePhoto } from "@/lib/archive";
-import { frameFor, thumbSources, viewSmall, viewSrcSet } from "@/lib/catalog";
+import { frameFor, thumbSources, viewAvif, viewSmall, viewSrcSet } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
 import { dirFor, localePath, toLocale, type Locale } from "@/lib/locale";
 import { emirateName, MESSAGES } from "@/lib/messages";
@@ -123,8 +124,8 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
       credit={lead.name}
     >
       <SwipeCover
-        before={{ src: viewSmall(a), srcSet: viewSrcSet(a), year: lead.first, alt: page.frameAlt(lead.name, name, lead.first, a.label, a.metres) }}
-        after={{ src: viewSmall(b), srcSet: viewSrcSet(b), year: lead.last, alt: page.frameAlt(lead.name, name, lead.last, b.label, b.metres) }}
+        before={{ src: viewSmall(a), srcSet: viewSrcSet(a), avif: viewAvif(a), year: lead.first, alt: page.frameAlt(lead.name, name, lead.first, a.label, a.metres) }}
+        after={{ src: viewSmall(b), srcSet: viewSrcSet(b), avif: viewAvif(b), year: lead.last, alt: page.frameAlt(lead.name, name, lead.last, b.label, b.metres) }}
       />
     </Cover>
   );
@@ -141,8 +142,7 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
             <li key={p.slug} className={ZIGZAG_LG.card} style={zigzag(i)}>
               <Link href={p.href} prefetch={false} className="group block">
                 <div className="overflow-hidden bg-ink">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Picture
                     {...(p.area.thumb ? thumbSources(p.area.thumb) : { src: viewSmall(frameFor(p.area, p.last)!) })}
                     sizes="(min-width: 1152px) 350px, 46vw"
                     alt={page.cardAlt(p.name, p.emirate, p.last)}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
+import Picture from "@/components/picture";
 import PlacesCover from "@/components/places-cover";
 import { Department, Lede, ZIGZAG_LG, zigzag } from "@/components/cover";
 import { SplitTitle } from "@/components/split-title";
@@ -106,8 +107,7 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
                 <li key={p.slug} className={ZIGZAG_LG.card} style={zigzag(i)}>
                   <Link href={p.href} prefetch={false} className="group block">
                     <div className="overflow-hidden bg-ink">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Picture
                         {...(p.area.thumb ? thumbSources(p.area.thumb) : { src: viewSmall(last) })}
                         sizes="(min-width: 1152px) 290px, (min-width: 768px) 25vw, 50vw"
                         alt={t.placesPage.cardAlt(p.name, p.emirate, p.last)}

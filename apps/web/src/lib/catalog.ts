@@ -136,11 +136,17 @@ export function viewSrcSet(frame: FrameMeta): string | undefined {
   return frame.webp ? `${viewSmall(frame)} 760w, ${viewSrc(frame)} 1360w` : undefined;
 }
 
+/** The same two sizes in AVIF, a third lighter. Only a place's first and last frames have them (small-images.mjs). */
+export function viewAvif(frame: FrameMeta): string | undefined {
+  return viewSrcSet(frame)?.replaceAll(".webp", ".avif");
+}
+
 /** The card of a place's newest winter: 400 px for phones, the 726 px one for sharp screens. */
 export function thumbSources(thumb: string) {
   const src = mediaUrl(thumb);
   const small = src.replace(".webp", "-s.webp");
-  return { src: small, srcSet: `${small} 400w, ${src} 726w` };
+  const srcSet = `${small} 400w, ${src} 726w`;
+  return { src: small, srcSet, avif: srcSet.replaceAll(".webp", ".avif") };
 }
 
 /** Places on the site and how many are in Dubai, for the "What it covers" text. */

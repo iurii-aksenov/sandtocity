@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import Picture from "@/components/picture";
 
 /**
  * The magazine spread that opens How it works and About: a text page on one side
@@ -75,8 +76,8 @@ export function SwipeCover({
   after,
   position,
 }: {
-  before: { src: string; srcSet?: string; year: number; alt: string };
-  after: { src: string; srcSet?: string; year: number; alt: string };
+  before: { src: string; srcSet?: string; avif?: string; year: number; alt: string };
+  after: { src: string; srcSet?: string; avif?: string; year: number; alt: string };
   position?: string;
 }) {
   const style: CSSProperties = position ? { objectPosition: position } : {};
@@ -84,11 +85,9 @@ export function SwipeCover({
   // so the browser composites each frame instead of repainting the picture (a clip-path redraws it).
   return (
     <div dir="ltr" className="absolute inset-0 overflow-hidden">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={after.src} srcSet={after.srcSet} sizes={COVER_SIZES} alt={after.alt} fetchPriority="high" className="absolute inset-0 size-full object-cover" style={style} />
+      <Picture src={after.src} srcSet={after.srcSet} avif={after.avif} sizes={COVER_SIZES} alt={after.alt} fetchPriority="high" className="absolute inset-0 size-full object-cover" style={style} />
       <div className="swipe-clip absolute inset-0 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={before.src} srcSet={before.srcSet} sizes={COVER_SIZES} alt={before.alt} className="swipe-unclip absolute inset-0 size-full object-cover" style={style} />
+        <Picture src={before.src} srcSet={before.srcSet} avif={before.avif} sizes={COVER_SIZES} alt={before.alt} className="swipe-unclip absolute inset-0 size-full object-cover" style={style} />
       </div>
       <div aria-hidden className="swipe-track pointer-events-none absolute inset-0 z-[1]">
         <div className="absolute inset-y-0 left-0 w-px bg-white">

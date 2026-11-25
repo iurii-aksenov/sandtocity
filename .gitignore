@@ -34,6 +34,7 @@ originals/
 apps/web/public/samples/**/*.jpg
 apps/web/public/samples/**/*.png
 apps/web/public/samples/**/*.webp
+apps/web/public/samples/**/*.avif
 apps/web/public/archive/*.jpg
 apps/web/public/archive/*.png
 # Pin and strip thumbnails, drawn by apps/web/scripts/archive-thumbs.mjs before dev and build.

@@ -17,9 +17,10 @@ const catalog = JSON.parse(await readFile(path.join(PUBLIC, "samples", "catalog.
 for (const area of catalog.areas) {
   const years = area.frames.map((f) => f.year);
   const ends = [Math.min(...years), Math.max(...years)];
-  if (area.thumb) paths.push(area.thumb.replace(/\.webp$/, "-s.webp"));
+  if (area.thumb) paths.push(...["-s.webp", ".avif", "-s.avif"].map((end) => area.thumb.replace(/\.webp$/, end)));
   for (const f of area.frames) {
     if (f.webp && (area.id === "marina_palm" || ends.includes(f.year))) paths.push(f.webp.replace(/\.webp$/, "-s.webp"));
+    if (f.webp && ends.includes(f.year)) paths.push(...[".avif", "-s.avif"].map((end) => f.webp.replace(/\.webp$/, end)));
   }
 }
 // The cover of /places on a phone.

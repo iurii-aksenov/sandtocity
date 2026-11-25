@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AboutArticle, { type AboutData } from "@/components/about-article";
 import JsonLd from "@/components/json-ld";
 import { photoById, photoLarge, photoMedium } from "@/lib/archive";
-import { areaById, frameFor, viewSmall, viewSrcSet } from "@/lib/catalog";
+import { areaById, frameFor, viewAvif, viewSmall, viewSrcSet } from "@/lib/catalog";
 import { exploreData } from "@/lib/explore-data";
 import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
@@ -67,7 +67,7 @@ function aboutData(locale: Locale): AboutData {
   const ground = photoById("arina_al_jahili_wall")!;
   return {
     explore: exploreData(locale),
-    orbit: { src: viewSmall(orbit), srcSet: viewSrcSet(orbit) },
+    orbit: { src: viewSmall(orbit), srcSet: viewSrcSet(orbit), avif: viewAvif(orbit) },
     ground: { src: photoMedium(ground), srcSet: `${photoMedium(ground)} 800w, ${photoLarge(ground)} 1200w` },
     groundTitle: photoCopy(locale, ground.id)?.title ?? ground.title,
     why: myYearCopy(locale).aboutWhy,

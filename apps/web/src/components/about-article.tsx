@@ -8,6 +8,7 @@ import { useI18n } from "./language";
 import { CoverSub, Lede } from "./cover";
 import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
 import PageShell, { MapButton } from "./page-shell";
+import Picture from "./picture";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
 const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
@@ -26,7 +27,7 @@ export type AboutData = {
   groundTitle: string;
   why: string;
 };
-type CoverPicture = { src: string; srcSet?: string };
+type CoverPicture = { src: string; srcSet?: string; avif?: string };
 
 /** A portrait in the collage: small, grey, the narrow end of its beam. */
 function Portrait({ src, className = "" }: { src: string; className?: string }) {
@@ -46,8 +47,7 @@ function Portrait({ src, className = "" }: { src: string; className?: string }) 
 function Beam({ picture, first = false, position, clip, credit, creditClass, className }: { picture: CoverPicture; first?: boolean; position: string; clip: string; credit: string; creditClass: string; className: string }) {
   return (
     <div className={`on-photo absolute inset-y-0 overflow-hidden bg-black ${className}`} style={{ clipPath: clip }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img {...picture} sizes="(min-width: 768px) 56vw, 80vw" alt="" decoding="async" fetchPriority={first ? "high" : "low"} className="cover-drift absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
+      <Picture {...picture} sizes="(min-width: 768px) 56vw, 80vw" alt="" decoding="async" fetchPriority={first ? "high" : "low"} className="cover-drift absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
       <p className={`pointer-events-none absolute z-[2] max-w-[60%] truncate bg-black/55 px-1.5 py-0.5 text-[10px] text-white/70 ${creditClass}`}>{credit}</p>
     </div>
   );
