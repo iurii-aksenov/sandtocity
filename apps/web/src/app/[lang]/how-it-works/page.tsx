@@ -35,7 +35,7 @@ function structured(locale: Locale) {
       [year, page.yearBody],
       [sharp, page.sharpBody],
       [coverage, page.coverageBody(COVERAGE.places, COVERAGE.dubai)],
-      [reuse, withSatelliteName(page.reuseBody)],
+      [reuse, `${withSatelliteName(page.reuseBody)} ${page.photoLicense}`],
     ].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
 }

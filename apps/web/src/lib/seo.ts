@@ -195,8 +195,9 @@ export const ORGANIZATION = {
 export const LICENSE_NOTE =
   "Landsat imagery courtesy of NASA / USGS (public domain). Contains modified Copernicus Sentinel data (free and open).";
 
-/** Page of the licence a photo card names; undefined for photos shown with their author's permission only. */
-function photoLicenseUrl(license: string): string | undefined {
+/** The page with a photo's terms: its open licence, or ours for Arina's photos (all rights reserved). */
+function photoLicenseUrl({ credit, license }: ArchivePhoto, locale: Locale): string | undefined {
+  if (credit === "Arina Borovik") return `${SITE.url}${localePath(locale, "/how-it-works")}#photo-license`;
   const cc = /^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/.exec(license);
   if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? `${cc[3]}/` : ""}`;
   return {
@@ -221,7 +222,7 @@ export function photoRights(photo: ArchivePhoto, locale: Locale) {
     creator: { "@type": agency ? "Organization" : "Person", name: credit },
     creditText: credit,
     copyrightNotice: UNCLAIMED.includes(license) ? license : `© ${credit}`,
-    license: photoLicenseUrl(license),
+    license: photoLicenseUrl(photo, locale),
     // The photo's own page at Commons, Flickr or NASA; our authors are on About, with their contacts.
     acquireLicensePage: sourcePage.startsWith("https://") ? sourcePage : `${SITE.url}${localePath(locale, "/about")}`,
   };

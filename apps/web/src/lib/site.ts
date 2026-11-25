@@ -10,6 +10,9 @@ export const SITE = {
 /** Where to write to us (old photos to add, corrections): Yurii's LinkedIn. */
 export const CONTACT_URL = "https://www.linkedin.com/in/iurii-aksenov/";
 
+/** Where to ask to use a photo by Arina: LinkedIn. */
+export const ARINA_URL = "https://www.linkedin.com/in/arina-borovik/";
+
 export const ATTRIBUTION =
   "Contains modified Copernicus Sentinel data 2015–2026 · Landsat imagery courtesy of NASA / USGS · AVNIR-2 data is from Japan Aerospace Exploration Agency (JAXA) · © OpenStreetMap contributors";
 
