@@ -1,4 +1,5 @@
 import { EMIRATES } from "@/lib/emirates";
+import { placeHistory } from "@/lib/history";
 import { LOCALES } from "@/lib/locale";
 import { titleWithYears } from "@/lib/archive";
 import { allPlaces, emiratePath, photoPath, placeInfo, placesOf, STORY_PHOTOS } from "@/lib/seo";
@@ -36,6 +37,18 @@ ${EMIRATES.map((e) => `- [${e.title} then and now](${SITE.url}${emiratePath(e.id
 ${places
   .map((p) => `- [${p.title}](${SITE.url}${p.path}): ${p.emirate}. ${p.note} ${p.years.length} yearly frames: ${p.years.join(", ")}.`)
   .join("\n")}
+
+## How the main places were built
+
+Every date has a source on the place's page. "Frame Y" is this site's own satellite picture of November Y-1 to March Y.
+
+${places
+  .flatMap((p) => {
+    const history = placeHistory(p.area.id, "en");
+    if (!history) return [];
+    return [`### [${p.name}](${SITE.url}${p.path}#history)\n\n${history.lede}\n\n${history.entries.map((e) => `- ${e.when}: ${e.text}`).join("\n")}`];
+  })
+  .join("\n\n")}
 
 ## Old photos with a page of their own
 

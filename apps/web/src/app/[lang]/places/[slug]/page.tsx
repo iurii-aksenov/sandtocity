@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { Cover, SwipeCover } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
+import PlaceHistorySection from "@/components/place-history";
 import QuietLink from "@/components/quiet-link";
 import { SplitTitle } from "@/components/split-title";
 import { ARCHIVE, photoMedium, photoThumb, titleWithYears } from "@/lib/archive";
 import { absoluteMedia, frameFor, mediaUrl, viewSmall, viewSrcSet } from "@/lib/catalog";
+import { placeHistory } from "@/lib/history";
 import { dirFor, localePath, toLocale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { photoCopy } from "@/lib/photo-copy";
@@ -81,6 +83,8 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
     .sort((a, b) => Number(!!a.place) - Number(!!b.place) || a.year - b.year)
     .slice(0, 8);
 
+  const history = placeHistory(area.id, locale);
+
   const structured = {
     "@context": "https://schema.org",
     "@graph": [
@@ -102,6 +106,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           name: `${info.name}, ${info.emirate}, United Arab Emirates`,
           geo: { "@type": "GeoShape", box: `${y0} ${x0} ${y1} ${x1}` },
         },
+        ...(history && { citation: history.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })) }),
         image: [absoluteMedia(firstFrame.src), absoluteMedia(lastFrame.src)],
         distribution: [
           { "@type": "DataDownload", encodingFormat: "video/mp4", contentUrl: absoluteMedia(area.video), name: "Timelapse video" },
@@ -230,6 +235,16 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
         />
       </section>
 
+      {history && (
+        <PlaceHistorySection
+          history={history}
+          locale={locale}
+          name={info.name}
+          // The frame beside the newest one; the newest beside the first.
+          frameHref={(year) => mapHref({ mode: "swipe", year: year === info.last ? info.first : year, after: info.last })}
+        />
+      )}
+
       <section className="mt-10">
         <h2 className="font-display text-3xl text-white">{page.everyWinter}</h2>
         <p className="mt-2 text-sm text-white/65">{page.compareWith(info.last)}</p>
@@ -263,7 +278,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           </dd>
           <dt className="text-white/60">{page.landsat}</dt>
           <dd>
-            {t.winters(landsat)}, <span dir="ltr">1990–2015</span>
+            {t.winters(landsat)}, <span dir="ltr">{info.first}–2015</span>
           </dd>
           <dt className="text-white/60">{page.sentinel}</dt>
           <dd>

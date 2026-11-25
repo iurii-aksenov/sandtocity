@@ -8,6 +8,8 @@ import { SITE } from "@/lib/site";
 
 /** Bump when frames or texts change, so search engines re-crawl. */
 const UPDATED = new Date("2026-11-25");
+/** The place pages: the histories were added later that day. */
+const PLACES_UPDATED = new Date("2026-11-25T13:00:00Z");
 
 /** Next writes these texts into the XML as they are. */
 const xml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -29,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...EMIRATES.flatMap((e) => page(emiratePath(e.id), { changeFrequency: "monthly", priority: 0.9 })),
     ...allPlaces().flatMap((area) =>
       page(placeInfo(area).path, {
+        lastModified: PLACES_UPDATED,
         changeFrequency: "yearly",
         priority: 0.8,
         // Image sitemap: the frames can show up in Google Images, linking back here.
