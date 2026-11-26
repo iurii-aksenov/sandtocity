@@ -17258,6 +17258,173 @@
       "scene": "towers",
       "approx": true,
       "date": "2002-12-23"
+    },
+    {
+      "id": "sharjah_durbar_1903",
+      "year": 1903,
+      "kind": "historical",
+      "title": "The durbar off Sharjah, 21 November 1903",
+      "note": "Lord Curzon, Viceroy of India, receives the sheikhs of the coast on board RIMS Argonaut, anchored off Sharjah; they sit at left and centre facing the dais. Photographer unknown. The pin marks the anchorage, approximate.",
+      "shotFrom": {
+        "lat": 25.37,
+        "lng": 55.365,
+        "label": "RIMS Argonaut, off Sharjah (approx.)"
+      },
+      "subject": {
+        "lat": 25.3701,
+        "lng": 55.3651,
+        "label": "Durbar on deck"
+      },
+      "bearing": null,
+      "credit": "British Library, Photo 49/1/7 (Qatar Digital Library)",
+      "license": "OGL v3.0",
+      "sourcePage": "https://www.qdl.qa/en/archive/81055/vdc_100024111424.0x000017",
+      "src": "/archive/sharjah_durbar_1903.jpg",
+      "emirate": "sharjah",
+      "date": "1903-11-21"
+    },
+    {
+      "id": "raf_sharjah_tower_1944",
+      "year": 1944,
+      "yearTo": 1945,
+      "kind": "historical",
+      "title": "Sharjah airfield: the new watch office and the old barasti tower, 1944–45",
+      "note": "Headquarters of the RAF’s No. 44 Staging Post, a stop on the ferry route to the Far East. On the right, the old control tower woven from barasti. The airfield, opened in 1932, is now Al Mahatta Museum. Place approximate.",
+      "shotFrom": {
+        "lat": 25.3445,
+        "lng": 55.3955,
+        "label": "Sharjah airfield (approx.)"
+      },
+      "subject": {
+        "lat": 25.3446,
+        "lng": 55.3956,
+        "label": "Watch office of No. 44 Staging Post"
+      },
+      "bearing": null,
+      "credit": "Royal Air Force official photographer (IWM CM 6003)",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6003.jpg",
+      "src": "/archive/raf_sharjah_tower_1944.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "raf_sharjah_mess_1944",
+      "year": 1944,
+      "yearTo": 1945,
+      "kind": "historical",
+      "title": "The officers’ mess at Sharjah airfield, 1944–45",
+      "note": "Officers rest outside a mess built of barasti by local builders. The airfield, opened in 1932, is now Al Mahatta Museum. Place approximate.",
+      "shotFrom": {
+        "lat": 25.3445,
+        "lng": 55.3955,
+        "label": "Sharjah airfield (approx.)"
+      },
+      "subject": {
+        "lat": 25.3444,
+        "lng": 55.3953,
+        "label": "Barasti officers’ mess"
+      },
+      "bearing": null,
+      "credit": "Royal Air Force official photographer (IWM CM 6008)",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6008.jpg",
+      "src": "/archive/raf_sharjah_mess_1944.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "raf_sharjah_hangar_1944",
+      "year": 1944,
+      "yearTo": 1945,
+      "kind": "historical",
+      "title": "A Mosquito in a barasti hangar, Sharjah, 1944–45",
+      "note": "A de Havilland Mosquito on its way to the Far East, sheltered in a hangar woven from barasti. The airfield, opened in 1932, is now Al Mahatta Museum. Place approximate.",
+      "shotFrom": {
+        "lat": 25.3445,
+        "lng": 55.3955,
+        "label": "Sharjah airfield (approx.)"
+      },
+      "subject": {
+        "lat": 25.3448,
+        "lng": 55.3958,
+        "label": "Barasti hangar"
+      },
+      "bearing": null,
+      "credit": "Royal Air Force official photographer (IWM CM 6011)",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6011.jpg",
+      "src": "/archive/raf_sharjah_hangar_1944.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "raf_sharjah_refuel_1944",
+      "year": 1944,
+      "yearTo": 1945,
+      "kind": "historical",
+      "title": "Refuelling a Beaufighter at Sharjah, 1944–45",
+      "note": "RAF ground crew, helped by local boys, service a Bristol Beaufighter on a ferry flight to the Far East. The airfield, opened in 1932, is now Al Mahatta Museum. Place approximate.",
+      "shotFrom": {
+        "lat": 25.3445,
+        "lng": 55.3955,
+        "label": "Sharjah airfield (approx.)"
+      },
+      "subject": {
+        "lat": 25.3442,
+        "lng": 55.396,
+        "label": "Apron of Sharjah airfield"
+      },
+      "bearing": null,
+      "credit": "Royal Air Force official photographer (IWM CM 6016)",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6016.jpg",
+      "src": "/archive/raf_sharjah_refuel_1944.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "sharjah_airport_1990",
+      "year": 1990,
+      "kind": "historical",
+      "title": "Sharjah International Airport, June 1990",
+      "note": "Fuel trucks on the apron during an unscheduled stop on a flight from Dhaka to London. Place approximate.",
+      "shotFrom": {
+        "lat": 25.33,
+        "lng": 55.514,
+        "label": "Apron of Sharjah Airport (approx.)"
+      },
+      "subject": {
+        "lat": 25.3301,
+        "lng": 55.5141,
+        "label": "Sharjah International Airport"
+      },
+      "bearing": null,
+      "credit": "Gereon K.",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sharjah_airport_june_1990.jpg",
+      "src": "/archive/sharjah_airport_1990.jpg",
+      "emirate": "sharjah"
+    },
+    {
+      "id": "al_ain_sts_1996",
+      "year": 1996,
+      "kind": "orbital",
+      "title": "Al Ain and Jebel Hafeet from the Space Shuttle, November 1996",
+      "note": "NASA STS080-707-81, 22 Nov 1996. The city spreads north of Jebel Hafeet’s ridge; red dunes on one side, the Hajar mountains on the other, farms laid out in the sand. Turned to north, film edge cropped, contrast raised.",
+      "shotFrom": {
+        "lat": 24.2,
+        "lng": 55.74,
+        "label": "From the Space Shuttle (scene centre: Al Ain)"
+      },
+      "subject": {
+        "lat": 24.2,
+        "lng": 55.74,
+        "label": "Al Ain and Jebel Hafeet"
+      },
+      "bearing": null,
+      "credit": "NASA / STS-80",
+      "license": "Public domain",
+      "sourcePage": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=STS080&roll=707&frame=81",
+      "src": "/archive/al_ain_sts_1996.jpg",
+      "emirate": "abu_dhabi",
+      "date": "1996-11-22"
     }
   ]
 }

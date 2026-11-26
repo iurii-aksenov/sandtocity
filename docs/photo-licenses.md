@@ -24,12 +24,24 @@ Every licence below was read on the source page that day. The card and the photo
 | [jebel_ali_marina_2001](https://commons.wikimedia.org/wiki/File:Dubai_2001d_%28488440499%29.jpg), [jebel_ali_yacht_2001](https://commons.wikimedia.org/wiki/File:Dubai_2001_b_%28488397990%29.jpg) | pjs2005 | CC BY-SA 2.0 | Flickr original is gone; Commons keeps the reviewed licence. EXIF date 13 Sep 2001. |
 | [creek_abras_2002](https://www.flickr.com/photos/shanafin/384894073/), [creek_towers_2002](https://www.flickr.com/photos/shanafin/384894075/) | Stephen Hanafin | CC BY-SA 2.0 | Licence read on the photo page. EXIF date. |
 
+## Added on 26 November 2026, second round (7)
+
+| Photos | Author / credit | Licence | What it rests on |
+|---|---|---|---|
+| [sharjah_durbar_1903](https://www.qdl.qa/en/archive/81055/vdc_100024111424.0x000017) | British Library, Photo 49/1/7 (Qatar Digital Library) | OGL v3.0 | QDL record (British Library Photo 49/1/7, Dane Collection, 21 Nov 1903) marked Open Government Licence. Attribution as OGL v3 asks: “Contains public sector information licensed under the Open Government Licence v3.0.” File: the library’s 2062 px image, album page and caption kept. |
+| [raf_sharjah_tower_1944](https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6003.jpg), [raf_sharjah_mess_1944](https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6008.jpg), [raf_sharjah_hangar_1944](https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6011.jpg), [raf_sharjah_refuel_1944](https://commons.wikimedia.org/wiki/File:Royal_Air_Force_in_the_Middle_East,_1944-1945._CM6016.jpg) | Royal Air Force official photographer (IWM CM 6003, 6008, 6011, 6016) | Public domain | Official RAF photographs taken in 1944–45: UK Crown copyright on photographs made before 1957 has expired (Commons, IWM upload by Fæ). The IWM releases its own scans under its non-commercial licence; the photographs themselves are public domain. 800 px Commons copies. |
+| [sharjah_airport_1990](https://commons.wikimedia.org/wiki/File:Sharjah_airport_june_1990.jpg) | Gereon K. | CC BY-SA 4.0 | Uploaded by the photographer as own work, CC BY-SA 4.0. 492 px, unchanged. |
+| [al_ain_sts_1996](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=STS080&roll=707&frame=81) | NASA / STS-80 | Public domain | NASA photographs are not copyrighted in the US; credit kept. Rotated to north, cropped and toned as the caption says. |
+
 ## Found but not published
 
 | Photo | Why |
 |---|---|
 | [Carlton Tower Hotel, Deira, 1977](https://commons.wikimedia.org/wiki/File:Carlton_Tower_Hotel_Dubai.jpg) | CC BY-SA 3.0 claimed by a third party in 2021 for Noor Ali Rashid, who died in 2010; the file comes from the.ismaili. No proof of permission; also 544 px. |
 | [Dubai Internet City, October 2000](https://commons.wikimedia.org/wiki/Category:Dubai_Internet_City) | CC BY-SA 4.0 “own work” by OmarMohammad14, whose other uploads are government press photos marked the same way. Not credible. |
+| [Al Ain from the ISS, 10 Jan 2001](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS001&roll=343&frame=3) | Public domain, but the catalogue gives only a rough centre (24.0, 55.5) and the town could not be matched to Al Ain with confidence. |
+| [Abu Dhabi, 1985, camels and a BMW](https://commons.wikimedia.org/wiki/File:1985_ABU_DHABI_dromadaires_et_BMW_R80GS.jpg) | Tagged PD-GermanGov, which does not apply; the uploader only says the author gave permission. |
+| [Buraimi War, 1952](https://commons.wikimedia.org/wiki/File:Buraimi_War.2.jpg) | CC BY-SA 4.0 claimed for photos credited to Al Jazeera. |
 | [Sharjah warehouse “1971”](https://www.flickr.com/photos/191476292@N03/50855290031/) | Same Flickr account as the photo whose 1971 date is wrong; no date, place or author can be established; 506 px. |
 
 ## If the site becomes commercial

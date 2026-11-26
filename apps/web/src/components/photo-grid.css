@@ -1,4 +1,4 @@
-/* The cards of /photos. Plain classes, not utilities: 670 cards repeat every byte twice (the HTML and React's
+/* The cards of /photos. Plain classes, not utilities: 677 cards repeat every byte twice (the HTML and React's
    copy of it), and Googlebot reads the first 2 MB of a page. */
 .pg-card img {
   width: 100%;

@@ -13,6 +13,8 @@ export function photoLicenseUrl({ license }: Pick<ArchivePhoto, "license">): str
     // The US National Archives' own statement: free in the US, other countries may differ.
     "No Copyright – United States": "https://rightsstatements.org/page/NoC-US/1.0/",
     "No known copyright restrictions": "https://www.flickr.com/commons/usage/",
+    // UK public sector information, as the Qatar Digital Library marks the British Library's Curzon album.
+    "OGL v3.0": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
     GFDL: "https://www.gnu.org/copyleft/fdl.html",
   }[license];
 }
