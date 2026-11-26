@@ -10,6 +10,7 @@ the fading edge) stays as it is.
 from __future__ import annotations
 
 import io
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -25,7 +26,7 @@ from pmtiles.writer import Writer  # noqa: E402
 
 from sandtocity import country, tone  # noqa: E402
 
-THREADS = 3
+THREADS = int(os.environ.get("TONE_THREADS", "3"))
 MARK = "toned"
 KEEP = [
     *("tile_type", "tile_compression", "min_zoom", "max_zoom", "center_zoom"),
