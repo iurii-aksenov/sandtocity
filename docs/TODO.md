@@ -76,6 +76,18 @@ Nothing below is required to run `pnpm dev` or to rebuild the winter frames.
 - [ ] **Sentinel-1 / WorldCover / WSF** for the six emirates that only have the story optical frames. Needed only if built-year training comes back. It is paused: sand false positives were too high.
 - [ ] **Own Nominatim** (or another geocoder) before the site is busy. The public server allows about one request per second and is not a production dependency.
 
+## Promotion: be known to search and AI assistants (26 Nov 2026)
+
+Why: each AI assistant searches through an engine of its own. Gemini uses Google, where the site is fine (~12k Googlebot requests a day). ChatGPT and Copilot use Bing plus OpenAI's own index: GPTBot fetches about once a day. Claude uses Brave, which does not have the site at all (checked 26 Nov). Alice uses Yandex. The site does not block any of them: robots.txt is open, verified bots pass Cloudflare, and the last 24 h of firewall events held only our own checks and PHP scanners. What is missing is links and mentions on known sites. Brave has no submission form and finds pages only through links and visits. Ready texts and media: `../marketing/outreach-uae55/texts.md` (section 9) and `media/`. Each post is the owner's own account and voice.
+
+- [ ] **(you) Reddit**, 2 Dec morning: r/dataisbeautiful ([OC] MP4 of Marina and Palm, sources in the first comment), r/dubai, r/UAE, r/abudhabi. Read each subreddit's rules first; r/dubai and r/UAE need some account history.
+- [ ] **(you) Show HN**, 2 Dec: link plus a first comment on the pipeline (open Landsat/Sentinel data, tone matching, PMTiles on R2).
+- [ ] **(you) Product Hunt**: a separate day, not 2 Dec; needs a maker account, gallery images from `media/` and a short video.
+- [ ] **(you) YouTube**: one landscape timelapse with the link in the first line of the description, plus a Short (vertical, under 60 s). Title in English, with “Dubai”, “1986–2026” and “satellite”.
+- [ ] **(you) Russian-language posts** (the site has `/ru`): vc.ru (a founder's story: why it was made, how the frames were chosen, what was hard); Habr (a technical article on getting 40 winters out of open satellite data); Russian Telegram channels about Dubai and the UAE (ask the admins, do not spam).
+- [ ] **(you) Yandex Webmaster**: add sandtocity.ae and submit the sitemap. Alice and Yandex search take pages from there.
+- [ ] Two weeks after the posts: check in Cloudflare whether OAI-SearchBot (ChatGPT search) now fetches pages, and whether PerplexityBot and Bingbot come more often. Also search Brave for `sandtocity.ae`. Baseline for 16–26 Nov: OAI-SearchBot made 2–4 requests a day, all to `robots.txt` apart from one `/llms.txt` and one `/places`. GPTBot (training) made one a day, to `sitemap.xml`. Bingbot made 115 page requests on 25 Nov after IndexNow. On launch day, 16 Nov, GPTBot got 698 × 403 and 36 × 503, which may have slowed OpenAI's crawling since. ChatGPT's web tool still could not open the site on 26 Nov, and no OpenAI request reached Cloudflare.
+
 ## Product
 
 - [x] **2000 country layer** (19 Nov 2026): `country_layer.py 2000`, 4108 tiles, 18 MB at `media.sandtocity.ae/tiles/uae_2000.pmtiles` (uploaded). `countryThenYear` in `catalog.ts` picks the layer by the left frame's year (up to 1995: 1990, from 1996: 2000); `compare-map.tsx` swaps the source when the year crosses and the “Around the frame” caption shows that year. Checked locally: 2004 vs 2026 on Marina loads `uae_2000` and says “whole UAE in 2000”. Live since 19 Nov 2026. No mosaic after 2003: Landsat 7 is striped.
