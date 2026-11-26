@@ -253,8 +253,11 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
           {/* Every year but the newest: that one is what they are compared with. */}
           {info.years.filter((year) => year !== info.last).map((year) => (
             <li key={year}>
+              {/* nofollow: ~40 years × every place × 8 languages are map states that all canonicalise to this
+                  page; crawled, they filled Search Console with ~2 000 "crawled, not indexed" URLs. */}
               <QuietLink
                 href={mapHref({ mode: "swipe", year, after: info.last })}
+                rel="nofollow"
                 className="inline-block rounded-none border border-white/12 px-3 py-1 font-num text-xs text-white/80 hover:bg-white/10 hover:text-white"
               >
                 {year}

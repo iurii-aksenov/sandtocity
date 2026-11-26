@@ -39,7 +39,7 @@ export default function PlaceHistorySection({
                 )}
               </p>
               {entry.frame != null && (
-                <QuietLink href={frameHref(entry.frame)} className="mt-2 inline-block text-sm text-white/65 underline decoration-white/30 underline-offset-4 hover:text-white">
+                <QuietLink href={frameHref(entry.frame)} rel="nofollow" className="mt-2 inline-block text-sm text-white/65 underline decoration-white/30 underline-offset-4 hover:text-white">
                   {copy.frame(entry.frame)}
                 </QuietLink>
               )}
