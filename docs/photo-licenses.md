@@ -1,9 +1,10 @@
-# Licences of the photos added on 26 November 2026
+# Licences of the photos added on 26 November 2026 (46)
 
 Every licence below was read on the source page that day. The card and the photo page link the licence name to its text. Photos under CC licences are only made smaller; thumbnails and the share card crop them, and the share card prints the title, author and licence on top.
 
 | Photos | Author / credit | Licence | What it rests on |
 |---|---|---|---|
+| [sharjah_1873](https://www.qdl.qa/en/archive/81055/vdc_100023299002.0x000001) | British Library, Photo 355/1(38) (Qatar Digital Library) | Public domain | Record marked Public Domain; photographer unknown, c. 1873. The Qatar Digital Library asks for its consent to commercial use of heritage material. File: the library’s 2062 px image, album page with the “Bahrein” caption kept. |
 | [qasr_al_hosn_1904](https://commons.wikimedia.org/wiki/File:Qasr_Al_Hosn.jpg) | Hermann Burchardt (Ethnologisches Museum, Berlin) | Public domain | Commons PD-old-70-expired; the author died in 1909. The museum labels its own scan of the series CC BY-NC-SA 4.0; this file is the Commons copy. |
 | [abu_dhabi_majlis_1904](https://id.smb.museum/object/626029), [abu_dhabi_dhows_1904](https://id.smb.museum/object/626030), [abu_dhabi_riders_1904](https://id.smb.museum/object/626031), [abu_dhabi_reed_1904](https://id.smb.museum/object/626097) | Hermann Burchardt / Staatliche Museen zu Berlin, Ethnologisches Museum | CC BY-NC-SA 4.0 | Museum page: “Staatliche Museen zu Berlin, Ethnologisches Museum / CC BY-NC-SA 4.0”. The author died in 1909, so the photograph itself is out of copyright in life+70 countries; the museum’s terms are kept anyway. Non-commercial only. The picture is unchanged except for size. |
 | [dibai_rifles_1910](https://commons.wikimedia.org/wiki/File:Arms_traffic._The_disaster_at_Dibai._The_surrendered_rifles_on_the_quarter_deck_of_the_HMS_Fox_LCCN92501011.jpg) | Bain News Service / Library of Congress | Public domain | Commons PD-Bain and PD mark; Library of Congress: “No known restrictions on publication”. File: the LoC 1024 px scan (the 4096 px copy at Commons is an upscale). LoC dates it 1914; the year here is that of the Hyacinth incident, 24 Dec 1910. |
@@ -30,8 +31,7 @@ Every licence below was read on the source page that day. The card and the photo
 | [Carlton Tower Hotel, Deira, 1977](https://commons.wikimedia.org/wiki/File:Carlton_Tower_Hotel_Dubai.jpg) | CC BY-SA 3.0 claimed by a third party in 2021 for Noor Ali Rashid, who died in 2010; the file comes from the.ismaili. No proof of permission; also 544 px. |
 | [Dubai Internet City, October 2000](https://commons.wikimedia.org/wiki/Category:Dubai_Internet_City) | CC BY-SA 4.0 “own work” by OmarMohammad14, whose other uploads are government press photos marked the same way. Not credible. |
 | [Sharjah warehouse “1971”](https://www.flickr.com/photos/191476292@N03/50855290031/) | Same Flickr account as the photo whose 1971 date is wrong; no date, place or author can be established; 506 px. |
-| [Sharjah across its creek, c. 1873](https://www.qdl.qa/en/archive/81055/vdc_100023299002.0x000001) | Rights are clear (Public Domain, British Library Photo 355/1(38); the Qatar Digital Library asks for its consent to commercial use). The site refuses automated downloads, so the file has to be saved by hand. Captions are ready. |
 
 ## If the site becomes commercial
 
-Take down the four CC BY-NC-SA 4.0 photos (`abu_dhabi_majlis_1904`, `abu_dhabi_dhows_1904`, `abu_dhabi_riders_1904`, `abu_dhabi_reed_1904`) or ask the museum: em@smb.spk-berlin.de.
+Ask the Qatar Digital Library about `sharjah_1873`. Take down the four CC BY-NC-SA 4.0 photos (`abu_dhabi_majlis_1904`, `abu_dhabi_dhows_1904`, `abu_dhabi_riders_1904`, `abu_dhabi_reed_1904`) or ask the museum: em@smb.spk-berlin.de.

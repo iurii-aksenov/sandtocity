@@ -16099,6 +16099,29 @@
       "date": "2026-11-07"
     },
     {
+      "id": "sharjah_1873",
+      "year": 1873,
+      "kind": "historical",
+      "title": "Sharjah from across its creek, about 1873",
+      "note": "One of the earliest known views of a town in today’s UAE: dhows along the shore, two watchtowers and a crowd by a white wall. The album calls it Bahrain; the archive later identified Sharjah. Photographer unknown; place approximate.",
+      "shotFrom": {
+        "lat": 25.361,
+        "lng": 55.3795,
+        "label": "Across Sharjah Creek (approx.)"
+      },
+      "subject": {
+        "lat": 25.359,
+        "lng": 55.3835,
+        "label": "Sharjah town"
+      },
+      "bearing": null,
+      "credit": "British Library, Photo 355/1(38) (Qatar Digital Library)",
+      "license": "Public domain",
+      "sourcePage": "https://www.qdl.qa/en/archive/81055/vdc_100023299002.0x000001",
+      "src": "/archive/sharjah_1873.jpg",
+      "emirate": "sharjah"
+    },
+    {
       "id": "qasr_al_hosn_1904",
       "year": 1904,
       "kind": "historical",

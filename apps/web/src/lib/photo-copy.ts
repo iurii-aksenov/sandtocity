@@ -589,6 +589,12 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Терраса Юнион-хауса",
       at: "Юнион-хаус",
     },
+    sharjah_1873: {
+      title: "Шарджа с другого берега бухты, около 1873",
+      note: "Один из самых ранних известных видов города на территории нынешних ОАЭ: доу у берега, две сторожевые башни и толпа у белой стены. В альбоме подписано «Бахрейн», позже архив определил, что это Шарджа. Фотограф неизвестен; место приблизительное.",
+      from: "Другой берег бухты Шарджи (прибл.)",
+      at: "Город Шарджа",
+    },
     qasr_al_hosn_1904: {
       title: "Каср-аль-Хосн, Абу-Даби, февраль 1904",
       note: "Форт правителя посреди песка. Снял немецкий путешественник Герман Бурхардт. Сегодня этот же форт стоит среди башен. Точка съёмки приблизительная.",
@@ -1328,6 +1334,12 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "الشيخ زايد وحكام الشارقة ودبي وعجمان والفجيرة مع ولي عهد أم القيوين بعد رفع علم الإمارات لأول مرة. الفيلا المطلة على الشاطئ اليوم جزء من متحف الاتحاد.",
       from: "شرفة دار الاتحاد",
       at: "دار الاتحاد",
+    },
+    sharjah_1873: {
+      title: "الشارقة من الضفة المقابلة لخورها، نحو 1873",
+      note: "من أقدم المشاهد المعروفة لبلدة في ما يُعرف اليوم بدولة الإمارات: سفن شراعية على الشاطئ وبرجا مراقبة وجمع من الناس عند جدار أبيض. كُتب في الألبوم «البحرين»، ثم حدّد الأرشيف أنها الشارقة. المصوّر غير معروف؛ الموقع تقريبي.",
+      from: "الضفة المقابلة لخور الشارقة (موقع تقريبي)",
+      at: "بلدة الشارقة",
     },
     qasr_al_hosn_1904: {
       title: "قصر الحصن، أبوظبي، فبراير 1904",
@@ -2069,6 +2081,12 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "Terraza de Union House",
       at: "Union House",
     },
+    sharjah_1873: {
+      title: "Sharjah desde la otra orilla de su ría, hacia 1873",
+      note: "Una de las vistas más antiguas que se conocen de una ciudad de los actuales EAU: dhows en la orilla, dos torres de vigilancia y una multitud junto a un muro blanco. El álbum la llama Baréin; el archivo la identificó después como Sharjah. Fotógrafo desconocido; ubicación aproximada.",
+      from: "Al otro lado de la ría de Sharjah (ubicación aproximada)",
+      at: "Ciudad de Sharjah",
+    },
     qasr_al_hosn_1904: {
       title: "Qasr Al Hosn, Abu Dabi, febrero de 1904",
       note: "El fuerte del gobernante, solo en la arena, fotografiado por el viajero alemán Hermann Burchardt. El mismo fuerte está hoy entre torres. Punto de vista aproximado.",
@@ -2808,6 +2826,12 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "Cheikh Zayed et les souverains de Charjah, Dubaï, Ajman et Foujaïrah, avec le prince héritier d’Oumm al Qaïwaïn, après la première levée du drapeau des Émirats. La villa en bord de plage fait aujourd’hui partie du musée Etihad.",
       from: "Terrasse d’Union House",
       at: "Union House",
+    },
+    sharjah_1873: {
+      title: "Charjah depuis l’autre rive de sa crique, vers 1873",
+      note: "L’une des plus anciennes vues connues d’une ville des Émirats actuels : des boutres sur le rivage, deux tours de guet et une foule près d’un mur blanc. L’album indique Bahreïn ; les archives ont ensuite reconnu Charjah. Photographe inconnu ; emplacement approximatif.",
+      from: "Autre rive de la crique de Charjah (emplacement approximatif)",
+      at: "Ville de Charjah",
     },
     qasr_al_hosn_1904: {
       title: "Qasr Al Hosn, Abou Dabi, février 1904",
@@ -3549,6 +3573,12 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "यूनियन हाउस की छत",
       at: "यूनियन हाउस",
     },
+    sharjah_1873: {
+      title: "खाड़ी के पार से शारजाह, लगभग 1873",
+      note: "आज के यूएई के किसी नगर के सबसे पुराने ज्ञात दृश्यों में से एक: किनारे पर ढाऊ नावें, दो पहरे की मीनारें और सफ़ेद दीवार के पास भीड़। एल्बम में इसे बहरीन लिखा गया था; बाद में अभिलेखागार ने इसे शारजाह पहचाना। फ़ोटोग्राफ़र अज्ञात; स्थान अनुमानित।",
+      from: "शारजाह क्रीक के पार (अनुमानित)",
+      at: "शारजाह नगर",
+    },
     qasr_al_hosn_1904: {
       title: "क़स्र अल होस्न, अबू धाबी, फ़रवरी 1904",
       note: "रेत पर अकेला खड़ा शासक का क़िला; तस्वीर जर्मन यात्री हरमन बुर्खार्ट की। यही क़िला आज ऊँची इमारतों के बीच है। कैमरे की स्थान अनुमानित।",
@@ -4289,6 +4319,12 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       from: "یونین ہاؤس کی چھت",
       at: "یونین ہاؤس",
     },
+    sharjah_1873: {
+      title: "کریک کے پار سے شارجہ، تقریباً 1873",
+      note: "آج کے متحدہ عرب امارات کے کسی شہر کے قدیم ترین معلوم مناظر میں سے ایک: ساحل پر ڈھاؤ کشتیاں، دو برج اور سفید دیوار کے پاس ہجوم۔ البم میں اسے بحرین لکھا گیا؛ بعد میں آرکائیو نے اسے شارجہ کے طور پر پہچانا۔ فوٹوگرافر نامعلوم؛ مقام تخمینی ہے۔",
+      from: "شارجہ کریک کے پار (تخمینی)",
+      at: "شارجہ شہر",
+    },
     qasr_al_hosn_1904: {
       title: "قصر الحصن، ابوظبی، فروری 1904",
       note: "ریت پر تنہا کھڑا حکمران کا قلعہ؛ تصویر جرمن سیاح ہرمن بورخارٹ کی ہے۔ یہی قلعہ آج بلند عمارتوں کے درمیان ہے۔ کیمرے کی مقام تخمینی ہے۔",
@@ -5028,6 +5064,12 @@ const COPY: Record<Exclude<Locale, "en">, Record<string, Copy>> = {
       note: "扎耶德酋长与沙迦、迪拜、阿治曼和富查伊拉的统治者，以及乌姆盖万王储，在首次升起阿联酋国旗之后。这座海滨别墅如今是联邦博物馆的一部分。",
       from: "联邦大厦露台",
       at: "联邦大厦",
+    },
+    sharjah_1873: {
+      title: "隔湾远望沙迦，约 1873 年",
+      note: "今阿联酋境内城镇最早的已知影像之一：岸边的独桅帆船、两座瞭望塔，以及白墙旁的人群。相册原注为巴林，档案馆后来确认是沙迦。摄影者不详；位置为大致。",
+      from: "沙迦湾对岸（大致）",
+      at: "沙迦城",
     },
     qasr_al_hosn_1904: {
       title: "阿布扎比霍森堡，1904 年 2 月",
