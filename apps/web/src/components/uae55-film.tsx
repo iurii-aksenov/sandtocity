@@ -7,19 +7,19 @@ import { ATTRIBUTION } from "@/lib/site";
 import { uae55Copy } from "@/lib/uae55";
 import {
   cameraAt,
-  COAST,
   descent,
   filmSrc,
   FIRST,
   FOUNDED,
   LAST,
+  layersAt,
   mapView,
   pace,
   project,
   SEATS,
   smooth,
-  WIDE,
   type Camera,
+  type Layer,
   type Rect,
   type Shot,
 } from "@/lib/uae55-film";
@@ -39,6 +39,11 @@ type Props = {
 };
 
 const LEAVE_MS = 900;
+/** Names closer than this, one above the other, are stacked apart (px). */
+const LINE = 13;
+/** The words over the picture a name gives way to: what is on screen of the year, the lines, the buttons. */
+const WORDS =
+  ".film-words > :first-child :is(.film-figures, .film-age), .film-line.is-on :is(.film-title, .film-sub, button), .film-since.is-on";
 const TICKS = [FOUNDED, FIRST, 2000, 2010, LAST];
 const noop = () => () => {};
 const readStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,8 +59,9 @@ function winterAt(pos: number) {
 const yearAt = (pos: number) => (pos < FIRST ? Math.floor(pos) : FIRST + winterAt(pos).i + (winterAt(pos).mix > 0.5 ? 1 : 0));
 
 /**
- * The frames: compressed copies of all of them, decoded pictures only for the years around the one on
- * screen (a decoded pair is some 25 MB). Decoding off the main thread keeps the dissolve even.
+ * The frames: compressed copies of all of them, decoded pictures only for the shots and years around
+ * the one on screen (a full-size picture is 15 to 30 MB decoded). Decoding off the main thread keeps
+ * the dissolve even.
  */
 class Reel {
   private blobs = new Map<string, Blob>();
@@ -66,9 +72,11 @@ class Reel {
   private running = 0;
 
   constructor(private small: boolean) {
-    // In the order they are needed: the close view only shows once the camera is on its way down.
-    const need = (shot: Shot, year: number) => year + (shot === "coast" ? 0.5 + (year < 1993 ? 100 : 0) : 0);
-    this.queue = (["wide", "coast"] as const)
+    // In the order they are needed: the closer views only once the camera is on its way down (the
+    // middle one from about 1998, the coast from about 2006), the earlier years of those at the end.
+    const need = (shot: Shot, year: number) =>
+      shot === "wide" ? year : shot === "mid" ? year + 0.3 + (year < 1996 ? 100 : 0) : year + 0.6 + (year < 2004 ? 100 : 0);
+    this.queue = (["wide", "mid", "coast"] as const)
       .flatMap((shot) => Array.from({ length: LAST - FIRST + 1 }, (_, i): [Shot, number] => [shot, FIRST + i]))
       .sort((a, b) => need(...a) - need(...b));
     for (let k = 0; k < 5; k++) void this.load();
@@ -98,17 +106,20 @@ class Reel {
     return this.running === 0;
   }
 
-  /** Decoded pictures for the years around `year` in, the others out; `held` is the one on screen. */
-  keep(year: number, close: boolean, held: number) {
+  /**
+   * Decoded pictures of `shots` for the years around `year` in, the others out. `held` is the winter
+   * on screen: all of `shown` for it stay, so a shot still fading out is never left without its picture.
+   */
+  keep(year: number, shots: readonly Shot[], held: number, shown: readonly Shot[]) {
     const wanted = new Set<string>();
-    for (const y of [year, year + 1, year + 2, year + 3, year - 1, held, held + 1]) {
+    for (const y of [year, year + 1, year + 2, year - 1, held, held + 1]) {
       if (y < FIRST || y > LAST) continue;
-      wanted.add("wide" + y);
-      if (close) wanted.add("coast" + y);
+      for (const shot of shots) wanted.add(shot + y);
     }
+    for (const shot of shown) if (held >= FIRST && held <= LAST) wanted.add(shot + held);
     // Scrubbed ahead of the download: that year comes next.
-    if (!this.blobs.has("wide" + year) || (close && !this.blobs.has("coast" + year))) {
-      const first = (q: [Shot, number]) => (q[1] === year && (close || q[0] === "wide") ? 0 : 1);
+    if (shots.some((shot) => !this.blobs.has(shot + year))) {
+      const first = (q: [Shot, number]) => (q[1] === year && shots.includes(q[0]) ? 0 : 1);
       this.queue.sort((a, b) => first(a) - first(b));
     }
     for (const [key, picture] of this.pictures) {
@@ -134,9 +145,9 @@ class Reel {
     return this.pictures.get(shot + year);
   }
 
-  ready(year: number, close: boolean) {
+  ready(year: number, shots: readonly Shot[]) {
     const has = (key: string) => this.pictures.has(key) || (this.settled && !this.blobs.has(key));
-    return has("wide" + year) && (!close || has("coast" + year));
+    return shots.every((shot) => has(shot + year));
   }
 
   destroy() {
@@ -269,6 +280,9 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
     let before = 0;
     let begun = 0;
     let lastYear = -1;
+    /** Where the words are on the canvas, read a few times a second: they only move as they come in. */
+    let words: DOMRect[] = [];
+    let wordsAt = -Infinity;
     /** The winter on screen: it stays until the one asked for is in. */
     let held = winterAt(live.current.pos);
 
@@ -299,11 +313,35 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
       const dt = Math.min(0.05, before ? (now - before) / 1000 : 0);
       before = now;
       const s = live.current;
+      if (now - wordsAt > 250) {
+        wordsAt = now;
+        const box = cv.getBoundingClientRect();
+        words = [...(dialog.current?.querySelectorAll(WORDS) ?? [])]
+          .flatMap((el) => {
+            if (el.tagName === "BUTTON") return [el.getBoundingClientRect()];
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return [...range.getClientRects()];
+          })
+          .map((r) => new DOMRect(r.x - box.x, r.y - box.y, r.width, r.height));
+      }
 
       const here = FIRST + winterAt(s.pos).i;
-      const near = s.down || s.descent > 0.02 || here >= 1993;
-      reel.keep(here, near, held.i + FIRST);
-      const opened = reel.ready(here, near);
+      const aspect = cv.width / cv.height;
+      // Scrubbing moves the target at once; the camera glides after it.
+      const goal = s.down ? 1 : descent(s.pos);
+      // The shots wanted: those on screen, where the camera is heading and two winters on. Under one
+      // that covers the screen nothing is decoded.
+      const shots = new Set<Shot>();
+      for (const t of [s.descent, goal, s.down ? 1 : descent(Math.min(LAST, here + 2))]) {
+        const list = layersAt(t, cameraAt(t, aspect), aspect);
+        const top = list.findLastIndex((l) => l.covers);
+        for (const l of list.slice(Math.max(0, top))) shots.add(l.shot);
+      }
+      const need = [...shots];
+      const shown = layersAt(s.descent, cameraAt(s.descent, aspect), aspect).map((l) => l.shot);
+      reel.keep(here, need, held.i + FIRST, shown);
+      const opened = reel.ready(here, need);
       if (opened && !begun) {
         begun = now;
         setShown(true);
@@ -314,7 +352,7 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
       if (s.playing && begun && now - begun > 1100) {
         const next = s.pos + pace(s.pos) * dt;
         const into = Math.min(LAST, Math.floor(next) + 1);
-        const loaded = next < FIRST || reel.ready(Math.min(LAST, Math.max(FIRST, into)), near);
+        const loaded = next < FIRST || reel.ready(Math.min(LAST, Math.max(FIRST, into)), need);
         s.pos = loaded ? Math.min(LAST, next) : Math.min(next, Math.max(s.pos, Math.floor(s.pos) + 0.12));
         if (s.pos >= LAST - 0.001) {
           s.pos = LAST;
@@ -325,10 +363,7 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
         }
       }
 
-      // Scrubbing moves the target at once; the camera glides after it.
-      const goal = s.down ? 1 : descent(s.pos);
       s.descent = still ? (s.down || s.pos >= 2004 ? 1 : 0) : s.descent + (goal - s.descent) * (1 - Math.exp(-dt * 3.2));
-      const aspect = cv.width / cv.height;
       const cam = cameraAt(s.descent, aspect);
       // A slow breath at the start: the country settles into the frame.
       if (!still && begun) cam.w *= 1 + 0.07 * (1 - smooth(0, 7, (now - begun) / 1000)) * (1 - s.descent);
@@ -340,26 +375,49 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
       if (opened) held = winterAt(s.pos);
       const { i, mix } = held;
       const y = FIRST + i;
-      const coast = smooth(0.06, 0.3, s.descent);
       ctx.imageSmoothingQuality = "high";
-      draw("wide", WIDE, y, 1, cam);
-      draw("wide", WIDE, y + 1, mix, cam);
-      draw("coast", COAST, y, coast, cam);
-      draw("coast", COAST, y + 1, coast * mix, cam);
+      // From the top down, the first layer that covers the screen and has its picture hides the rest:
+      // on a phone that halves what is drawn at every frame.
+      const layers: Layer[] = layersAt(s.descent, cam, aspect);
+      const top = layers.findLastIndex((l) => l.covers && reel.get(l.shot, y));
+      for (const l of layers.slice(Math.max(0, top))) {
+        draw(l.shot, l.box, y, l.alpha, cam);
+        draw(l.shot, l.box, y + 1, l.alpha * mix, cam);
+      }
 
       const w = cv.clientWidth;
       const h = cv.clientHeight;
       const k = w / cam.w;
-      labels.forEach((el, n) => {
+      // All seven from the first picture. Seen from far, Dubai to Umm Al Quwain are a few pixels
+      // apart: going north from the south, a name that would sit on one already placed beside it
+      // goes up a line. Closer in they part by themselves.
+      const on = begun ? smooth(0.3, 1.5, (now - begun) / 1000) : 0;
+      const placed: { l: number; r: number; y: number }[] = [];
+      const spots = labels.map((el, n) => {
         const x = (points[n].x - cam.x) * k + w / 2;
         const yy = (points[n].y - cam.y) * k + h / 2;
-        const on = smooth(0.4, 1, (s.pos - FIRST) / 2) * (SEATS[n].close ? smooth(0.6, 0.95, s.descent) : 1);
         // A name that would run off the screen goes to the other side of its ring.
         const room = widths[n] + 18;
-        el.classList.toggle("is-east", SEATS[n].east ? x + room < w : x - room < 0);
+        const east = SEATS[n].east ? x + room < w : x - room < 0;
+        el.classList.toggle("is-east", east);
         el.style.transform = `translate(${x.toFixed(1)}px, ${yy.toFixed(1)}px)`;
-        el.style.opacity = on.toFixed(3);
+        // Its ring leaving the screen, the name goes too, not cut off at the edge.
+        const shown = on * smooth(4, 24, Math.min(x, w - x, yy, h - yy));
+        return { el, n, x, y: yy, east, shown };
       });
+      for (const { el, n, x, y: ring, east, shown } of spots.sort((a, b) => b.y - a.y)) {
+        const l = east ? x + 11 : x - 11 - widths[n];
+        const r = east ? x + 11 + widths[n] : x - 11;
+        let line = ring;
+        for (const p of placed) if (p.l < r && l < p.r && line > p.y - LINE) line = p.y - LINE;
+        // One off the screen makes no room.
+        if (shown > 0.05) placed.push({ l, r, y: line });
+        placed.sort((a, b) => b.y - a.y);
+        el.style.setProperty("--dy", `${(line - ring).toFixed(1)}px`);
+        // A name under the words (the end's buttons on a phone) gives way to them.
+        const clear = words.reduce((m, b) => Math.min(m, Math.max(b.left - r, l - b.right, b.top - line - 7, line - 7 - b.bottom)), Infinity);
+        el.style.opacity = (shown * smooth(0, 10, clear)).toFixed(3);
+      }
 
       if (fill.current) fill.current.style.transform = `scaleX(${at(s.pos) / 100})`;
       if (knob.current) knob.current.style.left = `${at(s.pos)}%`;

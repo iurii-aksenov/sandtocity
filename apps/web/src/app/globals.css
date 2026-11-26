@@ -1052,7 +1052,9 @@ html[data-entered] .welcome {
   translate: 0 0;
 }
 
-/* A seat: a fine ring on the coast, its name on the water side (Fujairah's water is to the east). */
+/* A seat: a fine ring on the coast, its name on the water side (Fujairah's water is to the east).
+   Seen from far, Dubai, Sharjah, Ajman and Umm Al Quwain are a few pixels apart: the film lifts a
+   name that would sit on the one below it by `--dy`, so the names stack beside their rings. */
 .film-seat {
   position: absolute;
   top: 0;
@@ -1076,7 +1078,7 @@ html[data-entered] .welcome {
   position: absolute;
   top: 0;
   right: 11px;
-  transform: translateY(-50%);
+  transform: translateY(calc(-50% + var(--dy, 0px)));
   white-space: nowrap;
   font-family: var(--font-ui);
   font-size: 10px;

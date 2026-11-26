@@ -1,10 +1,10 @@
 """Frames of the UAE 55 film: the whole country and its coast, one picture per winter.
 
-    uv run python scripts/uae_film.py                       # every frame, both cameras
+    uv run python scripts/uae_film.py                       # every frame, all three cameras
     uv run python scripts/uae_film.py --only 1986,2026      # a few years, for a look
 
 Reads the regional layers already built for the map (apps/web/public/tiles/<region>_<year>.pmtiles,
-country_layer.py) and writes apps/web/public/samples/uae55/{wide,coast}[-s]/<year>.webp (not in git;
+country_layer.py) and writes apps/web/public/samples/uae55/{wide,mid,coast}[-s]/<year>.webp (not in git;
 upload with scripts/media.sh r2, then bump FILM_V in apps/web/src/lib/uae55-film.ts).
 
 The layers were made for a close view of one region. Side by side at country scale they flicker:
@@ -39,14 +39,25 @@ REGIONS = {
 }
 # The layer under the regions: the Gulf to the north, Oman and Musandam. One year, it never changes.
 BASE = "uae_2000"
-# Cameras: box and tile zoom, the width of the full and the small picture.
-WIDE = ((51.5, 22.6, 56.45, 26.15), 9, 1800, 1000)
-COAST = ((54.05, 24.15, 55.85, 25.65), 11, 1800, 900)
+# Cameras: box and tile zoom, the width of the full and the small picture. Each is as sharp as the
+# screen needs while it is the one in front: the full set on a 1440 px Retina laptop (about 510,
+# 960 and 1430 px a degree at the start, the middle and the end), the small set on a phone (150,
+# 320, 510). The wide box reaches 56.95° E: the 2000 base is cut from whole chunks and has the Gulf
+# of Oman out to there, so Fujairah's shore is in the picture, not in its fade.
+WIDE = ((51.5, 22.6, 56.95, 26.15), 10, 2450, 1050)
+# On the way down: from about 2000 to 2009 the view is this box, too close for the wide picture.
+MID = ((52.8, 23.7, 56.45, 25.9), 11, 2850, 1200)
+COAST = ((53.6, 24.05, 56.05, 25.65), 11, 2700, 1150)
+# MID and COAST are laid over the wide picture, fading in over this share of their width at each
+# edge. uae55-film.ts draws a layer under them only where it can show (EDGE there).
+EDGE = 0.08
 # The wide picture as it is written: the layers end where the country does, so past them the last
-# pixels are smeared on and fade to black. Without it Fujairah and Sila would be in the fade.
-# These boxes (this one and COAST) must match uae55-film.ts.
-PADDED = (51.1, 22.3, 57.05, 26.5)
+# pixels are smeared on and fade to black. These boxes (this one, MID and COAST) and EDGE must
+# match uae55-film.ts.
+PADDED = (51.1, 22.3, 57.25, 26.5)
 WINDOW = 2
+# Open sea varies by a few levels of green from winter to winter (tide, haze); built-up water by tens.
+SEA_SPREAD = 7.0
 
 
 def xy(lon: float, lat: float, z: int) -> tuple[float, float]:
@@ -173,11 +184,12 @@ def smooth(t: np.ndarray) -> np.ndarray:
     return t * t * (3 - 2 * t)
 
 
-def rim(w: int, h: int, start: float) -> np.ndarray:
-    """The picture fades out towards its edges along a rounded box: 1 up to `start`, 0 at the edge."""
-    x = np.abs(np.linspace(-1, 1, w))[None, :] ** 4
-    y = np.abs(np.linspace(-1, 1, h))[:, None] ** 4
-    return smooth((1 - (x + y) ** 0.25) / (1 - start))
+def edge(w: int, h: int, share: float) -> np.ndarray:
+    """1 inside, fading to 0 at the edges over `share` of the width (the same pixels top and bottom)."""
+    m = share * w
+    x = smooth(np.minimum(np.arange(w), np.arange(w)[::-1]) / m)
+    y = smooth(np.minimum(np.arange(h), np.arange(h)[::-1]) / m)
+    return x[None, :] * y[:, None]
 
 
 def shade(w: int, h: int, box, inner, soft: float, radius: float) -> np.ndarray:
@@ -261,9 +273,20 @@ def render(camera: str, spec, coefs, only: set[int] | None, out: Path) -> None:
         stack[i] = np.clip(im + level(im, whole), 0, 255).astype(np.uint8)
 
     # Open sea: the same in every winter. Kept clear of anything that was land in any of them, so
-    # an island made later never shows through before its time.
+    # an island made later never shows through before its time. Bluish is not enough: an island of
+    # The World or the Palm's breakwater is narrower than a pixel of the wide picture and reads as
+    # water every year, yet it comes and stays; there the winters differ, so steady water only.
     r, b = stack[..., 0].astype(np.int16), stack[..., 2].astype(np.int16)
-    wet = ((b - r) > 12).mean(axis=0) > 0.97
+    g = stack[..., 1]
+    mean = g.mean(axis=0, dtype=np.float32)
+    spread = np.sqrt(sum((g[i] - mean) ** 2 for i in range(len(YEARS))) / len(YEARS))
+    bluish = ((b - r) > 12).mean(axis=0) > 0.97
+    wet = bluish & (spread < SEA_SPREAD)
+    print(
+        camera,
+        f"open sea {wet.mean():.1%}, {(bluish & ~wet).mean():.2%} left out as changing",
+        flush=True,
+    )
     away = minimum_filter(wet, size=max(5, width // 120))
     sea = np.clip(gaussian_filter(away.astype(np.float32), width / 900), 0, 1)[..., None]
 
@@ -277,7 +300,7 @@ def render(camera: str, spec, coefs, only: set[int] | None, out: Path) -> None:
             im = pad(im, bbox, PADDED, width)
             fade = shade(im.shape[1], im.shape[0], PADDED, bbox, 0.26, 0.7)
         else:
-            fade = rim(width, height, 0.66)
+            fade = edge(width, height, EDGE)
         if camera == "wide":
             # On black: the page behind it is black too.
             pic = Image.fromarray((im * fade[..., None]).astype(np.uint8))
@@ -308,12 +331,12 @@ def main() -> None:
     ap.add_argument(
         "--only", help="years to write, comma separated (all are read: the median needs them)"
     )
-    ap.add_argument("--camera", choices=("wide", "coast"))
+    ap.add_argument("--camera", choices=("wide", "mid", "coast"))
     args = ap.parse_args()
     TILES = args.tiles
     only = {int(y) for y in args.only.split(",")} if args.only else None
     coefs = looks()
-    for camera, spec in (("wide", WIDE), ("coast", COAST)):
+    for camera, spec in (("wide", WIDE), ("mid", MID), ("coast", COAST)):
         if args.camera in (None, camera):
             render(camera, spec, coefs, only, args.out)
 

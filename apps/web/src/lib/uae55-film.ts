@@ -1,8 +1,8 @@
 import { mediaUrl } from "./catalog";
 
 /**
- * The UAE 55 film (components/uae55-film.tsx): the whole country and its coast, one picture per
- * winter, drawn by pipeline/scripts/uae_film.py. Goes with lib/uae55.ts after New Year,
+ * The UAE 55 film (components/uae55-film.tsx): the whole country, the way down and the coast, one
+ * picture per winter for each, drawn by pipeline/scripts/uae_film.py. Goes with lib/uae55.ts after New Year,
  * except `filmSrc`, `WIDE_BOX` and the small wide pictures: the map lays them under its old side
  * while it loads (components/compare-map.tsx, `putBase`).
  */
@@ -14,7 +14,7 @@ export const FIRST = 1986;
 export const LAST = 2026;
 
 /** Bump on every rebuild of the frames: browsers keep the files for a day. */
-const FILM_V = "2026-11-25";
+const FILM_V = "2026-11-26";
 
 /** lng/lat: west, south, east, north. */
 type Box = readonly [number, number, number, number];
@@ -26,12 +26,15 @@ const my = (lat: number) => (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / M
 const rect = (b: Box): Rect => ({ x: mx(b[0]), y: my(b[3]), w: mx(b[2]) - mx(b[0]), h: my(b[1]) - my(b[3]) });
 export const project = (lng: number, lat: number) => ({ x: mx(lng), y: my(lat) });
 
-/** What each picture covers: PADDED and COAST of uae_film.py. */
-export const WIDE_BOX: [number, number, number, number] = [51.1, 22.3, 57.05, 26.5];
-export const WIDE = rect(WIDE_BOX);
-export const COAST = rect([54.05, 24.15, 55.85, 25.65]);
+/** What each picture covers: PADDED, MID and COAST of uae_film.py. */
+export const WIDE_BOX: [number, number, number, number] = [51.1, 22.3, 57.25, 26.5];
+const WIDE = rect(WIDE_BOX);
+const MID = rect([52.8, 23.7, 56.45, 25.9]);
+const COAST = rect([53.6, 24.05, 56.05, 25.65]);
+/** The middle and the coast picture fade in over this share of their width at each edge (EDGE there). */
+const EDGE = 0.08;
 
-export type Shot = "wide" | "coast";
+export type Shot = "wide" | "mid" | "coast";
 export function filmSrc(shot: Shot, year: number, small: boolean): string {
   return `${mediaUrl(`/samples/uae55/${shot}${small ? "-s" : ""}/${year}.webp`)}?v=${FILM_V}`;
 }
@@ -74,6 +77,38 @@ export const smooth = (from: number, to: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
+/**
+ * The pictures over one another, bottom up, and how far each has faded in on the way down: from
+ * about 2000 the middle one, from about 2007 the coast. Each is sharp enough while it is in front.
+ */
+const LAYERS: readonly { shot: Shot; box: Rect; from: number; to: number }[] = [
+  { shot: "wide", box: WIDE, from: -1, to: 0 },
+  { shot: "mid", box: MID, from: 0.12, to: 0.3 },
+  { shot: "coast", box: COAST, from: 0.5, to: 0.7 },
+];
+
+export type Layer = { shot: Shot; box: Rect; alpha: number; covers: boolean };
+
+/**
+ * What is drawn with the camera `t` of the way down: the layers that have faded in, bottom up.
+ * `covers`: fully in, and the screen lies inside its solid middle, so nothing under it can show.
+ */
+export function layersAt(t: number, cam: Camera, aspect: number): Layer[] {
+  const half = { x: cam.w / 2, y: cam.w / aspect / 2 };
+  return LAYERS.flatMap(({ shot, box, from, to }) => {
+    const alpha = smooth(from, to, t);
+    if (alpha <= 0.003) return [];
+    const m = box.w * EDGE;
+    const covers =
+      alpha >= 1 &&
+      cam.x - half.x >= box.x + m &&
+      cam.x + half.x <= box.x + box.w - m &&
+      cam.y - half.y >= box.y + m &&
+      cam.y + half.y <= box.y + box.h - m;
+    return [{ shot, box, alpha, covers }];
+  });
+}
+
 /** How far down the camera is in a given year: the country first, then in, then still. */
 export function descent(year: number): number {
   const t = clamp((year - 1990) / (2022 - 1990));
@@ -87,13 +122,13 @@ export function pace(year: number): number {
   return 1.6 * Math.min(1, 0.4 + (year - FIRST) / 4, 0.35 + (LAST - year) / 3);
 }
 
-/** The seats of the seven emirates, for orientation. `close`: only once the camera is near. */
-export const SEATS: readonly { id: string; title: string; lng: number; lat: number; close?: boolean; east?: boolean }[] = [
+/** The seats of the seven emirates, for orientation. `east`: the name goes on the east side. */
+export const SEATS: readonly { id: string; title: string; lng: number; lat: number; east?: boolean }[] = [
   { id: "abu_dhabi", title: "Abu Dhabi", lng: 54.345, lat: 24.485 },
   { id: "dubai", title: "Dubai", lng: 55.285, lat: 25.272 },
-  { id: "sharjah", title: "Sharjah", lng: 55.375, lat: 25.362, close: true },
-  { id: "ajman", title: "Ajman", lng: 55.425, lat: 25.418, close: true },
-  { id: "umm_al_quwain", title: "Umm Al Quwain", lng: 55.545, lat: 25.6, close: true },
+  { id: "sharjah", title: "Sharjah", lng: 55.375, lat: 25.362 },
+  { id: "ajman", title: "Ajman", lng: 55.425, lat: 25.418 },
+  { id: "umm_al_quwain", title: "Umm Al Quwain", lng: 55.545, lat: 25.6 },
   { id: "ras_al_khaimah", title: "Ras Al Khaimah", lng: 55.935, lat: 25.8 },
   { id: "fujairah", title: "Fujairah", lng: 56.35, lat: 25.125, east: true },
 ];
