@@ -22,7 +22,7 @@ All anonymous unless marked. "Verify" = check on first real run, the endpoint/as
 | Satellogic EarthView | Jul–Dec 2022 | 1 m | `s3://satellogic-earthview` (4 circles on the cover of Places, `pipeline/scripts/places_cover.py`) | no | CC BY 4.0. Credit stays under the cover |
 | MODIS Terra true colour | daily | 250 m | NASA Worldview snapshots (the map on the cover of Places) | no | public domain; credit appreciated |
 | UAE 30 cm imagery | — | 0.3 m | FGIC NSDI `UAE_30cm_Imagery` | unknown | **Not usable.** The service answers “not started”. Do not claim national 30 cm |
-| Archive photos | 1960s–now | ground / aerial / ISS | Wikimedia Commons, NASA astronaut photos and Flickr, incl. The National Archives UK on Flickr Commons (44 curated files in `apps/web/public/archive`) | Flickr search only (`FLICKR_API_KEY`, needs Flickr Pro) | per file: PD, CC0, CC BY, CC BY-SA, GFDL, no known copyright restrictions |
+| Archive photos | 1904–now | ground / aerial / Shuttle / ISS | Wikimedia Commons, NASA astronaut photos, Flickr incl. The National Archives UK on Flickr Commons, the US National Archives and the Ethnologisches Museum in Berlin ([how each licence was checked](photo-licenses.md)) (109 curated files in `apps/web/public/archive`) | Flickr search only (`FLICKR_API_KEY`, needs Flickr Pro) | per file: PD, CC0, CC BY, CC BY-SA, GFDL, no known copyright restrictions, No Copyright – United States; four files CC BY-NC-SA 4.0 |
 | Archive video | sparse | ground | Wikimedia Commons (same licence filter) | no | per file |
 
 ## What a year means

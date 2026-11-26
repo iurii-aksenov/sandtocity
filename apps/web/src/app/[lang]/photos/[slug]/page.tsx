@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
+import PhotoLicense from "@/components/photo-license";
 import QuietLink from "@/components/quiet-link";
 import { nearbyPhotos, photoLarge, photoMedium, photoThumb, photoYears, photoYearsText, titleWithYears, type ArchivePhoto } from "@/lib/archive";
 import { EMIRATES } from "@/lib/emirates";
@@ -143,7 +144,7 @@ export default async function PhotoPage({ params }: PageProps<"/[lang]/photos/[s
             <dd>{w.emirate}</dd>
             <dt className="text-white/60">{t.credit}</dt>
             <dd>
-              {photo.credit} · {photo.license}
+              {photo.credit} · <PhotoLicense photo={photo} className="underline decoration-white/40 underline-offset-4 hover:decoration-white" />
               {external && (
                 <>
                   {" · "}

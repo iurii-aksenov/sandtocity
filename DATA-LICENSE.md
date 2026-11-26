@@ -27,6 +27,8 @@ the credit line:
 
 - The "Now" basemap is Esri World Imagery, © Esri and its partners. It loads live from Esri and is
   not part of this dataset: link to it, do not copy it.
-- Historical photos come from Wikimedia Commons, NASA and Flickr under their own licenses; the
-  author and license are shown on every photo card.
+- Historical photos come from Wikimedia Commons, NASA, Flickr, national archives and museums under
+  their own licenses; the author and license are shown on every photo card and link to the license
+  text. Four photos of 1904 (Ethnologisches Museum, Berlin) are **CC BY-NC-SA 4.0: non-commercial
+  only**. How each license was checked: [docs/photo-licenses.md](docs/photo-licenses.md).
 - Map labels and roads: © OpenStreetMap contributors (ODbL).

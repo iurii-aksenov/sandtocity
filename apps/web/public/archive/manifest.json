@@ -16097,6 +16097,1144 @@
       "at": "burj_khalifa",
       "scene": "night",
       "date": "2026-11-07"
+    },
+    {
+      "id": "qasr_al_hosn_1904",
+      "year": 1904,
+      "kind": "historical",
+      "title": "Qasr Al Hosn, Abu Dhabi, February 1904",
+      "note": "The ruler’s fort alone on the sand, photographed by the German traveller Hermann Burchardt. The same fort stands among towers today. Viewpoint approximate.",
+      "shotFrom": {
+        "lat": 24.4824,
+        "lng": 54.3554,
+        "label": "By Qasr Al Hosn (approx.)"
+      },
+      "subject": {
+        "lat": 24.48234,
+        "lng": 54.35528,
+        "label": "Qasr Al Hosn"
+      },
+      "bearing": null,
+      "credit": "Hermann Burchardt (Ethnologisches Museum, Berlin)",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Qasr_Al_Hosn.jpg",
+      "src": "/archive/qasr_al_hosn_1904.jpg",
+      "emirate": "abu_dhabi",
+      "date": "1904-02-07"
+    },
+    {
+      "id": "abu_dhabi_majlis_1904",
+      "year": 1904,
+      "kind": "historical",
+      "title": "The sheikh of Abu Dhabi in his majlis, February 1904",
+      "note": "Men seated in the shade of the fort wall, a cannon by the tower. The dark lines are cracks in the glass negative. Place approximate.",
+      "shotFrom": {
+        "lat": 24.4822,
+        "lng": 54.3554,
+        "label": "By the fort wall (approx.)"
+      },
+      "subject": {
+        "lat": 24.48234,
+        "lng": 54.35528,
+        "label": "Wall of Qasr Al Hosn"
+      },
+      "bearing": null,
+      "credit": "Hermann Burchardt / Staatliche Museen zu Berlin, Ethnologisches Museum",
+      "license": "CC BY-NC-SA 4.0",
+      "sourcePage": "https://id.smb.museum/object/626029",
+      "src": "/archive/abu_dhabi_majlis_1904.jpg",
+      "emirate": "abu_dhabi",
+      "date": "1904-02-07"
+    },
+    {
+      "id": "abu_dhabi_dhows_1904",
+      "year": 1904,
+      "kind": "historical",
+      "title": "Camels and dhows on the beach, Abu Dhabi, February 1904",
+      "note": "Burchardt called it “Ships of the desert and ships of the sea”. Place approximate.",
+      "shotFrom": {
+        "lat": 24.4862,
+        "lng": 54.356,
+        "label": "Abu Dhabi beach (approx.)"
+      },
+      "subject": {
+        "lat": 24.4863,
+        "lng": 54.3561,
+        "label": "Dhows on the shore"
+      },
+      "bearing": null,
+      "credit": "Hermann Burchardt / Staatliche Museen zu Berlin, Ethnologisches Museum",
+      "license": "CC BY-NC-SA 4.0",
+      "sourcePage": "https://id.smb.museum/object/626030",
+      "src": "/archive/abu_dhabi_dhows_1904.jpg",
+      "emirate": "abu_dhabi",
+      "date": "1904-02-07"
+    },
+    {
+      "id": "abu_dhabi_riders_1904",
+      "year": 1904,
+      "kind": "historical",
+      "title": "The sheikh’s horses, Abu Dhabi, February 1904",
+      "note": "Three riders on the open sand where the city centre is now. Place approximate.",
+      "shotFrom": {
+        "lat": 24.4828,
+        "lng": 54.356,
+        "label": "Abu Dhabi (approx.)"
+      },
+      "subject": {
+        "lat": 24.4829,
+        "lng": 54.3561,
+        "label": "Riders on the sand"
+      },
+      "bearing": null,
+      "credit": "Hermann Burchardt / Staatliche Museen zu Berlin, Ethnologisches Museum",
+      "license": "CC BY-NC-SA 4.0",
+      "sourcePage": "https://id.smb.museum/object/626031",
+      "src": "/archive/abu_dhabi_riders_1904.jpg",
+      "emirate": "abu_dhabi",
+      "date": "1904-02-07"
+    },
+    {
+      "id": "abu_dhabi_reed_1904",
+      "year": 1904,
+      "kind": "historical",
+      "title": "Palm-frond houses, probably Abu Dhabi, February 1904",
+      "note": "The museum writes “possibly Abu Dhabi”: Burchardt’s diary mentions a picture of the neighbours’ house taken from his own. Place approximate.",
+      "shotFrom": {
+        "lat": 24.4848,
+        "lng": 54.3567,
+        "label": "From Burchardt’s house (approx.)"
+      },
+      "subject": {
+        "lat": 24.4849,
+        "lng": 54.3568,
+        "label": "The neighbours’ house"
+      },
+      "bearing": null,
+      "credit": "Hermann Burchardt / Staatliche Museen zu Berlin, Ethnologisches Museum",
+      "license": "CC BY-NC-SA 4.0",
+      "sourcePage": "https://id.smb.museum/object/626097",
+      "src": "/archive/abu_dhabi_reed_1904.jpg",
+      "emirate": "abu_dhabi",
+      "date": "1904-02-07"
+    },
+    {
+      "id": "dibai_rifles_1910",
+      "year": 1910,
+      "yearTo": 1911,
+      "kind": "historical",
+      "title": "Rifles surrendered at Dubai, on HMS Fox, 1910–11",
+      "note": "On 24 December 1910 a British search for smuggled arms in Dubai turned into street fighting, and HMS Hyacinth shelled the town. The caption reads “The disaster at Dibai”: rifles handed over after it. Where the ship lay is not recorded; the pin marks the coast off Dubai.",
+      "shotFrom": {
+        "lat": 25.275,
+        "lng": 55.285,
+        "label": "On HMS Fox, off Dubai (approx.)"
+      },
+      "subject": {
+        "lat": 25.2751,
+        "lng": 55.2851,
+        "label": "Surrendered rifles"
+      },
+      "bearing": null,
+      "credit": "Bain News Service / Library of Congress",
+      "license": "Public domain",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Arms_traffic._The_disaster_at_Dibai._The_surrendered_rifles_on_the_quarter_deck_of_the_HMS_Fox_LCCN92501011.jpg",
+      "src": "/archive/dibai_rifles_1910.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_cutoff_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "The cut-off wall at the Creek mouth, January 1960",
+      "note": "Harbour works, progress photograph No. 9, early January 1960: the stone cut-off wall, with a wind-tower house behind it. Taken from the piling plant; place approximate.",
+      "shotFrom": {
+        "lat": 25.2722,
+        "lng": 55.2912,
+        "label": "Piling plant, Creek mouth (approx.)"
+      },
+      "subject": {
+        "lat": 25.2723,
+        "lng": 55.2913,
+        "label": "Cut-off wall"
+      },
+      "bearing": null,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8510057952/",
+      "src": "/archive/creek_cutoff_1960.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_boring_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "Boring craft by the first training wall, January 1960",
+      "note": "Progress photograph No. 6, early January 1960: steel piles stacked on the sand, the boring craft on the water and the town on the far shore. Taken from the Customs House; place approximate.",
+      "shotFrom": {
+        "lat": 25.269,
+        "lng": 55.296,
+        "label": "Customs House, Deira (approx.)"
+      },
+      "subject": {
+        "lat": 25.272,
+        "lng": 55.2915,
+        "label": "Training Wall No. 1"
+      },
+      "bearing": null,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8510058052/",
+      "src": "/archive/creek_boring_1960.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_chainage_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "The steel wall and the town, March 1960",
+      "note": "Progress photograph No. 12, mid March 1960: the first training wall from chainage 500, with the town’s low houses behind. Taken from the Customs House; place approximate.",
+      "shotFrom": {
+        "lat": 25.269,
+        "lng": 55.296,
+        "label": "Customs House, Deira (approx.)"
+      },
+      "subject": {
+        "lat": 25.272,
+        "lng": 55.2915,
+        "label": "Training Wall No. 1"
+      },
+      "bearing": null,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8508948687/",
+      "src": "/archive/creek_chainage_1960.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_jetty_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "A lighter at the second training wall, April 1960",
+      "note": "Progress photograph No. 13, mid April 1960: a craft moored at Training Wall No. 2, wind towers on the skyline. Taken from the oil company’s jetty; place approximate.",
+      "shotFrom": {
+        "lat": 25.268,
+        "lng": 55.289,
+        "label": "PDTC jetty (approx.)"
+      },
+      "subject": {
+        "lat": 25.2718,
+        "lng": 55.2885,
+        "label": "Training Wall No. 2"
+      },
+      "bearing": null,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8510057682/",
+      "src": "/archive/creek_jetty_1960.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_tippers_1960",
+      "year": 1960,
+      "kind": "historical",
+      "title": "Loading dredged sand, Dubai Creek, April 1960",
+      "note": "Progress photograph No. 15, mid April 1960: tippers loaded in a drained settling pond, sand from the seabed on its way to become land. Place approximate.",
+      "shotFrom": {
+        "lat": 25.2734,
+        "lng": 55.2919,
+        "label": "Pondage area by the Creek (approx.)"
+      },
+      "subject": {
+        "lat": 25.2735,
+        "lng": 55.292,
+        "label": "Drained pondage area"
+      },
+      "bearing": null,
+      "credit": "The National Archives UK (CO 1069/675)",
+      "license": "No known copyright restrictions",
+      "sourcePage": "https://www.flickr.com/photos/nationalarchives/8508948519/",
+      "src": "/archive/creek_tippers_1960.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "creek_graybolt_1970s",
+      "year": 1970,
+      "yearTo": 1979,
+      "kind": "historical",
+      "title": "Soldiers on the workboat Graybolt, Dubai, 1970s",
+      "note": "British soldiers wave from a workboat; behind them low houses, a wind tower and a minaret. The uploader tags it Welsh Guards and dates it to the 1970s; the photographer is not named. Place approximate.",
+      "shotFrom": {
+        "lat": 25.266,
+        "lng": 55.297,
+        "label": "Dubai waterfront (approx.)"
+      },
+      "subject": {
+        "lat": 25.2661,
+        "lng": 55.2971,
+        "label": "Workboat and old town"
+      },
+      "bearing": null,
+      "credit": "mike george (Flickr)",
+      "license": "CC BY 2.0",
+      "sourcePage": "https://www.flickr.com/photos/mikegeorge/5293237998/",
+      "src": "/archive/creek_graybolt_1970s.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "abudhabi_embassy_1982",
+      "year": 1982,
+      "kind": "historical",
+      "title": "The US embassy building, Abu Dhabi, 1982",
+      "note": "A six-storey block with a shop on the ground floor and rubble around it: the State Department’s file calls it the chancery. The address is not recorded; the pin marks the city.",
+      "shotFrom": {
+        "lat": 24.47,
+        "lng": 54.37,
+        "label": "Abu Dhabi (exact place unknown)"
+      },
+      "subject": {
+        "lat": 24.4701,
+        "lng": 54.3701,
+        "label": "Embassy building"
+      },
+      "bearing": null,
+      "credit": "US Department of State / US National Archives",
+      "license": "No Copyright – United States",
+      "sourcePage": "https://catalog.archives.gov/id/24222448",
+      "src": "/archive/abudhabi_embassy_1982.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "abudhabi_site_1982",
+      "year": 1982,
+      "kind": "historical",
+      "title": "A vacant plot in Abu Dhabi, 1982",
+      "note": "One new building and bare sand to the horizon. The US State Department photographed the plot as a possible site. The place is not recorded; the pin marks the city.",
+      "shotFrom": {
+        "lat": 24.4539,
+        "lng": 54.3773,
+        "label": "Abu Dhabi (exact place unknown)"
+      },
+      "subject": {
+        "lat": 24.454,
+        "lng": 54.3774,
+        "label": "Vacant plot"
+      },
+      "bearing": null,
+      "credit": "US Department of State / US National Archives",
+      "license": "No Copyright – United States",
+      "sourcePage": "https://catalog.archives.gov/id/24222382",
+      "src": "/archive/abudhabi_site_1982.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "trade_centre_1986",
+      "year": 1986,
+      "kind": "historical",
+      "title": "The Trade Centre and the Hilton in the sand, November 1986",
+      "note": "Flags of the Chess Olympiad in front of the Hilton; the foot of the World Trade Centre tower is on the left, the tournament hall on the right. Place approximate.",
+      "shotFrom": {
+        "lat": 25.2272,
+        "lng": 55.2892,
+        "label": "By the Trade Centre (approx.)"
+      },
+      "subject": {
+        "lat": 25.2273,
+        "lng": 55.2893,
+        "label": "Dubai World Trade Centre"
+      },
+      "bearing": null,
+      "credit": "Gerhard Hund",
+      "license": "CC BY 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Olympiade_1986_Wueste_Dubai.jpg",
+      "src": "/archive/trade_centre_1986.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "chess_hall_1986",
+      "year": 1986,
+      "kind": "historical",
+      "title": "The Chess Olympiad hall, Dubai, November 1986",
+      "note": "The entrance to the hall by the Trade Centre where the 27th Chess Olympiad was played. Place approximate.",
+      "shotFrom": {
+        "lat": 25.2262,
+        "lng": 55.2898,
+        "label": "By the Trade Centre (approx.)"
+      },
+      "subject": {
+        "lat": 25.2263,
+        "lng": 55.2899,
+        "label": "Chess Olympiad hall"
+      },
+      "bearing": null,
+      "credit": "Gerhard Hund",
+      "license": "CC BY 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chess_Olympiad_Dubai_1986_Hall.jpg",
+      "src": "/archive/chess_hall_1986.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "abudhabi_shore_1987",
+      "year": 1987,
+      "kind": "historical",
+      "title": "Abu Dhabi’s shore and skyline, 1987",
+      "note": "A boat, an empty beach and the low skyline along the Corniche. From a US State Department file on its embassy; the viewpoint was worked out from the picture and is approximate.",
+      "shotFrom": {
+        "lat": 24.4655,
+        "lng": 54.323,
+        "label": "West end of the Corniche (approx.)"
+      },
+      "subject": {
+        "lat": 24.477,
+        "lng": 54.347,
+        "label": "Abu Dhabi skyline"
+      },
+      "bearing": null,
+      "credit": "US Department of State / US National Archives",
+      "license": "No Copyright – United States",
+      "sourcePage": "https://catalog.archives.gov/id/24222458",
+      "src": "/archive/abudhabi_shore_1987.jpg",
+      "emirate": "abu_dhabi"
+    },
+    {
+      "id": "dubai_sts_1990",
+      "year": 1990,
+      "kind": "orbital",
+      "title": "Dubai from the Space Shuttle, November 1990",
+      "note": "NASA STS038-83-107, 18 Nov 1990. The Creek and Port Rashid on a straight shore; no Palms, no Marina. Film edge cropped, contrast raised.",
+      "shotFrom": {
+        "lat": 25.26,
+        "lng": 55.31,
+        "label": "From the Space Shuttle (scene centre: Dubai)"
+      },
+      "subject": {
+        "lat": 25.26,
+        "lng": 55.31,
+        "label": "Dubai Creek and Port Rashid"
+      },
+      "bearing": null,
+      "credit": "NASA / STS-38",
+      "license": "Public domain",
+      "sourcePage": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=STS038&roll=83&frame=107",
+      "src": "/archive/dubai_sts_1990.jpg",
+      "emirate": "dubai",
+      "date": "1990-11-18"
+    },
+    {
+      "id": "jebel_ali_sts_1990",
+      "year": 1990,
+      "kind": "orbital",
+      "title": "Jebel Ali Port from the Space Shuttle, November 1990",
+      "note": "NASA STS038-83-106, 18 Nov 1990. The dug harbour cuts into an almost empty coast. Film edge cropped, contrast raised.",
+      "shotFrom": {
+        "lat": 25.01,
+        "lng": 55.06,
+        "label": "From the Space Shuttle (scene centre: Jebel Ali Port)"
+      },
+      "subject": {
+        "lat": 25.01,
+        "lng": 55.06,
+        "label": "Jebel Ali Port"
+      },
+      "bearing": null,
+      "credit": "NASA / STS-38",
+      "license": "Public domain",
+      "sourcePage": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=STS038&roll=83&frame=106",
+      "src": "/archive/jebel_ali_sts_1990.jpg",
+      "emirate": "dubai",
+      "date": "1990-11-18"
+    },
+    {
+      "id": "abudhabi_sts_1996",
+      "year": 1996,
+      "kind": "orbital",
+      "title": "Abu Dhabi from the Space Shuttle, June 1996",
+      "note": "NASA STS078-748-22, 25 June 1996. The city fills its island; the islands around it are sand, shoals and dredged channels. Turned to north, film edge cropped, contrast raised.",
+      "shotFrom": {
+        "lat": 24.47,
+        "lng": 54.37,
+        "label": "From the Space Shuttle (scene centre: Abu Dhabi)"
+      },
+      "subject": {
+        "lat": 24.47,
+        "lng": 54.37,
+        "label": "Abu Dhabi island"
+      },
+      "bearing": null,
+      "credit": "NASA / STS-78",
+      "license": "Public domain",
+      "sourcePage": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=STS078&roll=748&frame=22",
+      "src": "/archive/abudhabi_sts_1996.jpg",
+      "emirate": "abu_dhabi",
+      "date": "1996-06-25"
+    },
+    {
+      "id": "dubai_sts_1996",
+      "year": 1996,
+      "kind": "orbital",
+      "title": "Dubai to Umm Al Quwain from the Space Shuttle, November 1996",
+      "note": "NASA STS080-758-41, 25 Nov 1996. Dubai Creek, the Sharjah lagoons, Ajman and the Umm Al Quwain lagoon on one shore. Turned to north, film edge cropped, contrast raised.",
+      "shotFrom": {
+        "lat": 25.35,
+        "lng": 55.4,
+        "label": "From the Space Shuttle (scene centre: Sharjah)"
+      },
+      "subject": {
+        "lat": 25.35,
+        "lng": 55.4,
+        "label": "Dubai, Sharjah and Ajman coast"
+      },
+      "bearing": null,
+      "credit": "NASA / STS-80",
+      "license": "Public domain",
+      "sourcePage": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=STS080&roll=758&frame=41",
+      "src": "/archive/dubai_sts_1996.jpg",
+      "emirate": "dubai",
+      "date": "1996-11-25"
+    },
+    {
+      "id": "coast_sts_1998",
+      "year": 1998,
+      "kind": "orbital",
+      "title": "The coast before the islands, December 1998",
+      "note": "NASA STS088-739-81, 6 Dec 1998. From Jebel Ali Port at the bottom to Umm Al Quwain at the top. Work on Palm Jumeirah began in 2001.",
+      "shotFrom": {
+        "lat": 25.25,
+        "lng": 55.3,
+        "label": "From the Space Shuttle (scene centre: Dubai)"
+      },
+      "subject": {
+        "lat": 25.25,
+        "lng": 55.3,
+        "label": "Dubai coast"
+      },
+      "bearing": null,
+      "credit": "NASA / STS-88",
+      "license": "Public domain",
+      "sourcePage": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=STS088&roll=739&frame=81",
+      "src": "/archive/coast_sts_1998.jpg",
+      "emirate": "dubai",
+      "date": "1998-12-06"
+    },
+    {
+      "id": "jebel_ali_hotel_1991",
+      "year": 1991,
+      "kind": "historical",
+      "title": "Jebel Ali Hotel from its beach, 1991",
+      "note": "The resort hotel stood alone far down the coast, beyond the port. Place from the author’s map pin.",
+      "shotFrom": {
+        "lat": 24.98897,
+        "lng": 55.02255,
+        "label": "Beach of the Jebel Ali Hotel"
+      },
+      "subject": {
+        "lat": 24.988,
+        "lng": 55.0236,
+        "label": "Jebel Ali Hotel"
+      },
+      "bearing": null,
+      "credit": "trolvag",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jebel_Ali_hotel_1991,_Jebel_Ali_Freezone_-_Dubai_-_United_Arab_Emirates_-_panoramio.jpg",
+      "src": "/archive/jebel_ali_hotel_1991.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "jebel_ali_harbour_1991",
+      "year": 1991,
+      "kind": "historical",
+      "title": "The harbour of the Jebel Ali Hotel, 1991",
+      "note": "Fishing boats and a yacht at the hotel’s small marina. Place from the author’s map pin.",
+      "shotFrom": {
+        "lat": 24.98718,
+        "lng": 55.02491,
+        "label": "Marina of the Jebel Ali Hotel"
+      },
+      "subject": {
+        "lat": 24.98725,
+        "lng": 55.02498,
+        "label": "The hotel harbour"
+      },
+      "bearing": null,
+      "credit": "trolvag",
+      "license": "CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jebel_Ali_hotel_harbour_1991,_Dubai,_United_Arab_Emirates_-_panoramio.jpg",
+      "src": "/archive/jebel_ali_harbour_1991.jpg",
+      "emirate": "dubai"
+    },
+    {
+      "id": "jebel_ali_wasp_1993",
+      "year": 1993,
+      "kind": "historical",
+      "title": "USS Wasp at Jebel Ali Port, May 1993",
+      "note": "A US Navy assault ship at the quay, beyond an empty yard of sand. Place in the port approximate.",
+      "shotFrom": {
+        "lat": 25.015,
+        "lng": 55.06,
+        "label": "Jebel Ali Port (approx.)"
+      },
+      "subject": {
+        "lat": 25.0151,
+        "lng": 55.0601,
+        "label": "Quay of Jebel Ali Port"
+      },
+      "bearing": null,
+      "credit": "OS2 John Bouvia, US Department of Defense",
+      "license": "Public domain",
+      "sourcePage": "https://catalog.archives.gov/id/6484283",
+      "src": "/archive/jebel_ali_wasp_1993.jpg",
+      "emirate": "dubai",
+      "date": "1993-05-22"
+    },
+    {
+      "id": "sharjah_souq_1996",
+      "year": 1996,
+      "kind": "historical",
+      "title": "Sharjah and the Central Souq, April 1996",
+      "note": "An office among palms, the Central (Blue) Souq behind it and the towers of Al Buhaira. Flickr says 1971, but the print is stamped 7 April 1996 and the souq opened only in the late 1970s. Photographer not named; viewpoint approximate.",
+      "shotFrom": {
+        "lat": 25.3505,
+        "lng": 55.388,
+        "label": "North-east of the Central Souq (approx.)"
+      },
+      "subject": {
+        "lat": 25.34681,
+        "lng": 55.38387,
+        "label": "Central Souq, Sharjah"
+      },
+      "bearing": null,
+      "credit": "web282 (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/191476292@N03/50855379602/",
+      "src": "/archive/sharjah_souq_1996.jpg",
+      "emirate": "sharjah",
+      "date": "1996-04-07"
+    },
+    {
+      "id": "szr_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Sheikh Zayed Road: towers",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.215,
+        "lng": 55.2785,
+        "label": "Sheikh Zayed Road"
+      },
+      "subject": {
+        "lat": 25.208,
+        "lng": 55.2735,
+        "label": "Sheikh Zayed Road"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22850851645/",
+      "src": "/archive/szr_2005.jpg",
+      "emirate": "dubai",
+      "place": "szr",
+      "at": "szr",
+      "scene": "towers",
+      "approx": true
+    },
+    {
+      "id": "deira_road_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Deira: road",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.256,
+        "lng": 55.3205,
+        "label": "Deira"
+      },
+      "subject": {
+        "lat": 25.2598,
+        "lng": 55.316,
+        "label": "Deira"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22231545143/",
+      "src": "/archive/deira_road_2005.jpg",
+      "emirate": "dubai",
+      "place": "deira",
+      "at": "deira",
+      "scene": "road",
+      "approx": true
+    },
+    {
+      "id": "deira_etisalat_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Deira: towers",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.2603,
+        "lng": 55.316,
+        "label": "Deira"
+      },
+      "subject": {
+        "lat": 25.2612,
+        "lng": 55.3172,
+        "label": "Deira"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22662870310/",
+      "src": "/archive/deira_etisalat_2005.jpg",
+      "emirate": "dubai",
+      "place": "deira",
+      "at": "deira",
+      "scene": "towers",
+      "approx": true
+    },
+    {
+      "id": "deira_wharf_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Deira dhow wharf",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.2637,
+        "lng": 55.3105,
+        "label": "Deira dhow wharf"
+      },
+      "subject": {
+        "lat": 25.26619,
+        "lng": 55.30889,
+        "label": "Deira dhow wharf"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22824870336/",
+      "src": "/archive/deira_wharf_2005.jpg",
+      "emirate": "dubai",
+      "place": "deira_wharf",
+      "at": "deira_wharf",
+      "approx": true
+    },
+    {
+      "id": "deira_twin_towers_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Dubai Creek: towers",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.263,
+        "lng": 55.305,
+        "label": "Dubai Creek"
+      },
+      "subject": {
+        "lat": 25.26619,
+        "lng": 55.30889,
+        "label": "Deira"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22826690746/",
+      "src": "/archive/deira_twin_towers_2005.jpg",
+      "emirate": "dubai",
+      "place": "dubai_creek",
+      "at": "deira",
+      "scene": "towers",
+      "approx": true
+    },
+    {
+      "id": "dhow_cargo_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Deira dhow wharf: boats",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.26,
+        "lng": 55.3165,
+        "label": "Deira dhow wharf"
+      },
+      "subject": {
+        "lat": 25.26,
+        "lng": 55.3163,
+        "label": "Deira dhow wharf"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22432519598/",
+      "src": "/archive/dhow_cargo_2005.jpg",
+      "emirate": "dubai",
+      "place": "deira_wharf",
+      "at": "deira_wharf",
+      "scene": "boats",
+      "approx": true
+    },
+    {
+      "id": "al_fahidi_fort_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Al Fahidi Fort: dusk",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.263,
+        "lng": 55.2977,
+        "label": "Al Fahidi Fort"
+      },
+      "subject": {
+        "lat": 25.2635,
+        "lng": 55.2974,
+        "label": "Al Fahidi Fort"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22434329827/",
+      "src": "/archive/al_fahidi_fort_2005.jpg",
+      "emirate": "dubai",
+      "place": "al_fahidi_fort",
+      "at": "al_fahidi_fort",
+      "scene": "dusk",
+      "approx": true
+    },
+    {
+      "id": "dubai_municipality_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Dubai Municipality",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.264,
+        "lng": 55.3106,
+        "label": "Dubai Municipality"
+      },
+      "subject": {
+        "lat": 25.26452,
+        "lng": 55.31172,
+        "label": "Dubai Municipality"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22460524889/",
+      "src": "/archive/dubai_municipality_2005.jpg",
+      "emirate": "dubai",
+      "place": "dubai_municipality",
+      "at": "dubai_municipality",
+      "approx": true
+    },
+    {
+      "id": "bur_dubai_street_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Bur Dubai: street",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.2565,
+        "lng": 55.2975,
+        "label": "Bur Dubai"
+      },
+      "subject": {
+        "lat": 25.25652,
+        "lng": 55.29752,
+        "label": "Bur Dubai"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22229710733/",
+      "src": "/archive/bur_dubai_street_2005.jpg",
+      "emirate": "dubai",
+      "place": "bur_dubai",
+      "at": "bur_dubai",
+      "scene": "street",
+      "approx": true
+    },
+    {
+      "id": "jumeirah_mosque_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Jumeirah Mosque",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.2333,
+        "lng": 55.2645,
+        "label": "Jumeirah Mosque"
+      },
+      "subject": {
+        "lat": 25.23406,
+        "lng": 55.26548,
+        "label": "Jumeirah Mosque"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22850848245/",
+      "src": "/archive/jumeirah_mosque_2005.jpg",
+      "emirate": "dubai",
+      "place": "jumeirah_mosque",
+      "at": "jumeirah_mosque",
+      "approx": true
+    },
+    {
+      "id": "wild_wadi_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Wild Wadi: waterfall",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.1393,
+        "lng": 55.1885,
+        "label": "Wild Wadi"
+      },
+      "subject": {
+        "lat": 25.14143,
+        "lng": 55.18515,
+        "label": "Burj Al Arab"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22432515268/",
+      "src": "/archive/wild_wadi_2005.jpg",
+      "emirate": "dubai",
+      "place": "wild_wadi",
+      "at": "burj_al_arab",
+      "scene": "waterfall",
+      "approx": true
+    },
+    {
+      "id": "emirates_towers_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Emirates Towers: by day",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.2305,
+        "lng": 55.263,
+        "label": "Jumeirah"
+      },
+      "subject": {
+        "lat": 25.21753,
+        "lng": 55.2815,
+        "label": "Emirates Towers"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22850843355/",
+      "src": "/archive/emirates_towers_2005.jpg",
+      "emirate": "dubai",
+      "place": "jumeirah",
+      "at": "emirates_towers",
+      "scene": "daytime",
+      "approx": true
+    },
+    {
+      "id": "friday_market_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Friday Market, Masafi road: shops",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.2923,
+        "lng": 56.1134,
+        "label": "Friday Market, Masafi road"
+      },
+      "subject": {
+        "lat": 25.29235,
+        "lng": 56.11345,
+        "label": "Friday Market, Masafi road"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22228158284/",
+      "src": "/archive/friday_market_2005.jpg",
+      "emirate": "fujairah",
+      "place": "friday_market",
+      "at": "friday_market",
+      "scene": "shop",
+      "approx": true
+    },
+    {
+      "id": "bidya_mosque_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Al Bidya Mosque",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.4392,
+        "lng": 56.3542,
+        "label": "Al Bidya Mosque"
+      },
+      "subject": {
+        "lat": 25.43911,
+        "lng": 56.35379,
+        "label": "Al Bidya Mosque"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22837355892/",
+      "src": "/archive/bidya_mosque_2005.jpg",
+      "emirate": "fujairah",
+      "place": "bidya_mosque",
+      "at": "bidya_mosque",
+      "approx": true
+    },
+    {
+      "id": "fujairah_fort_2005",
+      "year": 2005,
+      "yearTo": 2006,
+      "kind": "ground",
+      "title": "Fujairah Fort",
+      "note": "2005–06. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.138,
+        "lng": 56.3392,
+        "label": "Fujairah Fort"
+      },
+      "subject": {
+        "lat": 25.13858,
+        "lng": 56.33714,
+        "label": "Fujairah Fort"
+      },
+      "bearing": null,
+      "credit": "SusaTom (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/susatom/22432511647/",
+      "src": "/archive/fujairah_fort_2005.jpg",
+      "emirate": "fujairah",
+      "place": "fujairah_fort",
+      "at": "fujairah_fort",
+      "approx": true
+    },
+    {
+      "id": "jebel_ali_marina_2001",
+      "year": 2001,
+      "kind": "ground",
+      "title": "Jebel Ali Hotel",
+      "note": "September 13, 2001. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 24.9868,
+        "lng": 55.0262,
+        "label": "Jebel Ali Hotel"
+      },
+      "subject": {
+        "lat": 24.988,
+        "lng": 55.0236,
+        "label": "Jebel Ali Hotel"
+      },
+      "bearing": null,
+      "credit": "pjs2005",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubai_2001d_(488440499).jpg",
+      "src": "/archive/jebel_ali_marina_2001.jpg",
+      "emirate": "dubai",
+      "place": "jebel_ali_hotel",
+      "at": "jebel_ali_hotel",
+      "approx": true,
+      "date": "2001-09-13"
+    },
+    {
+      "id": "jebel_ali_yacht_2001",
+      "year": 2001,
+      "kind": "ground",
+      "title": "Jebel Ali Hotel: boats",
+      "note": "September 13, 2001. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 24.98718,
+        "lng": 55.02491,
+        "label": "Jebel Ali Hotel"
+      },
+      "subject": {
+        "lat": 24.98725,
+        "lng": 55.02498,
+        "label": "Jebel Ali Hotel"
+      },
+      "bearing": null,
+      "credit": "pjs2005",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubai_2001_b_(488397990).jpg",
+      "src": "/archive/jebel_ali_yacht_2001.jpg",
+      "emirate": "dubai",
+      "place": "jebel_ali_hotel",
+      "at": "jebel_ali_hotel",
+      "scene": "boats",
+      "approx": true,
+      "date": "2001-09-13"
+    },
+    {
+      "id": "creek_abras_2002",
+      "year": 2002,
+      "kind": "ground",
+      "title": "Dubai Creek: boats",
+      "note": "December 24, 2002. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.266,
+        "lng": 55.299,
+        "label": "Dubai Creek"
+      },
+      "subject": {
+        "lat": 25.26605,
+        "lng": 55.29905,
+        "label": "Dubai Creek"
+      },
+      "bearing": null,
+      "credit": "Stephen Hanafin",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/shanafin/384894073/",
+      "src": "/archive/creek_abras_2002.jpg",
+      "emirate": "dubai",
+      "place": "dubai_creek",
+      "at": "dubai_creek",
+      "scene": "boats",
+      "approx": true,
+      "date": "2002-12-24"
+    },
+    {
+      "id": "creek_towers_2002",
+      "year": 2002,
+      "kind": "ground",
+      "title": "Dubai Creek: towers",
+      "note": "December 23, 2002. The place on the map is approximate.",
+      "shotFrom": {
+        "lat": 25.264,
+        "lng": 55.3055,
+        "label": "Dubai Creek"
+      },
+      "subject": {
+        "lat": 25.26619,
+        "lng": 55.30889,
+        "label": "Deira"
+      },
+      "bearing": null,
+      "credit": "Stephen Hanafin",
+      "license": "CC BY-SA 2.0",
+      "sourcePage": "https://www.flickr.com/photos/shanafin/384894075/",
+      "src": "/archive/creek_towers_2002.jpg",
+      "emirate": "dubai",
+      "place": "dubai_creek",
+      "at": "deira",
+      "scene": "towers",
+      "approx": true,
+      "date": "2002-12-23"
     }
   ]
 }

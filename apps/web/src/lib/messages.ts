@@ -325,7 +325,7 @@ const en: Messages = {
     srcLandsat: "1986–2015: Landsat 4, 5, 7 and 8 (NASA / USGS), 30 m per pixel. From 2000 to 2015 the satellite’s 15 m black-and-white band adds detail where it exists. For 2007–2011 most places also use ALOS AVNIR-2 (JAXA), 10 m.",
     srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 m per pixel. On the winter of 2023, close up, parts of the country show Satellogic EarthView: 1 m, photographed July–December 2022, CC BY 4.0, colours matched to Sentinel-2.",
     srcNow: "“Now”: Esri World Imagery, about 0.5 m in cities. It loads live from Esri and is not stored on this site.",
-    srcPhotos: "Photos: most are by Arina Borovik. The rest come from Wikimedia Commons, NASA and Flickr under open licences. The author and licence are on every card.",
+    srcPhotos: "Photos: most are by Arina Borovik. The rest come from Wikimedia Commons, NASA, Flickr, national archives and the Ethnologisches Museum in Berlin, each under its own licence. The author and licence are on every card.",
     yearTitle: "What a frame year means",
     yearBody:
       "A frame is the median of every clear picture from November to March, the months with the least dust and cloud. The year is the March it ends in: 2026 means November 2025 to March 2026. Colours are evened out between years and satellites; a year without a clean picture is left out.",
@@ -519,7 +519,7 @@ const ru: Messages = {
     srcLandsat: "1986–2015: Landsat 4, 5, 7 и 8 (NASA / USGS), 30 м на пиксель. С 2000 по 2015 год детали добавляет чёрно-белый канал 15 м, где он есть. За 2007–2011 годы для большинства мест добавлены снимки ALOS AVNIR-2 (JAXA), 10 м.",
     srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 м на пиксель. Зимой 2023 года вблизи часть страны показана снимками Satellogic EarthView: 1 м, съёмка июля–декабря 2022 года, CC BY 4.0, цвета подогнаны под Sentinel-2.",
     srcNow: "«Сейчас»: Esri World Imagery, в городах около 0,5 м. Грузится напрямую с Esri и на этом сайте не хранится.",
-    srcPhotos: "Фото: большую часть сняла Арина Боровик. Остальные с Wikimedia Commons, NASA и Flickr, под открытыми лицензиями. Автор и лицензия указаны на каждой карточке.",
+    srcPhotos: "Фото: большую часть сняла Арина Боровик. Остальные с Wikimedia Commons, NASA, Flickr, из национальных архивов и Этнологического музея в Берлине, у каждой своя лицензия. Автор и лицензия указаны на каждой карточке.",
     yearTitle: "Что значит год кадра",
     yearBody:
       "Кадр — медиана всех ясных снимков с ноября по март, когда меньше всего пыли и облаков. Год — это март, которым кончается период: 2026 — это ноябрь 2025 – март 2026. Цвета выровнены между годами и спутниками; год без чистого снимка пропущен.",
@@ -713,7 +713,7 @@ const ar: Messages = {
     srcLandsat: "1986–2015: لاندسات 4 و5 و7 و8 (ناسا / هيئة المسح الجيولوجي الأمريكية)، 30 مترًا لكل بكسل. ومن 2000 إلى 2015 تضيف القناة غير الملوّنة بدقة 15 مترًا تفاصيل حيثما توفرت. وللأعوام 2007–2011 تستخدم معظم الأماكن أيضًا صور ALOS AVNIR-2 ‏(JAXA) بدقة 10 أمتار.",
     srcSentinel: "2016–2026: كوبرنيكوس سنتينل-2 (وكالة الفضاء الأوروبية)، 10 أمتار لكل بكسل. وفي شتاء 2023 تظهر أجزاء من البلاد عن قرب بصور Satellogic EarthView: متر واحد لكل بكسل، التُقطت من يوليو إلى ديسمبر 2022، برخصة CC BY 4.0، وأُخذت ألوانها من Sentinel-2.",
     srcNow: "«الآن»: صور Esri World Imagery بدقة تقارب 0.5 متر في المدن. تُحمَّل مباشرةً من Esri ولا تُخزَّن على هذا الموقع.",
-    srcPhotos: "الصور: معظمها بعدسة أرينا بوروفيك، والبقية من ويكيميديا كومنز وناسا وفليكر برخص مفتوحة. اسم المؤلف والرخصة على كل بطاقة.",
+    srcPhotos: "الصور: معظمها بعدسة أرينا بوروفيك، والبقية من ويكيميديا كومنز وناسا وفليكر والأرشيفات الوطنية والمتحف الإثنولوجي في برلين، ولكلٍّ منها رخصتها. اسم المؤلف والرخصة على كل بطاقة.",
     yearTitle: "ماذا تعني سنة الإطار",
     yearBody:
       "الإطار هو الوسيط لكل الصور الصافية من نوفمبر إلى مارس، وهي الأشهر الأقل غبارًا وغيومًا. السنة هي مارس الذي تنتهي فيه هذه الفترة: 2026 تعني نوفمبر 2025 إلى مارس 2026. تُوحَّد الألوان بين السنوات والأقمار الصناعية، وتُستبعد السنة التي لا تتوفر لها صورة صافية.",
@@ -910,7 +910,7 @@ const es: Messages = {
     srcLandsat: "1986–2015: Landsat 4, 5, 7 y 8 (NASA / USGS), 30 m por píxel. De 2000 a 2015, la banda en blanco y negro de 15 m añade detalle donde existe. En 2007–2011 la mayoría de los lugares usa también ALOS AVNIR-2 (JAXA), 10 m.",
     srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 m por píxel. En el invierno de 2023, de cerca, partes del país se ven con Satellogic EarthView: 1 m, julio–diciembre de 2022, CC BY 4.0, colores ajustados a Sentinel-2.",
     srcNow: "«Actual»: Esri World Imagery, con una resolución de unos 0,5 m en las ciudades. Se carga directamente desde Esri y no se almacena en este sitio.",
-    srcPhotos: "Fotos: la mayoría son de Arina Borovik. Las demás proceden de Wikimedia Commons, NASA y Flickr, con licencias abiertas. El autor y la licencia aparecen en cada ficha.",
+    srcPhotos: "Fotos: la mayoría son de Arina Borovik. Las demás proceden de Wikimedia Commons, NASA, Flickr, archivos nacionales y el Ethnologisches Museum de Berlín, cada una con su licencia. El autor y la licencia aparecen en cada ficha.",
     yearTitle: "Qué significa el año de una imagen",
     yearBody:
       "Cada imagen es la mediana de todas las fotos despejadas de noviembre a marzo, los meses con menos polvo y nubes. El año es el del marzo en que termina ese periodo: 2026 significa de noviembre de 2025 a marzo de 2026. Los colores se igualan entre años y satélites, y se omite el año que no tiene una imagen limpia.",
@@ -1108,7 +1108,7 @@ const fr: Messages = {
     srcSentinel: "2016–2026\u00a0: Copernicus Sentinel-2 (ESA), 10\u00a0m par pixel. Pour l’hiver 2023, de près, une partie du pays est montrée par Satellogic EarthView : 1 m, juillet–décembre 2022, CC BY 4.0, couleurs ajustées à Sentinel-2.",
     srcNow:
       "«\u00a0Actuel\u00a0»\u00a0: Esri World Imagery, avec une résolution d’environ 0,5\u00a0m en ville. L’image est chargée directement depuis Esri et n’est pas stockée sur ce site.",
-    srcPhotos: "Photos\u00a0: la plupart sont d’Arina Borovik. Les autres viennent de Wikimedia Commons, de la NASA et de Flickr, sous licence ouverte. L’auteur et la licence figurent sur chaque fiche.",
+    srcPhotos: "Photos\u00a0: la plupart sont d’Arina Borovik. Les autres viennent de Wikimedia Commons, de la NASA, de Flickr, d’archives nationales et de l’Ethnologisches Museum de Berlin, chacune sous sa propre licence. L’auteur et la licence figurent sur chaque fiche.",
     yearTitle: "Ce que signifie l’année d’une image",
     yearBody:
       "Une image est la médiane de toutes les vues dégagées de novembre à mars, les mois où il y a le moins de poussière et de nuages. L’année est celle du mois de mars où cette période se termine\u00a0: 2026 veut dire de novembre 2025 à mars 2026. Les couleurs sont harmonisées entre les années et les satellites\u00a0; une année sans image nette est omise.",
@@ -1307,7 +1307,7 @@ const hi: Messages = {
     srcLandsat: "1986–2015: Landsat 4, 5, 7 और 8 (NASA / USGS), 30 मीटर प्रति पिक्सेल। 2000 से 2015 तक, जहाँ उपलब्ध है, 15 मीटर का श्वेत-श्याम बैंड बारीकी जोड़ता है। 2007–2011 के लिए अधिकांश जगहों में ALOS AVNIR-2 (JAXA), 10 मीटर भी जुड़ा है।",
     srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA), 10 मीटर प्रति पिक्सेल। 2023 की सर्दी में पास से देश के कुछ हिस्से Satellogic EarthView से दिखते हैं: 1 मीटर, जुलाई–दिसंबर 2022, CC BY 4.0, रंग Sentinel-2 से मिलाए गए।",
     srcNow: "“वर्तमान”: Esri World Imagery, शहरों में लगभग 0.5 मीटर प्रति पिक्सेल। तस्वीरें सीधे Esri से लोड होती हैं और इस साइट पर सेव नहीं की जातीं।",
-    srcPhotos: "तस्वीरें: ज़्यादातर अरीना बोरोविक की हैं। बाकी Wikimedia Commons, NASA और Flickr से, खुले लाइसेंस के तहत। हर कार्ड पर लेखक और लाइसेंस लिखा है।",
+    srcPhotos: "तस्वीरें: ज़्यादातर अरीना बोरोविक की हैं। बाकी Wikimedia Commons, NASA, Flickr, राष्ट्रीय अभिलेखागारों और बर्लिन के एथ्नोलॉजिकल संग्रहालय से, हर एक अपने लाइसेंस के तहत। हर कार्ड पर लेखक और लाइसेंस लिखा है।",
     yearTitle: "फ़्रेम के साल का मतलब",
     yearBody:
       "फ़्रेम नवंबर से मार्च तक की सभी साफ़ तस्वीरों का मीडियन है, जब धूल और बादल सबसे कम होते हैं। साल वह मार्च है जिसमें यह अवधि ख़त्म होती है: 2026 का मतलब नवंबर 2025 से मार्च 2026। अलग-अलग सालों और उपग्रहों के रंग आपस में मिलाए गए हैं; जिस साल की साफ़ तस्वीर नहीं है, वह छोड़ दिया गया है।",
@@ -1501,7 +1501,7 @@ const ur: Messages = {
     srcLandsat: "1986–2015: Landsat 4، 5، 7 اور 8 (NASA / USGS)، 30 میٹر فی پکسل۔ 2000 سے 2015 تک، جہاں دستیاب ہو، 15 میٹر کا بلیک اینڈ وائٹ بینڈ تفصیل بڑھاتا ہے۔ 2007–2011 کے لیے زیادہ تر جگہوں میں ALOS AVNIR-2 (JAXA)، 10 میٹر بھی شامل ہے۔",
     srcSentinel: "2016–2026: Copernicus Sentinel-2 (ESA)، 10 میٹر فی پکسل۔ 2023 کے موسمِ سرما میں قریب سے ملک کے کچھ حصے Satellogic EarthView سے دکھتے ہیں: 1 میٹر، جولائی–دسمبر 2022، CC BY 4.0، رنگ Sentinel-2 سے ملائے گئے۔",
     srcNow: "«موجودہ»: Esri World Imagery، شہروں میں تقریباً 0.5 میٹر فی پکسل۔ یہ تصاویر براہِ راست Esri سے لوڈ ہوتی ہیں اور اس ویب سائٹ پر محفوظ نہیں کی جاتیں۔",
-    srcPhotos: "تصاویر: زیادہ تر ارینا بوروویک کی ہیں۔ باقی Wikimedia Commons، NASA اور Flickr سے، کھلے لائسنس کے تحت۔ ہر کارڈ پر مصنف اور لائسنس درج ہے۔",
+    srcPhotos: "تصاویر: زیادہ تر ارینا بوروویک کی ہیں۔ باقی Wikimedia Commons، NASA، Flickr، قومی آرکائیوز اور برلن کے ایتھنولوجیکل میوزیم سے، ہر ایک اپنے لائسنس کے تحت۔ ہر کارڈ پر مصنف اور لائسنس درج ہے۔",
     yearTitle: "فریم کے سال کا مطلب",
     yearBody:
       "فریم نومبر سے مارچ تک کی تمام صاف تصاویر کا میڈین ہے، جب دھول اور بادل سب سے کم ہوتے ہیں۔ سال وہ مارچ ہے جس میں یہ مدت ختم ہوتی ہے: 2026 کا مطلب نومبر 2025 سے مارچ 2026۔ مختلف سالوں اور سیٹلائٹس کے رنگ ہم آہنگ کیے گئے ہیں؛ جس سال کی صاف تصویر نہیں، وہ چھوڑ دیا گیا ہے۔",
@@ -1695,7 +1695,7 @@ const zh: Messages = {
     srcLandsat: "1986–2015 年：Landsat 4、5、7、8（NASA / USGS），每像素 30 米。2000–2015 年，在有数据的地方，15 米黑白波段补充了细节。2007–2011 年，多数地点还使用 ALOS AVNIR-2（JAXA），10 米。",
     srcSentinel: "2016–2026 年：哥白尼 Sentinel-2（ESA），每像素 10 米。放大查看 2023 年冬季时，部分地区显示 Satellogic EarthView 影像：1 米，摄于 2022 年 7 月至 12 月，CC BY 4.0，颜色与 Sentinel-2 匹配。",
     srcNow: "“当前影像”：Esri World Imagery，城市地区约 0.5 米分辨率。影像直接从 Esri 加载，不保存在本网站。",
-    srcPhotos: "照片来源：大部分由阿琳娜·博罗维克拍摄，其余来自维基共享资源、NASA 和 Flickr，均采用开放许可协议。每张卡片都注明作者及许可信息。",
+    srcPhotos: "照片来源：大部分由阿琳娜·博罗维克拍摄，其余来自维基共享资源、NASA、Flickr、各国档案馆和柏林民族学博物馆，各自适用其许可。每张卡片都注明作者及许可信息。",
     yearTitle: "画面年份的含义",
     yearBody:
       "每个画面是 11 月至次年 3 月所有晴朗影像的中位数合成，这几个月沙尘和云最少。年份指这段时间结束时的 3 月：2026 表示 2025 年 11 月至 2026 年 3 月。不同年份和卫星之间的色彩已做统一；没有清晰影像的年份会被略过。",

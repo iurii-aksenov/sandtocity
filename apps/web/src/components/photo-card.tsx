@@ -8,6 +8,7 @@ import { dirFor } from "@/lib/locale";
 import { photoCopy } from "@/lib/photo-copy";
 import { ChevronIcon, CloseIcon, ExpandIcon } from "./icons";
 import { useI18n } from "./language";
+import PhotoLicense from "./photo-license";
 
 type Props = {
   photo: ArchivePhoto;
@@ -199,7 +200,7 @@ export default function PhotoCard({ photo, onClose, bottom, top = 0, space, near
           </div>
         )}
         <p className="text-[11px] leading-snug text-white/60">
-          {t.credit}: {photo.credit} · {photo.license}
+          {t.credit}: {photo.credit} · <PhotoLicense photo={photo} className="underline decoration-white/40 underline-offset-2 hover:decoration-white" />
         </p>
       </div>
       {full && <PhotoFull src={photo.src} alt={title} closeLabel={t.close} onClose={() => setFullId(null)} />}

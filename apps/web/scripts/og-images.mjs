@@ -140,6 +140,9 @@ async function render(area, before, after, out, since) {
 
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
+/** Author and licence, never cut: a long line is set smaller (up to ~96 characters fit beside the domain). */
+const photoLine = ({ credit, license }) => `Photo: ${credit} · ${license}`;
+
 function photoOverlay(photo) {
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="${SANS}">
   <defs>
@@ -153,7 +156,7 @@ function photoOverlay(photo) {
   <text x="113" y="${photo.yearTo ? 82 : 88}" font-family="${SERIF}" font-size="${photo.yearTo ? 40 : 56}" fill="${LIGHT}" text-anchor="middle">${photo.yearTo ? `${photo.year}–${Math.floor(photo.year / 100) === Math.floor(photo.yearTo / 100) ? String(photo.yearTo).slice(2) : photo.yearTo}` : photo.year}</text>
   <rect x="0" y="${H - 210}" width="${W}" height="210" fill="url(#fade)"/>
   <text x="36" y="${H - 80}" font-family="${SERIF}" font-size="52" fill="#ffffff">${esc(clip(photo.title, 46))}</text>
-  <text x="38" y="${H - 38}" font-size="17" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.75">${esc(clip(`Photo: ${photo.credit} · ${photo.license}`, 60))}</text>
+  <text x="38" y="${H - 38}" font-size="${photoLine(photo).length > 78 ? 14 : 17}" letter-spacing="${photoLine(photo).length > 78 ? 1 : 1.5}" fill="#ffffff" fill-opacity="0.75">${esc(photoLine(photo))}</text>
   <text x="${W - 36}" y="${H - 36}" font-size="20" letter-spacing="2.5" fill="${LIGHT}" text-anchor="end">${DOMAIN.toUpperCase()}</text>
 </svg>`);
 }

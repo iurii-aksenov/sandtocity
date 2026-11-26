@@ -3,6 +3,7 @@ import { ARCHIVE, type ArchivePhoto } from "./archive";
 import { CATALOG, mediaUrl, nearestFrame, ogUrl, withEmirate, type AreaSample } from "./catalog";
 import { languageAlternates, localePath, LOCALES, OG_LOCALE, type Locale } from "./locale";
 import { areaName, emirateName, MESSAGES, placeNote } from "./messages";
+import { ARINA_LICENSE_HASH, photoLicenseUrl } from "./photo-license";
 import { DATA_LICENSE, SITE } from "./site";
 
 export { DATA_LICENSE };
@@ -244,21 +245,8 @@ export const ORGANIZATION = {
 export const LICENSE_NOTE =
   "Landsat imagery courtesy of NASA / USGS (public domain). Contains modified Copernicus Sentinel data (free and open).";
 
-/** The page with a photo's terms: its open licence, or ours for Arina's photos (all rights reserved). */
-function photoLicenseUrl({ credit, license }: ArchivePhoto, locale: Locale): string | undefined {
-  if (credit === "Arina Borovik") return `${SITE.url}${localePath(locale, "/how-it-works")}#photo-license`;
-  const cc = /^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/.exec(license);
-  if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? `${cc[3]}/` : ""}`;
-  return {
-    CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
-    "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "No known copyright restrictions": "https://www.flickr.com/commons/usage/",
-    GFDL: "https://www.gnu.org/copyleft/fdl.html",
-  }[license];
-}
-
 /** Nobody claims these, so the notice says so instead of "© author". */
-const UNCLAIMED = ["CC0", "Public domain", "No known copyright restrictions"];
+const UNCLAIMED = ["CC0", "Public domain", "No Copyright – United States", "No known copyright restrictions"];
 
 /**
  * Who made a photo and how it may be used, as schema.org ImageObject fields. Google reads them all for image results:
@@ -266,12 +254,14 @@ const UNCLAIMED = ["CC0", "Public domain", "No known copyright restrictions"];
  */
 export function photoRights(photo: ArchivePhoto, locale: Locale) {
   const { credit, license, sourcePage } = photo;
-  const agency = /^(NASA|The National Archives)\b/.test(credit);
+  const agency = /^(NASA|The National Archives|US Department|British Library|Bain News Service)\b/.test(credit);
   return {
     creator: { "@type": agency ? "Organization" : "Person", name: credit },
     creditText: credit,
     copyrightNotice: UNCLAIMED.includes(license) ? license : `© ${credit}`,
-    license: photoLicenseUrl(photo, locale),
+    // Arina's terms are on How it works; the rest have a licence page of their own.
+    license:
+      credit === "Arina Borovik" ? `${SITE.url}${localePath(locale, "/how-it-works")}${ARINA_LICENSE_HASH}` : photoLicenseUrl(photo),
     // The photo's own page at Commons, Flickr or NASA; our authors are on About, with their contacts.
     acquireLicensePage: sourcePage.startsWith("https://") ? sourcePage : `${SITE.url}${localePath(locale, "/about")}`,
   };

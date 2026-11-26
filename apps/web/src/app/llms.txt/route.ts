@@ -1,7 +1,7 @@
 import { EMIRATES } from "@/lib/emirates";
 import { placeHistory } from "@/lib/history";
 import { LOCALES } from "@/lib/locale";
-import { titleWithYears } from "@/lib/archive";
+import { ARCHIVE_FIRST_YEAR, titleWithYears } from "@/lib/archive";
 import { allPlaces, emiratePath, photoPath, placeInfo, placesOf, STORY_PHOTOS } from "@/lib/seo";
 import { ATTRIBUTION, SATELLITE_NAME, SITE } from "@/lib/site";
 
@@ -26,7 +26,7 @@ export function GET() {
 
 - What did Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah or Fujairah look like in 1986, 1990, 2000 or any year since: before/after satellite pictures and a timelapse.
 - When was a place built: Palm Jumeirah, Dubai Marina, Burj Khalifa and Downtown, Yas Island, Saadiyat, Expo City and others, year by year.
-- Old photos of Dubai and the UAE from 1959, each on the spot it was taken from.
+- Old photos of Dubai and the UAE from ${ARCHIVE_FIRST_YEAR}, each on the spot it was taken from.
 
 ## Emirates
 

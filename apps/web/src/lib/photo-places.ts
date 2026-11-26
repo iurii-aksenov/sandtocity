@@ -1,7 +1,7 @@
 import type { Locale } from "./locale";
 
 /**
- * The words of Arina Borovik's photos, 2010-2026. Over 600 photos name about 140 places and 90 scenes
+ * The words of Arina Borovik's photos, 2010-2026, and of some open-licence ones. About 600 photos name about 140 places and 90 scenes
  * ("Dubai Creek: at sunset"), so each name is translated once here and the photo in the manifest only
  * carries the keys (`place`, `at`, `scene`). English is spelled out in the manifest itself.
  */
@@ -141,6 +141,12 @@ export const PLACE_NAMES: Record<string, Names> = {
   shawka: { ru: "Вади-Шавка", ar: "وادي شوكة", hi: "वादी शौका", ur: "وادی شوکہ", zh: "肖卡干谷", es: "Wadi Shawka", fr: "Wadi Shawka" },
   shawka_dam: { ru: "Плотина Шавка", ar: "سد شوكة", hi: "शौका बाँध", ur: "شوکہ ڈیم", zh: "肖卡水坝", es: "Presa de Shawka", fr: "Barrage de Shawka" },
   rak_hajar: { ru: "Горы Хаджар, юг Рас-эль-Хаймы", ar: "جبال الحجر، جنوب رأس الخيمة", hi: "हजर पर्वत, दक्षिणी रास अल ख़ैमाह", ur: "حجر پہاڑ، جنوبی راس الخیمہ", zh: "哈伊马角南部哈杰尔山", es: "Montes Hajar, sur de Ras Al Khaimah", fr: "Monts Hajar, sud de Ras el Khaïmah" },
+  deira_wharf: { ru: "Причал доу в Дейре", ar: "رصيف السفن الشراعية في ديرة", hi: "देरा ढाऊ घाट", ur: "دیرہ ڈھاؤ گھاٹ", zh: "德拉独桅帆船码头", es: "Muelle de dhows de Deira", fr: "Quai des boutres de Deira" },
+  al_fahidi_fort: { ru: "Форт Аль-Фахиди", ar: "حصن الفهيدي", hi: "अल फ़हीदी क़िला", ur: "الفہیدی قلعہ", zh: "法希迪堡", es: "Fuerte de Al Fahidi", fr: "Fort d’Al Fahidi" },
+  dubai_municipality: { ru: "Муниципалитет Дубая", ar: "بلدية دبي", hi: "दुबई नगर पालिका", ur: "بلدیہ دبئی", zh: "迪拜市政府大楼", es: "Municipalidad de Dubái", fr: "Municipalité de Dubaï" },
+  friday_market: { ru: "Пятничный рынок, дорога в Масафи", ar: "سوق الجمعة، طريق مسافي", hi: "फ़्राइडे मार्केट, मसाफ़ी रोड", ur: "فرائیڈے مارکیٹ، مسافی روڈ", zh: "星期五市场，马萨菲公路", es: "Mercado del Viernes, carretera de Masafi", fr: "Marché du vendredi, route de Masafi" },
+  bidya_mosque: { ru: "Мечеть Аль-Бидья", ar: "مسجد البدية", hi: "अल बिदिया मस्जिद", ur: "مسجد البدیہ", zh: "比迪亚清真寺", es: "Mezquita de Al Bidya", fr: "Mosquée d’Al Bidya" },
+  jebel_ali_hotel: { ru: "Отель «Джебель-Али»", ar: "فندق جبل علي", hi: "जेबेल अली होटल", ur: "جبل علی ہوٹل", zh: "杰贝阿里酒店", es: "Hotel Jebel Ali", fr: "Hôtel Jebel Ali" },
 };
 
 /** What is in the picture. */
