@@ -1,0 +1,471 @@
+date,scene,areas
+20061103,ALAV2A041313080,east
+20061103,ALAV2A041313090,east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20061103,ALAV2A041313100,east fujairah_port hatta khor_kalba
+20061108,ALAV2A042043070,north
+20061108,ALAV2A042043080,dubai north sharjah_creek
+20061108,ALAV2A042043090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sharjah_creek sobha_hartland
+20061108,ALAV2A042043100,abu_dhabi al_furjan dubai dubai_south jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20061125,ALAV2A044523090,khalifa_port
+20061125,ALAV2A044523100,abu_dhabi abu_dhabi_corniche jubail khalifa_port masdar_city mussafah saadiyat yas_island
+20061125,ALAV2A044523110,abu_dhabi abu_dhabi_corniche al_wathba jubail masdar_city mussafah saadiyat yas_island
+20061224,ALAV2A048753090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sobha_hartland
+20061224,ALAV2A048753100,abu_dhabi abu_dhabi_corniche al_furjan dubai dubai_south jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20061224,ALAV2A048753110,abu_dhabi abu_dhabi_corniche al_wathba jubail masdar_city mussafah saadiyat yas_island
+20061224,ALAV2A048753120,abu_dhabi
+20061224,ALAV2A048753130,abu_dhabi
+20061224,ALAV2A048753140,abu_dhabi
+20070220,ALAV2A057213070,jebel_jais north
+20070309,ALAV2A059693070,north rak_old_town
+20070309,ALAV2A059693080,ajman_corniche al_dhaid al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20070309,ALAV2A059693090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20070309,ALAV2A059693100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20070309,ALAV2A059693110,abu_dhabi noor_solar
+20070429,ALAV2A067133110,abu_dhabi
+20070504,ALAV2A067863100,abu_dhabi
+20070504,ALAV2A067863110,abu_dhabi barakah
+20070506,ALAV2A068153080,dibba east
+20070506,ALAV2A068153090,dibba east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20070506,ALAV2A068153100,east fujairah_port hatta khor_kalba
+20070506,ALAV2A068153120,abu_dhabi
+20070506,ALAV2A068153130,abu_dhabi
+20070506,ALAV2A068153140,abu_dhabi
+20070511,ALAV2A068883070,north
+20070511,ALAV2A068883080,dubai north
+20070511,ALAV2A068883090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sobha_hartland
+20070511,ALAV2A068883100,abu_dhabi dubai jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20070511,ALAV2A068883110,abu_dhabi al_wathba jubail masdar_city mussafah saadiyat yas_island
+20070511,ALAV2A068883120,abu_dhabi
+20070511,ALAV2A068883130,abu_dhabi
+20070511,ALAV2A068883140,abu_dhabi
+20070516,ALAV2A069613100,abu_dhabi bu_tinah
+20070516,ALAV2A069613110,abu_dhabi bu_tinah ruwais
+20070516,ALAV2A069613120,abu_dhabi ruwais
+20070516,ALAV2A069613130,abu_dhabi
+20070516,ALAV2A069613140,abu_dhabi
+20070521,ALAV2A070343100,abu_dhabi
+20070521,ALAV2A070343110,abu_dhabi
+20070523,ALAV2A070633070,jebel_jais north
+20070523,ALAV2A070633080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20070523,ALAV2A070633090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan khor_kalba mleiha north rak_farms wadi_wurayah
+20070523,ALAV2A070633100,abu_dhabi dubai east hatta jebel_faya mleiha noor_solar
+20070523,ALAV2A070633110,abu_dhabi al_ain jebel_hafeet noor_solar
+20070523,ALAV2A070633120,abu_dhabi jebel_hafeet
+20070523,ALAV2A070633130,abu_dhabi
+20070523,ALAV2A070633140,abu_dhabi umm_al_zumul
+20070528,ALAV2A071363090,khalifa_port
+20070528,ALAV2A071363100,abu_dhabi abu_dhabi_corniche khalifa_port mussafah saadiyat
+20070528,ALAV2A071363110,abu_dhabi abu_dhabi_corniche mussafah saadiyat
+20070528,ALAV2A071363120,abu_dhabi
+20070528,ALAV2A071363130,abu_dhabi liwa
+20070609,ALAV2A073113080,ajman_corniche al_dhaid al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20070609,ALAV2A073113090,ajman_corniche al_barsha al_dhaid al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20070609,ALAV2A073113100,abu_dhabi al_qudra arabian_ranches dubai dubai_hills marina_palm noor_solar
+20070609,ALAV2A073113110,abu_dhabi noor_solar
+20070609,ALAV2A073113120,abu_dhabi
+20070609,ALAV2A073113130,abu_dhabi
+20070609,ALAV2A073113140,abu_dhabi umm_al_zumul
+20070823,ALAV2A084053070,north
+20070823,ALAV2A084053080,dubai east mina_al_arab north rak_farms rak_marjan
+20070823,ALAV2A084053090,al_dhaid dubai east mleiha north rak_farms
+20070823,ALAV2A084053100,abu_dhabi dubai east mleiha noor_solar
+20070823,ALAV2A084053110,abu_dhabi al_ain jebel_hafeet noor_solar
+20070823,ALAV2A084053120,abu_dhabi jebel_hafeet
+20070823,ALAV2A084053130,abu_dhabi
+20070823,ALAV2A084053140,abu_dhabi umm_al_zumul
+20071025,ALAV2A093243070,north rak_old_town
+20071025,ALAV2A093243080,ajman_corniche al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20071025,ALAV2A093243090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20071025,ALAV2A093243100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20071025,ALAV2A093243110,abu_dhabi noor_solar
+20071025,ALAV2A093243120,abu_dhabi
+20071025,ALAV2A093243130,abu_dhabi
+20071025,ALAV2A093243140,abu_dhabi umm_al_zumul
+20071104,ALAV2A094703100,abu_dhabi
+20071104,ALAV2A094703110,abu_dhabi barakah
+20071106,ALAV2A094993080,dibba east
+20071106,ALAV2A094993090,dibba east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20071106,ALAV2A094993100,east fujairah_port hatta khor_kalba
+20071106,ALAV2A094993120,abu_dhabi
+20071106,ALAV2A094993130,abu_dhabi
+20071106,ALAV2A094993140,abu_dhabi
+20071111,ALAV2A095723070,north
+20071111,ALAV2A095723080,dubai north
+20071111,ALAV2A095723090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sobha_hartland
+20071111,ALAV2A095723100,abu_dhabi abu_dhabi_corniche al_furjan dubai dubai_south jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20071111,ALAV2A095723110,abu_dhabi abu_dhabi_corniche al_wathba jubail masdar_city mussafah saadiyat yas_island
+20071116,ALAV2A096453100,abu_dhabi bu_tinah
+20071116,ALAV2A096453110,abu_dhabi bu_tinah ruwais
+20071123,ALAV2A097473070,jebel_jais north
+20071123,ALAV2A097473080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20071123,ALAV2A097473090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan khor_kalba mleiha north rak_farms wadi_wurayah
+20071123,ALAV2A097473100,abu_dhabi dubai east hatta jebel_faya mleiha noor_solar
+20071123,ALAV2A097473110,abu_dhabi al_ain jebel_hafeet noor_solar
+20071128,ALAV2A098203090,khalifa_port
+20071222,ALAV2A101703080,dibba east
+20071222,ALAV2A101703090,dibba east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20071222,ALAV2A101703100,east fujairah_port hatta khor_kalba
+20071222,ALAV2A101703120,abu_dhabi
+20071222,ALAV2A101703130,abu_dhabi
+20071222,ALAV2A101703140,abu_dhabi
+20080108,ALAV2A104183070,jebel_jais north
+20080108,ALAV2A104183110,abu_dhabi al_ain jebel_hafeet noor_solar
+20080108,ALAV2A104183120,abu_dhabi jebel_hafeet
+20080108,ALAV2A104183130,abu_dhabi
+20080108,ALAV2A104183140,abu_dhabi umm_al_zumul
+20080125,ALAV2A106663070,north rak_old_town
+20080125,ALAV2A106663080,ajman_corniche al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20080125,ALAV2A106663090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20080125,ALAV2A106663120,abu_dhabi
+20080125,ALAV2A106663130,abu_dhabi
+20080125,ALAV2A106663140,abu_dhabi umm_al_zumul
+20080323,ALAV2A115123080,dibba east
+20080323,ALAV2A115123090,dibba east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20080323,ALAV2A115123100,east fujairah_port hatta khor_kalba
+20080409,ALAV2A117603070,jebel_jais north
+20080409,ALAV2A117603090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan mleiha north rak_farms wadi_wurayah
+20080409,ALAV2A117603100,abu_dhabi dubai east hatta jebel_faya mleiha noor_solar
+20080426,ALAV2A120083070,north rak_old_town
+20080426,ALAV2A120083080,ajman_corniche al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20080426,ALAV2A120083090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20080426,ALAV2A120083100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20080426,ALAV2A120083110,abu_dhabi noor_solar
+20080426,ALAV2A120083120,abu_dhabi
+20080426,ALAV2A120083130,abu_dhabi
+20080426,ALAV2A120083140,abu_dhabi umm_al_zumul
+20080501,ALAV2A120813130,abu_dhabi
+20080501,ALAV2A120813140,abu_dhabi
+20080508,ALAV2A121833080,dibba east
+20080508,ALAV2A121833090,dibba east fujairah_port khor_fakkan wadi_wurayah
+20080508,ALAV2A121833100,east fujairah_port hatta
+20080508,ALAV2A121833120,abu_dhabi
+20080508,ALAV2A121833130,abu_dhabi
+20080508,ALAV2A121833140,abu_dhabi
+20080513,ALAV2A122563070,north
+20080513,ALAV2A122563080,dubai north sharjah_creek
+20080513,ALAV2A122563090,arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world marina_palm palm_jebel_ali sobha_hartland
+20080513,ALAV2A122563100,abu_dhabi abu_dhabi_corniche dubai dubai_south jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20080513,ALAV2A122563110,abu_dhabi abu_dhabi_corniche al_wathba jubail masdar_city mussafah saadiyat yas_island
+20080513,ALAV2A122563120,abu_dhabi
+20080513,ALAV2A122563130,abu_dhabi
+20080513,ALAV2A122563140,abu_dhabi
+20080518,ALAV2A123293100,abu_dhabi bu_tinah
+20080518,ALAV2A123293110,abu_dhabi bu_tinah ruwais
+20080518,ALAV2A123293120,abu_dhabi ruwais
+20080518,ALAV2A123293130,abu_dhabi
+20080518,ALAV2A123293140,abu_dhabi
+20080523,ALAV2A124023100,abu_dhabi
+20080523,ALAV2A124023110,abu_dhabi
+20080523,ALAV2A124023120,abu_dhabi
+20080525,ALAV2A124313070,jebel_jais north
+20080525,ALAV2A124313080,dibba dubai east jebel_jais mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20080525,ALAV2A124313090,al_dhaid dubai east fujairah_port hatta jebel_faya mleiha north rak_farms
+20080525,ALAV2A124313100,abu_dhabi dubai east jebel_faya mleiha noor_solar
+20080525,ALAV2A124313110,abu_dhabi al_ain jebel_hafeet noor_solar
+20080525,ALAV2A124313120,abu_dhabi jebel_hafeet
+20080525,ALAV2A124313130,abu_dhabi
+20080525,ALAV2A124313140,abu_dhabi umm_al_zumul
+20080530,ALAV2A125043090,khalifa_port
+20080604,ALAV2A125773100,abu_dhabi bu_tinah
+20080604,ALAV2A125773110,abu_dhabi barakah ruwais sir_bani_yas
+20080604,ALAV2A125773120,abu_dhabi barakah
+20080604,ALAV2A125773130,abu_dhabi
+20080604,ALAV2A125773140,abu_dhabi
+20081027,ALAV2A146923070,north rak_old_town
+20081027,ALAV2A146923080,ajman_corniche al_dhaid al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20081027,ALAV2A146923090,ajman_corniche al_barsha al_dhaid al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills intl_city jebel_faya jumeirah_world jvc marina_palm mleiha mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20081027,ALAV2A146923100,abu_dhabi al_qudra arabian_ranches dubai dubai_hills marina_palm noor_solar
+20081027,ALAV2A146923110,abu_dhabi noor_solar
+20081108,ALAV2A148673080,east
+20081108,ALAV2A148673090,east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20081108,ALAV2A148673100,east fujairah_port hatta khor_kalba
+20081113,ALAV2A149403070,north
+20081113,ALAV2A149403080,dubai north sharjah_creek
+20081113,ALAV2A149403090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sharjah_creek sobha_hartland
+20081113,ALAV2A149403100,abu_dhabi al_furjan dubai dubai_south jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20081113,ALAV2A149403110,abu_dhabi al_wathba jubail masdar_city mussafah saadiyat yas_island
+20081118,ALAV2A150133100,abu_dhabi bu_tinah
+20081118,ALAV2A150133110,abu_dhabi bu_tinah ruwais
+20081125,ALAV2A151153070,jebel_jais north
+20081125,ALAV2A151153080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_old_town wadi_wurayah
+20081125,ALAV2A151153090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan khor_kalba mleiha north rak_farms wadi_wurayah
+20081125,ALAV2A151153100,abu_dhabi dubai east hatta jebel_faya khor_kalba mleiha
+20081125,ALAV2A151153110,abu_dhabi al_ain jebel_hafeet
+20081130,ALAV2A151883090,khalifa_port
+20081229,ALAV2A156113080,dubai north sharjah_creek
+20081229,ALAV2A156113090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sharjah_creek sobha_hartland
+20081229,ALAV2A156113100,abu_dhabi al_furjan dubai dubai_south jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20081229,ALAV2A156113110,abu_dhabi al_wathba jubail masdar_city mussafah saadiyat yas_island
+20081229,ALAV2A156113120,abu_dhabi
+20081229,ALAV2A156113130,abu_dhabi
+20081229,ALAV2A156113140,abu_dhabi
+20090103,ALAV2A156843100,abu_dhabi bu_tinah
+20090103,ALAV2A156843110,abu_dhabi bu_tinah ruwais
+20090103,ALAV2A156843120,abu_dhabi ruwais
+20090103,ALAV2A156843130,abu_dhabi
+20090103,ALAV2A156843140,abu_dhabi
+20090115,ALAV2A158593090,khalifa_port
+20090120,ALAV2A159323110,abu_dhabi barakah ruwais sir_bani_yas
+20090120,ALAV2A159323120,abu_dhabi barakah
+20090120,ALAV2A159323130,abu_dhabi
+20090120,ALAV2A159323140,abu_dhabi
+20090213,ALAV2A162823070,north
+20090213,ALAV2A162823080,dubai north sharjah_creek
+20090213,ALAV2A162823090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sharjah_creek sobha_hartland
+20090213,ALAV2A162823140,abu_dhabi
+20090218,ALAV2A163553100,abu_dhabi bu_tinah
+20090218,ALAV2A163553110,abu_dhabi bu_tinah ruwais
+20090218,ALAV2A163553120,abu_dhabi ruwais
+20090218,ALAV2A163553130,abu_dhabi
+20090218,ALAV2A163553140,abu_dhabi
+20090302,ALAV2A165303090,khalifa_port
+20090307,ALAV2A166033100,abu_dhabi bu_tinah
+20090307,ALAV2A166033110,abu_dhabi barakah ruwais sir_bani_yas
+20090314,ALAV2A167053070,north rak_old_town
+20090314,ALAV2A167053080,ajman_corniche al_dhaid al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20090314,ALAV2A167053090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20090314,ALAV2A167053100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20090314,ALAV2A167053110,abu_dhabi noor_solar
+20090314,ALAV2A167053120,abu_dhabi
+20090314,ALAV2A167053130,abu_dhabi
+20090319,ALAV2A167783110,abu_dhabi
+20090319,ALAV2A167783120,abu_dhabi
+20090319,ALAV2A167783130,abu_dhabi liwa
+20090331,ALAV2A169533110,abu_dhabi al_wathba jubail masdar_city mussafah saadiyat yas_island
+20090331,ALAV2A169533120,abu_dhabi
+20090331,ALAV2A169533130,abu_dhabi
+20090405,ALAV2A170263100,abu_dhabi bu_tinah
+20090405,ALAV2A170263110,abu_dhabi bu_tinah ruwais
+20090405,ALAV2A170263120,abu_dhabi ruwais
+20090405,ALAV2A170263130,abu_dhabi
+20090405,ALAV2A170263140,abu_dhabi
+20090410,ALAV2A170993100,abu_dhabi
+20090410,ALAV2A170993110,abu_dhabi
+20090410,ALAV2A170993120,abu_dhabi
+20090412,ALAV2A171283090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan khor_kalba mleiha north rak_farms wadi_wurayah
+20090412,ALAV2A171283100,abu_dhabi dubai east hatta jebel_faya khor_kalba mleiha noor_solar
+20090412,ALAV2A171283110,abu_dhabi al_ain jebel_hafeet noor_solar
+20090412,ALAV2A171283120,abu_dhabi jebel_hafeet
+20090412,ALAV2A171283130,abu_dhabi
+20090417,ALAV2A172013090,khalifa_port
+20090422,ALAV2A172743100,abu_dhabi
+20090422,ALAV2A172743110,abu_dhabi barakah ruwais sir_bani_yas
+20090422,ALAV2A172743120,abu_dhabi barakah
+20090422,ALAV2A172743130,abu_dhabi
+20090422,ALAV2A172743140,abu_dhabi
+20090429,ALAV2A173763070,north rak_old_town
+20090429,ALAV2A173763080,ajman_corniche al_dhaid al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20090429,ALAV2A173763090,ajman_corniche al_dhaid al_zorah downtown dubai dubai_creek intl_city jebel_faya jumeirah_world marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20090429,ALAV2A173763100,abu_dhabi al_qudra dubai noor_solar
+20090429,ALAV2A173763110,abu_dhabi noor_solar
+20090429,ALAV2A173763120,abu_dhabi
+20090429,ALAV2A173763130,abu_dhabi
+20090429,ALAV2A173763140,abu_dhabi umm_al_zumul
+20090504,ALAV2A174493110,abu_dhabi
+20090504,ALAV2A174493120,abu_dhabi
+20090504,ALAV2A174493130,abu_dhabi liwa
+20090504,ALAV2A174493140,abu_dhabi
+20090509,ALAV2A175223100,abu_dhabi
+20090509,ALAV2A175223110,abu_dhabi barakah
+20090509,ALAV2A175223120,abu_dhabi barakah
+20090509,ALAV2A175223130,abu_dhabi
+20090509,ALAV2A175223140,abu_dhabi
+20090516,ALAV2A176243070,north
+20090516,ALAV2A176243080,dubai north sharjah_creek
+20090516,ALAV2A176243090,dubai dubai_creek jumeirah_world palm_jebel_ali sharjah_creek sobha_hartland
+20090516,ALAV2A176243100,abu_dhabi dubai jubail khalifa_port masdar_city saadiyat yas_island
+20090516,ALAV2A176243110,abu_dhabi al_wathba masdar_city mussafah saadiyat
+20090516,ALAV2A176243120,abu_dhabi
+20090516,ALAV2A176243130,abu_dhabi
+20090516,ALAV2A176243140,abu_dhabi
+20090528,ALAV2A177993070,jebel_jais north
+20090528,ALAV2A177993080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20090528,ALAV2A177993090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan khor_kalba mleiha north rak_farms wadi_wurayah
+20090528,ALAV2A177993100,abu_dhabi dubai east hatta mleiha noor_solar
+20090528,ALAV2A177993110,abu_dhabi al_ain jebel_hafeet noor_solar
+20090528,ALAV2A177993120,abu_dhabi jebel_hafeet
+20090528,ALAV2A177993130,abu_dhabi
+20090528,ALAV2A177993140,abu_dhabi umm_al_zumul
+20090602,ALAV2A178723090,khalifa_port
+20090607,ALAV2A179453100,abu_dhabi
+20090607,ALAV2A179453110,abu_dhabi ruwais sir_bani_yas
+20090607,ALAV2A179453120,abu_dhabi
+20090607,ALAV2A179453130,abu_dhabi
+20090607,ALAV2A179453140,abu_dhabi
+20090821,ALAV2A190393100,abu_dhabi bu_tinah
+20090821,ALAV2A190393110,abu_dhabi ruwais
+20090821,ALAV2A190393120,abu_dhabi ruwais
+20090821,ALAV2A190393130,abu_dhabi
+20090821,ALAV2A190393140,abu_dhabi
+20090902,ALAV2A192143090,khalifa_port
+20090902,ALAV2A192143140,abu_dhabi liwa
+20090907,ALAV2A192873100,abu_dhabi bu_tinah
+20090907,ALAV2A192873110,abu_dhabi barakah ruwais sir_bani_yas
+20090907,ALAV2A192873120,abu_dhabi barakah
+20090907,ALAV2A192873130,abu_dhabi
+20090907,ALAV2A192873140,abu_dhabi
+20090914,ALAV2A193893070,north rak_old_town
+20090914,ALAV2A193893080,ajman_corniche al_dhaid al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20090914,ALAV2A193893090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20090914,ALAV2A193893100,abu_dhabi al_qudra arabian_ranches dubai dubai_hills dubai_south marina_palm noor_solar
+20090914,ALAV2A193893110,abu_dhabi noor_solar
+20090914,ALAV2A193893120,abu_dhabi
+20090914,ALAV2A193893130,abu_dhabi
+20090914,ALAV2A193893140,abu_dhabi umm_al_zumul
+20091006,ALAV2A197103100,abu_dhabi bu_tinah
+20091006,ALAV2A197103110,abu_dhabi bu_tinah ruwais
+20091006,ALAV2A197103120,abu_dhabi ruwais
+20091006,ALAV2A197103130,abu_dhabi
+20091006,ALAV2A197103140,abu_dhabi
+20091011,ALAV2A197833100,abu_dhabi
+20091011,ALAV2A197833110,abu_dhabi
+20091011,ALAV2A197833120,abu_dhabi
+20091011,ALAV2A197833130,abu_dhabi
+20091023,ALAV2A199583100,abu_dhabi bu_tinah
+20091023,ALAV2A199583110,abu_dhabi barakah ruwais sir_bani_yas
+20091030,ALAV2A200603070,north rak_old_town
+20091030,ALAV2A200603080,ajman_corniche al_dhaid al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20091030,ALAV2A200603090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20091030,ALAV2A200603100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20091111,ALAV2A202353080,dibba east
+20091111,ALAV2A202353090,dibba east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20091111,ALAV2A202353100,east fujairah_port hatta khor_kalba
+20091116,ALAV2A203083070,north
+20091116,ALAV2A203083080,dubai north
+20091116,ALAV2A203083090,al_barsha al_furjan arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south jumeirah_world jvc marina_palm palm_jebel_ali sobha_hartland
+20091116,ALAV2A203083100,abu_dhabi abu_dhabi_corniche al_furjan dubai dubai_south jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20091116,ALAV2A203083110,abu_dhabi abu_dhabi_corniche al_wathba jubail masdar_city mussafah saadiyat yas_island
+20091121,ALAV2A203813100,abu_dhabi bu_tinah
+20091121,ALAV2A203813110,abu_dhabi bu_tinah ruwais
+20100502,ALAV2A227443070,north rak_old_town
+20100502,ALAV2A227443080,ajman_corniche al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20100502,ALAV2A227443090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20100502,ALAV2A227443100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20100502,ALAV2A227443110,abu_dhabi noor_solar
+20100502,ALAV2A227443120,abu_dhabi
+20100502,ALAV2A227443130,abu_dhabi
+20100502,ALAV2A227443140,abu_dhabi umm_al_zumul
+20100507,ALAV2A228173110,abu_dhabi
+20100507,ALAV2A228173120,abu_dhabi
+20100507,ALAV2A228173130,abu_dhabi liwa
+20100507,ALAV2A228173140,abu_dhabi
+20100512,ALAV2A228903100,abu_dhabi
+20100512,ALAV2A228903110,abu_dhabi barakah
+20100512,ALAV2A228903120,abu_dhabi barakah
+20100512,ALAV2A228903130,abu_dhabi
+20100512,ALAV2A228903140,abu_dhabi
+20100514,ALAV2A229193080,dibba east
+20100514,ALAV2A229193090,dibba east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20100514,ALAV2A229193100,east fujairah_port hatta khor_kalba
+20100514,ALAV2A229193120,abu_dhabi
+20100514,ALAV2A229193130,abu_dhabi
+20100514,ALAV2A229193140,abu_dhabi
+20100519,ALAV2A229923070,north
+20100519,ALAV2A229923080,dubai north
+20100519,ALAV2A229923090,downtown dubai dubai_creek dubai_south jumeirah_world palm_jebel_ali sobha_hartland
+20100519,ALAV2A229923100,abu_dhabi abu_dhabi_corniche dubai jubail khalifa_port masdar_city palm_jebel_ali saadiyat yas_island
+20100519,ALAV2A229923110,abu_dhabi abu_dhabi_corniche al_wathba jubail masdar_city mussafah saadiyat yas_island
+20100519,ALAV2A229923120,abu_dhabi
+20100519,ALAV2A229923130,abu_dhabi
+20100519,ALAV2A229923140,abu_dhabi
+20100524,ALAV2A230653100,abu_dhabi bu_tinah
+20100524,ALAV2A230653110,abu_dhabi bu_tinah ruwais
+20100524,ALAV2A230653120,abu_dhabi ruwais
+20100524,ALAV2A230653130,abu_dhabi
+20100524,ALAV2A230653140,abu_dhabi
+20100531,ALAV2A231673070,jebel_jais north
+20100531,ALAV2A231673080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20100531,ALAV2A231673090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan khor_kalba mleiha north rak_farms wadi_wurayah
+20100531,ALAV2A231673100,abu_dhabi dubai east hatta jebel_faya mleiha noor_solar
+20100531,ALAV2A231673110,abu_dhabi al_ain jebel_hafeet noor_solar
+20100531,ALAV2A231673120,abu_dhabi jebel_hafeet
+20100531,ALAV2A231673130,abu_dhabi
+20100531,ALAV2A231673140,abu_dhabi umm_al_zumul
+20100605,ALAV2A232403090,khalifa_port
+20100605,ALAV2A232403120,abu_dhabi
+20100605,ALAV2A232403130,abu_dhabi liwa
+20100605,ALAV2A232403140,abu_dhabi liwa
+20100610,ALAV2A233133100,abu_dhabi bu_tinah
+20100610,ALAV2A233133110,abu_dhabi barakah ruwais sir_bani_yas
+20100610,ALAV2A233133120,abu_dhabi barakah
+20100610,ALAV2A233133130,abu_dhabi
+20100610,ALAV2A233133140,abu_dhabi
+20101102,ALAV2A254283070,north rak_old_town
+20101102,ALAV2A254283080,ajman_corniche al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20101102,ALAV2A254283090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20101102,ALAV2A254283100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20101102,ALAV2A254283110,abu_dhabi noor_solar
+20101107,ALAV2A255013110,abu_dhabi
+20101107,ALAV2A255013120,abu_dhabi
+20101107,ALAV2A255013130,abu_dhabi
+20101107,ALAV2A255013140,abu_dhabi
+20101114,ALAV2A256033080,dibba east
+20101114,ALAV2A256033090,dibba east fujairah_port khor_kalba
+20101114,ALAV2A256033100,east fujairah_port hatta khor_kalba
+20101114,ALAV2A256033120,abu_dhabi
+20101124,ALAV2A257493100,abu_dhabi bu_tinah
+20101124,ALAV2A257493110,abu_dhabi bu_tinah ruwais
+20101201,ALAV2A258513070,jebel_jais north
+20101201,ALAV2A258513080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20101201,ALAV2A258513090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan mleiha north rak_farms wadi_wurayah
+20101201,ALAV2A258513100,abu_dhabi dubai east hatta jebel_faya mleiha noor_solar
+20101201,ALAV2A258513110,abu_dhabi al_ain jebel_hafeet noor_solar
+20101206,ALAV2A259243090,khalifa_port
+20101206,ALAV2A259243100,abu_dhabi abu_dhabi_corniche jubail khalifa_port mussafah saadiyat yas_island
+20101206,ALAV2A259243110,abu_dhabi abu_dhabi_corniche jubail mussafah saadiyat yas_island
+20101218,ALAV2A260993070,north rak_old_town
+20101218,ALAV2A260993080,ajman_corniche al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20101218,ALAV2A260993090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20101218,ALAV2A260993100,abu_dhabi al_barsha al_furjan al_qudra arabian_ranches dubai dubai_hills dubai_south jvc marina_palm noor_solar
+20101218,ALAV2A260993110,abu_dhabi noor_solar
+20101218,ALAV2A260993120,abu_dhabi
+20101218,ALAV2A260993130,abu_dhabi
+20101218,ALAV2A260993140,abu_dhabi umm_al_zumul
+20101228,ALAV2A262453100,abu_dhabi
+20101228,ALAV2A262453110,abu_dhabi barakah
+20101228,ALAV2A262453120,abu_dhabi barakah
+20101228,ALAV2A262453130,abu_dhabi
+20101228,ALAV2A262453140,abu_dhabi
+20101230,ALAV2A262743080,dibba east
+20101230,ALAV2A262743090,dibba east fujairah_port khor_fakkan khor_kalba wadi_wurayah
+20101230,ALAV2A262743100,east fujairah_port hatta khor_kalba
+20101230,ALAV2A262743120,abu_dhabi
+20101230,ALAV2A262743130,abu_dhabi
+20101230,ALAV2A262743140,abu_dhabi
+20110104,ALAV2A263473070,north
+20110104,ALAV2A263473080,dubai north
+20110104,ALAV2A263473110,abu_dhabi abu_dhabi_corniche al_wathba jubail masdar_city mussafah saadiyat yas_island
+20110104,ALAV2A263473120,abu_dhabi
+20110104,ALAV2A263473140,abu_dhabi
+20110109,ALAV2A264203100,abu_dhabi bu_tinah
+20110109,ALAV2A264203120,abu_dhabi ruwais
+20110109,ALAV2A264203130,abu_dhabi
+20110109,ALAV2A264203140,abu_dhabi
+20110116,ALAV2A265223070,jebel_jais north
+20110116,ALAV2A265223080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20110116,ALAV2A265223090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan mleiha north rak_farms wadi_wurayah
+20110116,ALAV2A265223100,abu_dhabi dubai east hatta jebel_faya mleiha noor_solar
+20110116,ALAV2A265223110,abu_dhabi al_ain jebel_hafeet noor_solar
+20110116,ALAV2A265223120,abu_dhabi jebel_hafeet
+20110116,ALAV2A265223130,abu_dhabi
+20110116,ALAV2A265223140,abu_dhabi umm_al_zumul
+20110126,ALAV2A266683110,abu_dhabi barakah ruwais sir_bani_yas
+20110126,ALAV2A266683120,abu_dhabi barakah
+20110126,ALAV2A266683130,abu_dhabi
+20110126,ALAV2A266683140,abu_dhabi
+20110202,ALAV2A267703080,ajman_corniche al_zorah dubai mina_al_arab north rak_farms rak_marjan rak_old_town uaq_creek
+20110202,ALAV2A267703090,ajman_corniche al_barsha al_dhaid al_furjan al_zorah arabian_ranches downtown dubai dubai_creek dubai_hills dubai_south intl_city jebel_faya jumeirah_world jvc marina_palm mushrif north sharjah_aljada sharjah_creek sobha_hartland uaq_creek
+20110202,ALAV2A267703140,abu_dhabi umm_al_zumul
+20110301,ALAV2A271643100,abu_dhabi
+20110301,ALAV2A271643110,abu_dhabi
+20110301,ALAV2A271643120,abu_dhabi
+20110303,ALAV2A271933070,jebel_jais north
+20110303,ALAV2A271933080,dibba dubai east jebel_jais khor_fakkan mina_al_arab north rak_farms rak_marjan rak_old_town wadi_wurayah
+20110303,ALAV2A271933090,al_dhaid dubai east fujairah_port hatta jebel_faya khor_fakkan mleiha north rak_farms wadi_wurayah
+20110303,ALAV2A271933100,abu_dhabi dubai east hatta jebel_faya mleiha noor_solar
+20110303,ALAV2A271933110,abu_dhabi al_ain jebel_hafeet noor_solar
+20110308,ALAV2A272663090,khalifa_port
+20110308,ALAV2A272663100,abu_dhabi abu_dhabi_corniche jubail khalifa_port mussafah saadiyat yas_island
+20110308,ALAV2A272663110,abu_dhabi abu_dhabi_corniche jubail mussafah saadiyat yas_island
+20110313,ALAV2A273393120,abu_dhabi barakah
+20110313,ALAV2A273393130,abu_dhabi
