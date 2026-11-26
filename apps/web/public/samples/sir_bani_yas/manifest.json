@@ -15,7 +15,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1986.jpg",
       "webp": "/samples/sir_bani_yas/1986.webp",
-      "v": "bac871a4"
+      "v": "afb6528b"
     },
     {
       "year": 1987,
@@ -23,7 +23,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1987.jpg",
       "webp": "/samples/sir_bani_yas/1987.webp",
-      "v": "5c7cb52e"
+      "v": "df0ff978"
     },
     {
       "year": 1988,
@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1988.jpg",
       "webp": "/samples/sir_bani_yas/1988.webp",
-      "v": "f4556cef"
+      "v": "34273165"
     },
     {
       "year": 1989,
@@ -39,7 +39,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1989.jpg",
       "webp": "/samples/sir_bani_yas/1989.webp",
-      "v": "fb83cbee"
+      "v": "96d3093c"
     },
     {
       "year": 1990,
@@ -47,7 +47,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1990.jpg",
       "webp": "/samples/sir_bani_yas/1990.webp",
-      "v": "2d74134c"
+      "v": "d41984cb"
     },
     {
       "year": 1991,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1991.jpg",
       "webp": "/samples/sir_bani_yas/1991.webp",
-      "v": "c8dd17ef"
+      "v": "739ee086"
     },
     {
       "year": 1992,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1992.jpg",
       "webp": "/samples/sir_bani_yas/1992.webp",
-      "v": "f7219ff1"
+      "v": "b791871f"
     },
     {
       "year": 1993,
@@ -71,7 +71,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1993.jpg",
       "webp": "/samples/sir_bani_yas/1993.webp",
-      "v": "fe395e1c"
+      "v": "0f0edb7d"
     },
     {
       "year": 1994,
@@ -79,7 +79,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1994.jpg",
       "webp": "/samples/sir_bani_yas/1994.webp",
-      "v": "31b4b10c"
+      "v": "c71373da"
     },
     {
       "year": 1995,
@@ -87,7 +87,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1995.jpg",
       "webp": "/samples/sir_bani_yas/1995.webp",
-      "v": "6c8724d6"
+      "v": "5aa80e36"
     },
     {
       "year": 1996,
@@ -95,7 +95,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1996.jpg",
       "webp": "/samples/sir_bani_yas/1996.webp",
-      "v": "75a4672b"
+      "v": "3e69de2e"
     },
     {
       "year": 1997,
@@ -103,7 +103,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1997.jpg",
       "webp": "/samples/sir_bani_yas/1997.webp",
-      "v": "211540ba"
+      "v": "2cd5c2ea"
     },
     {
       "year": 1998,
@@ -111,7 +111,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1998.jpg",
       "webp": "/samples/sir_bani_yas/1998.webp",
-      "v": "5e512a56"
+      "v": "8fdef9d0"
     },
     {
       "year": 1999,
@@ -119,7 +119,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/1999.jpg",
       "webp": "/samples/sir_bani_yas/1999.webp",
-      "v": "efc5f63a"
+      "v": "e03a4b8f"
     },
     {
       "year": 2000,
@@ -127,7 +127,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2000.jpg",
       "webp": "/samples/sir_bani_yas/2000.webp",
-      "v": "aecb8af4"
+      "v": "964b4814"
     },
     {
       "year": 2001,
@@ -135,7 +135,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2001.jpg",
       "webp": "/samples/sir_bani_yas/2001.webp",
-      "v": "aad0827f"
+      "v": "9650bef3"
     },
     {
       "year": 2002,
@@ -143,7 +143,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2002.jpg",
       "webp": "/samples/sir_bani_yas/2002.webp",
-      "v": "851b72b4"
+      "v": "05160b8a"
     },
     {
       "year": 2003,
@@ -151,15 +151,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2003.jpg",
       "webp": "/samples/sir_bani_yas/2003.webp",
-      "v": "fa913f57"
-    },
-    {
-      "year": 2004,
-      "label": "Landsat",
-      "metres": 30,
-      "src": "/samples/sir_bani_yas/2004.jpg",
-      "webp": "/samples/sir_bani_yas/2004.webp",
-      "v": "cc24f518"
+      "v": "1bf1a524"
     },
     {
       "year": 2005,
@@ -167,7 +159,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2005.jpg",
       "webp": "/samples/sir_bani_yas/2005.webp",
-      "v": "14fe39df"
+      "v": "fc8cf1b5"
     },
     {
       "year": 2008,
@@ -175,7 +167,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2008.jpg",
       "webp": "/samples/sir_bani_yas/2008.webp",
-      "v": "366a03bd"
+      "v": "59b084cd"
     },
     {
       "year": 2009,
@@ -183,7 +175,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2009.jpg",
       "webp": "/samples/sir_bani_yas/2009.webp",
-      "v": "2bc85571"
+      "v": "6b52d8a1"
     },
     {
       "year": 2011,
@@ -191,7 +183,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2011.jpg",
       "webp": "/samples/sir_bani_yas/2011.webp",
-      "v": "1cfc323f"
+      "v": "d999079f"
     },
     {
       "year": 2012,
@@ -199,7 +191,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2012.jpg",
       "webp": "/samples/sir_bani_yas/2012.webp",
-      "v": "f626dfdf"
+      "v": "540d2188"
     },
     {
       "year": 2014,
@@ -207,7 +199,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2014.jpg",
       "webp": "/samples/sir_bani_yas/2014.webp",
-      "v": "e8d50283"
+      "v": "d1b53b6a"
     },
     {
       "year": 2015,
@@ -215,7 +207,7 @@
       "metres": 30,
       "src": "/samples/sir_bani_yas/2015.jpg",
       "webp": "/samples/sir_bani_yas/2015.webp",
-      "v": "700ba07f"
+      "v": "bbb52923"
     },
     {
       "year": 2016,
@@ -223,7 +215,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2016.jpg",
       "webp": "/samples/sir_bani_yas/2016.webp",
-      "v": "a0a61a4d"
+      "v": "029ede22"
     },
     {
       "year": 2017,
@@ -231,7 +223,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2017.jpg",
       "webp": "/samples/sir_bani_yas/2017.webp",
-      "v": "d568e263"
+      "v": "cc99139c"
     },
     {
       "year": 2018,
@@ -239,7 +231,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2018.jpg",
       "webp": "/samples/sir_bani_yas/2018.webp",
-      "v": "b6dc58f1"
+      "v": "966efdbb"
     },
     {
       "year": 2019,
@@ -247,7 +239,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2019.jpg",
       "webp": "/samples/sir_bani_yas/2019.webp",
-      "v": "19daab71"
+      "v": "47442870"
     },
     {
       "year": 2020,
@@ -255,7 +247,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2020.jpg",
       "webp": "/samples/sir_bani_yas/2020.webp",
-      "v": "cec711c3"
+      "v": "d10b6d28"
     },
     {
       "year": 2021,
@@ -263,7 +255,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2021.jpg",
       "webp": "/samples/sir_bani_yas/2021.webp",
-      "v": "75af51e6"
+      "v": "7bf6df92"
     },
     {
       "year": 2022,
@@ -271,7 +263,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2022.jpg",
       "webp": "/samples/sir_bani_yas/2022.webp",
-      "v": "0cc2ddf5"
+      "v": "dd2826af"
     },
     {
       "year": 2023,
@@ -279,7 +271,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2023.jpg",
       "webp": "/samples/sir_bani_yas/2023.webp",
-      "v": "d8b4f5e7"
+      "v": "89782f6b"
     },
     {
       "year": 2024,
@@ -287,7 +279,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2024.jpg",
       "webp": "/samples/sir_bani_yas/2024.webp",
-      "v": "f6962fe3"
+      "v": "52a50d6b"
     },
     {
       "year": 2025,
@@ -295,7 +287,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2025.jpg",
       "webp": "/samples/sir_bani_yas/2025.webp",
-      "v": "940182ff"
+      "v": "aeda916e"
     },
     {
       "year": 2026,
@@ -303,7 +295,7 @@
       "metres": 10,
       "src": "/samples/sir_bani_yas/2026.jpg",
       "webp": "/samples/sir_bani_yas/2026.webp",
-      "v": "1923d542"
+      "v": "f42ef145"
     }
   ],
   "video": "/samples/sir_bani_yas/timelapse_1986_2026.mp4",

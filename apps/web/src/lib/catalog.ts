@@ -83,7 +83,7 @@ type CityLayer = {
   fine?: readonly [number, number];
 };
 export const CITY_LAYERS: readonly CityLayer[] = [
-  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-26", fine: [2007, 2011] },
+  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-11-26b", fine: [2007, 2011] },
   { id: "east", bbox: [56.0, 24.65, 56.45, 25.65], version: "2026-11-26c", fine: [2007, 2011] },
   { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-11-26c", fine: [2007, 2011] },
   { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-11-26c", fine: [2007, 2011] },
@@ -117,7 +117,7 @@ export function cityThenTiles(layer: CityLayer, year: number): string {
  * over the frame, once the map is close enough to need it. Holes show the frame underneath.
  * `version`: bump on every rebuild, as above.
  */
-export const DETAIL = { year: 2023, minZoom: 12.5, version: "2026-11-26" } as const;
+export const DETAIL = { year: 2023, minZoom: 12.5, version: "2026-11-26b" } as const;
 
 /** The 1 m layer's files for a frame year (two: R2 takes up to 300 MB a file), or none. */
 export function detailUrls(frameYear: number): readonly string[] {

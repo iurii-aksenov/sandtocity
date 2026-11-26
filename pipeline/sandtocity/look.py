@@ -47,7 +47,8 @@ PATCHES = {
 # no dunes: its land patch is gravel, darker than sand, and mapping it onto SAND_RGB clipped a quarter
 # of every east frame to white. The north's dunes are red: on SAND_RGB they turned the grey towns of
 # Ras Al Khaimah and Umm Al Quwain blue-white (blue 30-40 levels above red; Ajman next door, 0-10).
-STRETCH_FROM = {"east": "dubai", "north": "dubai"}
+# Abu Dhabi's own stretch drew the same ground 15-37 levels darker than Dubai next door.
+STRETCH_FROM = {"east": "dubai", "north": "dubai", "abu_dhabi": "dubai"}
 SAND_RGB = np.array([222, 196, 160]) / 255
 SEA_RGB = np.array([18, 30, 44]) / 255
 GAMMA = 1.0
