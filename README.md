@@ -114,7 +114,7 @@ UI languages: **English**, **Arabic** (RTL), **Hindi**, **Urdu** (RTL), **Russia
 
 Contains modified Copernicus Sentinel data 2015–2026. Landsat imagery courtesy of NASA / U.S. Geological Survey. AVNIR-2 data is from Japan Aerospace Exploration Agency. Satellogic EarthView (CC BY 4.0), colours matched to Sentinel-2. The live “Now” picture is Esri World Imagery (about 0.5 m in cities, not stored here). Reference layers: ESA WorldCover 2021 (CC BY 4.0), DLR World Settlement Footprint Evolution. Boundaries and address search © OpenStreetMap contributors (ODbL). What is downloaded, what stays live, and which keys are still optional: [docs/data-sources.md](docs/data-sources.md).
 
-**Sources snapshot:** [docs/sources/](docs/sources/README.md) keeps, in git, every composite (sensor, season, backend, scene count), every AVNIR-2 scene and Satellogic capture used, and all 677 photos with credit, licence and source page. Regenerate with `cd pipeline && uv run python scripts/sources_snapshot.py`.
+**Sources snapshot:** [docs/sources/](docs/sources/README.md) keeps, in git, every composite (sensor, season, backend, scene count) with the Landsat, Sentinel-2, pan, AVNIR-2 and Satellogic scene ids behind the frames and the regional layers, the layers' colour settings, all 677 photos with credit, licence and source page, and a size + sha256 list of every media file. Regenerate with `cd pipeline && uv run python scripts/sources_snapshot.py`, then `uv run python scripts/scene_ids.py`.
 
 Not affiliated with any government body.
 
