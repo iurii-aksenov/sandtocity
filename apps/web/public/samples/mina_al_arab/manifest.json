@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/1988.jpg",
       "webp": "/samples/mina_al_arab/1988.webp",
-      "v": "d87638fd"
+      "v": "b94ca786"
     },
     {
       "year": 1989,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/1992.jpg",
       "webp": "/samples/mina_al_arab/1992.webp",
-      "v": "84fa263f"
+      "v": "bde4a832"
     },
     {
       "year": 1993,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/1993.jpg",
       "webp": "/samples/mina_al_arab/1993.webp",
-      "v": "9598103f"
+      "v": "6912add9"
     },
     {
       "year": 1994,
@@ -98,14 +98,6 @@
       "v": "120b0f1f"
     },
     {
-      "year": 1998,
-      "label": "Landsat",
-      "metres": 30,
-      "src": "/samples/mina_al_arab/1998.jpg",
-      "webp": "/samples/mina_al_arab/1998.webp",
-      "v": "6a6724b8"
-    },
-    {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
@@ -119,7 +111,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/2000.jpg",
       "webp": "/samples/mina_al_arab/2000.webp",
-      "v": "059e87c3"
+      "v": "f0a063f2"
     },
     {
       "year": 2001,
@@ -127,7 +119,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/2001.jpg",
       "webp": "/samples/mina_al_arab/2001.webp",
-      "v": "7fa0d026"
+      "v": "3b38874f"
     },
     {
       "year": 2002,
@@ -135,7 +127,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/2002.jpg",
       "webp": "/samples/mina_al_arab/2002.webp",
-      "v": "5c05f301"
+      "v": "42543e55"
     },
     {
       "year": 2007,
@@ -143,7 +135,7 @@
       "metres": 10,
       "src": "/samples/mina_al_arab/2007.jpg",
       "webp": "/samples/mina_al_arab/2007.webp",
-      "v": "46518e12"
+      "v": "3370fe17"
     },
     {
       "year": 2009,
@@ -151,7 +143,7 @@
       "metres": 10,
       "src": "/samples/mina_al_arab/2009.jpg",
       "webp": "/samples/mina_al_arab/2009.webp",
-      "v": "52be7095"
+      "v": "5e17b241"
     },
     {
       "year": 2010,
@@ -159,7 +151,7 @@
       "metres": 10,
       "src": "/samples/mina_al_arab/2010.jpg",
       "webp": "/samples/mina_al_arab/2010.webp",
-      "v": "8201ff17"
+      "v": "e76049d8"
     },
     {
       "year": 2011,
@@ -167,7 +159,7 @@
       "metres": 10,
       "src": "/samples/mina_al_arab/2011.jpg",
       "webp": "/samples/mina_al_arab/2011.webp",
-      "v": "3812ba3d"
+      "v": "eee85bfc"
     },
     {
       "year": 2012,
@@ -175,7 +167,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/2012.jpg",
       "webp": "/samples/mina_al_arab/2012.webp",
-      "v": "118f94d4"
+      "v": "70dd103a"
     },
     {
       "year": 2013,
@@ -183,7 +175,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/2013.jpg",
       "webp": "/samples/mina_al_arab/2013.webp",
-      "v": "5d4cc7b0"
+      "v": "539aad8d"
     },
     {
       "year": 2014,
@@ -191,7 +183,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/2014.jpg",
       "webp": "/samples/mina_al_arab/2014.webp",
-      "v": "c9221ff3"
+      "v": "aac3a859"
     },
     {
       "year": 2015,
@@ -199,7 +191,7 @@
       "metres": 30,
       "src": "/samples/mina_al_arab/2015.jpg",
       "webp": "/samples/mina_al_arab/2015.webp",
-      "v": "83bb7073"
+      "v": "3130705e"
     },
     {
       "year": 2018,
@@ -215,7 +207,7 @@
       "metres": 10,
       "src": "/samples/mina_al_arab/2019.jpg",
       "webp": "/samples/mina_al_arab/2019.webp",
-      "v": "5671c8c9"
+      "v": "db24f25c"
     },
     {
       "year": 2020,

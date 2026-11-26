@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import detail
 from . import look as look_mod
+from . import pan as pan_mod
 from . import rasterops as ro
 from . import tone as tone_mod
 from .config import DOMAIN, Area, Settings
@@ -160,6 +161,8 @@ def render(
             f["pan"] = f["sensor"] == "landsat" and pan.exists()
             if f["pan"]:
                 band15, pgrid, _, _ = read_raster(pan)
+                # Landsat 7's dashes, cleaned as in the layer (pan.clean)
+                band15 = pan_mod.clean(band15[0], f["year"])[None]
                 rgb = detail.add_pan(rgb, to_map_grid(band15, pgrid, bbox, metres)[0], metres)
             if f["fine"]:  # ALOS AVNIR-2, 10 m (build_avnir.py), over the 15 m detail
                 layer, fgrid, _, _ = read_raster(fine)

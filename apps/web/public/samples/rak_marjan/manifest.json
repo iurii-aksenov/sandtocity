@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/1988.jpg",
       "webp": "/samples/rak_marjan/1988.webp",
-      "v": "4eb7af91"
+      "v": "e7edd536"
     },
     {
       "year": 1989,
@@ -55,7 +55,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/1992.jpg",
       "webp": "/samples/rak_marjan/1992.webp",
-      "v": "fea74546"
+      "v": "8b22da0b"
     },
     {
       "year": 1993,
@@ -63,7 +63,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/1993.jpg",
       "webp": "/samples/rak_marjan/1993.webp",
-      "v": "306421a5"
+      "v": "d1115e0b"
     },
     {
       "year": 1994,
@@ -98,14 +98,6 @@
       "v": "134b63ed"
     },
     {
-      "year": 1998,
-      "label": "Landsat",
-      "metres": 30,
-      "src": "/samples/rak_marjan/1998.jpg",
-      "webp": "/samples/rak_marjan/1998.webp",
-      "v": "8a6bdb63"
-    },
-    {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
@@ -119,7 +111,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/2000.jpg",
       "webp": "/samples/rak_marjan/2000.webp",
-      "v": "c22aeb52"
+      "v": "b2da014e"
     },
     {
       "year": 2001,
@@ -127,7 +119,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/2001.jpg",
       "webp": "/samples/rak_marjan/2001.webp",
-      "v": "50018285"
+      "v": "c19d2f23"
     },
     {
       "year": 2002,
@@ -135,7 +127,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/2002.jpg",
       "webp": "/samples/rak_marjan/2002.webp",
-      "v": "87679c14"
+      "v": "c0599006"
     },
     {
       "year": 2007,
@@ -143,7 +135,7 @@
       "metres": 10,
       "src": "/samples/rak_marjan/2007.jpg",
       "webp": "/samples/rak_marjan/2007.webp",
-      "v": "b8f23ba6"
+      "v": "fcc4acf6"
     },
     {
       "year": 2009,
@@ -151,7 +143,7 @@
       "metres": 10,
       "src": "/samples/rak_marjan/2009.jpg",
       "webp": "/samples/rak_marjan/2009.webp",
-      "v": "1e19c221"
+      "v": "eab735bf"
     },
     {
       "year": 2010,
@@ -159,7 +151,7 @@
       "metres": 10,
       "src": "/samples/rak_marjan/2010.jpg",
       "webp": "/samples/rak_marjan/2010.webp",
-      "v": "e0c4b0e8"
+      "v": "11678fc6"
     },
     {
       "year": 2011,
@@ -167,7 +159,7 @@
       "metres": 10,
       "src": "/samples/rak_marjan/2011.jpg",
       "webp": "/samples/rak_marjan/2011.webp",
-      "v": "95f2c255"
+      "v": "84321c6e"
     },
     {
       "year": 2012,
@@ -175,7 +167,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/2012.jpg",
       "webp": "/samples/rak_marjan/2012.webp",
-      "v": "7caf7d0d"
+      "v": "d5b608a5"
     },
     {
       "year": 2013,
@@ -183,7 +175,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/2013.jpg",
       "webp": "/samples/rak_marjan/2013.webp",
-      "v": "30190d44"
+      "v": "0b41e83b"
     },
     {
       "year": 2014,
@@ -191,7 +183,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/2014.jpg",
       "webp": "/samples/rak_marjan/2014.webp",
-      "v": "c70bef5a"
+      "v": "82584452"
     },
     {
       "year": 2015,
@@ -199,7 +191,7 @@
       "metres": 30,
       "src": "/samples/rak_marjan/2015.jpg",
       "webp": "/samples/rak_marjan/2015.webp",
-      "v": "04b5b536"
+      "v": "4fe284db"
     },
     {
       "year": 2018,

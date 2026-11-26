@@ -31,7 +31,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/1988.jpg",
       "webp": "/samples/rak_old_town/1988.webp",
-      "v": "8381dc1b"
+      "v": "0412bdcb"
     },
     {
       "year": 1989,
@@ -40,14 +40,6 @@
       "src": "/samples/rak_old_town/1989.jpg",
       "webp": "/samples/rak_old_town/1989.webp",
       "v": "0190b148"
-    },
-    {
-      "year": 1990,
-      "label": "Landsat",
-      "metres": 30,
-      "src": "/samples/rak_old_town/1990.jpg",
-      "webp": "/samples/rak_old_town/1990.webp",
-      "v": "66047b0b"
     },
     {
       "year": 1991,
@@ -71,7 +63,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/1993.jpg",
       "webp": "/samples/rak_old_town/1993.webp",
-      "v": "ea15bdb7"
+      "v": "87b64ee4"
     },
     {
       "year": 1994,
@@ -106,14 +98,6 @@
       "v": "9646c9cf"
     },
     {
-      "year": 1998,
-      "label": "Landsat",
-      "metres": 30,
-      "src": "/samples/rak_old_town/1998.jpg",
-      "webp": "/samples/rak_old_town/1998.webp",
-      "v": "e17ae711"
-    },
-    {
       "year": 1999,
       "label": "Landsat",
       "metres": 30,
@@ -127,7 +111,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2000.jpg",
       "webp": "/samples/rak_old_town/2000.webp",
-      "v": "0b4a5716"
+      "v": "fa1bc565"
     },
     {
       "year": 2001,
@@ -135,7 +119,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2001.jpg",
       "webp": "/samples/rak_old_town/2001.webp",
-      "v": "357f6b31"
+      "v": "688f5a96"
     },
     {
       "year": 2002,
@@ -143,7 +127,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2002.jpg",
       "webp": "/samples/rak_old_town/2002.webp",
-      "v": "9a539fd8"
+      "v": "4c1e61f2"
     },
     {
       "year": 2005,
@@ -151,7 +135,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2005.jpg",
       "webp": "/samples/rak_old_town/2005.webp",
-      "v": "b45c101e"
+      "v": "e73f7e29"
     },
     {
       "year": 2007,
@@ -159,7 +143,7 @@
       "metres": 10,
       "src": "/samples/rak_old_town/2007.jpg",
       "webp": "/samples/rak_old_town/2007.webp",
-      "v": "d0a260bb"
+      "v": "52f7d6b2"
     },
     {
       "year": 2008,
@@ -167,7 +151,7 @@
       "metres": 10,
       "src": "/samples/rak_old_town/2008.jpg",
       "webp": "/samples/rak_old_town/2008.webp",
-      "v": "c4b6cc3b"
+      "v": "7503ea29"
     },
     {
       "year": 2009,
@@ -175,7 +159,7 @@
       "metres": 10,
       "src": "/samples/rak_old_town/2009.jpg",
       "webp": "/samples/rak_old_town/2009.webp",
-      "v": "281c7610"
+      "v": "d902c61d"
     },
     {
       "year": 2010,
@@ -183,7 +167,7 @@
       "metres": 10,
       "src": "/samples/rak_old_town/2010.jpg",
       "webp": "/samples/rak_old_town/2010.webp",
-      "v": "07ca103c"
+      "v": "81f7af0a"
     },
     {
       "year": 2011,
@@ -191,7 +175,7 @@
       "metres": 10,
       "src": "/samples/rak_old_town/2011.jpg",
       "webp": "/samples/rak_old_town/2011.webp",
-      "v": "cebef19a"
+      "v": "28b36962"
     },
     {
       "year": 2012,
@@ -199,7 +183,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2012.jpg",
       "webp": "/samples/rak_old_town/2012.webp",
-      "v": "e5b1273a"
+      "v": "9d65a9db"
     },
     {
       "year": 2013,
@@ -207,7 +191,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2013.jpg",
       "webp": "/samples/rak_old_town/2013.webp",
-      "v": "20516784"
+      "v": "57cf99dd"
     },
     {
       "year": 2014,
@@ -215,7 +199,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2014.jpg",
       "webp": "/samples/rak_old_town/2014.webp",
-      "v": "494b5c19"
+      "v": "55334e7c"
     },
     {
       "year": 2015,
@@ -223,7 +207,7 @@
       "metres": 30,
       "src": "/samples/rak_old_town/2015.jpg",
       "webp": "/samples/rak_old_town/2015.webp",
-      "v": "10766570"
+      "v": "9d93d5e2"
     },
     {
       "year": 2017,
@@ -231,7 +215,7 @@
       "metres": 10,
       "src": "/samples/rak_old_town/2017.jpg",
       "webp": "/samples/rak_old_town/2017.webp",
-      "v": "30bf2352"
+      "v": "d5d91931"
     },
     {
       "year": 2018,
@@ -263,7 +247,7 @@
       "metres": 10,
       "src": "/samples/rak_old_town/2021.jpg",
       "webp": "/samples/rak_old_town/2021.webp",
-      "v": "09b30b2b"
+      "v": "7eb1719f"
     },
     {
       "year": 2022,
