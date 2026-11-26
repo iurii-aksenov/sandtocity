@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cover, SwipeCover, ZIGZAG_CARD, ZIGZAG_GRID_4, ZIGZAG_LG, ZIGZAG_PICTURE, zigzag } from "@/components/cover";
+import { Cover, SwipeCover, ZIGZAG_LG, zigzag } from "@/components/cover";
 import JsonLd from "@/components/json-ld";
 import PageShell, { MapButton } from "@/components/page-shell";
+import PhotoGrid, { PhotoGridStyle } from "@/components/photo-grid";
 import Picture from "@/components/picture";
 import { SplitTitle } from "@/components/split-title";
-import { photoMedium, photosForEmirate, photoThumb, titleWithYears, type ArchivePhoto } from "@/lib/archive";
+import { photosForEmirate, titleWithYears, type ArchivePhoto } from "@/lib/archive";
 import { frameFor, thumbSources, viewAvif, viewSmall, viewSrcSet } from "@/lib/catalog";
 import { EMIRATES } from "@/lib/emirates";
 import { dirFor, localePath, toLocale, type Locale } from "@/lib/locale";
@@ -27,15 +28,6 @@ export function generateStaticParams() {
 
 /** As the place pages: `params` are read at the top, every page is prerendered. */
 export const instant = false;
-
-const PHOTOS = 8;
-
-/** Spread over the years, the oldest and the newest included. */
-function pick(photos: ArchivePhoto[]): ArchivePhoto[] {
-  const sorted = photos.slice().sort((a, b) => a.year - b.year);
-  if (sorted.length <= PHOTOS) return sorted;
-  return Array.from({ length: PHOTOS }, (_, i) => sorted[Math.round((i * (sorted.length - 1)) / (PHOTOS - 1))]);
-}
 
 function read(locale: Locale, slug: string) {
   const emirate = EMIRATES.find((e) => emirateSlug(e.id) === slug);
@@ -74,7 +66,7 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
   const copy = SEARCH[locale].emirate;
   const rtl = dirFor(locale) === "rtl";
   const url = `${SITE.url}${localePath(locale, emiratePath(emirate.id))}`;
-  const photos = pick(photosForEmirate(emirate.id));
+  const photos = photosForEmirate(emirate.id).slice().sort((x, y) => x.year - y.year);
   const photoName = (p: ArchivePhoto) => titleWithYears(photoCopy(locale, p.id)?.title ?? p.title, p, ", ", rtl);
 
   const structured = {
@@ -169,35 +161,17 @@ export default async function EmiratePage({ params }: PageProps<"/[lang]/emirate
         // Less than the other sections: the zigzag above already ends in its own padding.
         <section className="mt-6">
           <h2 className="font-display text-3xl text-white">{copy.photos(name)}</h2>
-          {/* The zigzag of the Photos page: out of step, but read across the years only go up. */}
-          <ul className={`mt-5 ${ZIGZAG_GRID_4}`}>
-            {photos.map((p, i) => (
-              <li key={p.id} className={ZIGZAG_CARD} style={zigzag(i, 4)}>
-                <Link href={photoHref(p, locale)} prefetch={false} className="group block">
-                  <div className="overflow-hidden bg-ink">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={photoThumb(p)}
-                      srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
-                      sizes="(min-width: 1152px) 260px, (min-width: 640px) 24vw, 46vw"
-                      alt={`${photoName(p)}, ${name}`}
-                      loading="lazy"
-                      decoding="async"
-                      className={`${ZIGZAG_PICTURE} w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]`}
-                    />
-                  </div>
-                  <p className="mt-2.5 line-clamp-2 text-[13px] text-white/70 transition-colors group-hover:text-white">{photoName(p)}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={`${localePath(locale, "/photos")}#${emirate.id}`}
-            prefetch={false}
-            className="caps mt-4 inline-block text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
-          >
-            {copy.allPhotos}
-          </Link>
+          {/* All of them, oldest first, folded as on /photos: the same list in the same order. */}
+          <div className="mt-5">
+            <PhotoGridStyle />
+            <PhotoGrid
+              photos={photos}
+              href={(p) => photoHref(p, locale)}
+              alt={(p) => `${photoName(p)}, ${name}`}
+              caption={photoName}
+              showAll={t.photosPage.showAll(photos.length)}
+            />
+          </div>
         </section>
       )}
 

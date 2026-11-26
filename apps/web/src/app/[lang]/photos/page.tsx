@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import EmirateBar from "@/components/emirate-bar";
 import JsonLd from "@/components/json-ld";
-import "@/components/photo-grid.css";
 import PageShell from "@/components/page-shell";
-import { CollageLoop, Department, Lede, ZIGZAG_GRID, zigzag } from "@/components/cover";
+import { CollageLoop, Department, Lede } from "@/components/cover";
+import PhotoGrid, { PhotoGridStyle } from "@/components/photo-grid";
 import { SplitTitle } from "@/components/split-title";
 import {
   ARCHIVE,
@@ -59,15 +59,6 @@ const COLLAGE = [
   "dxb_creek_iss_2021",
   "al_ain_oasis",
 ];
-
-/** The zigzag repeats after 18 cards (2, 3 columns × 3 heights): classes, not an inline style on each of 680 cards. */
-const ZIGZAGS = 18;
-const ZIGZAG_CSS = Array.from({ length: ZIGZAGS }, (_, i) => `.zz${i}{${Object.entries(zigzag(i)).map(([k, v]) => `${k}:${v}`).join(";")}}`).join("");
-
-/** An emirate with more photos than FOLD_OVER shows FOLD_TO of them until asked: by position, not a class on each card. */
-const FOLD_OVER = 30;
-const FOLD_TO = 24;
-const FOLD_CSS = `ul:has(+.pg-show>:not(:checked))>li:nth-child(n+${FOLD_TO + 1}){display:none}`;
 
 /** Every archive photo by emirate, oldest first; each card opens that photo on the map. */
 export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">) {
@@ -140,7 +131,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
 
       <EmirateBar label={t.emiratePicker} items={groups.map((g) => ({ id: g.id, name: g.name, count: g.photos.length }))} />
 
-      <style>{ZIGZAG_CSS + FOLD_CSS}</style>
+      <PhotoGridStyle />
       {groups.map((g, gi) => (
         <Department
           key={g.id}
@@ -151,38 +142,7 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
           count={g.photos.length}
           link={{ href: localePath(locale, emiratePath(g.id)), label: SEARCH[locale].emirate.link(g.name) }}
         >
-          {/* Out of step as in a journal, but still rows: read across, the years only go up. */}
-          <ul className={ZIGZAG_GRID}>
-            {g.photos.map((p, i) => (
-              <li key={p.id} className={`pg-card zz${i % ZIGZAGS}`}>
-                {/* No prefetch: scrolling past hundreds of cards would render hundreds of map pages on the Worker. */}
-                <Link href={onMap(p)} prefetch={false}>
-                  <div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={photoThumb(p)}
-                      // Portrait crops of a 4:3 thumbnail blur on a wide card: the 600 px copy covers those.
-                      srcSet={`${photoThumb(p)} 240w, ${photoMedium(p)} 640w`}
-                      sizes="(min-width:1024px) 18vw,(min-width:640px) 30vw,48vw"
-                      alt={titleWithYears(nameOf(p), p, ", ", rtl)}
-                      loading="lazy"
-                    />
-                  </div>
-                  <p>{caption(p)}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {/* A long emirate shows its first FOLD_TO and a button for the rest, so the next one is a few screens on,
-              not fifty. A checkbox, not a script: the rest is in the page all along, for search engines, and the
-              lazy pictures of hidden cards do not load until it is ticked. The box is inside the button, not
-              before the grid: ticking it focuses it, and the page would jump up to wherever it stood. */}
-          {g.photos.length > FOLD_OVER && (
-            <label className="pg-show caps">
-              <input type="checkbox" className="sr-only" />
-              {page.showAll(g.photos.length)}
-            </label>
-          )}
+          <PhotoGrid photos={g.photos} href={onMap} alt={(p) => titleWithYears(nameOf(p), p, ", ", rtl)} caption={caption} showAll={page.showAll(g.photos.length)} />
         </Department>
       ))}
 

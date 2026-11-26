@@ -23,7 +23,6 @@ type SearchCopy = {
     lede: (name: string, first: number, last: number) => string;
     places: (name: string) => string;
     photos: (name: string) => string;
-    allPhotos: string;
     others: string;
     /** The link to the emirate's page from /places and from a place. */
     link: (name: string) => string;
@@ -49,7 +48,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name} in satellite pictures for every year from ${first} to ${last}. Open a place to compare any two years or play them all as a timelapse.`,
       places: (name) => `${name}: before and after`,
       photos: (name) => `Old photos of ${name}`,
-      allPhotos: "All photos",
       others: "The other emirates",
       link: (name) => `${name} then and now`,
     },
@@ -72,7 +70,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name} на спутниковых снимках за каждый год с ${first} по ${last}. Откройте место, чтобы сравнить любые два года или посмотреть все годы подряд.`,
       places: (name) => `${name}: до и после`,
       photos: (name) => `${name}: старые фото`,
-      allPhotos: "Все фото",
       others: "Другие эмираты",
       link: (name) => `${name} тогда и сейчас`,
     },
@@ -95,7 +92,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name} في صور الأقمار الصناعية لكل عام من ${first} إلى ${last}. افتح أي مكان لمقارنة عامين أو لمشاهدة كل الأعوام تباعًا.`,
       places: (name) => `${name}: قبل وبعد`,
       photos: (name) => `${name}: صور قديمة`,
-      allPhotos: "كل الصور",
       others: "الإمارات الأخرى",
       link: (name) => `${name} بين الماضي والحاضر`,
     },
@@ -118,7 +114,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name} en imágenes de satélite de cada año, de ${first} a ${last}. Abre un lugar para comparar dos años o verlos todos en un timelapse.`,
       places: (name) => `${name}: antes y después`,
       photos: (name) => `Fotos antiguas de ${name}`,
-      allPhotos: "Todas las fotos",
       others: "Los otros emiratos",
       link: (name) => `${name} antes y ahora`,
     },
@@ -141,7 +136,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name} en images satellite de chaque année, de ${first} à ${last}. Ouvrez un lieu pour comparer deux années ou les voir toutes en timelapse.`,
       places: (name) => `${name}\u00a0: avant et après`,
       photos: (name) => `${name}\u00a0: photos anciennes`,
-      allPhotos: "Toutes les photos",
       others: "Les autres émirats",
       link: (name) => `${name} hier et aujourd’hui`,
     },
@@ -164,7 +158,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name}, ${first} से ${last} तक हर साल की सैटेलाइट तस्वीरों में। कोई जगह खोलें, दो सालों की तुलना करें या सभी साल टाइमलैप्स में देखें।`,
       places: (name) => `${name}: पहले और बाद में`,
       photos: (name) => `${name}: पुरानी तस्वीरें`,
-      allPhotos: "सभी तस्वीरें",
       others: "बाकी अमीरात",
       link: (name) => `${name} तब और अब`,
     },
@@ -187,7 +180,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name}، ${first} سے ${last} تک ہر سال کی سیٹلائٹ تصاویر میں۔ کوئی جگہ کھولیں، دو سالوں کا موازنہ کریں یا تمام سال ٹائم لیپس میں دیکھیں۔`,
       places: (name) => `${name}: پہلے اور بعد میں`,
       photos: (name) => `${name}: پرانی تصاویر`,
-      allPhotos: "تمام تصاویر",
       others: "دیگر امارات",
       link: (name) => `${name} تب اور اب`,
     },
@@ -209,7 +201,6 @@ export const SEARCH: Record<Locale, SearchCopy> = {
       lede: (name, first, last) => `${name}，${first} 至 ${last} 年每年的卫星影像。打开一个地点，对比任意两年，或以延时动画播放所有年份。`,
       places: (name) => `${name}：今昔对比`,
       photos: (name) => `${name}：老照片`,
-      allPhotos: "全部照片",
       others: "其他酋长国",
       link: (name) => `${name}今昔`,
     },
