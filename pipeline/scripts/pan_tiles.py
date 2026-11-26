@@ -88,6 +88,7 @@ def main() -> None:
             m = country.MARGIN * 4
             refl = np.pad(refl, ((0, 0), (m, m), (m, m)), "reflect")
             if got is not None:
+                got = pan.clean(got, year)
                 got = detail.upsample(got[None], 2)[0] if fine else got
                 refl = detail.add_pan(refl, np.pad(got, m, mode="reflect"), metres)
             if ten is not None:

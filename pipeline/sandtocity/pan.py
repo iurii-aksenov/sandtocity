@@ -18,6 +18,7 @@ from functools import cache
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 
 from . import country as c
 from . import sources as src
@@ -33,6 +34,7 @@ MIN_SCENES = 3
 MAX_SCENES = 10
 GRID = 2  # the pan grid over the chunk grid: 19 m over 38 m
 FILL, CLOUD = 1, 16  # BQA bits, Collection 1
+SLC_OFF = range(2003, 2013)  # winters of Landsat 7 with missing stripes
 
 
 @cache
@@ -169,3 +171,38 @@ def build_chunks(year: int, out_dir: Path, bbox) -> None:
     setup()
     for x, y in c.chunks(bbox):
         build_chunk(year, x, y, out_dir)
+
+
+def clean(band: np.ndarray, year: int) -> np.ndarray:
+    """The band without the dark dashes along the edges of Landsat 7's missing stripes: there the
+    warp mixed the empty pixels in. They are one row high and several pixels long; a pixel darker than
+    both the one above and the one below, in a run, takes the darker of the two. Where a dash steps
+    down a row its ends overlap, and along a stripe no scene filled the dashes break up: what is left
+    there are dots, filled too. A road is neither."""
+    if year not in SLC_OFF:
+        return band
+
+    def closed(size: tuple[int, int]) -> np.ndarray:
+        """Dark features filled from both sides; NaN where a side is empty."""
+        p = np.where(np.isfinite(band), band, -np.inf)
+        out = ndimage.grey_closing(p, size=size)
+        return np.where(np.isfinite(out), out, np.nan)
+
+    seen = np.isfinite(band)
+    # Above and below, or the one that is there at the edge of a stripe still empty.
+    p = np.where(seen, band, np.inf)
+    up, down = np.roll(p, 1, axis=0), np.roll(p, -1, axis=0)
+    up[0] = down[-1] = np.inf
+    side = np.minimum(up, down)
+    with np.errstate(invalid="ignore"):
+        dash = seen & np.isfinite(side) & (band < side * 0.94)
+        dash = ndimage.binary_opening(dash, np.ones((1, 3), bool))
+        ends = ndimage.binary_dilation(dash, np.ones((3, 5), bool))
+        ends |= ndimage.binary_dilation(~seen, np.ones((5, 3), bool))  # by a stripe still empty
+        band = np.where(dash, side, band)
+        for _ in range(2):
+            side = np.fmin(closed((5, 1)), closed((1, 5)))
+            band = np.where(ends & seen & (band < side * 0.95), side, band)
+        # Along a stripe no scene filled the edge is stepped and speckled: leave it to the colour.
+        band = np.where(ndimage.binary_dilation(~seen, np.ones((7, 3), bool)), np.nan, band)
+    return band

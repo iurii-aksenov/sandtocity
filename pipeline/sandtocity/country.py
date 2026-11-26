@@ -45,9 +45,10 @@ REGIONS = {
     "north": NORTH_BBOX,
     "east": EAST_BBOX,
 }
-# Degrees over which a layer fades out at its outer edge. Dubai is drawn over its neighbours and
-# its look differs from theirs by a few per cent, so a hard edge shows as a straight seam.
-FEATHER = {"dubai": 0.06}
+# Degrees over which a layer fades out at its outer edge. These are drawn over their neighbours and
+# their look differs by a few per cent, so a hard edge shows as a straight seam. East and north too:
+# zoomed out, their tiles reach under Dubai's fading edge.
+FEATHER = {"dubai": 0.06, "east": 0.06, "north": 0.06}
 CHUNK_Z = 9
 MAX_Z = 12
 MIN_Z = 6
@@ -430,8 +431,12 @@ def _with_margin(out_dir: Path, cx: int, cy: int, year: int) -> np.ndarray:
 def _pan_margin(pan_dir: Path, cx: int, cy: int, m: int) -> np.ndarray | None:
     """The chunk's 15 m band (pan.py, twice the chunk grid) with ``m`` px round it. Its own, mirrored:
     every chunk's band has its own brightness scale, so a neighbour's pixels drew a line there."""
+    from . import pan
+
     f = pan_dir / f"{cx}_{cy}.npy"
-    return np.pad(np.load(f), m, mode="reflect") if f.exists() else None
+    if not f.exists():
+        return None
+    return np.pad(pan.clean(np.load(f), int(pan_dir.name.split("_")[-1])), m, mode="reflect")
 
 
 def _fine_chunk(fine_dir: Path, cx: int, cy: int, m: int) -> np.ndarray | None:
