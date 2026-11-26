@@ -115,6 +115,7 @@ export function Department({
   title,
   count,
   link,
+  underBar = false,
   children,
 }: {
   id: string;
@@ -123,14 +124,16 @@ export function Department({
   count: number;
   /** Where the name leads, and the words for it (a tooltip). */
   link?: { href: string; label: string };
+  /** Below an EmirateBar held under the header: jump to it and stick the name lower, clear of the bar. */
+  underBar?: boolean;
   children: ReactNode;
 }) {
   const cut = Math.max(title.lastIndexOf(" "), title.lastIndexOf("-")) + 1;
   const head = title.slice(0, cut);
   const tail = title.slice(cut);
   return (
-    <section id={id} className="mt-14 scroll-mt-20 border-t border-white/25 pt-4 md:grid md:grid-cols-[12rem_1fr] md:gap-8">
-      <div className="flex items-baseline gap-3 self-start md:sticky md:top-20 md:block">
+    <section id={id} className={`mt-14 border-t border-white/25 pt-4 md:grid md:grid-cols-[12rem_1fr] md:gap-8 ${underBar ? "scroll-mt-32" : "scroll-mt-20"}`}>
+      <div className={`flex items-baseline gap-3 self-start md:sticky md:block ${underBar ? "md:top-36" : "md:top-20"}`}>
         <span className="font-num text-sm text-white/60">{String(index).padStart(2, "0")}</span>
         <h2 className="font-display text-3xl leading-none text-white sm:text-4xl md:mt-2">
           {link ? (

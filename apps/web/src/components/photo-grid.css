@@ -40,3 +40,28 @@
     aspect-ratio: var(--wa);
   }
 }
+
+/* The button under a folded emirate (photos/page.tsx): a label round a hidden checkbox. Not up into the grid's
+   bottom padding: the lower card of the zigzag hangs into it. A browser without :has() shows every card. */
+.pg-show {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--color-white) 40%, transparent);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+.pg-show:hover {
+  background: var(--color-white);
+  color: var(--ink);
+}
+.pg-show:has(:focus-visible) {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+.pg-show:has(:checked) {
+  display: none;
+}

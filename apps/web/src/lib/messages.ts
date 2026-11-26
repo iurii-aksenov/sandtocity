@@ -170,6 +170,8 @@ export type Messages = {
     addTitle: string;
     addBody: string;
     addCta: string;
+    /** The button under a long emirate that shows the rest of its photos; n is all of them. */
+    showAll: (n: number) => string;
   };
   placesPage: {
     title: (first: number, last: number) => string;
@@ -360,6 +362,7 @@ const en: Messages = {
     addTitle: "The collection is still growing",
     addBody: "We are still gathering photos and always glad to receive yours, historical ones above all. Write to us to share one and put it on the map.",
     addCta: "Write on LinkedIn",
+    showAll: (n) => `Show all photos (${n})`,
   },
   placesPage: {
     title: (first, last) => `UAE from space: places, ${first} to ${last}`,
@@ -554,6 +557,7 @@ const ru: Messages = {
     addTitle: "Архив в процессе сбора",
     addBody: "Мы продолжаем собирать фотографии и всегда будем рады вашим, особенно историческим. Напишите нам, чтобы поделиться снимком и добавить его на карту.",
     addCta: "Написать в LinkedIn",
+    showAll: (n) => `Показать все фото (${n})`,
   },
   placesPage: {
     title: (first, last) => `ОАЭ из космоса: места, ${first}–${last}`,
@@ -748,6 +752,7 @@ const ar: Messages = {
     addTitle: "الأرشيف قيد الجمع",
     addBody: "ما زلنا نجمع الصور، ويسعدنا دائمًا استقبال صورك، ولا سيما التاريخية منها. راسلنا لمشاركة صورة وإضافتها إلى الخريطة.",
     addCta: "راسلنا على LinkedIn",
+    showAll: (n) => `عرض كل الصور (${n})`,
   },
   placesPage: {
     title: (first, last) => `الإمارات من الفضاء: الأماكن، من ${first} إلى ${last}`,
@@ -945,6 +950,7 @@ const es: Messages = {
     addTitle: "El archivo sigue creciendo",
     addBody: "Seguimos reuniendo fotos y siempre nos alegra recibir las tuyas, sobre todo las históricas. Escríbenos para compartir una y añadirla al mapa.",
     addCta: "Escríbenos en LinkedIn",
+    showAll: (n) => `Ver todas las fotos (${n})`,
   },
   placesPage: {
     title: (first, last) => `Los EAU desde el espacio: lugares, ${first}–${last}`,
@@ -1143,6 +1149,7 @@ const fr: Messages = {
     addTitle: "La collecte continue",
     addBody: "Nous continuons à rassembler des photos et serons toujours heureux de recevoir les vôtres, surtout les photos historiques. Écrivez-nous pour en partager une et l’ajouter à la carte.",
     addCta: "Nous écrire sur LinkedIn",
+    showAll: (n) => `Voir toutes les photos (${n})`,
   },
   placesPage: {
     title: (first, last) => `Les EAU depuis l’espace\u00a0: lieux, ${first}–${last}`,
@@ -1342,6 +1349,7 @@ const hi: Messages = {
     addTitle: "संग्रह अभी जारी है",
     addBody: "हम अभी तस्वीरें जुटा रहे हैं और आपकी तस्वीरों का हमेशा स्वागत है, ख़ासकर ऐतिहासिक तस्वीरों का। कोई तस्वीर साझा करने और उसे नक्शे पर जोड़ने के लिए हमें लिखें।",
     addCta: "LinkedIn पर लिखें",
+    showAll: (n) => `सभी तस्वीरें देखें (${n})`,
   },
   placesPage: {
     title: (first, last) => `अंतरिक्ष से यूएई: जगहें, ${first}–${last}`,
@@ -1536,6 +1544,7 @@ const ur: Messages = {
     addTitle: "تصاویر جمع کرنے کا کام جاری ہے",
     addBody: "ہم ابھی تصاویر جمع کر رہے ہیں اور آپ کی تصاویر کا ہمیشہ خیرمقدم ہے، خاص طور پر تاریخی تصاویر کا۔ کوئی تصویر شیئر کرنے اور اسے نقشے پر شامل کرنے کے لیے ہمیں لکھیں۔",
     addCta: "LinkedIn پر لکھیں",
+    showAll: (n) => `تمام تصاویر دیکھیں (${n})`,
   },
   placesPage: {
     title: (first, last) => `خلا سے یو اے ای: مقامات، ${first}–${last}`,
@@ -1730,6 +1739,7 @@ const zh: Messages = {
     addTitle: "照片仍在征集中",
     addBody: "我们仍在收集照片，随时欢迎你的照片，尤其是历史照片。请联系我们，分享照片并把它加到地图上。",
     addCta: "在 LinkedIn 上联系我们",
+    showAll: (n) => `查看全部照片（${n}）`,
   },
   placesPage: {
     title: (first, last) => `从太空看阿联酋：地点，${first}–${last}`,

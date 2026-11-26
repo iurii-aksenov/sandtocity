@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EmirateBar from "@/components/emirate-bar";
 import JsonLd from "@/components/json-ld";
 import "@/components/photo-grid.css";
 import PageShell from "@/components/page-shell";
@@ -62,6 +63,11 @@ const COLLAGE = [
 /** The zigzag repeats after 18 cards (2, 3 columns × 3 heights): classes, not an inline style on each of 680 cards. */
 const ZIGZAGS = 18;
 const ZIGZAG_CSS = Array.from({ length: ZIGZAGS }, (_, i) => `.zz${i}{${Object.entries(zigzag(i)).map(([k, v]) => `${k}:${v}`).join(";")}}`).join("");
+
+/** An emirate with more photos than FOLD_OVER shows FOLD_TO of them until asked: by position, not a class on each card. */
+const FOLD_OVER = 30;
+const FOLD_TO = 24;
+const FOLD_CSS = `ul:has(+.pg-show>:not(:checked))>li:nth-child(n+${FOLD_TO + 1}){display:none}`;
 
 /** Every archive photo by emirate, oldest first; each card opens that photo on the map. */
 export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">) {
@@ -132,19 +138,14 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
         </a>
       </section>
 
-      <nav aria-label={t.emiratePicker} className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {groups.map((g) => (
-          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-none border border-white/20 px-3 py-1.5 caps text-white/80 hover:border-white hover:text-white">
-            {g.name} · {g.photos.length}
-          </a>
-        ))}
-      </nav>
+      <EmirateBar label={t.emiratePicker} items={groups.map((g) => ({ id: g.id, name: g.name, count: g.photos.length }))} />
 
-      <style>{ZIGZAG_CSS}</style>
+      <style>{ZIGZAG_CSS + FOLD_CSS}</style>
       {groups.map((g, gi) => (
         <Department
           key={g.id}
           id={g.id}
+          underBar
           index={gi + 1}
           title={g.name}
           count={g.photos.length}
@@ -172,6 +173,16 @@ export default async function PhotosPage({ params }: PageProps<"/[lang]/photos">
               </li>
             ))}
           </ul>
+          {/* A long emirate shows its first FOLD_TO and a button for the rest, so the next one is a few screens on,
+              not fifty. A checkbox, not a script: the rest is in the page all along, for search engines, and the
+              lazy pictures of hidden cards do not load until it is ticked. The box is inside the button, not
+              before the grid: ticking it focuses it, and the page would jump up to wherever it stood. */}
+          {g.photos.length > FOLD_OVER && (
+            <label className="pg-show caps">
+              <input type="checkbox" className="sr-only" />
+              {page.showAll(g.photos.length)}
+            </label>
+          )}
         </Department>
       ))}
 

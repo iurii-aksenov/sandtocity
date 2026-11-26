@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EmirateBar from "@/components/emirate-bar";
 import JsonLd from "@/components/json-ld";
 import PageShell from "@/components/page-shell";
 import Picture from "@/components/picture";
@@ -83,17 +84,12 @@ export default async function PlacesPage({ params }: PageProps<"/[lang]/places">
       <JsonLd data={structured} />
       <Lede label={t.places}>{description}</Lede>
       {/* Grouped by emirate: one long list of cards was hard to scan, on a phone above all. */}
-      <nav aria-label={t.emiratePicker} className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {groups.map((g) => (
-          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-none border border-white/20 px-3 py-1.5 caps text-white/80 hover:border-white hover:text-white">
-            {g.name} · {g.places.length}
-          </a>
-        ))}
-      </nav>
+      <EmirateBar label={t.emiratePicker} items={groups.map((g) => ({ id: g.id, name: g.name, count: g.places.length }))} />
       {groups.map((g, gi) => (
         <Department
           key={g.id}
           id={g.id}
+          underBar
           index={gi + 1}
           title={g.name}
           count={g.places.length}
