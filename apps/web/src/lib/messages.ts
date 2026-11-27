@@ -400,7 +400,7 @@ const en: Messages = {
     yuriiName: "Yurii Aksenov",
     yuriiRole: "CTO, Startup Studio · Dubai",
     yuriiBio:
-      "Ten years in backend development and engineering management; before Startup Studio, CTO at Emex DWC. Built the satellite pipeline and the site.",
+      "CTO at Startup Studio, previously CTO at Emex DWC. Ten years in backend development and engineering management. Built the pipeline that turns forty years of Landsat and Sentinel-2 images into these maps, and this website.",
     arinaName: "Arina Borovik",
     arinaRole: "Architecture Specialist, LOCI Architecture & Design · Dubai",
     arinaBio:
@@ -595,7 +595,7 @@ const ru: Messages = {
     yuriiName: "Юрий Аксёнов",
     yuriiRole: "CTO, Startup Studio · Дубай",
     yuriiBio:
-      "Десять лет в бэкенд-разработке и управлении командами, до Startup Studio был CTO в Emex DWC. Сделал обработку спутниковых снимков и сайт.",
+      "CTO в Startup Studio, до этого CTO в Emex DWC. Десять лет в бэкенд-разработке и управлении командами. Сделал конвейер, который превращает сорок лет снимков Landsat и Sentinel-2 в эти карты, и этот сайт.",
     arinaName: "Арина Боровик",
     arinaRole: "Architecture Specialist, LOCI Architecture & Design · Дубай",
     arinaBio:
@@ -790,7 +790,7 @@ const ar: Messages = {
     yuriiName: "يوري أكسيونوف",
     yuriiRole: "المدير التقني، Startup Studio · دبي",
     yuriiBio:
-      "عشر سنوات في تطوير الأنظمة الخلفية وإدارة الفرق التقنية، وقبل Startup Studio كان مديرًا تقنيًا في Emex DWC. بنى معالجة صور الأقمار الصناعية والموقع.",
+      "المدير التقني في Startup Studio، وقبل ذلك المدير التقني في Emex DWC. عشر سنوات في تطوير الأنظمة الخلفية وإدارة الفرق التقنية. بنى المنظومة التي تحوّل أربعين عامًا من صور Landsat وSentinel-2 إلى هذه الخرائط، وبنى هذا الموقع.",
     arinaName: "أرينا بوروفيك",
     arinaRole: "أخصائية عمارة، LOCI Architecture & Design · دبي",
     arinaBio:
@@ -989,7 +989,7 @@ const es: Messages = {
     yuriiName: "Yurii Aksenov",
     yuriiRole: "CTO, Startup Studio · Dubái",
     yuriiBio:
-      "Diez años en desarrollo backend y dirección de equipos de ingeniería; antes de Startup Studio, CTO en Emex DWC. Hizo el procesamiento de las imágenes de satélite y el sitio web.",
+      "CTO en Startup Studio; antes, CTO en Emex DWC. Diez años en desarrollo backend y dirección de equipos de ingeniería. Construyó el sistema que convierte cuarenta años de imágenes de Landsat y Sentinel-2 en estos mapas, y este sitio web.",
     arinaName: "Arina Borovik",
     arinaRole: "Especialista en arquitectura, LOCI Architecture & Design · Dubái",
     arinaBio:
@@ -1188,7 +1188,7 @@ const fr: Messages = {
     yuriiName: "Yurii Aksenov",
     yuriiRole: "CTO, Startup Studio · Dubaï",
     yuriiBio:
-      "Dix ans de développement backend et de management d’équipes techniques. Avant Startup Studio, CTO chez Emex DWC. A développé le traitement des images satellite et le site.",
+      "CTO chez Startup Studio, auparavant CTO chez Emex DWC. Dix ans de développement backend et de management d’équipes techniques. A construit la chaîne qui transforme quarante ans d’images Landsat et Sentinel-2 en ces cartes, ainsi que ce site.",
     arinaName: "Arina Borovik",
     arinaRole: "Spécialiste en architecture, LOCI Architecture & Design · Dubaï",
     arinaBio:
@@ -1387,7 +1387,7 @@ const hi: Messages = {
     yuriiName: "यूरी अक्सेनोव",
     yuriiRole: "CTO, Startup Studio · दुबई",
     yuriiBio:
-      "बैकएंड डेवलपमेंट और इंजीनियरिंग टीमों के प्रबंधन में दस साल का अनुभव; Startup Studio से पहले Emex DWC में CTO। सैटेलाइट तस्वीरों की प्रोसेसिंग और यह साइट बनाई।",
+      "Startup Studio में CTO, इससे पहले Emex DWC में CTO। बैकएंड डेवलपमेंट और इंजीनियरिंग टीमों के प्रबंधन में दस साल। वह सिस्टम बनाया जो Landsat और Sentinel-2 की चालीस साल की तस्वीरों को इन नक्शों में बदलता है, और यह वेबसाइट भी।",
     arinaName: "अरीना बोरोविक",
     arinaRole: "आर्किटेक्चर स्पेशलिस्ट, LOCI Architecture & Design · दुबई",
     arinaBio:
@@ -1582,7 +1582,7 @@ const ur: Messages = {
     yuriiName: "یوری اکسینوف",
     yuriiRole: "CTO، Startup Studio · دبئی",
     yuriiBio:
-      "بیک اینڈ ڈیولپمنٹ اور انجینئرنگ ٹیموں کی قیادت میں دس سال کا تجربہ؛ Startup Studio سے پہلے Emex DWC میں CTO۔ سیٹلائٹ تصاویر کی پروسیسنگ اور یہ سائٹ بنائی۔",
+      "Startup Studio میں CTO، اس سے پہلے Emex DWC میں CTO۔ بیک اینڈ ڈیولپمنٹ اور انجینئرنگ ٹیموں کی قیادت میں دس سال۔ وہ نظام بنایا جو Landsat اور Sentinel-2 کی چالیس سال کی تصاویر کو ان نقشوں میں بدلتا ہے، اور یہ ویب سائٹ بھی۔",
     arinaName: "ارینا بوروویک",
     arinaRole: "آرکیٹیکچر اسپیشلسٹ، LOCI Architecture & Design · دبئی",
     arinaBio:
@@ -1777,7 +1777,7 @@ const zh: Messages = {
     yuriiName: "尤里·阿克谢诺夫",
     yuriiRole: "首席技术官，Startup Studio · 迪拜",
     yuriiBio:
-      "十年后端开发和技术团队管理经验；加入 Startup Studio 之前任 Emex DWC 首席技术官。负责卫星影像处理和网站开发。",
+      "Startup Studio 首席技术官，此前任 Emex DWC 首席技术官。十年后端开发和技术团队管理经验。搭建了把四十年 Landsat 和 Sentinel-2 影像变成这些地图的处理流程，以及这个网站。",
     arinaName: "阿琳娜·博罗维克",
     arinaRole: "建筑专员，LOCI Architecture & Design · 迪拜",
     arinaBio:
