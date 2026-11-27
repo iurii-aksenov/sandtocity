@@ -404,7 +404,7 @@ const en: Messages = {
     arinaName: "Arina Borovik",
     arinaRole: "Architecture Specialist, Loci architecture + design · Dubai",
     arinaBio:
-      "At Loci since 2023; before that, an architect at the Nowadays studio in Moscow. Bachelor of Architecture from USPTU, with competition entries for Barcelona, Warsaw and Saint-Denis. Went through every frame and knows many of these buildings from work.",
+      "At LOCI Architecture & Design since 2023, previously at NWDS Studio. Contributed to winning competition proposals for Barcelona, Warsaw and Paris Saint-Denis. Went through every frame and knows many of these buildings from work.",
     linkedin: "LinkedIn",
   },
 };
@@ -599,7 +599,7 @@ const ru: Messages = {
     arinaName: "Арина Боровик",
     arinaRole: "Architecture Specialist, Loci architecture + design · Дубай",
     arinaBio:
-      "В Loci с 2023 года, до этого архитектор в бюро Nowadays в Москве. Бакалавр архитектуры USPTU, участвовала в архитектурных конкурсах для Барселоны, Варшавы и Сен-Дени. Просмотрела каждый кадр, многие из этих зданий знает по работе.",
+      "В LOCI Architecture & Design с 2023 года, до этого в NWDS Studio. Работала над победившими конкурсными проектами для Барселоны, Варшавы и Сен-Дени под Парижем. Просмотрела каждый кадр, многие из этих зданий знает по работе.",
     linkedin: "LinkedIn",
   },
 };
@@ -794,7 +794,7 @@ const ar: Messages = {
     arinaName: "أرينا بوروفيك",
     arinaRole: "أخصائية عمارة، Loci architecture + design · دبي",
     arinaBio:
-      "في Loci منذ 2023، وقبل ذلك معمارية في استوديو Nowadays في موسكو. حاصلة على بكالوريوس العمارة من USPTU، وشاركت في مسابقات معمارية لبرشلونة ووارسو وسان دوني. راجعت كل إطار، وتعرف كثيرًا من هذه المباني من عملها.",
+      "في LOCI Architecture & Design منذ 2023، وقبل ذلك في NWDS Studio. شاركت في مقترحات فائزة في مسابقات لبرشلونة ووارسو وسان دوني في باريس. راجعت كل إطار، وتعرف كثيرًا من هذه المباني من عملها.",
     linkedin: "لينكدإن",
   },
 };
@@ -993,7 +993,7 @@ const es: Messages = {
     arinaName: "Arina Borovik",
     arinaRole: "Especialista en arquitectura, Loci architecture + design · Dubái",
     arinaBio:
-      "En Loci desde 2023; antes, arquitecta en el estudio Nowadays de Moscú. Licenciada en arquitectura por la USPTU, presentó propuestas a concursos para Barcelona, Varsovia y Saint-Denis. Revisó cada imagen y conoce muchos de estos edificios por su trabajo.",
+      "En LOCI Architecture & Design desde 2023; antes, en NWDS Studio. Participó en propuestas ganadoras de concursos para Barcelona, Varsovia y Saint-Denis (París). Revisó cada imagen y conoce muchos de estos edificios por su trabajo.",
     linkedin: "LinkedIn",
   },
 };
@@ -1192,7 +1192,7 @@ const fr: Messages = {
     arinaName: "Arina Borovik",
     arinaRole: "Spécialiste en architecture, Loci architecture + design · Dubaï",
     arinaBio:
-      "Chez Loci depuis 2023, auparavant architecte à l’agence Nowadays à Moscou. Licence d’architecture de l’USPTU, a participé à des concours pour Barcelone, Varsovie et Saint-Denis. A passé en revue chaque image et connaît beaucoup de ces bâtiments par son travail.",
+      "Chez LOCI Architecture & Design depuis 2023, auparavant chez NWDS Studio. A contribué à des projets lauréats de concours pour Barcelone, Varsovie et Paris Saint-Denis. A passé en revue chaque image et connaît beaucoup de ces bâtiments par son travail.",
     linkedin: "LinkedIn",
   },
 };
@@ -1391,7 +1391,7 @@ const hi: Messages = {
     arinaName: "अरीना बोरोविक",
     arinaRole: "आर्किटेक्चर स्पेशलिस्ट, Loci architecture + design · दुबई",
     arinaBio:
-      "2023 से Loci में, इससे पहले मॉस्को के Nowadays स्टूडियो में आर्किटेक्ट। USPTU से आर्किटेक्चर में स्नातक, बार्सिलोना, वारसॉ और सेंट-डेनिस की वास्तुकला प्रतियोगिताओं में भाग लिया। हर फ़्रेम को जाँचा और इनमें से कई इमारतों को अपने काम से जानती हैं।",
+      "2023 से LOCI Architecture & Design में, इससे पहले NWDS Studio में। बार्सिलोना, वारसॉ और पेरिस सेंट-डेनिस की प्रतियोगिताओं में जीतने वाले प्रस्तावों पर काम किया। हर फ़्रेम को जाँचा और इनमें से कई इमारतों को अपने काम से जानती हैं।",
     linkedin: "LinkedIn",
   },
 };
@@ -1586,7 +1586,7 @@ const ur: Messages = {
     arinaName: "ارینا بوروویک",
     arinaRole: "آرکیٹیکچر اسپیشلسٹ، Loci architecture + design · دبئی",
     arinaBio:
-      "2023 سے Loci میں، اس سے پہلے ماسکو کے Nowadays اسٹوڈیو میں آرکیٹیکٹ۔ USPTU سے آرکیٹیکچر میں بیچلر، بارسلونا، وارسا اور سینٹ ڈینس کے آرکیٹیکچر مقابلوں میں حصہ لیا۔ ہر فریم کو جانچا اور ان میں سے کئی عمارتوں کو اپنے کام سے جانتی ہیں۔",
+      "2023 سے LOCI Architecture & Design میں، اس سے پہلے NWDS Studio میں۔ بارسلونا، وارسا اور پیرس سینٹ ڈینس کے مقابلوں میں جیتنے والی تجاویز پر کام کیا۔ ہر فریم کو جانچا اور ان میں سے کئی عمارتوں کو اپنے کام سے جانتی ہیں۔",
     linkedin: "LinkedIn",
   },
 };
@@ -1781,7 +1781,7 @@ const zh: Messages = {
     arinaName: "阿琳娜·博罗维克",
     arinaRole: "建筑专员，Loci architecture + design · 迪拜",
     arinaBio:
-      "自 2023 年起在 Loci 工作，此前在莫斯科 Nowadays 工作室担任建筑师。USPTU 建筑学学士，参加过巴塞罗那、华沙和圣但尼的建筑设计竞赛。逐一检查了每个画面，并通过工作熟悉其中许多建筑。",
+      "自 2023 年起在 LOCI Architecture & Design 工作，此前在 NWDS Studio。参与了巴塞罗那、华沙和巴黎圣但尼的获胜竞赛方案。逐一检查了每个画面，并通过工作熟悉其中许多建筑。",
     linkedin: "LinkedIn",
   },
 };
