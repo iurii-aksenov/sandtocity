@@ -402,7 +402,7 @@ const en: Messages = {
     yuriiBio:
       "Ten years in backend development and engineering management; before Startup Studio, CTO at Emex DWC. Built the satellite pipeline and the site.",
     arinaName: "Arina Borovik",
-    arinaRole: "Architecture Specialist, Loci architecture + design · Dubai",
+    arinaRole: "Architecture Specialist, LOCI Architecture & Design · Dubai",
     arinaBio:
       "At LOCI Architecture & Design since 2023, previously at NWDS Studio. Contributed to winning competition proposals for Barcelona, Warsaw and Paris Saint-Denis. Went through every frame and knows many of these buildings from work.",
     linkedin: "LinkedIn",
@@ -597,7 +597,7 @@ const ru: Messages = {
     yuriiBio:
       "Десять лет в бэкенд-разработке и управлении командами, до Startup Studio был CTO в Emex DWC. Сделал обработку спутниковых снимков и сайт.",
     arinaName: "Арина Боровик",
-    arinaRole: "Architecture Specialist, Loci architecture + design · Дубай",
+    arinaRole: "Architecture Specialist, LOCI Architecture & Design · Дубай",
     arinaBio:
       "В LOCI Architecture & Design с 2023 года, до этого в NWDS Studio. Работала над победившими конкурсными проектами для Барселоны, Варшавы и Сен-Дени под Парижем. Просмотрела каждый кадр, многие из этих зданий знает по работе.",
     linkedin: "LinkedIn",
@@ -792,7 +792,7 @@ const ar: Messages = {
     yuriiBio:
       "عشر سنوات في تطوير الأنظمة الخلفية وإدارة الفرق التقنية، وقبل Startup Studio كان مديرًا تقنيًا في Emex DWC. بنى معالجة صور الأقمار الصناعية والموقع.",
     arinaName: "أرينا بوروفيك",
-    arinaRole: "أخصائية عمارة، Loci architecture + design · دبي",
+    arinaRole: "أخصائية عمارة، LOCI Architecture & Design · دبي",
     arinaBio:
       "في LOCI Architecture & Design منذ 2023، وقبل ذلك في NWDS Studio. شاركت في مقترحات فائزة في مسابقات لبرشلونة ووارسو وسان دوني في باريس. راجعت كل إطار، وتعرف كثيرًا من هذه المباني من عملها.",
     linkedin: "لينكدإن",
@@ -991,7 +991,7 @@ const es: Messages = {
     yuriiBio:
       "Diez años en desarrollo backend y dirección de equipos de ingeniería; antes de Startup Studio, CTO en Emex DWC. Hizo el procesamiento de las imágenes de satélite y el sitio web.",
     arinaName: "Arina Borovik",
-    arinaRole: "Especialista en arquitectura, Loci architecture + design · Dubái",
+    arinaRole: "Especialista en arquitectura, LOCI Architecture & Design · Dubái",
     arinaBio:
       "En LOCI Architecture & Design desde 2023; antes, en NWDS Studio. Participó en propuestas ganadoras de concursos para Barcelona, Varsovia y Saint-Denis (París). Revisó cada imagen y conoce muchos de estos edificios por su trabajo.",
     linkedin: "LinkedIn",
@@ -1190,7 +1190,7 @@ const fr: Messages = {
     yuriiBio:
       "Dix ans de développement backend et de management d’équipes techniques. Avant Startup Studio, CTO chez Emex DWC. A développé le traitement des images satellite et le site.",
     arinaName: "Arina Borovik",
-    arinaRole: "Spécialiste en architecture, Loci architecture + design · Dubaï",
+    arinaRole: "Spécialiste en architecture, LOCI Architecture & Design · Dubaï",
     arinaBio:
       "Chez LOCI Architecture & Design depuis 2023, auparavant chez NWDS Studio. A contribué à des projets lauréats de concours pour Barcelone, Varsovie et Paris Saint-Denis. A passé en revue chaque image et connaît beaucoup de ces bâtiments par son travail.",
     linkedin: "LinkedIn",
@@ -1389,7 +1389,7 @@ const hi: Messages = {
     yuriiBio:
       "बैकएंड डेवलपमेंट और इंजीनियरिंग टीमों के प्रबंधन में दस साल का अनुभव; Startup Studio से पहले Emex DWC में CTO। सैटेलाइट तस्वीरों की प्रोसेसिंग और यह साइट बनाई।",
     arinaName: "अरीना बोरोविक",
-    arinaRole: "आर्किटेक्चर स्पेशलिस्ट, Loci architecture + design · दुबई",
+    arinaRole: "आर्किटेक्चर स्पेशलिस्ट, LOCI Architecture & Design · दुबई",
     arinaBio:
       "2023 से LOCI Architecture & Design में, इससे पहले NWDS Studio में। बार्सिलोना, वारसॉ और पेरिस सेंट-डेनिस की प्रतियोगिताओं में जीतने वाले प्रस्तावों पर काम किया। हर फ़्रेम को जाँचा और इनमें से कई इमारतों को अपने काम से जानती हैं।",
     linkedin: "LinkedIn",
@@ -1584,7 +1584,7 @@ const ur: Messages = {
     yuriiBio:
       "بیک اینڈ ڈیولپمنٹ اور انجینئرنگ ٹیموں کی قیادت میں دس سال کا تجربہ؛ Startup Studio سے پہلے Emex DWC میں CTO۔ سیٹلائٹ تصاویر کی پروسیسنگ اور یہ سائٹ بنائی۔",
     arinaName: "ارینا بوروویک",
-    arinaRole: "آرکیٹیکچر اسپیشلسٹ، Loci architecture + design · دبئی",
+    arinaRole: "آرکیٹیکچر اسپیشلسٹ، LOCI Architecture & Design · دبئی",
     arinaBio:
       "2023 سے LOCI Architecture & Design میں، اس سے پہلے NWDS Studio میں۔ بارسلونا، وارسا اور پیرس سینٹ ڈینس کے مقابلوں میں جیتنے والی تجاویز پر کام کیا۔ ہر فریم کو جانچا اور ان میں سے کئی عمارتوں کو اپنے کام سے جانتی ہیں۔",
     linkedin: "LinkedIn",
@@ -1779,7 +1779,7 @@ const zh: Messages = {
     yuriiBio:
       "十年后端开发和技术团队管理经验；加入 Startup Studio 之前任 Emex DWC 首席技术官。负责卫星影像处理和网站开发。",
     arinaName: "阿琳娜·博罗维克",
-    arinaRole: "建筑专员，Loci architecture + design · 迪拜",
+    arinaRole: "建筑专员，LOCI Architecture & Design · 迪拜",
     arinaBio:
       "自 2023 年起在 LOCI Architecture & Design 工作，此前在 NWDS Studio。参与了巴塞罗那、华沙和巴黎圣但尼的获胜竞赛方案。逐一检查了每个画面，并通过工作熟悉其中许多建筑。",
     linkedin: "LinkedIn",

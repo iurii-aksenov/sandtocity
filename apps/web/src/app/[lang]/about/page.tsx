@@ -51,7 +51,7 @@ function structured(locale: Locale) {
         "@type": "Person",
         name: page.arinaName,
         jobTitle: "Architecture Specialist",
-        worksFor: { "@type": "Organization", name: "Loci architecture + design" },
+        worksFor: { "@type": "Organization", name: "LOCI Architecture & Design" },
         homeLocation: { "@type": "Place", name: "Dubai, United Arab Emirates" },
         image: `${SITE.url}/about/arina.jpg`,
         description: page.arinaBio,
