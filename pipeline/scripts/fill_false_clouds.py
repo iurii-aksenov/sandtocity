@@ -27,6 +27,7 @@ import numpy as np  # noqa: E402
 import rasterio  # noqa: E402
 from affine import Affine  # noqa: E402
 from export_web_samples import REGION_LOOKS, SKIP_YEARS, STORY, _region_look  # noqa: E402
+from odc.geo.geobox import GeoBox  # noqa: E402
 from rasterio.warp import Resampling, reproject  # noqa: E402
 
 from sandtocity import country, look  # noqa: E402
@@ -143,9 +144,8 @@ def build(name: str, path: Path, settings: Settings) -> str:
     if target.exists():
         fill = read_raster(target)[0]
     elif holes.mean() <= MAX_SHARE:
-        gbox = src.geobox_for(area, 10 if sensor == "s2" else 30)
-        if (gbox.shape.y, gbox.shape.x) != holes.shape:
-            return "other grid, left"
+        # The composite's own grid: Landsat's is half a pixel off the default one (src.landsat_geobox).
+        gbox = GeoBox(holes.shape, grid.transform, grid.crs)
         stack = (_s2 if sensor == "s2" else _landsat)(area, window, gbox)
         if stack is not None:
             with warnings.catch_warnings():

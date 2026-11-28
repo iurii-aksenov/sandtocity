@@ -135,7 +135,7 @@ def _landsat_composite(area: Area, year: int, items: list):
     platforms = Counter(it.properties.get("platform") for it in items)
     log.info("Landsat %s %s: %d scenes %s", area.name, year, len(items), dict(platforms))
 
-    gbox = src.geobox_for(area, 30)
+    gbox = src.landsat_geobox(area)
     by_platform: dict[str, list] = defaultdict(list)
     for it in items:
         by_platform[it.properties["platform"]].append(it)

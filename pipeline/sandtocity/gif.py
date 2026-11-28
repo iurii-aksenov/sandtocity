@@ -94,6 +94,23 @@ def fine_cover(path: Path) -> float:
         return float(src.tags().get("cover", 0))
 
 
+def _onto_grid(data: np.ndarray, src_grid, dst_grid) -> np.ndarray:
+    """(b, y, x) moved onto another grid of the same pixel size; holes keep their shape."""
+    from rasterio.warp import Resampling, reproject
+
+    full, ok = detail.fill_nearest(data)
+    to = dict(src_transform=src_grid.transform, src_crs=src_grid.crs,
+              dst_transform=dst_grid.transform, dst_crs=dst_grid.crs)  # fmt: skip
+    out = np.full((data.shape[0], dst_grid.height, dst_grid.width), np.nan, dtype="float32")
+    reproject(full.astype("float32"), out, resampling=Resampling.bilinear, **to)
+    inside = np.zeros((dst_grid.height, dst_grid.width), dtype="float32")
+    reproject(ok.astype("float32"), inside, resampling=Resampling.bilinear, **to)
+    # Any overlap counts: a patch only ever fills the composite's holes, and half a pixel off it
+    # would leave their rims open.
+    out[:, inside <= 0] = np.nan
+    return out
+
+
 def to_map_grid(
     rgb: np.ndarray, grid, bbox: tuple[float, float, float, float], metres: float
 ) -> np.ndarray:
@@ -154,7 +171,9 @@ def render(
             metres = detail.DISPLAY_M[10 if f["fine"] else f["res"]]
             patch = f["path"].parent.parent / "fill" / f["path"].name
             if patch.exists():  # what the cloud mask took by mistake (fill_false_clouds.py)
-                extra = read_raster(patch)[0]
+                extra, xgrid, _, _ = read_raster(patch)
+                if xgrid.transform != grid.transform:  # made before the composite's grid moved
+                    extra = _onto_grid(extra, xgrid, grid)
                 rgb = np.where(np.isfinite(rgb), rgb, extra)
             rgb = to_map_grid(rgb, grid, bbox, metres)
             pan = f["path"].parent.parent / "pan" / f"pan_{f['year']}.tif"

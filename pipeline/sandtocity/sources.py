@@ -128,9 +128,17 @@ def configure_public() -> None:
     odc.stac.configure_rio(cloud_defaults=True, aws={"aws_unsigned": True})
 
 
-def geobox_for(area: Area, resolution: float) -> GeoBox:
+def geobox_for(area: Area, resolution: float, anchor: str = "default") -> GeoBox:
     bb = box(*area.bbox, crs="epsg:4326").to_crs(CRS).boundingbox
-    return GeoBox.from_bbox(bb, CRS, resolution=resolution)
+    return GeoBox.from_bbox(bb, CRS, resolution=resolution, anchor=anchor)
+
+
+def landsat_geobox(area: Area) -> GeoBox:
+    """The area's 30 m grid on Landsat's own pixels. Collection 2 pixel edges lie at 15 m past a
+    multiple of 30 (UTM). On the default grid, edges at multiples of 30, the nearest-pixel load took
+    each pixel from its diagonal neighbour: every place composite sat 15 m east and 15 m south of the
+    ground (found 2026-11-28)."""
+    return geobox_for(area, 30, anchor="center")
 
 
 def grid_of(gbox: GeoBox) -> Grid:
