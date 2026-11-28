@@ -517,6 +517,13 @@ def write_pmtiles(
         metres = WORLD / 2 ** (top_z + 8) * math.cos(math.radians(_tile_lonlat(cx, cy, CHUNK_Z)[1]))
         band = _pan_margin(pan_dir, cx, cy, MARGIN * 2) if pan_dir and up > 1 else None
         if band is not None:
+            from . import pan
+
+            # Onto the colour first (pan.align): Collection 1 lies 10-30 m off Collection 2.
+            lum = np.nanmean(comp, axis=0)
+            if up == 4:
+                lum = lum.reshape(lum.shape[0] // 2, 2, lum.shape[1] // 2, 2).mean(axis=(1, 3))
+            band = pan.align(band, lum, metres * up / 2, inner=MARGIN * 2)
             if up == 4:
                 band = detail.upsample(band[None], 2)[0]
             comp = detail.add_pan(comp, band, metres)

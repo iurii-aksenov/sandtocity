@@ -163,7 +163,10 @@ def render(
                 band15, pgrid, _, _ = read_raster(pan)
                 # Landsat 7's dashes, cleaned as in the layer (pan.clean)
                 band15 = pan_mod.clean(band15[0], f["year"])[None]
-                rgb = detail.add_pan(rgb, to_map_grid(band15, pgrid, bbox, metres)[0], metres)
+                band15 = to_map_grid(band15, pgrid, bbox, metres)[0]
+                # Collection 1 lies 10-30 m off the Collection 2 colour (pan.align)
+                band15 = pan_mod.align(band15, np.nanmean(rgb, axis=0), metres)
+                rgb = detail.add_pan(rgb, band15, metres)
             if f["fine"]:  # ALOS AVNIR-2, 10 m (build_avnir.py), over the 15 m detail
                 layer, fgrid, _, _ = read_raster(fine)
                 layer = to_map_grid(layer, fgrid, bbox, metres)

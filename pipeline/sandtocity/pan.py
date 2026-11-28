@@ -173,6 +173,93 @@ def build_chunks(year: int, out_dir: Path, bbox) -> None:
         build_chunk(year, x, y, out_dir)
 
 
+# Collection 1 (this band) and Collection 2 (the colour, re-registered to Sentinel-2) lie 10-30 m
+# apart over the UAE, mostly east-west: drawn together, roads and roofs came out doubled.
+ALIGN_WINDOW_M = 9_000  # one phase correlation per window this wide, half-overlapping
+ALIGN_MAX_M = 60  # a larger shift is a wrong match
+ALIGN_SNR = 10  # the correlation peak over the noise of the rest of the surface
+ALIGN_PLANE = 6  # windows needed for a tilted shift; fewer give one shift for all
+
+
+def _edges(v: np.ndarray, metres: float) -> np.ndarray:
+    """Streets and buildings at the band's own size: no light and shade, no pixel noise."""
+    v = ndimage.gaussian_filter(v, 19 / metres)
+    v = v - ndimage.gaussian_filter(v, 150 / metres)
+    return v * np.outer(np.hanning(v.shape[0]), np.hanning(v.shape[1]))
+
+
+def _shift(a: np.ndarray, b: np.ndarray, metres: float) -> tuple[float, float] | None:
+    """(dy, dx) in pixels with a(y, x) ≈ b(y - dy, x - dx), to a tenth of a pixel; None if unsure."""
+    f = np.fft.fft2(_edges(a, metres)) * np.conj(np.fft.fft2(_edges(b, metres)))
+    r = np.fft.ifft2(f / (np.abs(f) + 1e-9)).real
+    i, j = np.unravel_index(np.argmax(r), r.shape)
+    if r[i, j] < ALIGN_SNR * r.std():
+        return None
+    out = []
+    for k, n, lo, hi in (
+        (i, r.shape[0], r[i - 1, j], r[(i + 1) % r.shape[0], j]),
+        (j, r.shape[1], r[i, j - 1], r[i, (j + 1) % r.shape[1]]),
+    ):
+        den = lo - 2 * r[i, j] + hi
+        out.append((k if k < n // 2 else k - n) + (0.5 * (lo - hi) / den if den else 0.0))
+    return out[0], out[1]
+
+
+def align(band: np.ndarray, lum: np.ndarray, metres: float, inner: int = 0) -> np.ndarray:
+    """The band moved onto the colour's brightness ``lum`` (same grid, ``metres`` a pixel).
+
+    Phase correlation of the edges in windows of ALIGN_WINDOW_M, then a plane through the shifts
+    (a chunk is 80 km; the misfit was a few metres) or one shift where few windows match. Open sea
+    and empty desert give no match: with none the band stays. ``inner``: a margin round both that
+    is not measured (the band's is mirrored, the colour's is the neighbour)."""
+    h, w = band.shape
+    seen = np.isfinite(band)
+    p = np.where(seen, band, np.nanmedian(band) if seen.any() else 0).astype("float32")
+    q = np.where(np.isfinite(lum), lum, np.nanmedian(lum)).astype("float32")
+    y0, y1, x0, x1 = inner, h - inner, inner, w - inner
+    n = 2 ** int(np.log2(max(min(ALIGN_WINDOW_M / metres, y1 - y0, x1 - x0), 2)))
+    if n < 32:
+        return band
+    pts = []
+    for y in range(y0, y1 - n + 1, n // 2):
+        for x in range(x0, x1 - n + 1, n // 2):
+            win = (slice(y, y + n), slice(x, x + n))
+            if seen[win].mean() < 0.8 or not np.isfinite(lum[win]).mean() >= 0.8:
+                continue
+            s = _shift(q[win], p[win], metres)
+            if s and np.hypot(*s) * metres <= ALIGN_MAX_M:
+                pts.append((y + n / 2, x + n / 2, *s))
+    if not pts:
+        return band
+    a = np.array(pts)
+    if len(a) >= ALIGN_PLANE:
+        m = np.c_[np.ones(len(a)), a[:, 0] / h, a[:, 1] / w]
+        for _ in range(2):  # once more without the windows far off the first plane
+            ky = np.linalg.lstsq(m, a[:, 2], rcond=None)[0]
+            kx = np.linalg.lstsq(m, a[:, 3], rcond=None)[0]
+            bad = np.hypot(a[:, 2] - m @ ky, a[:, 3] - m @ kx) * metres > 10
+            if bad.all() or not bad.any() or len(a) - bad.sum() < ALIGN_PLANE:
+                break
+            a, m = a[~bad], m[~bad]
+    else:
+        ky = np.array([np.median(a[:, 2]), 0, 0])
+        kx = np.array([np.median(a[:, 3]), 0, 0])
+    gy, gx = np.mgrid[0:h, 0:w].astype("float32")
+    fy = ky[0] + ky[1] * gy / h + ky[2] * gx / w
+    fx = kx[0] + kx[1] * gy / h + kx[2] * gx / w
+    log.info(
+        "pan moved %+.1f m east, %+.1f m south (%d windows)",
+        float(fx.mean()) * metres,
+        float(fy.mean()) * metres,
+        len(a),
+    )
+    src_yx = [gy - fy, gx - fx]
+    del gy, gx, fy, fx
+    out = ndimage.map_coordinates(p, src_yx, order=3, mode="nearest")
+    kept = ndimage.map_coordinates(seen.astype("float32"), src_yx, order=1, mode="nearest") > 0.5
+    return np.where(kept, out, np.nan).astype(band.dtype)
+
+
 def clean(band: np.ndarray, year: int) -> np.ndarray:
     """The band without the dark dashes along the edges of Landsat 7's missing stripes: there the
     warp mixed the empty pixels in. They are one row high and several pixels long; a pixel darker than

@@ -81,6 +81,10 @@ def main() -> None:
             metres = country.WORLD / 2 ** (TOP + 8)
             metres *= math.cos(math.radians(country._tile_lonlat(cx, cy, country.CHUNK_Z)[1]))
             alpha = img[..., 3]
+            if got is not None:  # onto the tiles' colour first: Collection 1 lies 10-30 m off
+                got = pan.align(
+                    pan.clean(got, year), np.where(seen, refl.mean(axis=0), np.nan), metres
+                )
             if fine:
                 refl = detail.upsample(refl, 2)
                 alpha = np.repeat(np.repeat(alpha, 2, axis=0), 2, axis=1)
@@ -88,7 +92,6 @@ def main() -> None:
             m = country.MARGIN * 4
             refl = np.pad(refl, ((0, 0), (m, m), (m, m)), "reflect")
             if got is not None:
-                got = pan.clean(got, year)
                 got = detail.upsample(got[None], 2)[0] if fine else got
                 refl = detail.add_pan(refl, np.pad(got, m, mode="reflect"), metres)
             if ten is not None:
