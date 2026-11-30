@@ -1,8 +1,9 @@
 import { mediaUrl } from "./catalog";
 
 /**
- * The UAE 55 film (components/uae55-film.tsx): the whole country, the way down and the coast, one
- * picture per winter for each, drawn by pipeline/scripts/uae_film.py. Goes with lib/uae55.ts after New Year,
+ * The UAE 55 film (components/uae55-film.tsx): the whole country and the way down to all seven
+ * emirates, one picture per winter for each, drawn by pipeline/scripts/uae_film.py, and what was new
+ * each winter in white light (pipeline/scripts/uae_film_light.py). Goes with lib/uae55.ts after New Year,
  * except `filmSrc`, `WIDE_BOX` and the small wide pictures: the map lays them under its old side
  * while it loads (components/compare-map.tsx, `putBase`).
  */
@@ -14,7 +15,7 @@ export const FIRST = 1986;
 export const LAST = 2026;
 
 /** Bump on every rebuild of the frames: browsers keep the files for a day. */
-const FILM_V = "2026-11-26";
+const FILM_V = "2026-11-30";
 
 /** lng/lat: west, south, east, north. */
 type Box = readonly [number, number, number, number];
@@ -39,9 +40,22 @@ export function filmSrc(shot: Shot, year: number, small: boolean): string {
   return `${mediaUrl(`/samples/uae55/${shot}${small ? "-s" : ""}/${year}.webp`)}?v=${FILM_V}`;
 }
 
-/** The whole country, and where the camera comes down: Abu Dhabi to Ajman. */
+/**
+ * What was new each winter, over the middle picture: white light on the new ground, and where it is
+ * (the biggest places, [lng, lat, reach in degrees]) for the rest of the picture to dim round it.
+ */
+export type Spots = Record<string, [number, number, number][]>;
+export const LIGHT_LIST = `${mediaUrl("/samples/uae55/light.json")}?v=${FILM_V}`;
+export const SPOTS_SRC = `${mediaUrl("/samples/uae55/spots.json")}?v=${FILM_V}`;
+export const lightSrc = (year: number) => `${mediaUrl(`/samples/uae55/light/${year}.webp`)}?v=${FILM_V}`;
+export const LIGHT_BOX = MID;
+
+/**
+ * The whole country, and where the camera comes down: never to one city, but to all seven, Abu
+ * Dhabi to Ras Al Khaimah and Fujairah.
+ */
 const START = rect([51.45, 22.75, 56.78, 26.2]);
-const END = rect([54.2, 24.36, 55.62, 25.46]);
+const END = rect([53.75, 24.0, 56.45, 25.85]);
 
 /** Centre and width of the view; the height follows from the screen. */
 export type Camera = { x: number; y: number; w: number };
@@ -53,10 +67,10 @@ function frame(box: Rect, aspect: number, fill: number): Camera {
   return { x: box.x + box.w / 2, y: box.y + box.h / 2 - drop, w };
 }
 
-/** The camera on its way down: 0 the country, 1 the coast. Straight in, at an even pace of zoom. */
+/** The camera on its way down: 0 the country, 1 the seven emirates. Straight in, at an even pace of zoom. */
 export function cameraAt(t: number, aspect: number): Camera {
   const a = frame(START, aspect, aspect < 1 ? 0.96 : 0.93);
-  const b = frame(END, aspect, aspect < 1 ? 1.08 : 1.04);
+  const b = frame(END, aspect, aspect < 1 ? 1.02 : 1);
   const w = a.w * (b.w / a.w) ** t;
   const k = (a.w - w) / (a.w - b.w);
   return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, w };
@@ -78,25 +92,27 @@ export const smooth = (from: number, to: number, v: number) => {
 };
 
 /**
- * The pictures over one another, bottom up, and how far each has faded in on the way down: from
- * about 2000 the middle one, from about 2007 the coast. Each is sharp enough while it is in front.
+ * The pictures over one another, bottom up, and the width of the view (degrees) over which each fades
+ * in on the way down: the middle one in the late 1980s, the coast at the very end on a wide screen.
+ * Each is sharp enough while it is in front.
  */
 const LAYERS: readonly { shot: Shot; box: Rect; from: number; to: number }[] = [
-  { shot: "wide", box: WIDE, from: -1, to: 0 },
-  { shot: "mid", box: MID, from: 0.12, to: 0.3 },
-  { shot: "coast", box: COAST, from: 0.5, to: 0.7 },
+  { shot: "wide", box: WIDE, from: Infinity, to: Infinity },
+  { shot: "mid", box: MID, from: 4.5, to: 3.8 },
+  { shot: "coast", box: COAST, from: 3.2, to: 2.6 },
 ];
 
 export type Layer = { shot: Shot; box: Rect; alpha: number; covers: boolean };
 
 /**
- * What is drawn with the camera `t` of the way down: the layers that have faded in, bottom up.
+ * What is drawn through the camera: the layers that have faded in, bottom up.
  * `covers`: fully in, and the screen lies inside its solid middle, so nothing under it can show.
  */
-export function layersAt(t: number, cam: Camera, aspect: number): Layer[] {
+export function layersAt(cam: Camera, aspect: number): Layer[] {
   const half = { x: cam.w / 2, y: cam.w / aspect / 2 };
+  const degrees = cam.w * 360;
   return LAYERS.flatMap(({ shot, box, from, to }) => {
-    const alpha = smooth(from, to, t);
+    const alpha = from === Infinity ? 1 : smooth(from, to, degrees);
     if (alpha <= 0.003) return [];
     const m = box.w * EDGE;
     const covers =
@@ -109,17 +125,20 @@ export function layersAt(t: number, cam: Camera, aspect: number): Layer[] {
   });
 }
 
-/** How far down the camera is in a given year: the country first, then in, then still. */
+/** How far down the camera is in a given year: slowly from the Union on, still from 2002. */
 export function descent(year: number): number {
-  const t = clamp((year - 1990) / (2022 - 1990));
+  const t = clamp((year - FOUNDED) / (2002 - FOUNDED));
   // Smootherstep: no jerk at either end.
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
-/** Years per second: the counter runs up to the first picture, then a winter every 0.6 s or so. */
+/**
+ * Years per second: the counter runs up to the first picture without stopping, through the quiet
+ * years to the mid-1990s half as fast again, then a winter every 0.45 s or so.
+ */
 export function pace(year: number): number {
-  if (year < FIRST) return 1.1 + 5 * Math.sin((Math.PI * (year - FOUNDED)) / (FIRST - FOUNDED));
-  return 1.6 * Math.min(1, 0.4 + (year - FIRST) / 4, 0.35 + (LAST - year) / 3);
+  if (year < FIRST) return 1.8 + 5 * Math.sin((Math.PI * (year - FOUNDED)) / (FIRST - FOUNDED));
+  return 2.2 * (1 + 0.6 * (1 - smooth(1993, 1998, year))) * Math.min(1, 0.35 + (LAST - year) / 3);
 }
 
 /** The seats of the seven emirates, for orientation. `east`: the name goes on the east side. */

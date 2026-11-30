@@ -13,15 +13,20 @@ import {
   FOUNDED,
   LAST,
   layersAt,
+  LIGHT_BOX,
+  LIGHT_LIST,
+  lightSrc,
   mapView,
   pace,
   project,
   SEATS,
   smooth,
+  SPOTS_SRC,
   type Camera,
   type Layer,
   type Rect,
   type Shot,
+  type Spots,
 } from "@/lib/uae55-film";
 import { CloseIcon, PauseIcon, PlayIcon } from "./icons";
 import { useI18n } from "./language";
@@ -72,10 +77,10 @@ class Reel {
   private running = 0;
 
   constructor(private small: boolean) {
-    // In the order they are needed: the closer views only once the camera is on its way down (the
-    // middle one from about 1998, the coast from about 2006), the earlier years of those at the end.
+    // In the order they are needed: the middle view from the start (the camera comes down from the
+    // first years on), the coast only at the end, its earlier years last of all.
     const need = (shot: Shot, year: number) =>
-      shot === "wide" ? year : shot === "mid" ? year + 0.3 + (year < 1996 ? 100 : 0) : year + 0.6 + (year < 2004 ? 100 : 0);
+      shot === "wide" ? year : shot === "mid" ? year + 0.3 : year + 0.6 + (year < 2000 ? 100 : 0);
     this.queue = (["wide", "mid", "coast"] as const)
       .flatMap((shot) => Array.from({ length: LAST - FIRST + 1 }, (_, i): [Shot, number] => [shot, FIRST + i]))
       .sort((a, b) => need(...a) - need(...b));
@@ -176,9 +181,9 @@ function Figures({ value, className = "" }: { value: number; className?: string 
 
 /**
  * The UAE 55 film: the whole country from space, black and white while the counter runs from 1971 up
- * to the first picture, then in colour, a winter at a time, while the camera comes down to the coast
- * from Abu Dhabi to Ajman. The words live on the open water of the Gulf. It ends on the same view the
- * map underneath can take over.
+ * to the first picture, then in colour, a winter at a time, while the camera comes down to all seven
+ * emirates, Abu Dhabi to Ras Al Khaimah and Fujairah. What was new each winter lights up in white. The
+ * words live on the open water of the Gulf. It ends on the same view the map underneath can take over.
  */
 export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) {
   const { locale, t } = useI18n();
@@ -204,7 +209,7 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
   const live = useRef({
     pos: FOUNDED as number,
     playing: true,
-    /** Once the film has run, scrubbing stays on the coast: then and now in the same place. */
+    /** Once the film has run, scrubbing stays on the seven emirates: then and now in the same place. */
     down: false,
     descent: 0,
     camera: null as Camera | null,
@@ -285,6 +290,34 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
     let wordsAt = -Infinity;
     /** The winter on screen: it stays until the one asked for is in. */
     let held = winterAt(live.current.pos);
+    /**
+     * What was new each winter: white light over the middle picture, and the places to keep bright
+     * while the rest dims a little. Not with reduced motion.
+     */
+    const lights = new Map<number, ImageBitmap>();
+    let places: Spots | null = null;
+    const ask = new AbortController();
+    const veil = document.createElement("canvas");
+    const vc = veil.getContext("2d");
+    if (!still) {
+      fetch(SPOTS_SRC, { signal: ask.signal })
+        .then((r) => (r.ok ? (r.json() as Promise<Spots>) : null))
+        .then((got) => (places = got))
+        .catch(() => {});
+      fetch(LIGHT_LIST, { signal: ask.signal })
+        .then((r) => (r.ok ? (r.json() as Promise<number[]>) : []))
+        .then((years) =>
+          Promise.all(
+            years.map((year) =>
+              fetch(lightSrc(year), { signal: ask.signal })
+                .then((r) => r.blob())
+                .then((b) => createImageBitmap(b))
+                .then((bmp) => lights.set(year, bmp)),
+            ),
+          ),
+        )
+        .catch(() => {});
+    }
 
     const size = () => {
       cv.width = Math.round(cv.clientWidth * dpr);
@@ -334,12 +367,12 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
       // that covers the screen nothing is decoded.
       const shots = new Set<Shot>();
       for (const t of [s.descent, goal, s.down ? 1 : descent(Math.min(LAST, here + 2))]) {
-        const list = layersAt(t, cameraAt(t, aspect), aspect);
+        const list = layersAt(cameraAt(t, aspect), aspect);
         const top = list.findLastIndex((l) => l.covers);
         for (const l of list.slice(Math.max(0, top))) shots.add(l.shot);
       }
       const need = [...shots];
-      const shown = layersAt(s.descent, cameraAt(s.descent, aspect), aspect).map((l) => l.shot);
+      const shown = layersAt(cameraAt(s.descent, aspect), aspect).map((l) => l.shot);
       reel.keep(here, need, held.i + FIRST, shown);
       const opened = reel.ready(here, need);
       if (opened && !begun) {
@@ -363,7 +396,7 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
         }
       }
 
-      s.descent = still ? (s.down || s.pos >= 2004 ? 1 : 0) : s.descent + (goal - s.descent) * (1 - Math.exp(-dt * 3.2));
+      s.descent = still ? (s.down || descent(s.pos) >= 0.5 ? 1 : 0) : s.descent + (goal - s.descent) * (1 - Math.exp(-dt * 3.2));
       const cam = cameraAt(s.descent, aspect);
       // A slow breath at the start: the country settles into the frame.
       if (!still && begun) cam.w *= 1 + 0.07 * (1 - smooth(0, 7, (now - begun) / 1000)) * (1 - s.descent);
@@ -378,11 +411,70 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
       ctx.imageSmoothingQuality = "high";
       // From the top down, the first layer that covers the screen and has its picture hides the rest:
       // on a phone that halves what is drawn at every frame.
-      const layers: Layer[] = layersAt(s.descent, cam, aspect);
+      const layers: Layer[] = layersAt(cam, aspect);
       const top = layers.findLastIndex((l) => l.covers && reel.get(l.shot, y));
       for (const l of layers.slice(Math.max(0, top))) {
         draw(l.shot, l.box, y, l.alpha, cam);
         draw(l.shot, l.box, y + 1, l.alpha * mix, cam);
+      }
+
+      // A winter comes in over the one before it (pos from Y - 0.85 to Y): what was new in it lights
+      // up slowly, holds and slowly goes; all is out by the end, when everything is built. As it
+      // lights, the rest of the picture dims a fifth at most, round soft holes: no flashes.
+      const glow = (Y: number) => {
+        const u = s.pos - (Y - 0.85);
+        return smooth(0, 1.2, u) * (1 - smooth(1.2, 3.5, u)) * (1 - smooth(LAST - 1.5, LAST - 0.2, s.pos));
+      };
+      const from = Math.ceil(s.pos - 2.65);
+      const to = Math.floor(s.pos + 0.85);
+      const kc = cv.width / cam.w;
+      if (places && vc) {
+        if (veil.width !== cv.width || veil.height !== cv.height) {
+          veil.width = cv.width;
+          veil.height = cv.height;
+        }
+        let deepest = 0;
+        vc.globalCompositeOperation = "source-over";
+        vc.fillStyle = "#000";
+        vc.fillRect(0, 0, veil.width, veil.height);
+        vc.globalCompositeOperation = "destination-out";
+        for (let Y = from; Y <= to; Y++) {
+          const e = glow(Y);
+          if (e <= 0.01) continue;
+          for (const [lng, lat, reach] of places[Y] ?? []) {
+            const p = project(lng, lat);
+            const x = (p.x - cam.x) * kc + cv.width / 2;
+            const yy = (p.y - cam.y) * kc + cv.height / 2;
+            const r = Math.max(80 * dpr, (reach / 360) * kc * 1.2);
+            if (x < -r || yy < -r || x > cv.width + r || yy > cv.height + r) continue;
+            deepest = Math.max(deepest, e);
+            const hole = vc.createRadialGradient(x, yy, 0, x, yy, r);
+            hole.addColorStop(0, `rgba(0, 0, 0, ${e})`);
+            hole.addColorStop(0.5, `rgba(0, 0, 0, ${0.7 * e})`);
+            hole.addColorStop(1, "rgba(0, 0, 0, 0)");
+            vc.fillStyle = hole;
+            vc.fillRect(x - r, yy - r, r * 2, r * 2);
+          }
+        }
+        if (deepest > 0.01) {
+          ctx.globalAlpha = 0.2 * deepest;
+          ctx.drawImage(veil, 0, 0);
+        }
+      }
+      for (let Y = from; Y <= to; Y++) {
+        const light = lights.get(Y);
+        const e = glow(Y);
+        if (!light || e <= 0.01) continue;
+        const x = (LIGHT_BOX.x - cam.x) * kc + cv.width / 2;
+        const yy = (LIGHT_BOX.y - cam.y) * kc + cv.height / 2;
+        ctx.save();
+        ctx.globalAlpha = e;
+        ctx.drawImage(light, x, yy, LIGHT_BOX.w * kc, LIGHT_BOX.h * kc);
+        // A breath more on top: on the dark sea it blooms, on pale ground it hardly shows.
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = 0.65 * e;
+        ctx.drawImage(light, x, yy, LIGHT_BOX.w * kc, LIGHT_BOX.h * kc);
+        ctx.restore();
       }
 
       const w = cv.clientWidth;
@@ -432,6 +524,8 @@ export default function Uae55Film({ onShown, onLand, onLeave, onClose }: Props) 
       cancelAnimationFrame(raf);
       ro.disconnect();
       reel.destroy();
+      ask.abort();
+      for (const b of lights.values()) b.close();
     };
   }, [still, onShown]);
 
