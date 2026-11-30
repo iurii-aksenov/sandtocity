@@ -15,7 +15,7 @@ export const FIRST = 1986;
 export const LAST = 2026;
 
 /** Bump on every rebuild of the frames: browsers keep the files for a day. */
-const FILM_V = "2026-11-30";
+const FILM_V = "2026-11-30b";
 
 /** lng/lat: west, south, east, north. */
 type Box = readonly [number, number, number, number];
