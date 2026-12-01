@@ -24,14 +24,6 @@ export const FOLDERS: Folder[] = [
 
 export const SWIPE_YEARS = [2001, 2026] as const;
 
-/**
- * How the swipe frames are laid in the 5:3 box: turned so the road south of JVC, there in both
- * years, runs level across the divider, with the circle above it. `x`, `y` is a point on the road
- * as a share of the frame; it lands `top` of the way down the box, at the middle. `width` is the
- * least that still covers the box once turned, with a little to spare.
- */
-export const SWIPE_TURN = { degrees: 17.5, x: 0.44, y: 0.727, top: 0.76, width: 1.44 };
-
 /** Prepared on the server (explore-data.ts), so these pages do not download every photo and every frame. */
 export type ExploreData = {
   swipe: [string, string];
