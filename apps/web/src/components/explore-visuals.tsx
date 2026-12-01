@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, typ
 import { FOLDERS, SWIPE_YEARS, type ExploreData } from "@/lib/explore-folders";
 import { howCopy } from "@/lib/how-copy";
 import { dirFor } from "@/lib/locale";
+import { DETAIL_ATTRIBUTION_SHORT } from "@/lib/site";
 import { CoverSub } from "./cover";
 import { useI18n } from "./language";
 
@@ -132,14 +133,15 @@ export function SwipeDiagram({ data }: { data: ExploreData }) {
     >
       <div className="absolute inset-0 bg-[#f2f1ed]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={data.swipe[1]} alt="" loading="lazy" draggable={false} className="diagram-plan absolute inset-0 size-full object-cover object-[50%_42%]" />
+        <img src={data.swipe[1]} alt="" loading="lazy" draggable={false} className="diagram-plan absolute inset-0 size-full object-cover" />
+        <span className="absolute right-[2%] bottom-[3%] text-[9px] text-[#0a0a0a]/70 sm:text-[10px]">{DETAIL_ATTRIBUTION_SHORT} · CC BY 4.0</span>
         <span className="font-num absolute top-[7%] right-[5%] bg-[#0a0a0a]/65 px-2 py-0.5 text-[#fff] backdrop-blur-sm text-sm tracking-[0.12em] sm:text-lg">{SWIPE_YEARS[1]}</span>
       </div>
       {/* A pixel taller than the box, so no hairline of the plan shows along its edges. */}
       <div className="absolute inset-x-0 -inset-y-px overflow-hidden will-change-transform [transform:translateX(calc(var(--v)-100%))]">
         <div className="absolute inset-0 bg-[#0a0a0a] will-change-transform [transform:translateX(calc(100%-var(--v)))]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={data.swipe[0]} alt="" loading="lazy" draggable={false} className="diagram-negative absolute inset-0 size-full object-cover object-[50%_42%]" />
+          <img src={data.swipe[0]} alt="" loading="lazy" draggable={false} className="diagram-negative absolute inset-0 size-full object-cover" />
           <span className="font-num absolute top-[calc(7%+1px)] left-[5%] bg-[#0a0a0a]/65 px-2 py-0.5 text-[#fff] backdrop-blur-sm text-sm tracking-[0.12em] sm:text-lg">{SWIPE_YEARS[0]}</span>
         </div>
       </div>

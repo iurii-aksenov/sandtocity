@@ -22,7 +22,8 @@ export const FOLDERS: Folder[] = [
   { year: 2026, tab: 63, position: "50% 12%" },
 ];
 
-export const SWIPE_YEARS = [2001, 2026] as const;
+/** The years of the two swipe pictures (explore-data.ts). */
+export const SWIPE_YEARS = [2001, 2022] as const;
 
 /** Prepared on the server (explore-data.ts), so these pages do not download every photo and every frame. */
 export type ExploreData = {
