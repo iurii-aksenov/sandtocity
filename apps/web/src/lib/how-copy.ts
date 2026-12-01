@@ -53,7 +53,6 @@ export type HowCopy = {
   discoverTitle: string;
   discoverBody: string;
   pointOfView: string;
-  archival: string;
   exploreStart: string;
   exploreNote: string;
   /** "One pixel, forty years" (components/pixel-history.tsx). */
@@ -120,7 +119,6 @@ const en: HowCopy = {
   discoverTitle: "From map to photograph.",
   discoverBody: "Select a point to open its historical photograph. The view direction is shown when known.",
   pointOfView: "Point of view",
-  archival: "Archival photograph",
   exploreStart: "Start exploring.",
   exploreNote: "Illustrative diagrams. Photo location and viewing direction are schematic.",
   pixelTitle: "One pixel, forty years",
@@ -185,7 +183,6 @@ const ru: HowCopy = {
   discoverTitle: "От карты к фотографии.",
   discoverBody: "Нажмите на точку, чтобы открыть старую фотографию. Если известно, куда смотрел фотограф, направление показано на карте.",
   pointOfView: "Точка зрения",
-  archival: "Архивное фото",
   exploreStart: "Начните с карты.",
   exploreNote: "Схемы условные: место съёмки и направление взгляда показаны приблизительно.",
   pixelTitle: "Один пиксель, сорок лет",
@@ -250,7 +247,6 @@ const ar: HowCopy = {
   discoverTitle: "من الخريطة إلى الصورة.",
   discoverBody: "اختر نقطة لفتح صورتها التاريخية. يظهر اتجاه النظر عندما يكون معروفًا.",
   pointOfView: "زاوية النظر",
-  archival: "صورة أرشيفية",
   exploreStart: "ابدأ الاستكشاف.",
   exploreNote: "رسوم توضيحية. موقع الصورة واتجاه النظر تقريبيان.",
   pixelTitle: "بكسل واحد، أربعون عامًا",
@@ -315,7 +311,6 @@ const es: HowCopy = {
   discoverTitle: "Del mapa a la fotografía.",
   discoverBody: "Elige un punto para abrir su fotografía histórica. La dirección de la vista se muestra cuando se conoce.",
   pointOfView: "Punto de vista",
-  archival: "Fotografía de archivo",
   exploreStart: "Empieza a explorar.",
   exploreNote: "Esquemas ilustrativos. El lugar de la foto y la dirección de la vista son aproximados.",
   pixelTitle: "Un píxel, cuarenta años",
@@ -380,7 +375,6 @@ const fr: HowCopy = {
   discoverTitle: "De la carte à la photographie.",
   discoverBody: "Choisissez un point pour ouvrir sa photographie ancienne. La direction de la vue est indiquée quand elle est connue.",
   pointOfView: "Point de vue",
-  archival: "Photo d’archive",
   exploreStart: "À vous d’explorer.",
   exploreNote: "Schémas illustratifs. Le lieu de la photo et la direction de la vue sont approximatifs.",
   pixelTitle: "Un pixel, quarante ans",
@@ -445,7 +439,6 @@ const hi: HowCopy = {
   discoverTitle: "नक्शे से तस्वीर तक।",
   discoverBody: "किसी बिंदु को चुनें और उसकी पुरानी तस्वीर खोलें। देखने की दिशा पता हो तो दिखाई जाती है।",
   pointOfView: "देखने की दिशा",
-  archival: "पुरालेख तस्वीर",
   exploreStart: "देखना शुरू करें।",
   exploreNote: "चित्र सांकेतिक हैं। तस्वीर की जगह और देखने की दिशा अनुमानित हैं।",
   pixelTitle: "एक पिक्सेल, चालीस साल",
@@ -510,7 +503,6 @@ const ur: HowCopy = {
   discoverTitle: "نقشے سے تصویر تک۔",
   discoverBody: "کسی نقطے کو منتخب کر کے اس کی پرانی تصویر کھولیں۔ دیکھنے کی سمت معلوم ہو تو دکھائی جاتی ہے۔",
   pointOfView: "دیکھنے کی سمت",
-  archival: "آرکائیو تصویر",
   exploreStart: "دیکھنا شروع کریں۔",
   exploreNote: "خاکے علامتی ہیں۔ تصویر کا مقام اور دیکھنے کی سمت اندازاً ہیں۔",
   pixelTitle: "ایک پکسل، چالیس سال",
@@ -575,7 +567,6 @@ const zh: HowCopy = {
   discoverTitle: "从地图到照片。",
   discoverBody: "选择一个点，打开它的历史照片。已知拍摄方向时会一并显示。",
   pointOfView: "视角",
-  archival: "档案照片",
   exploreStart: "开始探索。",
   exploreNote: "示意图。照片位置和拍摄方向仅为示意。",
   pixelTitle: "一个像元，四十年",

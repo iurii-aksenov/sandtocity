@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import { FOLDERS, SWIPE_YEARS, type ExploreData } from "@/lib/explore-folders";
+import { FOLDERS, SWIPE_TURN, SWIPE_YEARS, type ExploreData } from "@/lib/explore-folders";
 import { howCopy } from "@/lib/how-copy";
 import { dirFor } from "@/lib/locale";
 import { CoverSub } from "./cover";
@@ -113,8 +113,19 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /* ── Two ways to move through time ─────────────────────────────────────────── */
 
+const pc = (n: number) => `${(n * 100).toFixed(1)}%`;
+/** A swipe frame turned about a point of its road, that point put at the middle of the box. */
+const TURNED: CSSProperties = {
+  left: "50%",
+  top: pc(SWIPE_TURN.top),
+  width: pc(SWIPE_TURN.width),
+  transformOrigin: `${pc(SWIPE_TURN.x)} ${pc(SWIPE_TURN.y)}`,
+  transform: `translate(-${pc(SWIPE_TURN.x)}, -${pc(SWIPE_TURN.y)}) rotate(${SWIPE_TURN.degrees}deg)`,
+};
+
 /**
- * The same shore in two winters: sand and water as a negative on black, and as a plan on paper.
+ * The same district in two winters: empty sand as a negative, then its streets as a plan on paper.
+ * Both frames are turned alike (SWIPE_TURN), so the one road of 2001 runs on through 2026.
  * Only transforms move (the window slides, its picture slides back), as in SwipeCover.
  */
 export function SwipeDiagram({ data }: { data: ExploreData }) {
@@ -132,15 +143,15 @@ export function SwipeDiagram({ data }: { data: ExploreData }) {
     >
       <div className="absolute inset-0 bg-[#f2f1ed]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={data.swipe[1]} alt="" loading="lazy" draggable={false} className="diagram-plan absolute inset-0 size-full object-cover object-[50%_13%]" />
-        <span className="font-num absolute top-[7%] right-[5%] text-sm tracking-[0.12em] text-[#0a0a0a] sm:text-lg">{SWIPE_YEARS[1]}</span>
+        <img src={data.swipe[1]} alt="" loading="lazy" draggable={false} className="diagram-plan absolute max-w-none" style={TURNED} />
+        <span className="font-num absolute top-[7%] right-[5%] bg-[#0a0a0a]/65 px-2 py-0.5 text-[#fff] backdrop-blur-sm text-sm tracking-[0.12em] sm:text-lg">{SWIPE_YEARS[1]}</span>
       </div>
       {/* A pixel taller than the box, so no hairline of the plan shows along its edges. */}
       <div className="absolute inset-x-0 -inset-y-px overflow-hidden will-change-transform [transform:translateX(calc(var(--v)-100%))]">
         <div className="absolute inset-0 bg-[#0a0a0a] will-change-transform [transform:translateX(calc(100%-var(--v)))]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={data.swipe[0]} alt="" loading="lazy" draggable={false} className="diagram-negative absolute inset-0 size-full object-cover object-[50%_13%]" />
-          <span className="font-num absolute top-[calc(7%+1px)] left-[5%] text-sm tracking-[0.12em] text-[#fff] sm:text-lg">{SWIPE_YEARS[0]}</span>
+          <img src={data.swipe[0]} alt="" loading="lazy" draggable={false} className="diagram-negative absolute max-w-none" style={TURNED} />
+          <span className="font-num absolute top-[calc(7%+1px)] left-[5%] bg-[#0a0a0a]/65 px-2 py-0.5 text-[#fff] backdrop-blur-sm text-sm tracking-[0.12em] sm:text-lg">{SWIPE_YEARS[0]}</span>
         </div>
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 will-change-transform [transform:translateX(var(--v))]">
@@ -186,9 +197,7 @@ export function ViewDiagram({ data }: { data: ExploreData }) {
           className="absolute inset-x-0 top-[12%] h-[76%] w-full object-cover object-[58%_50%] grayscale"
         />
       </div>
-      <span className="caps absolute bottom-[4%] left-[54.5%] text-[10px] text-[#0a0a0a] sm:text-[11px]">
-        {c.archival} <span className="font-num">{data.view.year}</span>
-      </span>
+      <span className="font-num absolute bottom-[4%] left-[54.5%] text-sm tracking-[0.12em] text-[#0a0a0a] sm:text-lg">{data.view.year}</span>
     </div>
   );
 }

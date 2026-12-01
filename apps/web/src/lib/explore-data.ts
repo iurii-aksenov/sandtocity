@@ -6,7 +6,8 @@ import { areaName } from "./messages";
 import { photoCopy } from "./photo-copy";
 import { sensorFor } from "./site";
 
-const SWIPE_AREA = areaById("marina_palm");
+/** Desert with two roads in 2001, the whole circle of streets by 2026. */
+const SWIPE_AREA = areaById("jvc");
 const VIEW_AREA = areaById("dubai_creek");
 /** Public domain dedication (CC0); taken from the Bur Dubai abra station in November 1991. */
 const VIEW_PHOTO = "creek_abra_1991";
