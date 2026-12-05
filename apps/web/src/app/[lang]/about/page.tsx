@@ -8,6 +8,7 @@ import { localePath, toLocale, type Locale } from "@/lib/locale";
 import { MESSAGES } from "@/lib/messages";
 import { myYearCopy } from "@/lib/my-year";
 import { photoCopy } from "@/lib/photo-copy";
+import { NATIONAL_DAY, PRESS_ARTICLES, PRESS_POSTS, pressDate, pressDay, pressStructured } from "@/lib/press";
 import { SEARCH } from "@/lib/search-copy";
 import { pageMeta, SITE_OG } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -71,7 +72,31 @@ function aboutData(locale: Locale): AboutData {
     ground: { src: photoMedium(ground), srcSet: `${photoMedium(ground)} 800w, ${photoLarge(ground)} 1200w` },
     groundTitle: photoCopy(locale, ground.id)?.title ?? ground.title,
     why: myYearCopy(locale).aboutWhy,
+    press: pressData(locale),
   };
+}
+
+/** Media: dates in the page's language, and each article's cover as its place's first and last frames. */
+function pressData(locale: Locale) {
+  const frame = (area: string, year: number) => {
+    const f = frameFor(areaById(area), year)!;
+    return { year, src: viewSmall(f), srcSet: viewSrcSet(f), avif: viewAvif(f) };
+  };
+  return {
+    articles: PRESS_ARTICLES.map((a) => ({ ...a, when: pressDate(locale, a.date), then: frame(a.area, 1986), now: frame(a.area, 2026) })),
+    days: pressWeek(locale),
+  };
+}
+
+/** Every day from the first post to the last, oldest first, each with its posts. */
+function pressWeek(locale: Locale) {
+  const dates = PRESS_POSTS.map((p) => p.date).sort();
+  const days = [];
+  for (let d = new Date(`${dates[0]}T00:00:00Z`); d <= new Date(`${dates.at(-1)}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) {
+    const iso = d.toISOString().slice(0, 10);
+    days.push({ iso, label: pressDay(locale, iso), national: iso === NATIONAL_DAY, posts: PRESS_POSTS.filter((p) => p.date === iso) });
+  }
+  return days;
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
@@ -79,6 +104,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   return (
     <>
       <JsonLd data={structured(locale)} />
+      <JsonLd data={pressStructured(SITE.url)} />
       <AboutArticle data={aboutData(locale)} />
     </>
   );

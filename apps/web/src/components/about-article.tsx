@@ -4,11 +4,13 @@ import Link from "next/link";
 import { howCopy } from "@/lib/how-copy";
 import { dirFor } from "@/lib/locale";
 import type { ExploreData } from "@/lib/explore-folders";
+import { PRESS_ARTICLES, PRESS_POSTS, pressCopy } from "@/lib/press";
 import { useI18n } from "./language";
 import { CoverSub, Lede } from "./cover";
 import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
 import PageShell, { MapButton } from "./page-shell";
 import Picture from "./picture";
+import PressSection, { MEDIA_ANCHOR, type PressData } from "./press-section";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
 const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
@@ -26,6 +28,7 @@ export type AboutData = {
   ground: CoverPicture;
   groundTitle: string;
   why: string;
+  press: PressData;
 };
 type CoverPicture = { src: string; srcSet?: string; avif?: string };
 
@@ -111,6 +114,28 @@ function AboutCover({ title, subtitle, views, groundCredit, dir, orbit, ground }
   );
 }
 
+/** One line under the lede: who wrote about the map, pointing down to Media. Names set in our type, no logos. */
+function FeaturedIn({ copy }: { copy: ReturnType<typeof pressCopy> }) {
+  return (
+    <a href={`#${MEDIA_ANCHOR}`} className="group mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-white/20 pt-3 text-white">
+      <span className="caps text-white/60">{copy.featuredIn}</span>
+      {PRESS_ARTICLES.map((a, i) => (
+        <span key={a.url} className="font-sub text-lg">
+          {i > 0 && <span aria-hidden className="me-3 text-white/40">·</span>}
+          {a.outlet}
+        </span>
+      ))}
+      <span className="font-sub text-lg text-white/75">
+        <span aria-hidden className="me-3 text-white/40">·</span>
+        {copy.channels(PRESS_POSTS.length)}
+      </span>
+      <span aria-hidden className="ms-auto text-white/60 transition-transform group-hover:translate-y-0.5">
+        ↓
+      </span>
+    </a>
+  );
+}
+
 function Person({ name, role, bio, href, linkLabel }: { name: string; role: string; bio: string; href: string; linkLabel: string }) {
   return (
     <article className="min-w-0">
@@ -128,6 +153,7 @@ export default function AboutArticle({ data }: { data: AboutData }) {
   const { t, locale, href } = useI18n();
   const page = t.aboutPage;
   const visuals = howCopy(locale);
+  const press = pressCopy(locale);
   const cover = (
     <AboutCover
       title={page.title}
@@ -143,6 +169,7 @@ export default function AboutArticle({ data }: { data: AboutData }) {
     <PageShell current="about" cover={cover} bleed wide>
       {/* The two people under the cover: a line in the serif, a hairline, then one column each. */}
       <p className="font-display text-2xl leading-snug text-white sm:text-[1.75rem]">{page.lede}</p>
+      <FeaturedIn copy={press} />
       <section className="mt-8 grid gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
         {/* Arina first, as on the cover above. */}
         <Person name={page.arinaName} role={page.arinaRole} bio={page.arinaBio} href={ARINA_LINKEDIN} linkLabel={page.linkedin} />
@@ -186,6 +213,11 @@ export default function AboutArticle({ data }: { data: AboutData }) {
           </div>
           <MapButton label={t.howPage.open} />
         </div>
+      </section>
+
+      {/* Media: what others wrote, press first, then channels. Each item opens the original. */}
+      <section id={MEDIA_ANCHOR} className={`${CHAPTER} scroll-mt-20`}>
+        <PressSection data={data.press} copy={press} locale={locale} />
       </section>
 
       <p className="mt-12 text-sm text-mist">{t.notAffiliated}</p>
