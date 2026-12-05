@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { howCopy } from "@/lib/how-copy";
-import { dirFor } from "@/lib/locale";
+import { dirFor, type Locale } from "@/lib/locale";
 import type { ExploreData } from "@/lib/explore-folders";
-import { PRESS_ARTICLES, PRESS_POSTS, pressCopy } from "@/lib/press";
+import { outletName, PRESS_ARTICLES, PRESS_POSTS, pressCopy } from "@/lib/press";
 import { useI18n } from "./language";
 import { CoverSub, Lede } from "./cover";
 import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
@@ -115,14 +115,14 @@ function AboutCover({ title, subtitle, views, groundCredit, dir, orbit, ground }
 }
 
 /** One line under the lede: who wrote about the map, pointing down to Media. Names set in our type, no logos. */
-function FeaturedIn({ copy }: { copy: ReturnType<typeof pressCopy> }) {
+function FeaturedIn({ copy, locale }: { copy: ReturnType<typeof pressCopy>; locale: Locale }) {
   return (
     <a href={`#${MEDIA_ANCHOR}`} className="group mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-white/20 pt-3 text-white">
       <span className="caps text-white/60">{copy.featuredIn}</span>
       {PRESS_ARTICLES.map((a, i) => (
         <span key={a.url} className="font-sub text-lg">
           {i > 0 && <span aria-hidden className="me-3 text-white/40">·</span>}
-          {a.outlet}
+          <bdi>{outletName(a, locale)}</bdi>
         </span>
       ))}
       <span className="font-sub text-lg text-white/75">
@@ -169,7 +169,7 @@ export default function AboutArticle({ data }: { data: AboutData }) {
     <PageShell current="about" cover={cover} bleed wide>
       {/* The two people under the cover: a line in the serif, a hairline, then one column each. */}
       <p className="font-display text-2xl leading-snug text-white sm:text-[1.75rem]">{page.lede}</p>
-      <FeaturedIn copy={press} />
+      <FeaturedIn copy={press} locale={locale} />
       <section className="mt-8 grid gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
         {/* Arina first, as on the cover above. */}
         <Person name={page.arinaName} role={page.arinaRole} bio={page.arinaBio} href={ARINA_LINKEDIN} linkLabel={page.linkedin} />
