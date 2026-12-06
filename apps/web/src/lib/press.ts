@@ -19,7 +19,7 @@ export type PressItem = {
   date: string;
   headline: Text;
   /** For schema.org: the headline as published, and its language. */
-  original: { headline: string; lang: "en" | "ru" | "fa" };
+  original: { headline: string; lang: "en" | "ru" | "fa" | "pt" };
 };
 
 /** An article in the press: a card with a then-and-now cover of `area` and one line from the article, translated. */
@@ -165,6 +165,23 @@ export const PRESS_POSTS: readonly PressPost[] = [
       hi: "क्या हो अगर आप दुबई को दुबई बनने से पहले देखें?",
       ur: "اگر آپ دبئی کو دبئی بننے سے پہلے دیکھیں تو؟",
       zh: "如果能看到迪拜成为迪拜之前的样子呢？",
+    },
+  },
+  {
+    platform: "Instagram",
+    outlet: same("LIDE Emirates"),
+    url: "https://www.instagram.com/p/Dge39jjAuBY/",
+    date: "2026-12-03",
+    original: { headline: "Um atlas digital gratuito e de código aberto, o SANDTOCITY, permite ver como os Emirados se transformaram nas últimas quatro décadas", lang: "pt" },
+    headline: {
+      en: "A free, open-source digital atlas shows how the Emirates changed over the last four decades",
+      ru: "Бесплатный открытый цифровой атлас показывает, как Эмираты изменились за последние сорок лет",
+      ar: "أطلس رقمي مجاني ومفتوح المصدر يُظهر كيف تغيّرت الإمارات خلال العقود الأربعة الماضية",
+      es: "Un atlas digital gratuito y de código abierto muestra cómo han cambiado los Emiratos en las últimas cuatro décadas",
+      fr: "Un atlas numérique gratuit et open source montre comment les Émirats ont changé en quarante ans",
+      hi: "एक मुफ़्त, ओपन-सोर्स डिजिटल एटलस दिखाता है कि पिछले चार दशकों में अमीरात कैसे बदले",
+      ur: "ایک مفت، اوپن سورس ڈیجیٹل اٹلس دکھاتا ہے کہ پچھلی چار دہائیوں میں امارات کیسے بدلے",
+      zh: "一个免费开源的数字地图集，展示阿联酋在过去四十年里的变化",
     },
   },
   {
