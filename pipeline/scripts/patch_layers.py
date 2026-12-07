@@ -51,8 +51,11 @@ POOL = 4  # top-zoom pixels per mask pixel: the masks live two zooms out
 DARK = 36  # r+g+b below this: nearly black, never a source for filling
 DIM = 150  # r+g+b below this: dark enough to be a defect where both winters either side are bright
 BRIGHT = 240  # ... brighter than this and three times as bright
+BLACK = 30  # r+g+b below this is no-data, not a surface: a defect where the other winter is above 4x this
 LILAC = 40  # blue above red and green: bright lilac specks over flats and sand
 COLOURED = 50  # inside a --box: saturation that counts as a colour (grey rock and sand are below)
+DIM_BOX = 330  # inside a --box: r+g+b below this is a candidate too (dark blocks over flats)
+BOX_RATIO = 1.5  # ... unless no winter either side is this many times brighter there
 LOUD_SAT, LOUD_JUMP = 90, 45  # saturated, and far more than the 9 px round it
 DIFF = 60  # r+g+b distance to a neighbouring winter that still counts as the same
 RING = 8
@@ -175,7 +178,7 @@ def bad_pixels(a: np.ndarray, others, inside: np.ndarray | None = None) -> np.nd
     # Defects are specks and patches; a big saturated or dark area is a place (mangroves, a lake).
     cand = small(dark, 3000) | small(loud, 400) | small(lilac, 1500)
     if inside is not None:
-        cand |= inside & op & (sat > COLOURED)
+        cand |= inside & op & ((sat > COLOURED) | (lum < DIM_BOX))
     if not cand.any():
         return cand
     checked = np.zeros(cand.shape, bool)
@@ -200,7 +203,12 @@ def bad_pixels(a: np.ndarray, others, inside: np.ndarray | None = None) -> np.nd
         # deep water and mountain shadows are dark in every winter, just not equally.
         win = 2 * SHIFT + 1
         olum = ndimage.minimum_filter(other.sum(-1), win)
-        same_dark = dark & (olum < np.maximum(BRIGHT, 3 * lum))
+        dim = np.where(lum < BLACK, 4 * BLACK, np.maximum(BRIGHT, 3 * lum))
+        if inside is not None:
+            # Inside a --box the dark blocks are the defect: a pixel is real unless the other
+            # winter is far brighter there (dark lagoons are dark in every winter).
+            dim = np.where(inside, np.maximum(4 * BLACK, BOX_RATIO * lum), dim)
+        same_dark = (dark | (inside if inside is not None else False)) & (olum < dim)
         oblue = ndimage.maximum_filter(other[..., 2] - other[..., :2].max(-1), win)
         same_blue = lilac & (oblue > LILAC / 2)
         agree |= ov & ((d < DIFF) | same_dark | same_blue)

@@ -193,7 +193,35 @@ def _composite(area: Area, window: str, gbox, year: int) -> np.ndarray | None:
         stacks.append(np.stack(bands, axis=1))
     stack = np.concatenate(stacks)  # (t, 3, y, x)
     clear = np.concatenate(clears)
+    if EVEN:
+        _even(stack, clear)
     return np.stack([ro.masked_median(stack[:, i], clear, min_obs=1) for i in range(3)])
+
+
+# Landsat 7 after 2003 leaves every pass with gaps, so neighbouring pixels of the median come from
+# different passes; a pass with more haze then shows as a band. With EVEN every pass is first brought
+# to the haze of the median, at a scale far wider than a gap, so only the bands go.
+EVEN = False
+EVEN_SIGMA = 25  # px of the chunk, ~1 km: several gaps wide
+EVEN_MAX = 0.06  # reflectance: the most a pass is moved
+
+
+def _even(stack: np.ndarray, clear: np.ndarray, rounds: int = 2) -> None:
+    from scipy import ndimage
+
+    for _ in range(rounds):
+        ref = np.stack([ro.masked_median(stack[:, i], clear) for i in range(3)])
+        ok = np.isfinite(ref).all(axis=0)
+        for t in range(stack.shape[0]):
+            m = clear[t] & ok & np.isfinite(stack[t]).all(axis=0)
+            if m.mean() < 0.02:
+                continue
+            w = ndimage.gaussian_filter(m.astype("float32"), EVEN_SIGMA)
+            for b in range(3):
+                diff = np.where(m, ref[b] - stack[t, b], 0).astype("float32")
+                off = ndimage.gaussian_filter(diff, EVEN_SIGMA) / np.maximum(w, 1e-3)
+                off = np.where(w > 0.05, np.clip(off, -EVEN_MAX, EVEN_MAX), 0)
+                stack[t, b] += off
 
 
 # Processing as the place frames (composites.s2_season): every scene under 40% cloud, a pixel

@@ -67,6 +67,11 @@ def main() -> None:
         "before the whole region is built (a big region does not fit on disk for every year)",
     )
     ap.add_argument("--chunks-only", action="store_true", help="build chunks, do not tile")
+    ap.add_argument(
+        "--even",
+        action="store_true",
+        help="bring every pass to the median's haze before the median (Landsat 7 bands, 2003-2012)",
+    )
     ap.add_argument("--no-sea", action="store_true", help="skip smoothing the sea seam")
     ap.add_argument(
         "--shared-limits",
@@ -85,6 +90,7 @@ def main() -> None:
     if args.year is None:
         ap.error("year is required")
     country.MAX_SCENES = args.max_scenes
+    country.EVEN = args.even
     if args.s2:
         country.use_s2()
     kind = "s2" if args.s2 else "then"

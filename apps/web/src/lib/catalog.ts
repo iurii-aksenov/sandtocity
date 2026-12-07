@@ -83,10 +83,10 @@ type CityLayer = {
   fine?: readonly [number, number];
 };
 export const CITY_LAYERS: readonly CityLayer[] = [
-  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-12-06", fine: [2007, 2011] },
-  { id: "east", bbox: [56.0, 24.65, 56.45, 25.65], version: "2026-12-02", fine: [2007, 2011] },
-  { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-12-02", fine: [2007, 2011] },
-  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-12-02", fine: [2007, 2011] },
+  { id: "abu_dhabi", bbox: [51.55, 22.6, 56.0, 24.95], version: "2026-12-07", fine: [2007, 2011] },
+  { id: "east", bbox: [56.0, 24.65, 56.45, 25.65], version: "2026-12-07", fine: [2007, 2011] },
+  { id: "north", bbox: [55.45, 25.45, 56.2, 26.1], version: "2026-12-07", fine: [2007, 2011] },
+  { id: "dubai", bbox: [54.85, 24.75, 56.05, 25.45], version: "2026-12-07", fine: [2007, 2011] },
 ];
 const CITY_THEN_FIRST = 1986;
 const CITY_THEN_LAST = 2026;
