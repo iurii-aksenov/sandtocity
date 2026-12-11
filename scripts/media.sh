@@ -12,7 +12,9 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-dest="${SANDTOCITY_MEDIA_DIR:-$HOME/Library/CloudStorage/GoogleDrive-you@example.com/My Drive/sandtocity-media}"
+# Default: the first Google Drive for desktop account on this Mac.
+drive_root="$(ls -d "$HOME"/Library/CloudStorage/GoogleDrive-* 2>/dev/null | head -1 || true)"
+dest="${SANDTOCITY_MEDIA_DIR:-${drive_root:-$HOME/Google Drive}/My Drive/sandtocity-media}"
 
 # What goes to Drive, relative to the repo root.
 # - public/samples: winter JPEGs + GIFs (rebuild: cd pipeline && make web-samples)

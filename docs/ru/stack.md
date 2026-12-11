@@ -49,7 +49,7 @@ scripts/media.sh restore   # Google Drive → новый ноутбук / све
 scripts/media.sh status    # сравнить размеры
 ```
 
-По умолчанию папка — `Google Drive (you@example.com)/My Drive/sandtocity-media`. Другая — через `SANDTOCITY_MEDIA_DIR=...`.
+По умолчанию папка — `My Drive/sandtocity-media` первого аккаунта Google Drive на Маке. Другая — через `SANDTOCITY_MEDIA_DIR=...`.
 
 ## Как обновить кадры
 
