@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Locale } from "@/lib/locale";
-import { outletName, type PressArticle, type PressCopy, type PressItem, type PressPost } from "@/lib/press";
+import { outletName, type PressArticle, type PressCopy, type PressItem, type PressPost, type PressPrint } from "@/lib/press";
 import { SectionHead } from "./explore-visuals";
 import Picture from "./picture";
 
@@ -10,7 +10,7 @@ type Frame = { year: number; src: string; srcSet?: string; avif?: string };
 
 /** Prepared by the page on the server: dates already in the page's language, covers already resolved. */
 export type PressData = {
-  articles: (PressArticle & { when: string; then: Frame; now: Frame })[];
+  articles: (PressArticle & { when: string; printWhen?: string; then: Frame; now: Frame })[];
   posts: (PressPost & { when: string })[];
 };
 
@@ -94,6 +94,27 @@ function SwipeCover({ then, now }: { then: Frame; now: Frame }) {
   );
 }
 
+/** The article in the paper: our photo of the printed pages, small, opening full size; the day and the pages beside it. */
+function PrintRow({ print, when, copy }: { print: PressPrint; when: string; copy: PressCopy }) {
+  return (
+    <a href={`${print.photo}.jpg`} target="_blank" rel="noreferrer" className="group mt-4 flex items-center gap-4 border-t border-white/20 pt-3">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${print.photo}-800.jpg`} alt="" width={800} height={548} loading="lazy" decoding="async" className="w-28 shrink-0 bg-black object-cover transition-opacity group-hover:opacity-85 sm:w-32" />
+      <span className="min-w-0">
+        <span className="caps block text-white/60">
+          <bdi>{copy.inPrint}</bdi>
+          <span aria-hidden> · </span>
+          <bdi>{when}</bdi>
+        </span>
+        <span className="mt-1 block text-sm text-white/75 group-hover:text-white">
+          <bdi>{copy.pages(print.pages)}</bdi> {ARROW}
+        </span>
+        <span className="sr-only">· {copy.printPhoto}</span>
+      </span>
+    </a>
+  );
+}
+
 export default function PressSection({ data, copy, locale }: { data: PressData; copy: PressCopy; locale: Locale }) {
   return (
     <>
@@ -113,6 +134,7 @@ export default function PressSection({ data, copy, locale }: { data: PressData; 
               {a.headline[locale]} {ARROW}
               <span className="sr-only">· {copy.original}</span>
             </a>
+            {a.print && a.printWhen && <PrintRow print={a.print} when={a.printWhen} copy={copy} />}
           </li>
         ))}
       </ul>

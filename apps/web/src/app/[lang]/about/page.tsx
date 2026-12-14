@@ -83,7 +83,7 @@ function pressData(locale: Locale) {
     return { year, src: viewSmall(f), srcSet: viewSrcSet(f), avif: viewAvif(f) };
   };
   return {
-    articles: PRESS_ARTICLES.map((a) => ({ ...a, when: pressDate(locale, a.date), then: frame(a.area, 1986), now: frame(a.area, 2026) })),
+    articles: PRESS_ARTICLES.map((a) => ({ ...a, when: pressDate(locale, a.date), printWhen: a.print && pressDate(locale, a.print.date), then: frame(a.area, 1986), now: frame(a.area, 2026) })),
     posts: PRESS_POSTS.map((p) => ({ ...p, when: pressDate(locale, p.date) })),
   };
 }

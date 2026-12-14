@@ -22,8 +22,11 @@ export type PressItem = {
   original: { headline: string; lang: "en" | "ru" | "fa" | "pt" };
 };
 
+/** The same article in the paper: the day it was printed, its pages and our photo of them (/about/*.jpg, with a -800 copy). */
+export type PressPrint = { date: string; pages: string; photo: string };
+
 /** An article in the press: a card with a then-and-now cover of `area` and one line from the article, translated. */
-export type PressArticle = PressItem & { area: string; line: Text };
+export type PressArticle = PressItem & { area: string; line: Text; print?: PressPrint };
 
 /** A post in a channel: a row with its first line, translated. */
 export type PressPost = PressItem & { platform: "Telegram" | "Instagram" };
@@ -36,6 +39,7 @@ export const PRESS_ARTICLES: readonly PressArticle[] = [
     url: "https://gulfnews.com/uae/how-the-uae-has-changed-over-decades-through-satellite-images-1.500768781",
     date: "2026-12-02",
     area: "marina_palm",
+    print: { date: "2026-12-14", pages: "8–9", photo: "/about/gulf-news-print" },
     original: { headline: "Rewind to 1986: How a Dubai project maps the UAE's past through satellite imagery and archival photos", lang: "en" },
     headline: {
       en: "Rewind to 1986: How a Dubai project maps the UAE's past through satellite imagery and archival photos",
@@ -253,6 +257,10 @@ export type PressCopy = {
   /** The line under the About title: "Written about in", then the outlets, then "6 channels". */
   featuredIn: string;
   channels: (n: number) => string;
+  /** Under an article that also came out in the paper: "In print", its pages, and for screen readers what the link opens. */
+  inPrint: string;
+  pages: (pages: string) => string;
+  printPhoto: string;
 };
 
 const COPY: Record<Locale, PressCopy> = {
@@ -265,6 +273,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "opens the original",
     featuredIn: "Written about in",
     channels: (n: number) => `${n} channels`,
+    inPrint: "In print",
+    pages: (p: string) => `pages ${p}`,
+    printPhoto: "opens a photo of the printed pages",
   },
   ru: {
     kicker: "Медиа",
@@ -275,6 +286,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "откроется оригинал",
     featuredIn: "О нас писали",
     channels: (n: number) => `${n} каналов`,
+    inPrint: "В газете",
+    pages: (p: string) => `страницы ${p}`,
+    printPhoto: "откроется фото разворота",
   },
   ar: {
     kicker: "الإعلام",
@@ -285,6 +299,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "يفتح المقال الأصلي",
     featuredIn: "كتبت عنّا",
     channels: (n: number) => `${n} قنوات`,
+    inPrint: "النسخة المطبوعة",
+    pages: (p: string) => `الصفحتان ${p}`,
+    printPhoto: "تفتح صورة الصفحتين المطبوعتين",
   },
   es: {
     kicker: "Medios",
@@ -295,6 +312,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "abre el original",
     featuredIn: "Hablaron de nosotros",
     channels: (n: number) => `${n} canales`,
+    inPrint: "Edición impresa",
+    pages: (p: string) => `páginas ${p}`,
+    printPhoto: "abre una foto de las páginas impresas",
   },
   fr: {
     kicker: "Médias",
@@ -305,6 +325,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "ouvre l'original",
     featuredIn: "Ils en ont parlé",
     channels: (n: number) => `${n} chaînes`,
+    inPrint: "Édition papier",
+    pages: (p: string) => `pages ${p}`,
+    printPhoto: "ouvre une photo des pages imprimées",
   },
   hi: {
     kicker: "मीडिया",
@@ -315,6 +338,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "मूल लेख खुलेगा",
     featuredIn: "हमारे बारे में लिखा",
     channels: (n: number) => `${n} चैनल`,
+    inPrint: "छपा संस्करण",
+    pages: (p: string) => `पृष्ठ ${p}`,
+    printPhoto: "छपे पन्नों की तस्वीर खुलेगी",
   },
   ur: {
     kicker: "میڈیا",
@@ -325,6 +351,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "اصل مضمون کھلے گا",
     featuredIn: "ہمارے بارے میں لکھا",
     channels: (n: number) => `${n} چینلز`,
+    inPrint: "چھپا ہوا شمارہ",
+    pages: (p: string) => `صفحات ${p}`,
+    printPhoto: "چھپے صفحات کی تصویر کھلے گی",
   },
   zh: {
     kicker: "媒体",
@@ -335,6 +364,9 @@ const COPY: Record<Locale, PressCopy> = {
     original: "打开原文",
     featuredIn: "报道过我们的有",
     channels: (n: number) => `${n} 个频道`,
+    inPrint: "印刷版",
+    pages: (p: string) => `第 ${p} 版`,
+    printPhoto: "打开印刷版面的照片",
   },
 };
 
