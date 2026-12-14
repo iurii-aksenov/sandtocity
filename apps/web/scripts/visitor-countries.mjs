@@ -1,14 +1,16 @@
 // Refreshes the About visitor map (src/lib/visitor-map.ts): which countries people opened the site from.
 // Run by hand now and then, then commit the file and push:
-//   CLOUDFLARE_API_TOKEN=… node scripts/visitor-countries.mjs          last 30 days, merged into the map
-//   CLOUDFLARE_API_TOKEN=… node scripts/visitor-countries.mjs --dry    print, write nothing
-// The token needs only Zone → Analytics → Read for sandtocity.ae.
+//   node scripts/visitor-countries.mjs          last 30 days, merged into the map
+//   node scripts/visitor-countries.mjs --dry    print, write nothing
+// The token (Zone → Analytics → Read for sandtocity.ae only, expires Dec 2027) is read from
+// CLOUDFLARE_API_TOKEN or from .env.analytics.local beside package.json, which git ignores.
 //
 // Counts come from the edge logs (Cloudflare keeps about 30 days of them): HTML pages served to real
 // browsers, with cloud, crawler and scraper networks left out, as in the analytics checks of Dec 2026.
 // Only a size per country is written (1 a few, 2 some, 3 many). A country never shrinks or drops off:
 // the map shows everyone who has come since VISITORS_SINCE. A new country without a hand-picked point
 // in COUNTRY_POINT is written too, but has no dot until a point is added; the script lists those.
+import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -29,9 +31,11 @@ const NOT_PERSON = /bot|crawl|spider|slurp|headless|preview|lighthouse|python|cu
 // Desktop Linux Chrome: the residential-proxy scraper of Dec 2026. Android phones also say "Linux" and stay in.
 const PROXY_SCRAPER = (ua) => ua.includes("X11; Linux x86_64") && !ua.includes("Android");
 
+const envFile = path.resolve(import.meta.dirname, "..", ".env.analytics.local");
+if (!process.env.CLOUDFLARE_API_TOKEN && existsSync(envFile)) process.loadEnvFile(envFile);
 const token = process.env.CLOUDFLARE_API_TOKEN;
 if (!token) {
-  console.error("visitor-countries: set CLOUDFLARE_API_TOKEN (Zone → Analytics → Read)");
+  console.error("visitor-countries: set CLOUDFLARE_API_TOKEN or write it to .env.analytics.local (Zone → Analytics → Read)");
   process.exit(1);
 }
 
