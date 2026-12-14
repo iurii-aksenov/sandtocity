@@ -231,7 +231,33 @@ export default function Explorer() {
   const bootFrom = (search: string) => {
     setBooted(true);
     setUrlReady(true);
-    if (search) {
+    if (!search) {
+      // A plain link to the map ("Map", "Open the map", the wordmark) opens the first place on its own
+      // years. Next may show the map from its cache with the place and year of an earlier visit.
+      setSince(null);
+      setMarkYear(null);
+      setSinceOwn(false);
+      setQueuedShare(null);
+      setQueuedPlay(false);
+      setPlaying(false);
+      setMode("swipe");
+      setPhotoId(null);
+      setPlace(null);
+      setLookAt(null);
+      if (firstArea && firstArea.id !== areaId) setAreaId(firstArea.id);
+      else if (firstArea) {
+        const next = yearsForArea(firstArea.id, null);
+        if (next) {
+          setBefore(next.before);
+          setOpening(next.opening);
+          setAfter(next.after);
+          setSharpNow(next.sharpNow);
+        }
+      }
+      return;
+    }
+    {
+      // A link with a query: its place, years, mode, photo, pin.
       const shared = readShareParams(search);
       const photo = shared.photo ? photoById(shared.photo) : undefined;
       const tile = (() => {
