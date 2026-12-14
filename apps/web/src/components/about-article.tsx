@@ -8,7 +8,7 @@ import { outletName, PRESS_ARTICLES, PRESS_POSTS, pressCopy } from "@/lib/press"
 import { useI18n } from "./language";
 import { CoverSub, Lede } from "./cover";
 import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
-import PageShell, { MapButton } from "./page-shell";
+import PageShell from "./page-shell";
 import Picture from "./picture";
 import PressSection, { MEDIA_ANCHOR, type PressData } from "./press-section";
 import VisitorMap from "./visitor-map";
@@ -203,19 +203,14 @@ export default function AboutArticle({ data }: { data: AboutData }) {
         </div>
       </section>
 
-      {/* How to use it: the two gestures of the map, moving, then the way in. */}
+      {/* How to use it: the two gestures of the map, moving. */}
       <section id="explore" className={`${CHAPTER} scroll-mt-20`}>
         <SectionHead kicker={visuals.exploreKicker} title={visuals.exploreTitle} sub={visuals.exploreSub} anchor="explore" />
         <div className="mt-10 sm:mt-14">
           <ExploreFigures data={data.explore} />
         </div>
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-white/20 pt-5">
-          <div>
-            <p className="font-sub text-3xl leading-tight text-white sm:text-4xl">{visuals.exploreStart}</p>
-            <p className="mt-1 text-xs text-white/60">{visuals.exploreNote}</p>
-          </div>
-          <MapButton label={t.howPage.open} />
-        </div>
+        {/* The note belongs to the diagrams, so it sits right under them. The map is one click away in the header. */}
+        <p className="mt-6 text-xs text-white/60">{visuals.exploreNote}</p>
       </section>
 
       {/* Media: what others wrote, press first, then channels. Each item opens the original. */}

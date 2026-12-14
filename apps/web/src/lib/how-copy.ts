@@ -53,7 +53,6 @@ export type HowCopy = {
   discoverTitle: string;
   discoverBody: string;
   pointOfView: string;
-  exploreStart: string;
   exploreNote: string;
   /** "One pixel, forty years" (components/pixel-history.tsx). */
   pixelTitle: string;
@@ -119,7 +118,6 @@ const en: HowCopy = {
   discoverTitle: "From map to photograph.",
   discoverBody: "Select a point to open its historical photograph. The view direction is shown when known.",
   pointOfView: "Point of view",
-  exploreStart: "Start exploring.",
   exploreNote: "Illustrative diagrams. Photo location and viewing direction are schematic.",
   pixelTitle: "One pixel, forty years",
   pixelBody: "Every year is on one scale, so a single point can be read through time. Sea is dark, fresh sand is bright, a district settles in between. Point at the map, or use the arrow keys. The band under the chart is the pixel itself.",
@@ -183,7 +181,6 @@ const ru: HowCopy = {
   discoverTitle: "От карты к фотографии.",
   discoverBody: "Нажмите на точку, чтобы открыть старую фотографию. Если известно, куда смотрел фотограф, направление показано на карте.",
   pointOfView: "Точка зрения",
-  exploreStart: "Начните с карты.",
   exploreNote: "Схемы условные: место съёмки и направление взгляда показаны приблизительно.",
   pixelTitle: "Один пиксель, сорок лет",
   pixelBody: "Все годы на одной шкале, поэтому любую точку можно прочитать сквозь время. Море тёмное, свежий песок яркий, застроенный район где-то между ними. Наведите на карту или двигайтесь стрелками. Полоса под графиком и есть этот пиксель.",
@@ -247,7 +244,6 @@ const ar: HowCopy = {
   discoverTitle: "من الخريطة إلى الصورة.",
   discoverBody: "اختر نقطة لفتح صورتها التاريخية. يظهر اتجاه النظر عندما يكون معروفًا.",
   pointOfView: "زاوية النظر",
-  exploreStart: "ابدأ الاستكشاف.",
   exploreNote: "رسوم توضيحية. موقع الصورة واتجاه النظر تقريبيان.",
   pixelTitle: "بكسل واحد، أربعون عامًا",
   pixelBody: "كل السنوات على مقياس واحد، فيمكن قراءة أي نقطة عبر الزمن. البحر داكن والرمل الجديد ساطع، والحي المبني بينهما. أشر إلى الخريطة أو استخدم مفاتيح الأسهم. الشريط أسفل الرسم هو البكسل نفسه.",
@@ -311,7 +307,6 @@ const es: HowCopy = {
   discoverTitle: "Del mapa a la fotografía.",
   discoverBody: "Elige un punto para abrir su fotografía histórica. La dirección de la vista se muestra cuando se conoce.",
   pointOfView: "Punto de vista",
-  exploreStart: "Empieza a explorar.",
   exploreNote: "Esquemas ilustrativos. El lugar de la foto y la dirección de la vista son aproximados.",
   pixelTitle: "Un píxel, cuarenta años",
   pixelBody: "Todos los años están en una misma escala, así que cualquier punto se puede leer a través del tiempo. El mar es oscuro, la arena nueva es clara y un barrio queda en medio. Señala el mapa o usa las flechas. La franja bajo el gráfico es el propio píxel.",
@@ -375,7 +370,6 @@ const fr: HowCopy = {
   discoverTitle: "De la carte à la photographie.",
   discoverBody: "Choisissez un point pour ouvrir sa photographie ancienne. La direction de la vue est indiquée quand elle est connue.",
   pointOfView: "Point de vue",
-  exploreStart: "À vous d’explorer.",
   exploreNote: "Schémas illustratifs. Le lieu de la photo et la direction de la vue sont approximatifs.",
   pixelTitle: "Un pixel, quarante ans",
   pixelBody: "Toutes les années sont sur une même échelle : on peut donc lire un point à travers le temps. La mer est sombre, le sable neuf est clair, un quartier se situe entre les deux. Pointez la carte ou utilisez les flèches. La bande sous le graphique est le pixel lui-même.",
@@ -439,7 +433,6 @@ const hi: HowCopy = {
   discoverTitle: "नक्शे से तस्वीर तक।",
   discoverBody: "किसी बिंदु को चुनें और उसकी पुरानी तस्वीर खोलें। देखने की दिशा पता हो तो दिखाई जाती है।",
   pointOfView: "देखने की दिशा",
-  exploreStart: "देखना शुरू करें।",
   exploreNote: "चित्र सांकेतिक हैं। तस्वीर की जगह और देखने की दिशा अनुमानित हैं।",
   pixelTitle: "एक पिक्सेल, चालीस साल",
   pixelBody: "हर साल एक ही पैमाने पर है, इसलिए किसी भी बिंदु को समय के साथ पढ़ा जा सकता है। समुद्र गहरा, नई रेत चमकीली, और बसा हुआ इलाक़ा बीच में। नक्शे पर इशारा करें या तीर कुंजियाँ दबाएँ। चार्ट के नीचे की पट्टी वही पिक्सेल है।",
@@ -503,7 +496,6 @@ const ur: HowCopy = {
   discoverTitle: "نقشے سے تصویر تک۔",
   discoverBody: "کسی نقطے کو منتخب کر کے اس کی پرانی تصویر کھولیں۔ دیکھنے کی سمت معلوم ہو تو دکھائی جاتی ہے۔",
   pointOfView: "دیکھنے کی سمت",
-  exploreStart: "دیکھنا شروع کریں۔",
   exploreNote: "خاکے علامتی ہیں۔ تصویر کا مقام اور دیکھنے کی سمت اندازاً ہیں۔",
   pixelTitle: "ایک پکسل، چالیس سال",
   pixelBody: "ہر سال ایک ہی پیمانے پر ہے، اس لیے کسی بھی نقطے کو وقت کے ساتھ پڑھا جا سکتا ہے۔ سمندر گہرا، نئی ریت روشن، اور آباد علاقہ درمیان میں۔ نقشے پر اشارہ کریں یا تیر والے بٹن استعمال کریں۔ چارٹ کے نیچے کی پٹی وہی پکسل ہے۔",
@@ -567,7 +559,6 @@ const zh: HowCopy = {
   discoverTitle: "从地图到照片。",
   discoverBody: "选择一个点，打开它的历史照片。已知拍摄方向时会一并显示。",
   pointOfView: "视角",
-  exploreStart: "开始探索。",
   exploreNote: "示意图。照片位置和拍摄方向仅为示意。",
   pixelTitle: "一个像元，四十年",
   pixelBody: "每一年都在同一色阶上，因此任意一点都可以沿时间读下来。海面偏暗，新填的沙偏亮，建成区介于两者之间。在地图上移动，或使用方向键。图表下方的色带就是这个像元本身。",
