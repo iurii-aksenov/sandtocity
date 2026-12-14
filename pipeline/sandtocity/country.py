@@ -60,6 +60,8 @@ SENSOR = "landsat"
 S2_FIRST = 2016
 # Composite of the whole calendar year instead of the winter (see use_full_year()).
 FULL_YEAR = False
+# "start/end" in place of the winter, for the main composite only (fills are unchanged).
+WINDOW: str | None = None
 
 
 def use_s2() -> None:
@@ -289,7 +291,7 @@ def build_chunk(year: int, x: int, y: int, out_dir: Path) -> Path:
         return _composite(area, window, gbox, other)
 
     full = f"{year}-01-01/{year}-12-31"
-    comp = composite(full if FULL_YEAR else season_range(year), year)
+    comp = composite(WINDOW or (full if FULL_YEAR else season_range(year)), year)
     if comp is None:
         comp = np.full((3, CHUNK_PX, CHUNK_PX), np.nan, dtype="float32")
     holes = ~np.isfinite(comp).all(axis=0)

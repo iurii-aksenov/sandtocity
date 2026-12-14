@@ -72,6 +72,11 @@ def main() -> None:
         action="store_true",
         help="bring every pass to the median's haze before the median (Landsat 7 bands, 2003-2012)",
     )
+    ap.add_argument(
+        "--window",
+        help="start/end of the main composite instead of the winter, e.g. 2002-09-01/2003-05-30 "
+        "(2003: four cloudy winter passes over Dubai and the north)",
+    )
     ap.add_argument("--no-sea", action="store_true", help="skip smoothing the sea seam")
     ap.add_argument(
         "--shared-limits",
@@ -91,6 +96,7 @@ def main() -> None:
         ap.error("year is required")
     country.MAX_SCENES = args.max_scenes
     country.EVEN = args.even
+    country.WINDOW = args.window
     if args.s2:
         country.use_s2()
     kind = "s2" if args.s2 else "then"
