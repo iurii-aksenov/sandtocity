@@ -11,6 +11,8 @@ import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visu
 import PageShell, { MapButton } from "./page-shell";
 import Picture from "./picture";
 import PressSection, { MEDIA_ANCHOR, type PressData } from "./press-section";
+import VisitorMap from "./visitor-map";
+import { visitorCopy } from "@/lib/visitor-map";
 
 const YURII_LINKEDIN = "https://www.linkedin.com/in/iurii-aksenov/";
 const ARINA_LINKEDIN = "https://www.linkedin.com/in/arina-borovik/";
@@ -154,6 +156,7 @@ export default function AboutArticle({ data }: { data: AboutData }) {
   const page = t.aboutPage;
   const visuals = howCopy(locale);
   const press = pressCopy(locale);
+  const visitors = visitorCopy(locale);
   const cover = (
     <AboutCover
       title={page.title}
@@ -218,6 +221,13 @@ export default function AboutArticle({ data }: { data: AboutData }) {
       {/* Media: what others wrote, press first, then channels. Each item opens the original. */}
       <section id={MEDIA_ANCHOR} className={`${CHAPTER} scroll-mt-20`}>
         <PressSection data={data.press} copy={press} locale={locale} anchor={MEDIA_ANCHOR} />
+      </section>
+
+      {/* Visitors: the countries the site was opened from, as dots on a borderless world. The Media
+          list above already ends on a hairline, so this chapter adds none and keeps a shorter gap. */}
+      <section id="visitors" className="mt-16 scroll-mt-20 sm:mt-20">
+        <SectionHead kicker={visitors.kicker} title={visitors.title} sub={visitors.sub} anchor="visitors" />
+        <VisitorMap copy={visitors} />
       </section>
 
       <p className="mt-12 text-sm text-mist">{t.notAffiliated}</p>
