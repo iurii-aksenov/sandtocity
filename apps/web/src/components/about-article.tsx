@@ -170,22 +170,22 @@ export default function AboutArticle({ data }: { data: AboutData }) {
       {/* The two people under the cover: a line in the serif, a hairline, then one column each. */}
       <p className="font-display text-2xl leading-snug text-white sm:text-[1.75rem]">{page.lede}</p>
       <FeaturedIn copy={press} locale={locale} />
-      <section className="mt-8 grid gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
+      <section id="team" className="mt-8 grid scroll-mt-20 gap-10 border-t border-white/20 pt-8 sm:grid-cols-2 sm:gap-12">
         {/* Arina first, as on the cover above. */}
         <Person name={page.arinaName} role={page.arinaRole} bio={page.arinaBio} href={ARINA_LINKEDIN} linkLabel={page.linkedin} />
         <Person name={page.yuriiName} role={page.yuriiRole} bio={page.yuriiBio} href={YURII_LINKEDIN} linkLabel={page.linkedin} />
       </section>
 
       {/* Why: the answer to "why not just Google Earth" — a story, not an archive. */}
-      <section className={CHAPTER}>
-        <Lede label={page.ideaTitle} note={page.sources}>
+      <section id="idea" className={`${CHAPTER} scroll-mt-20`}>
+        <Lede label={page.ideaTitle} note={page.sources} anchor="idea">
           {data.why}
         </Lede>
       </section>
 
       {/* How the map is made: the card index beside four steps. The pipeline itself lives on How it works. */}
-      <section className={CHAPTER}>
-        <SectionHead kicker={visuals.madeKicker} title={visuals.madeTitle} sub={visuals.madeSub} />
+      <section id="made" className={`${CHAPTER} scroll-mt-20`}>
+        <SectionHead kicker={visuals.madeKicker} title={visuals.madeTitle} sub={visuals.madeSub} anchor="made" />
         <div className="mt-10 grid gap-12 sm:mt-14 md:grid-cols-2 md:gap-10 lg:gap-16">
           <CardIndex prints={data.explore.prints} />
           <div className="md:pt-2">
@@ -201,8 +201,8 @@ export default function AboutArticle({ data }: { data: AboutData }) {
       </section>
 
       {/* How to use it: the two gestures of the map, moving, then the way in. */}
-      <section className={CHAPTER}>
-        <SectionHead kicker={visuals.exploreKicker} title={visuals.exploreTitle} sub={visuals.exploreSub} />
+      <section id="explore" className={`${CHAPTER} scroll-mt-20`}>
+        <SectionHead kicker={visuals.exploreKicker} title={visuals.exploreTitle} sub={visuals.exploreSub} anchor="explore" />
         <div className="mt-10 sm:mt-14">
           <ExploreFigures data={data.explore} />
         </div>
@@ -217,7 +217,7 @@ export default function AboutArticle({ data }: { data: AboutData }) {
 
       {/* Media: what others wrote, press first, then channels. Each item opens the original. */}
       <section id={MEDIA_ANCHOR} className={`${CHAPTER} scroll-mt-20`}>
-        <PressSection data={data.press} copy={press} locale={locale} />
+        <PressSection data={data.press} copy={press} locale={locale} anchor={MEDIA_ANCHOR} />
       </section>
 
       <p className="mt-12 text-sm text-mist">{t.notAffiliated}</p>

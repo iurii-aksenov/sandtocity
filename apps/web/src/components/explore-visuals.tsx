@@ -5,7 +5,7 @@ import { FOLDERS, SWIPE_YEARS, type ExploreData } from "@/lib/explore-folders";
 import { howCopy } from "@/lib/how-copy";
 import { dirFor } from "@/lib/locale";
 import { DETAIL_ATTRIBUTION_SHORT } from "@/lib/site";
-import { CoverSub } from "./cover";
+import { AnchorLabel, CoverSub } from "./cover";
 import { useI18n } from "./language";
 
 /**
@@ -17,10 +17,14 @@ import { useI18n } from "./language";
 /* ── Type ──────────────────────────────────────────────────────────────────── */
 
 /** The head of a chapter: a small label, the title large in the serif, the line under it in italic. */
-export function SectionHead({ kicker, title, sub }: { kicker?: string; title: string; sub: string }) {
+export function SectionHead({ kicker, title, sub, anchor }: { kicker?: string; title: string; sub: string; anchor?: string }) {
   return (
     <header>
-      {kicker && <p className="caps mb-4 text-white/60">{kicker}</p>}
+      {kicker && (
+        <p className="caps mb-4 text-white/60">
+          <AnchorLabel anchor={anchor}>{kicker}</AnchorLabel>
+        </p>
+      )}
       <h2 className="font-display text-[2.6rem] leading-none text-white sm:text-6xl lg:text-7xl">
         {title}
         <span className="block text-[0.62em]">

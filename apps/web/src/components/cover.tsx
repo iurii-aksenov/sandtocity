@@ -276,10 +276,28 @@ export function CollageLoop({ title, items }: { title: ReactNode; items: Collage
  * column, the statement large in the serif beside it, the fine print set small and pushed right.
  * Same columns as Department, so the page reads down one grid.
  */
-export function Lede({ label, children, note }: { label: string; children: ReactNode; note?: ReactNode }) {
+/**
+ * A section's small label, as a link to the section itself when it has an id: click it and the
+ * address bar holds a link straight to this part of the page. The # shows it is a link.
+ */
+export function AnchorLabel({ anchor, children }: { anchor?: string; children: string }) {
+  if (!anchor) return <>{children}</>;
+  return (
+    <a href={`#${anchor}`} className="group/anchor hover:text-white">
+      {children}
+      <span aria-hidden className="ms-2 text-white/35 group-hover/anchor:text-white">
+        #
+      </span>
+    </a>
+  );
+}
+
+export function Lede({ label, children, note, anchor }: { label: string; children: ReactNode; note?: ReactNode; anchor?: string }) {
   return (
     <div className="md:grid md:grid-cols-[12rem_1fr] md:gap-8">
-      <p className="caps pt-2 text-white/60">{label}</p>
+      <p className="caps pt-2 text-white/60">
+        <AnchorLabel anchor={anchor}>{label}</AnchorLabel>
+      </p>
       <div>
         <p className="mt-3 max-w-3xl font-display text-[1.7rem] leading-[1.15] text-white sm:text-4xl md:mt-0">{children}</p>
         {note && <div className="mt-6 max-w-md text-xs leading-relaxed text-white/60 md:ms-auto">{note}</div>}

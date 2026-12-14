@@ -115,10 +115,10 @@ function PrintRow({ print, when, copy }: { print: PressPrint; when: string; copy
   );
 }
 
-export default function PressSection({ data, copy, locale }: { data: PressData; copy: PressCopy; locale: Locale }) {
+export default function PressSection({ data, copy, locale, anchor }: { data: PressData; copy: PressCopy; locale: Locale; anchor?: string }) {
   return (
     <>
-      <SectionHead kicker={copy.kicker} title={copy.title} sub={copy.sub} />
+      <SectionHead kicker={copy.kicker} title={copy.title} sub={copy.sub} anchor={anchor} />
 
       {/* Press: a living then-and-now cover, a line from the article in the page's language, the headline as the link. */}
       <h3 className="caps mt-10 text-white/60 sm:mt-14">{copy.press}</h3>
