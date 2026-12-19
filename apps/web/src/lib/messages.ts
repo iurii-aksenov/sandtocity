@@ -145,6 +145,8 @@ export type Messages = {
     reuseBody: string;
     /** Sentence before the "CC BY 4.0" link in the reuse section (anchor #license). */
     licenseLead: string;
+    /** Sentence before the "GitHub" link to the public code (anchor #code). */
+    codeLead: string;
     /** Terms of Arina's photos, next to it (anchor #photo-license). */
     photoLicense: string;
     open: string;
@@ -321,6 +323,7 @@ const en: Messages = {
     reuseBody:
       "Download any frame, the before | after comparison or the timelapse, or share a link with its preview. Keep the credit line with it: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. The “Now” picture belongs to Esri and its partners: link to it, do not copy it.",
     licenseLead: "Licence: the frames, comparisons and timelapses made on this site are shared under",
+    codeLead: "The code of the site and of the image processing is open under the MIT licence:",
     photoLicense: "Photos by Arina Borovik: all rights reserved. Please ask for permission before using one.",
     techTitle: "Technical details",
     sourcesTitle: "Where the pictures come from",
@@ -516,6 +519,7 @@ const ru: Messages = {
     reuseBody:
       "Любой кадр, сравнение «до и после» и ролик можно скачать и выложить или поделиться ссылкой с превью. Оставьте рядом подпись: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. Снимок «Сейчас» принадлежит Esri и партнёрам: на него можно дать ссылку, копировать нельзя.",
     licenseLead: "Лицензия: кадры, сравнения и ролики, сделанные на этом сайте, распространяются по лицензии",
+    codeLead: "Код сайта и обработки снимков открыт по лицензии MIT:",
     photoLicense: "Фото Арины Боровик: все права защищены. Чтобы использовать фото, сначала попросите разрешение.",
     techTitle: "Технические детали",
     sourcesTitle: "Откуда снимки",
@@ -711,6 +715,7 @@ const ar: Messages = {
     reuseBody:
       "يمكنك تنزيل أي إطار أو مقارنة «قبل وبعد» أو فيديو زمني متسارع ونشره، أو مشاركة رابط مع معاينته، مع الاحتفاظ بنص نسب المصدر: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. الصورة الحالية مملوكة لـEsri وشركائها: شارك رابطها ولا تنسخها.",
     licenseLead: "الترخيص: الإطارات والمقارنات والفيديوهات الزمنية المصنوعة على هذا الموقع متاحة بموجب ترخيص",
+    codeLead: "شيفرة الموقع ومعالجة الصور مفتوحة بترخيص MIT:",
     photoLicense: "صور أرينا بوروفيك: جميع الحقوق محفوظة. يُرجى طلب الإذن قبل استخدام أي صورة.",
     techTitle: "تفاصيل تقنية",
     sourcesTitle: "من أين تأتي الصور",
@@ -909,6 +914,7 @@ const es: Messages = {
     reuseBody:
       "Descarga y publica cualquier imagen, la comparación antes | después o el timelapse, o comparte un enlace con su vista previa. Conserva esta mención de autoría: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. La imagen actual pertenece a Esri y sus socios: comparte un enlace, no la copies.",
     licenseLead: "Licencia: las imágenes, comparaciones y timelapses creados en este sitio se publican bajo la licencia",
+    codeLead: "El código del sitio y del procesamiento de las imágenes es abierto, con licencia MIT:",
     photoLicense: "Fotos de Arina Borovik: todos los derechos reservados. Pide permiso antes de usar una.",
     techTitle: "Detalles técnicos",
     sourcesTitle: "De dónde salen las imágenes",
@@ -1107,6 +1113,7 @@ const fr: Messages = {
     reuseBody:
       "Vous pouvez télécharger et publier n’importe quelle image, la comparaison avant | après ou le timelapse, ou partager un lien avec son aperçu. Conservez cette mention de crédit\u00a0: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. L’image actuelle appartient à Esri et à ses partenaires\u00a0: partagez un lien, ne la copiez pas.",
     licenseLead: "Licence\u00a0: les images, comparaisons et timelapses réalisés sur ce site sont diffusés sous licence",
+    codeLead: "Le code du site et du traitement des images est ouvert, sous licence MIT\u00a0:",
     photoLicense: "Photos d’Arina Borovik\u00a0: tous droits réservés. Demandez l’autorisation avant d’en utiliser une.",
     techTitle: "Détails techniques",
     sourcesTitle: "D’où viennent les images",
@@ -1308,6 +1315,7 @@ const hi: Messages = {
     reuseBody:
       "कोई भी फ़्रेम, पहले | बाद की तुलना या टाइमलैप्स डाउनलोड करके पोस्ट करें, या प्रीव्यू वाला लिंक शेयर करें। उसके साथ यह श्रेय ज़रूर रखें: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. वर्तमान बेसमैप Esri और उसके भागीदारों का है: उसका लिंक शेयर करें, तस्वीर कॉपी न करें।",
     licenseLead: "लाइसेंस: इस साइट पर बने फ़्रेम, तुलनाएँ और टाइमलैप्स इस लाइसेंस के तहत उपलब्ध हैं:",
+    codeLead: "साइट और तस्वीरों की प्रोसेसिंग का कोड MIT लाइसेंस के तहत खुला है:",
     photoLicense: "अरीना बोरोविक की तस्वीरें: सर्वाधिकार सुरक्षित। इस्तेमाल करने से पहले अनुमति लें।",
     techTitle: "तकनीकी जानकारी",
     sourcesTitle: "तस्वीरें कहाँ से आती हैं",
@@ -1503,6 +1511,7 @@ const ur: Messages = {
     reuseBody:
       "کوئی بھی فریم، پہلے | بعد کا موازنہ یا ٹائم لیپس ڈاؤن لوڈ کر کے پوسٹ کریں، یا پیش منظر والا لنک شیئر کریں۔ اس کے ساتھ یہ کریڈٹ ضرور رکھیں: Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data. موجودہ نقشے کی تصویر Esri اور اس کے شراکت داروں کی ملکیت ہے: اس کا لنک شیئر کریں، تصویر نقل نہ کریں۔",
     licenseLead: "لائسنس: اس سائٹ پر بنے فریم، موازنے اور ٹائم لیپس اس لائسنس کے تحت دستیاب ہیں:",
+    codeLead: "سائٹ اور تصاویر کی پروسیسنگ کا کوڈ MIT لائسنس کے تحت کھلا ہے:",
     photoLicense: "ارینا بوروویک کی تصاویر: جملہ حقوق محفوظ ہیں۔ استعمال سے پہلے اجازت لیں۔",
     techTitle: "تکنیکی تفصیلات",
     sourcesTitle: "تصاویر کہاں سے آتی ہیں",
@@ -1698,6 +1707,7 @@ const zh: Messages = {
     reuseBody:
       "您可以下载并发布任何画面、前后对比图或延时动画，也可以分享带预览的链接，但请保留来源署名：Landsat courtesy of NASA / USGS, contains modified Copernicus Sentinel data。当前底图版权归 Esri 及其合作伙伴所有：可以分享链接，但不要复制影像。",
     licenseLead: "许可：本站制作的画面、对比图和延时动画以以下许可发布：",
+    codeLead: "网站和影像处理的代码以 MIT 许可开源：",
     photoLicense: "阿琳娜·博罗维克拍摄的照片：保留所有权利。使用前请先征得许可。",
     techTitle: "技术细节",
     sourcesTitle: "影像来源",

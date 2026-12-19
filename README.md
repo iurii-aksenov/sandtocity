@@ -5,7 +5,7 @@ Before/after, timelapse video and still photos from free Landsat (30 m) and Cope
 
 Built entirely on free open data. Product target: **all seven emirates**, tiled — not one giant raster.
 
-> Status: **week 1 done → NARROW.** Timelapse / then-now works; built-year clicks paused (`sand_fp` too high). Results: [`docs/week1-results.md`](docs/week1-results.md).
+Live at **[sandtocity.ae](https://sandtocity.ae)**: a satellite map of all seven emirates, every winter on a timeline, before | after swipe, timelapses and about 600 old and new photos pinned to the places, in eight languages. Week 1 notes, when the built-up classifier was tried and set aside: [`docs/week1-results.md`](docs/week1-results.md).
 
 | | |
 |---|---|
@@ -74,7 +74,7 @@ make all AREA=marina_palm        # everything below in one go
 
 Season `Y` means **1 Nov (Y-1) – 31 Mar Y**: the clearest, least dusty months.
 
-**Go / no-go** after week 1: `report_*.json → test.sand_fp`, the share of bare-sand pixels wrongly called "built", should be **< 5 %**, and the previews for Marina/Palm and Dubai South should look right by eye.
+The classifier steps (`train`, `built-year`) are from week 1 and do not feed the site; `report_*.json → test.sand_fp` is the share of bare sand wrongly called "built".
 
 ## Web
 

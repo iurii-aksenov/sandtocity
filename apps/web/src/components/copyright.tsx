@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useI18n } from "./language";
+import { REPO_URL } from "@/lib/site";
 import QuietLink from "./quiet-link";
 
 /** First year of the project: the line reads "© 2026" and later "© 2026–2027". */
@@ -21,7 +22,7 @@ function useYears() {
 }
 
 /**
- * "© 2026 SANDTOCITY. All rights reserved, except the satellite imagery: CC BY 4.0."
+ * "© 2026 SANDTOCITY. All rights reserved, except the satellite imagery: CC BY 4.0. GitHub"
  * The exception matters: the imagery is licensed CC BY 4.0 (see /how-it-works#license).
  */
 export default function Copyright({ className = "" }: { className?: string }) {
@@ -36,12 +37,15 @@ export default function Copyright({ className = "" }: { className?: string }) {
       <QuietLink href={`${href("/how-it-works")}#license`} className="underline underline-offset-2 hover:text-foreground">
         CC BY 4.0
       </QuietLink>
-      .
+      .{" "}
+      <a href={REPO_URL} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
+        GitHub
+      </a>
     </p>
   );
 }
 
-/** Short form for the map's expanded credits line: "© 2026 SANDTOCITY · CC BY 4.0". */
+/** Short form for the map's expanded credits line: "© 2026 SANDTOCITY · CC BY 4.0 · GitHub". */
 export function CopyrightShort() {
   const { href } = useI18n();
   const years = useYears();
@@ -52,6 +56,10 @@ export function CopyrightShort() {
       <QuietLink href={`${href("/how-it-works")}#license`} className="underline-offset-2 hover:underline">
         CC BY 4.0
       </QuietLink>
+      {" · "}
+      <a href={REPO_URL} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
+        GitHub
+      </a>
     </>
   );
 }

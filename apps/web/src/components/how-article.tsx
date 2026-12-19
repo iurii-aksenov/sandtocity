@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import type { ExploreData } from "@/lib/explore-folders";
 import { howCopy } from "@/lib/how-copy";
-import { ARINA_URL, ATTRIBUTION, DATA_LICENSE, withSatelliteName } from "@/lib/site";
+import { ARINA_URL, ATTRIBUTION, DATA_LICENSE, REPO_URL, withSatelliteName } from "@/lib/site";
 import { areaName, emirateName } from "@/lib/messages";
 import { Cover, CoverSub, Lede, StripCover, type CoverFrame } from "./cover";
 import { CardIndex, ExploreFigures, SectionHead, StepRows } from "./explore-visuals";
@@ -156,6 +156,13 @@ export default function HowArticle({ data }: { data: HowData }) {
             {page.licenseLead}{" "}
             <a href={DATA_LICENSE} rel="license" className="text-sand underline underline-offset-2">
               CC BY 4.0
+            </a>
+            .
+          </p>
+          <p id="code" className="scroll-mt-24">
+            {page.codeLead}{" "}
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className="text-sand underline underline-offset-2">
+              GitHub
             </a>
             .
           </p>

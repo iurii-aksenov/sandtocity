@@ -135,3 +135,6 @@ export type ViewMode = "swipe" | "animate" | "photos";
  * shown at /how-it-works#license. The sources allow it: Landsat is public domain, Copernicus Sentinel data is free and open.
  */
 export const DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/";
+
+/** Public copy of the code (MIT): the site and the image pipeline. Linked from the footers and /how-it-works#code. */
+export const REPO_URL = "https://github.com/iurii-aksenov/sandtocity";
